@@ -245,7 +245,7 @@ function trackRequest(req, res) {
     const p = String(req.url).split('?')[0].slice(0, 200);
     if (s !== 'tunnel' && ip === '127.0.0.1' && p === '/api/health') return; // Selbsttest des Containers
     if (p.startsWith('/api/protokoll') && res.statusCode < 400) return;       // das Protokoll protokolliert sich nicht selbst
-    if (p === '/api/cockpit' && res.statusCode < 400) return;                // die Anzeige fragt alle paar Sekunden
+    if ((p === '/api/cockpit' || p === '/api/system/strom') && res.statusCode < 400) return; // die Anzeigen fragen alle paar Sekunden
     const head = req.method.length + req.url.length + 12 + req.rawHeaders.reduce((n, h) => n + h.length + 2, 0);
     trafficBuf.push({ t, ip, s, m: req.method, p, c: res.statusCode, ms: Date.now() - t, i: head + (req.complete ? +req.headers['content-length'] || 0 : 0),
       o: Math.max(0, (sock.bytesWritten || 0) - sent), u: req.wbUser || '' });
@@ -545,17 +545,31 @@ async function runMonitor() {
 }
 setInterval(runMonitor, 60e3); setTimeout(runMonitor, 5000);
 // --- System ---
+// Stromverbrauch vom eigenen Strom-Dashboard (~/docker/strom). Nur die Werkbank fragt dort an, der Browser bekommt nur die Wattzahl.
+const STROM_URL = (process.env.WB_STROM_URL || '').replace(/\/+$/, '');
+async function stromNow() {
+  if (!STROM_URL) return { on: false };
+  const out = { on: true, port: +new URL(STROM_URL).port || 80, watt: null };
+  try { const d = await (await fetch(STROM_URL + '/api/power', { redirect: 'error', signal: AbortSignal.timeout(2000) })).json();
+    if (Number.isFinite(d.power_watt) && d.power_watt >= 0) out.watt = d.power_watt; } catch {}
+  return out;
+}
 function dirSize(d) { let n = 0; try { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); n += f.isDirectory() ? dirSize(p) : fs.statSync(p).size; } } catch {} return n; }
 let cpuPrev = os.cpus();
 function cpuPct() { const cur = os.cpus(); let idle = 0, tot = 0; cur.forEach((c, i) => { const p = cpuPrev[i] || c; for (const k in c.times) tot += c.times[k] - p.times[k]; idle += c.times.idle - p.times.idle; }); cpuPrev = cur; return tot ? Math.round((1 - idle / tot) * 100) : 0; }
 const sysHist = []; setInterval(() => { sysHist.push({ t: Date.now(), cpu: cpuPct(), mem: Math.round((1 - os.freemem() / os.totalmem()) * 100) }); if (sysHist.length > 120) sysHist.shift(); }, 30e3);
+// Zusätzliche Laufwerke des Servers (unter /mnt oder /media eingehängt), gemeldet vom Sammler
+const extraDrives = sys => (sys.disks || []).filter(d => /^\/(mnt|media)\//.test(d.mount))
+  .map(d => ({ mount: d.mount, name: path.basename(d.mount).toUpperCase(), total: d.total, free: d.free, percent: d.percent }));
 function systemInfo() {
   let disk = null; try { const st = fs.statfsSync(DATA); disk = { total: st.blocks * st.bsize, free: st.bavail * st.bsize }; } catch {}
   const mem = { total: os.totalmem(), free: os.freemem() };
   const warnings = [];
   if (disk && disk.free / disk.total < .1) warnings.push('Speicherplatz fast voll');
   if (mem.free / mem.total < .08) warnings.push('Arbeitsspeicher fast voll');
-  return { host: os.hostname(), platform: `${os.type()} ${os.release()}`, cpus: os.cpus().length, cpuModel: (os.cpus()[0] || {}).model, load: os.loadavg(),
+  const drives = extraDrives(hostData('system', 10));
+  for (const d of drives) if (d.free / d.total < .1) warnings.push(`Platte ${d.name} läuft voll`);
+  return { drives, host: os.hostname(), platform: `${os.type()} ${os.release()}`, cpus: os.cpus().length, cpuModel: (os.cpus()[0] || {}).model, load: os.loadavg(),
     uptime: os.uptime(), appUptime: process.uptime(), node: process.version, mem, disk, dataSize: dirSize(DATA), users: users.length,
     sessions: Object.keys(sessions).length, hist: sysHist, warnings, started: new Date(Date.now() - process.uptime() * 1000).toISOString() };
 }
@@ -625,7 +639,7 @@ on('POST', /^\/api\/auth\/reset$/, async (q, res) => {
 
 on('POST', /^\/api\/auth\/logout$/, (q, res) => { delete sessions[q.sess.key]; saveSessions(); closeStreams(q.sess.key); log('logout', q.u.name, ipOf(q.req)); setCookie(res, q.req, '', 0); send(res, 200, { ok: true }); }, { anyState: true });
 on('POST', /^\/api\/auth\/logout-all$/, (q, res) => { killSessions(q.u.id); q.u.devices = []; saveUsers(); log('logout-überall', q.u.name, ipOf(q.req)); setCookie(res, q.req, '', 0); send(res, 200, { ok: true }); }, { anyState: true });
-on('GET', /^\/api\/auth\/me$/, (q, res) => send(res, 200, { user: { ...pub(q.u), recoveryLeft: q.u.totp && q.u.totp.enabled ? (q.u.recovery || []).length : null } }), { anyState: true });
+on('GET', /^\/api\/auth\/me$/, (q, res) => send(res, 200, { user: { ...pub(q.u), oldFree: oldFree(q), recoveryLeft: q.u.totp && q.u.totp.enabled ? (q.u.recovery || []).length : null } }), { anyState: true });
 const reauth = async (q, res, pass) => { const k = q.u.name + '|' + ipOf(q.req);
   const lk = lockLeft(['ipacct:' + k, 'acct:' + q.u.name]); if (lk) { await slow(); errLocked(res, lk); return false; }
   if (!await matchPw(String(pass || ''), q.u.hash)) { recordFail('ipacct', k); recordFail('acct', q.u.name); const now = lockLeft(['ipacct:' + k, 'acct:' + q.u.name]); await slow();
@@ -645,8 +659,15 @@ on('POST', /^\/api\/auth\/name$/, async (q, res) => { const b = await json(q.req
   if (before !== shownName(q.u)) { pushAll({ type: 'keys' }); log('name-geändert', q.u.name, ipOf(q.req), `${before} → ${shownName(q.u)}`); }
   send(res, 200, { ok: true, display: q.u.display || '', shown: shownName(q.u) }); }, { anyState: true });
 on('POST', /^\/api\/auth\/verify$/, async (q, res) => { const b = await json(q.req); if (await reauth(q, res, b.pass)) send(res, 200, { ok: true }); }, { anyState: true });
+// Erzwungener Passwortwechsel direkt nach der Anmeldung: Das aktuelle Passwort wurde gerade erst geprüft und wird
+// nicht noch einmal verlangt. Doch verlangt wird es bei einer älteren Sitzung (vielleicht ein offen stehendes Gerät)
+// und wenn es einen Messenger-Tresor gibt, denn der lässt sich nur mit dem alten Passwort neu verschlüsseln.
+const FRESH_LOGIN = 30 * 60e3;
+const oldFree = q => !!q.u.mustChange && Date.now() - q.sess.s.created < FRESH_LOGIN && !fs.existsSync(path.join(DATA, 'msg/keys', q.u.id + '.json'));
 on('POST', /^\/api\/auth\/password$/, async (q, res) => {
-  const b = await json(q.req); if (!await reauth(q, res, b.old)) return;
+  const b = await json(q.req);
+  if (b.old === undefined) { if (!oldFree(q)) return err(res, 403, 'Bitte gib dein aktuelles Passwort ein'); }
+  else if (!await reauth(q, res, b.old)) return;
   const pe = pwPolicy(b.pass, q.u.name); if (pe) return err(res, 400, pe); if (await matchPw(b.pass, q.u.hash)) return err(res, 400, 'Neues Passwort muss anders sein', { hint: 'Wähle eines, das du noch nicht benutzt, nicht das bisherige.' });
   q.u.hash = await hashPw(b.pass); q.u.mustChange = false; q.u.pwAt = new Date().toISOString(); q.u.pwBy = q.u.name; saveUsers();
   const kf = path.join(DATA, 'msg/keys', q.u.id + '.json');
@@ -777,6 +798,7 @@ on('PUT', /^\/api\/monitor\/targets$/, async (q, res) => { const b = await json(
   const st = settings(); st.monitor = { targets: l }; saveSettings(st); log('monitor-geändert', q.u.name, ipOf(q.req)); runMonitor(); send(res, 200, { ok: true, targets: l }); }, { app: 'monitor', admin: true });
 on('POST', /^\/api\/monitor\/check$/, async (q, res) => { await runMonitor(); send(res, 200, { targets: monTargets(), state: monState }); }, { app: 'monitor' });
 on('GET', /^\/api\/system$/, (q, res) => send(res, 200, systemInfo()), { app: 'system' });
+on('GET', /^\/api\/system\/strom$/, async (q, res) => send(res, 200, await stromNow()), { app: 'system' });
 
 // Outfits
 const of = { app: 'outfits' };
@@ -912,9 +934,14 @@ on('GET', /^\/api\/msg\/keys$/, (q, res) => { const f = keyFile(q.u.id); send(re
 on('PUT', /^\/api\/msg\/keys$/, async (q, res) => { const b = await json(q.req);
   if (!b.pub || !b64ok(b.pub.ecdh, 400) || !b64ok(b.pub.ecdsa, 400) || !b.blob || !b64ok(b.blob.ct, 20000) || !b64ok(b.blob.salt, 64) || !b64ok(b.blob.iv, 64) || !(b.blob.iter >= 100000)) return err(res, 400, 'Ungültige Schlüssel');
   writeJSON(keyFile(q.u.id), { pub: b.pub, blob: b.blob, created: new Date().toISOString() }); pushAll({ type: 'keys' }); log('messenger-schlüssel', q.u.name, ipOf(q.req)); send(res, 200, { ok: true }); }, ms);
+// Zugestellt: bis zu welcher Nachricht (Zeitstempel) das Gerät der Empfängerin etwas erhalten hat. Schlüssel „Empfänger>Absender“
+const GOT_FILE = path.join(DATA, 'msg/got.json'); let got = readJSON(GOT_FILE, {});
+function markGot(uid, from, ts) { const k = uid + '>' + from; if (!(ts > (got[k] || 0))) return; got[k] = ts; writeJSON(GOT_FILE, got); push(from, { type: 'got', from: uid, ts }); }
 on('GET', /^\/api\/msg\/users$/, (q, res) => { const now = Date.now(), seen = msgPrefs(q.u.id).lastRead || {};
   send(res, 200, users.filter(u => u.id !== q.u.id && u.active && !expired(u) && canApp(u, 'messenger')).map(u => {
     const k = readJSON(keyFile(u.id), null); const l = readJSON(convFile(q.u.id, u.id), []).filter(x => !x.quiet && (!x.ttl || x.ts + x.ttl > now)); const last = l[l.length - 1];
+    // Wer diese Liste abholt (Messenger oder Hinweis auf der Startseite), hat die Nachrichten erhalten
+    markGot(q.u.id, u.id, Math.max(0, ...l.filter(x => x.from === u.id).map(x => x.ts)));
     return { id: u.id, name: shownName(u), pub: k ? k.pub : null, last: last ? last.ts : 0, lastFrom: last ? last.from : null, online: online(u),
       unread: l.filter(x => x.from === u.id && x.ts > (+seen[u.id] || 0)).length }; })); }, ms);
 on('GET', /^\/api\/msg\/conv\/([a-f0-9]+)$/, (q, res, m) => { const now = Date.now(); send(res, 200, readJSON(convFile(q.u.id, m[1]), []).filter(x => !x.ttl || x.ts + x.ttl > now)); }, ms);
@@ -924,6 +951,11 @@ const FILE_DIR = path.join(DATA, 'msg/files'); fs.mkdirSync(FILE_DIR, { recursiv
 const FILE_INDEX = path.join(DATA, 'msg/files.json'); let files = readJSON(FILE_INDEX, {});
 const saveFiles = () => writeJSON(FILE_INDEX, files);
 const FILE_MAX = 8 * 1024 * 1024 + 64, QUOTA = (+process.env.WB_MSG_QUOTA_MB || 300) * 1024 * 1024;
+// Damit Anhänge nie die Platte des Servers füllen: Grenze für alle zusammen und ein Rest, der immer frei bleibt
+const QUOTA_ALL = (+process.env.WB_MSG_TOTAL_MB || 2000) * 1024 * 1024, KEEP_FREE = (+process.env.WB_MSG_MIN_FREE_MB || 2048) * 1024 * 1024;
+const noRoom = size => { if (Object.values(files).reduce((n, f) => n + f.size, 0) + size > QUOTA_ALL) return true;
+  try { const d = fs.statfsSync(FILE_DIR); return d.bavail * d.bsize - size < KEEP_FREE; } catch { return false; } };
+const uploading = new Map(); // Nutzer -> laufende Uploads (jeder belegt bis zum Ende Arbeitsspeicher)
 function dropFiles(test) { let n = 0; for (const [id, f] of Object.entries(files)) if (test(f, id)) { fs.rmSync(path.join(FILE_DIR, id), { force: true }); delete files[id]; n++; } if (n) saveFiles(); }
 const sendRate = new Map(); // Nutzer -> { n, t }: Schutz gegen Fluten
 function msgRate(uid, limit = 120) { const now = Date.now(), r = sendRate.get(uid) || { n: 0, t: now }; if (now - r.t > 60e3) { r.n = 0; r.t = now; } r.n++; sendRate.set(uid, r); return r.n <= limit; }
@@ -931,13 +963,21 @@ on('POST', /^\/api\/msg\/file\/([a-f0-9]+)$/, async (q, res, m) => {
   const to = findUser(m[1]); if (!to || to.id === q.u.id || !to.active || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
   const declared = +q.req.headers['content-length'] || 0; if (declared > FILE_MAX) return err(res, 413, 'Datei zu groß (höchstens 8 MB)');
   const used = () => Object.values(files).filter(f => f.from === q.u.id).reduce((n, f) => n + f.size, 0);
-  if (!msgRate('file:' + q.u.id, 30) || Object.values(files).filter(f => f.from === q.u.id && !f.msg).length >= 5) return err(res, 429, 'Zu viele Uploads, bitte kurz warten');
-  const chunks = []; let size = 0;
-  for await (const c of q.req) { size += c.length; if (size > FILE_MAX) { q.req.destroy(); return; } chunks.push(c); }
-  if (size < 17) return err(res, 400, 'Leere Datei');
-  if (used() + size > QUOTA) return err(res, 413, 'Dein Speicher für Anhänge ist voll. Lösch alte Nachrichten mit Dateien.');
-  const id = crypto.randomBytes(16).toString('hex'); fs.writeFileSync(path.join(FILE_DIR, id), Buffer.concat(chunks), { mode: 0o600 });
-  files[id] = { from: q.u.id, to: to.id, size, t: Date.now(), msg: null }; saveFiles(); send(res, 200, { id });
+  const running = uploading.get(q.u.id) || 0;
+  if (!msgRate('file:' + q.u.id, 30) || running >= 2 || Object.values(files).filter(f => f.from === q.u.id && !f.msg).length + running >= 5) return err(res, 429, 'Zu viele Uploads, bitte kurz warten');
+  const full = () => err(res, 507, 'Auf dem Server ist kein Platz für Anhänge. Sag dem Admin Bescheid.');
+  if (noRoom(declared)) return full();
+  uploading.set(q.u.id, running + 1);
+  try {
+    const chunks = []; let size = 0;
+    for await (const c of q.req) { size += c.length; if (size > FILE_MAX) { q.req.destroy(); return; } chunks.push(c); }
+    if (size < 17) return err(res, 400, 'Leere Datei');
+    if (used() + size > QUOTA) return err(res, 413, 'Dein Speicher für Anhänge ist voll. Lösch alte Nachrichten mit Dateien.');
+    if (noRoom(size)) return full();
+    // Zufälliger Name ohne Endung, nicht ausführbar: Der Server öffnet den Inhalt nie, er reicht ihn nur weiter
+    const id = crypto.randomBytes(16).toString('hex'); fs.writeFileSync(path.join(FILE_DIR, id), Buffer.concat(chunks), { mode: 0o600, flag: 'wx' });
+    files[id] = { from: q.u.id, to: to.id, size, t: Date.now(), msg: null }; saveFiles(); send(res, 200, { id });
+  } finally { const n = uploading.get(q.u.id) - 1; if (n) uploading.set(q.u.id, n); else uploading.delete(q.u.id); }
 }, ms);
 on('GET', /^\/api\/msg\/file\/([a-f0-9]{32})$/, (q, res, m) => { const f = Object.hasOwn(files, m[1]) && files[m[1]]; const p = path.join(FILE_DIR, m[1]);
   if (!f || (f.from !== q.u.id && f.to !== q.u.id) || !fs.existsSync(p)) return err(res, 404, 'Datei nicht gefunden');
@@ -975,7 +1015,11 @@ const READ_FILE = path.join(DATA, 'msg/read.json'); let reads = readJSON(READ_FI
 on('POST', /^\/api\/msg\/read\/([a-f0-9]+)$/, async (q, res, m) => { const b = await json(q.req), to = findUser(m[1]), ts = Math.min(Date.now() + 6 * 60e3, Math.max(0, +b.ts || 0)); // Absender-Uhren dürfen bis 5 Min vorgehen
   if (!to || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
   const k = q.u.id + '>' + to.id; if (ts > (reads[k] || 0)) { reads[k] = ts; writeJSON(READ_FILE, reads); push(to.id, { type: 'read', from: q.u.id, ts }); } send(res, 200, { ok: true }); }, ms);
-on('GET', /^\/api\/msg\/read\/([a-f0-9]+)$/, (q, res, m) => send(res, 200, { ts: reads[m[1] + '>' + q.u.id] || 0 }), ms);
+on('GET', /^\/api\/msg\/read\/([a-f0-9]+)$/, (q, res, m) => send(res, 200, { ts: reads[m[1] + '>' + q.u.id] || 0, got: got[m[1] + '>' + q.u.id] || 0 }), ms);
+// Bestätigung für Nachrichten, die live angekommen sind
+on('POST', /^\/api\/msg\/delivered\/([a-f0-9]+)$/, async (q, res, m) => { const b = await json(q.req), from = findUser(m[1]);
+  if (!from || from.id === q.u.id || !canApp(from, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
+  markGot(q.u.id, from.id, Math.min(Date.now() + 6 * 60e3, Math.max(0, +b.ts || 0))); send(res, 200, { ok: true }); }, ms);
 function presence(uid) { const u = findUser(uid); if (!u) return; const ev = { type: 'presence', id: uid, online: online(u) }; for (const other of streams.keys()) if (other !== uid) push(other, ev); }
 on('POST', /^\/api\/msg\/presence$/, (q, res) => { presence(q.u.id); send(res, 200, { ok: true }); }, ms); // nach dem Umschalten der Einstellung
 on('GET', /^\/api\/msg\/stream$/, (q, res) => {
@@ -1139,6 +1183,7 @@ on('GET', /^\/api\/cockpit$/, async (q, res) => {
   let disk = sys.missing ? null : (sys.disks || []).find(d => d.mount === '/') || null;
   if (!disk) try { const st = fs.statfsSync(DATA); disk = { total: st.blocks * st.bsize, free: st.bavail * st.bsize, percent: Math.round((1 - st.bavail / st.blocks) * 100) }; } catch {}
   lamp('disk', 'Platte', !disk ? 'off' : disk.percent >= 95 ? 'bad' : disk.percent >= DISK_WARN ? 'warn' : 'ok', disk ? disk.percent + ' % belegt' : 'unbekannt', may('wartung') && 'wartung');
+  for (const d of extraDrives(sys)) lamp('disk', d.name, d.percent >= 95 ? 'bad' : d.percent >= DISK_WARN ? 'warn' : 'ok', d.percent + ' % belegt', may('wartung') && 'wartung');
   lamp('temp', 'Temperatur', temp === null ? 'off' : temp >= 90 ? 'bad' : temp >= 75 ? 'warn' : 'ok', temp === null ? 'kein Sensor' : temp + ' °C');
   if (may('wartung')) { const a = sys.apt || {}, b = (sys.backups || [])[0], age = b ? Math.floor((Date.now() - b.t) / 864e5) : null;
     lamp('daten', 'Sammler', sys.stale ? 'bad' : 'ok', sys.stale ? 'keine aktuellen Daten' : 'liefert Daten', 'wartung');
@@ -1154,8 +1199,9 @@ on('GET', /^\/api\/cockpit$/, async (q, res) => {
   if (may('protokoll')) { const n = Object.values(guard).filter(g => g.until > Date.now()).length; lamp('sperren', 'Sperren', n ? 'bad' : 'ok', n ? `${n} aktiv` : 'keine', 'protokoll'); }
   if (may('geraete') && devs.scan) { const n = Object.values(devs.list).filter(g => !g.known).length; lamp('geraete', 'Heimnetz', n ? 'warn' : 'ok', n ? `${n} unbekannt` : `${Object.values(devs.list).filter(g => g.last === devs.scan).length} online`, 'geraete'); }
   const net = !sys.missing && !sys.stale && sys.net && Number.isFinite(sys.net.rx) ? { rx: sys.net.rx, tx: sys.net.tx } : null;
+  const drives = extraDrives(sys);
   send(res, 200, { t: Date.now(), cpu: ckCpu, cores: os.cpus().length, load: os.loadavg().map(x => Math.round(x * 100) / 100), mem: { total, used: total - memAvail() }, temp,
-    disk: disk ? { total: disk.total, free: disk.free, percent: disk.percent } : null, uptime: Math.round(os.uptime()), net, hist: sysHist.slice(-120), lamps });
+    disk: disk ? { total: disk.total, free: disk.free, percent: disk.percent } : null, drives, uptime: Math.round(os.uptime()), net, hist: sysHist.slice(-120), lamps });
 });
 
 // ---------- Jellyfin ----------

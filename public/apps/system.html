@@ -10,6 +10,9 @@
   .chart div { flex: 1; display:flex; flex-direction: column; justify-content: end; gap: 1px; height: 100%; }
   .chart i { display:block; border-radius: 2px 2px 0 0; min-height: 1px; }
   .kv { display:grid; grid-template-columns: 180px 1fr; gap: 8px 16px; font-size: 14px; } .kv span:nth-child(odd) { color: var(--mute); }
+  .power { display:flex; flex-wrap:wrap; align-items:center; gap: 12px 28px; margin-top: 14px; } .power[hidden], .power [hidden] { display:none; }
+  .power .pw { font: 700 30px/1.1 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--acc); margin-top: 6px; } .power .pw small { font-size: 16px; }
+  .power .pinfo { flex: 1 1 240px; font-size: 12px; } .power #plan { font-size: 12px; }
   @media (max-width: 600px) { .kv { grid-template-columns: 1fr; } }
 </style>
 </head><body>
@@ -19,6 +22,12 @@
     <span class="mute" id="upd" style="font-size:12px"></span>
   </div>
   <div class="g4" id="gauges"></div>
+  <div class="panel power" id="power" hidden>
+    <div><div class="label">Stromverbrauch</div><div class="pw"><span id="watt">–</span> <small>W</small></div></div>
+    <div class="mute pinfo"><div id="pstate"></div><div>Nur Prozessor und Arbeitsspeicher. An der Steckdose ist es mehr.</div></div>
+    <a class="btn" id="plink" target="_blank" rel="noopener" hidden>Strom-Dashboard öffnen</a>
+    <span class="faint" id="plan" hidden>Das Strom-Dashboard lässt sich nur im Heimnetz öffnen.</span>
+  </div>
   <div class="side" style="margin-top:14px">
     <div class="panel"><div class="label" style="margin-bottom:12px">Details</div><div class="kv" id="kv"></div></div>
     <div class="panel"><div class="row between" style="margin-bottom:12px"><span class="label">Verlauf</span><span class="row" style="gap:12px;font-size:12px"><span class="row" style="gap:6px"><span class="dot"></span>CPU</span><span class="row" style="gap:6px"><span class="dot" style="background:#5aa9ff"></span>RAM</span></span></div><div class="chart" id="chart"></div>
@@ -37,7 +46,9 @@ async function load() {
   const S = await api('/api/system'); const last = S.hist[S.hist.length - 1] || { cpu: Math.min(100, Math.round(S.load[0] / S.cpus * 100)) };
   const memP = Math.round((1 - S.mem.free / S.mem.total) * 100), diskP = S.disk ? Math.round((1 - S.disk.free / S.disk.total) * 100) : 0;
   $('#gauges').innerHTML = gauge('CPU', last.cpu, `${S.cpus} Kerne · Last ${S.load[0].toFixed(2)}`) + gauge('Arbeitsspeicher', memP, `${gb(S.mem.total - S.mem.free)} von ${gb(S.mem.total)}`)
-    + gauge('Speicher (Docker)', diskP, S.disk ? `${gb(S.disk.free)} frei` : 'unbekannt') + `<div class="panel stat"><div class="label">Werkbank-Daten</div><div class="v acc">${mb(S.dataSize)}</div><div class="s">${S.users} Nutzer · ${S.sessions} Sitzungen</div><div class="s">läuft seit ${dur(S.appUptime)}</div></div>`;
+    + gauge('Speicher (Docker)', diskP, S.disk ? `${gb(S.disk.free)} frei` : 'unbekannt') + (S.drives || []).map(d => gauge(esc(d.name), d.percent, `${gb(d.free)} frei`)).join('') + `<div class="panel stat"><div class="label">Werkbank-Daten</div><div class="v acc">${mb(S.dataSize)}</div><div class="s">${S.users} Nutzer · ${S.sessions} Sitzungen</div><div class="s">läuft seit ${dur(S.appUptime)}</div></div>`;
+  // Ab fünf Karten so viele nebeneinander, wie hineinpassen, damit keine allein in der zweiten Reihe steht
+  $('#gauges').style.gridTemplateColumns = (S.drives || []).length && innerWidth > 900 ? 'repeat(auto-fit, minmax(180px, 1fr))' : '';
   $('#kv').innerHTML = [['Rechnername', S.host], ['System', S.platform], ['Prozessor', S.cpuModel], ['Node.js', S.node], ['System läuft seit', dur(S.uptime)], ['Werkbank gestartet', new Date(S.started).toLocaleString('de-DE')]].map(([k, v]) => `<span>${k}</span><span class="mono">${esc(v)}</span>`).join('');
   $('#chart').innerHTML = S.hist.length ? S.hist.map(h => `<div title="${new Date(h.t).toLocaleTimeString('de-DE')}: CPU ${h.cpu}% · RAM ${h.mem}%"><i style="height:${h.cpu}%;background:var(--acc)"></i></div>`).join('') + '' : '<div class="faint" style="margin:auto;font-size:13px">Verlauf sammelt sich in den nächsten Minuten</div>';
   // Leere Plätze davor: wenige Messwerte sollen nicht als riesige Balken erscheinen
@@ -46,5 +57,19 @@ async function load() {
   $('#upd').textContent = 'Stand ' + new Date().toLocaleTimeString('de-DE');
 }
 load(); setInterval(load, 30000);
+// Das Strom-Dashboard gibt es nur im Heimnetz (und über Tailscale), über die Internet-Adresse wäre der Link tot
+const heim = /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)|^[^.:]+$|\.(local|lan|fritz\.box)$/.test(location.hostname);
+async function power() {
+  const P = await api('/api/system/strom').catch(() => null);
+  if (P && !P.on) { $('#power').hidden = true; return; }
+  const ok = !!P && P.watt !== null;
+  $('#power').hidden = false;
+  $('#watt').textContent = ok ? P.watt.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–';
+  $('#pstate').textContent = ok ? 'Aktueller Wert, alle 3 Sekunden' : 'Das Strom-Dashboard antwortet gerade nicht';
+  if (P && heim) $('#plink').href = `http://${location.hostname}:${P.port}/`;
+  $('#plink').hidden = !(P && heim); $('#plan').hidden = heim;
+}
+async function powerLoop() { if (!document.hidden) await power(); setTimeout(powerLoop, 3000); }
+powerLoop();
 </script>
 </body></html>

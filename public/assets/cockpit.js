@@ -24,6 +24,7 @@
   .read { display:flex; align-items: baseline; gap: 3px; margin: 1px 0; } .read .num { font: 700 20px/1.15 var(--f-mono); letter-spacing: -.04em; } .read .unit { font: 500 11px var(--f-mono); color: var(--mute); }
   .tank { display:grid; grid-template-columns: repeat(14, 1fr); gap: 2px; margin: 7px 0 5px; } .tank i { height: 5px; border-radius: 2px; background: var(--line); }
   .tank i.on { background: var(--acc); } .tank.warn i.on { background: var(--warn); } .tank.bad i.on { background: var(--bad); }
+  .drives .drive { margin-top: 10px; } .ck-c1 .drives .drive { margin-top: 7px; } .ck-c2 .drives .drive { margin-top: 4px; }
   .line { display:flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 8px; } .big { font: 700 13px var(--f-mono); white-space: nowrap; }
   .net { display:flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin-top: 6px; } .net span { white-space: nowrap; } .net i { font: 700 12px var(--f-mono); font-style: normal; color: var(--faint); margin-right: 4px; } .net b { font: 600 13px var(--f-mono); }
   .odo { display:flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
@@ -94,6 +95,16 @@
   const round = (name, title, opt, read) => { const g = gauge(opt); return { t: name, create: el => { el.innerHTML = `<div class="dial">${g.html}<div>${head(title)}<div class="read"><b class="num">–</b><span class="unit">${opt.unit}</span></div><div class="sub"></div></div></div>`; },
     update(el, d) { const r = read(d); g.set(el, r.v, r.cls, `${name}: ${r.v === null ? 'unbekannt' : Math.round(r.v) + ' ' + opt.unit}`); state(el, r.cls); $q(el, '.sub').textContent = r.sub; el.title = r.hint || ''; } }; };
 
+  // ---------- Tankanzeige (ein Laufwerk) ----------
+  const drive = title => `<div class="drive">${head(title)}<div class="tank">${'<i></i>'.repeat(14)}</div><div class="line"><span class="big">–</span><span class="sub"></span></div></div>`;
+  function fill(el, k) {
+    if (!k) { $q(el, '.sub').textContent = 'unbekannt'; return; }
+    const free = 100 - k.percent, cls = level(k.percent, 85, 95), n = Math.round(free / 100 * 14);
+    $q(el, '.tank').className = 'tank ' + cls; el.querySelectorAll('.tank i').forEach((x, i) => x.className = i < n ? 'on' : '');
+    state(el, cls); if (cls) $q(el, '.state').textContent = cls === 'bad' ? 'FAST LEER' : 'RESERVE';
+    $q(el, '.big').textContent = free + ' % frei'; $q(el, '.sub').textContent = gb(k.free); el.title = `${gb(k.free)} von ${gb(k.total)} frei`;
+  }
+
   // ---------- Anzeigen ----------
   const full = { min: 0, max: 100, red: 85, unit: '%' };
   const num = x => x.toLocaleString('de-DE');
@@ -101,10 +112,12 @@
     tacho: round('Prozessor', 'Prozessor', full, d => ({ v: d.cpu, cls: level(d.cpu, 75, 90), sub: `Last ${num(d.load[0])}`, hint: `Last ${d.load.map(num).join(' · ')} · ${d.cores} Kerne` })),
     ram: round('Arbeitsspeicher', 'RAM', full, d => { const p = d.mem.used / d.mem.total * 100; return { v: p, cls: level(p, 80, 92), sub: `${gb(d.mem.used).replace(' GB', '')} / ${gb(d.mem.total)}`, hint: `${gb(d.mem.used)} von ${gb(d.mem.total)} belegt` }; }),
     temp: round('Temperatur', 'Temperatur', { min: 30, max: 100, red: 85, unit: '°C' }, d => ({ v: d.temp, cls: d.temp === null ? '' : level(d.temp, 75, 90), sub: d.temp === null ? 'Kein Sensor' : '', hint: 'Prozessor' })),
-    tank: { t: 'Speicherplatz', create: el => { el.innerHTML = head('Speicher') + `<div class="tank">${'<i></i>'.repeat(14)}</div><div class="line"><span class="big">–</span><span class="sub"></span></div>`; },
-      update(el, d) { const k = d.disk; if (!k) { $q(el, '.sub').textContent = 'unbekannt'; return; } const free = 100 - k.percent, cls = level(k.percent, 85, 95), n = Math.round(free / 100 * 14);
-        $q(el, '.tank').className = 'tank ' + cls; el.querySelectorAll('.tank i').forEach((x, i) => x.className = i < n ? 'on' : ''); state(el, cls); if (cls) $q(el, '.state').textContent = cls === 'bad' ? 'FAST LEER' : 'RESERVE';
-        $q(el, '.big').textContent = free + ' % frei'; $q(el, '.sub').textContent = gb(k.free); el.title = `${gb(k.free)} von ${gb(k.total)} frei`; } },
+    // Oben das Systemlaufwerk, darunter je ein Tank für jedes weitere Laufwerk
+    tank: { t: 'Speicherplatz', create: el => { el.innerHTML = drive('Speicher') + '<div class="drives"></div>'; },
+      update(el, d) { fill($q(el, '.drive'), d.disk);
+        const box = $q(el, '.drives'), list = d.drives || [], names = JSON.stringify(list.map(x => x.name));
+        if (box._n !== names) { box._n = names; box.innerHTML = list.map(x => drive(esc(x.name))).join(''); }
+        list.forEach((x, i) => fill(box.children[i], x)); } },
     netz: { t: 'Netzwerk', create: el => { el.innerHTML = head('Netzwerk') + '<div class="net"><span title="Download"><i>↓</i><b data-n="rx">–</b></span><span title="Upload"><i>↑</i><b data-n="tx">–</b></span></div><div class="sub"></div>'; },
       update(el, d) { for (const k of ['rx', 'tx']) $q(el, `[data-n="${k}"]`).textContent = d.net ? rate(d.net[k]) : '–';
         $q(el, '.sub').textContent = d.net ? '' : 'Noch keine Messung'; el.title = d.net ? 'Mittel der letzten Minute' : 'Noch keine Messung vom Server'; } },

@@ -2,11 +2,13 @@
 
 > This project was built with Claude (Anthropic).
 
-**A self-hosted personal dashboard in Docker:** one start page with 35+ small apps for everyday life, apprenticeship, homelab and more. Every app sits behind one login with single sign-on and per-user permissions. 2FA, brute-force protection and an end-to-end encrypted messenger are built in.
+**A self-hosted personal dashboard in Docker:** one start page with 40+ small apps for everyday life, apprenticeship, homelab and more. Every app sits behind one login with single sign-on and per-user permissions. 2FA, brute-force protection and an end-to-end encrypted messenger are built in.
 
 Zero-dependency Node.js · one container · runs on a laptop or a home server.
 
-The user interface is in **German**. The detailed German manual is in [ANLEITUNG.md](ANLEITUNG.md).
+The interface is available in **six languages**. The source texts are German, and so is the detailed manual: [ANLEITUNG.md](ANLEITUNG.md).
+
+**Contents:** [Features](#features) · [Security](#security) · [Quick start](#quick-start) · [Configuration](#configuration) · [Data & backups](#data--backups) · [Project structure](#project-structure) · [Making changes](#making-changes) · [License](#license--disclaimer)
 
 ---
 
@@ -29,12 +31,15 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
 
 | Group | Apps |
 |---|---|
-| **Everyday** | Finances & savings goals · Subscriptions · Kitchen · Habits · Parcels · **Household** · **Vehicle** · **Weather** |
-| **Organisation** | **Calendar** · Kanban tasks · Notes · Countdowns · Focus timer · Bookmarks · Travel planner |
-| **Apprenticeship** | Training log (Berichtsheft) · School grades · Weekly summary of the news (RSS) · **C# trainer for Java developers** · Typing trainer · Explainers · Job applications (documents in your language) · **Time clock** |
-| **Style & Social** | **Weekly outfits** · **E2E-encrypted messenger** |
-| **Leisure & Tools** | Jellyfin · Watch & reading list · Mini games · Decision helper · Calculator · Password generator · Clipboard · **Developer tools** · **Local AI assistant** |
-| **Tech** | **Pi-hole** stats & warnings · **Uptime monitor** (HTTP/TCP/TLS) · System info |
+| **Everyday** | Finances & savings goals · Subscriptions & cancellation deadlines · Kitchen · Habits · Household chores · Vehicle · Weather · Parcels |
+| **Organisation** | Calendar · Kanban tasks · Notes (Markdown, checklists) · Countdowns · Focus timer · Bookmarks · Weekly news report (RSS) |
+| **Apprenticeship** | Training log (Berichtsheft) · School timetable & grades · C# trainer for Java developers · Typing trainer · Interactive explainers (networking, cryptography, engines) · Job application kit · Time clock |
+| **Style & Social** | Weekly outfits · End-to-end encrypted messenger |
+| **Leisure** | Mini games · Decision helper · Jellyfin · Watch & reading list |
+| **Tools** | Calculators (loan, electricity, savings, rent) · Travel planner · Password generator · Clipboard · Developer tools · Local AI assistant |
+| **Tech** | Pi-hole · Uptime monitor · System · Log · Docker · Updates & backups · Home network devices |
+
+New apps are visible only to the owner at first. Admins allow them per user under **Admin**; *Log*, *Docker*, *Updates & backups* and *Home network devices* are for admins only.
 
 #### Highlights
 - **Kitchen:**
@@ -44,16 +49,29 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
   - Recipe search online via TheMealDB, translated into your language by the local AI model.
 - **Weekly report:** the most important events of the week, grouped and summarised on your own server from your RSS feeds (no AI service). Reports in another language are translated by your local AI model in the background.
 - **Outfits:** 6 new urban looks every Monday (slim top, baggy pants) in black & white or black & red. They come from real shop products with images and direct product links. Old weeks are deleted automatically.
-- **Messenger:** messages, files and voice notes are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, read receipts.
-- **Jellyfin:** browse and play your own Jellyfin library through the dashboard. The Jellyfin token stays on the server.
+- **Messenger:** messages, files (up to 8 MB) and voice notes (up to 3 minutes) are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, deleting for both, search, typing and online status, ticks for sent, delivered and read (read receipts can be switched off) and automatic locking.
+- **Jellyfin:** continue watching, favourites, libraries and search, with a player for subtitles, audio tracks, quality and full screen. Everyone signs in with their own Jellyfin account; the token stays on the server.
 - **Local AI assistant (optional):** a language model running on your own machine via Ollama. Ask it from its own page or from the button in the header of any page. It answers general questions and questions about your entries and your server. The server selects the data **before** the question is asked, using the same permissions as the apps, and only from the asking user's own folder. The model has no tools and cannot read anything else. It can also prepare entries (calendar, tasks, notes, shopping list, expenses and more) from commands in any of the six languages; nothing is saved until you confirm. Voice input: record a question with the microphone button, Whisper (whisper.cpp) transcribes it on your own machine, you check the text and send it. Limited to 75 % of the CPU. Set up with `bash ki-einrichten.sh` (downloads several GB).
 - **Calendar:** own and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips, cancellation deadlines, chores and vehicle dates from the other apps. Export as `.ics`.
 - **Household:** recurring chores with due dates.
 - **Vehicle:** fuel log, consumption, and reminders for inspection, insurance and service.
 - **Time clock:** clock in and out, breaks, overtime balance, legal break warnings, CSV export.
-- **Clipboard:** pass texts and links between phone and PC.
+- **Clipboard:** pass texts and links between phone and PC. Entries are stored unencrypted, so do not put passwords there.
+- **Job application kit:** CV, cover letter and interview preparation, with document texts in your language.
+- **Parcels:** keep track of shipments. Automatic status for DHL with a free API key, other carriers by hand with a tracking link.
 - **Developer tools:** JSON, Base64/URL/hex, Unix time, regex tester, hashes and UUIDs, JWT, colours and contrast, number bases, text diff. Everything runs in the browser.
 - **C# trainer:** learn C# coming from Java, with side-by-side comparisons, quizzes and your own flashcards.
+
+#### Server and network
+- **System:** CPU, memory and storage (including additional drives) with the history of the last hour, plus optionally the [power consumption](#power-consumption).
+- **Docker:** state, CPU and memory use and restarts of your containers, updated every minute.
+- **Updates & backups:** pending `apt` updates, required reboot, disk usage and the age of the last backup.
+- **Home network devices:** shows who is in your network and flags unknown devices.
+- **Uptime monitor:** checks websites, ports and TLS certificates every minute.
+- **Pi-hole:** block rate, warnings, clients and blocklist age (v6 and v5); pausing the blocker with v6.
+- **Log:** every request (kept for 14 days) and every sign-in attempt.
+
+Docker, updates and devices come from a small script on the host (`host/sammeln.py`). The container reads its results only and has **no access to the Docker socket**.
 
 ---
 
@@ -61,7 +79,8 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
 
 - **Single sign-on / single log-out** across all apps. Users only see the apps they are allowed to use.
 - **User management:** admins create users and set app access, mandatory 2FA and other options. Only the owner can grant admin rights.
-- **Passwords:** scrypt hashes and a password policy (min. 10 characters, no common words).
+- **Passwords:** scrypt hashes and a password policy (min. 10 characters, no common words). Users can be forced to change a password that an admin has set.
+- **Sessions:** you stay signed in until you sign out (sessions expire after 400 days without a visit). Admins can set automatic sign-out and an expiry date per user.
 - **2FA:**
   - TOTP (RFC 6238) with replay protection and 10 one-time recovery codes.
   - Users can reset their own password, but only with 2FA.
@@ -73,46 +92,167 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
 - **Transport:** HTTPS by default (self-signed certificate) and HTTP → HTTPS redirect. Optional Caddy reverse proxy with Let's Encrypt and HSTS for public access.
 - **Hardening:** CSRF protection, a strict Content Security Policy, COOP/CORP headers, SSRF protection for outgoing requests and rate limits on open routes. First-time setup is only possible from the local network.
 
+- **Container:** runs as a normal user with a read-only file system, no Linux capabilities, `no-new-privileges` and limits for memory and processes.
+- **Messenger attachments:** a warning before downloading risky file types, and storage limits per user and in total.
+- **AI assistant:** the model gets no tools, its answers are shown as plain text, nothing is saved without a click, and your data is marked as content, not as instructions.
+
+**Known limits:**
+- The messenger has no forward secrecy. Someone who has your password **and** the server data can read old messages.
+- Attachments are end-to-end encrypted and therefore **not scanned for viruses**.
+- The protection against prompt injection is not complete; small models in particular can still be misled by text in your data.
+- Apart from the messenger content, data is stored unencrypted on the server. Backups contain it too, including Jellyfin tokens.
+
 > The security measures follow common best practices but have **not been professionally audited**. See [Disclaimer](#license--disclaimer).
 
 ---
 
 ## Quick start
 
-You need **Docker** with the Compose plugin. The server tiles additionally need Linux with `python3` and `cron`.
+1. [Check the requirements](#1-requirements)
+2. [Install and start](#2-install-and-start)
+3. [Set up the first account](#3-first-sign-in)
+4. [Add optional features](#4-optional-features)
+5. [Run it day to day](#5-day-to-day)
 
-### Linux server (e.g. Ubuntu)
+[Something does not work?](#troubleshooting)
+
+### 1. Requirements
+
+| What | Needed for |
+|---|---|
+| Docker with the Compose plugin (on Windows: Docker Desktop) | everything |
+| `git` | downloading and updating |
+| Linux with `python3` and `cron` | cockpit data and the Docker, update and device tiles (updates need `apt`, e.g. Ubuntu or Debian) |
+| Free ports `8443` and `8081` | access in your network |
+
+The time zone is `Europe/Berlin`. Change `TZ` in `docker-compose.yml` if you live elsewhere.
+
+### 2. Install and start
+
+#### Linux server (e.g. Ubuntu)
 
 ```bash
 git clone https://github.com/Chicken187Nice/Meine-Werkbank.git
 cd Meine-Werkbank
+echo "WB_OWNER=yourname" >> .env  # optional: name of the first account (default: admin), only before the first start
 bash start.sh
 ```
 
 `start.sh` does the following:
-- installs Docker if needed (asks first)
-- puts your server's IP into the HTTPS certificate
+- installs Docker if it is missing (asks first)
+- writes `.env` and puts your server's IP into the HTTPS certificate (your own extra lines in `.env` are kept)
 - builds and starts the container
-- installs a cron job that collects server data for the cockpit and the admin tiles
-- opens the firewall (ufw)
+- installs a cron job that collects server data every minute
+- opens the ports in the firewall (ufw) if `sudo` works without a password, otherwise it prints the command for you
 
-Then open **`https://<server-ip>:8443`** and set the password of the first account (user name `admin`, or `WB_OWNER` from `.env`). Your browser will warn about the self-signed certificate once. The connection is still encrypted.
+For the Docker tile your user must be allowed to use Docker without `sudo`: run `sudo usermod -aG docker $USER`, then sign out and in again. Members of the `docker` group effectively have root rights.
 
-### Windows
+Then open **`https://<server-ip>:8443`**. `http://<server-ip>:8081` redirects there. Your browser warns about the self-signed certificate once. The connection is still encrypted.
+
+#### Windows
 
 1. Install and start **Docker Desktop**.
-2. Double-click **`start.bat`**.
-3. Open **http://localhost:8081** and set the password of the first account (user name `admin`).
+2. Download the project: `git clone https://github.com/Chicken187Nice/Meine-Werkbank.git`
+3. Optional: copy `.env.example` to `.env` and set `WB_OWNER`.
+4. Double-click **`start.bat`**. The first build takes 1–2 minutes.
+5. Open **http://localhost:8081**.
+
+To reach it from your phone or another PC, add the computer's IP to `.env` (`WB_TLS_SAN=DNS:localhost,IP:127.0.0.1,IP:192.168.x.x`), run `start.bat` again, allow TCP port 8443 for private networks in the Windows firewall and open `https://192.168.x.x:8443`.
 
 On Windows the cockpit works, but the Docker, update and device tiles stay empty because the collector runs only on Linux.
 
-### Useful commands
+### 3. First sign-in
+
+1. Open the site **from your own network**. First-time setup is blocked from the internet.
+2. Choose the site language and a password for the first account (at least 10 characters; below 16 characters use three kinds of characters). This account is the **owner**.
+3. Set up **two-factor authentication** with an authenticator app. It is mandatory for admins; until then only *My account* is available. **Keep the recovery codes** in a safe place.
+4. Add more people under **Admin** (top right) and choose which apps each of them may use.
+
+### 4. Optional features
+
+Everything here can be added later. After changing `.env` or `docker-compose.yml`, run `bash start.sh` (Windows: `start.bat`).
+
+| Feature | Setup |
+|---|---|
+| [Internet access](#internet-access) | domain and two lines in `.env` |
+| [Local AI assistant](#local-ai-assistant) | `bash ki-einrichten.sh` |
+| [Power consumption](#power-consumption) | separate service on port 5005 |
+| **Jellyfin** | On the same machine it is found at port 8096. Elsewhere, set `WB_JELLYFIN_URL` in `.env`. Each user signs in once on the Jellyfin page with their Jellyfin account. |
+| **Pi-hole** | An admin enters the address and password on the Pi-hole page. |
+| **Parcels** (DHL status) | An admin enters a free DHL API key on the Parcels page. |
+| **Weather** | Search for your town on the Weather page. |
+| **Additional drives** | Linux: drives mounted under `/mnt` or `/media` appear automatically. |
+
+#### Internet access
+
+**Before you start:** finish the first sign-in and enable 2FA for every account.
+
+Add to `.env`:
 
 ```bash
-bash stop.sh        # stop (data is kept)
-bash sichern.sh     # back up all data to werkbank-daten-<date>.tgz
-docker compose logs -f
+WB_DOMAIN=your-domain.com
+WB_TRUST_PROXY=1
 ```
+
+Then run `bash start.sh`. This also starts **Caddy** in front of the app, with automatic Let's Encrypt certificates and HSTS. Choose how visitors reach your machine:
+
+- **Router port forwarding:** point the domain to your public IP, add `WB_PUBLIC_BIND=0.0.0.0` to `.env` and forward ports **80 and 443**. Do not forward 8081 or 8443.
+- **Tunnel on the same machine** (e.g. **playit.gg**): create an HTTPS tunnel to `127.0.0.1`, ports 80 and 443, and use the tunnel address as `WB_DOMAIN`. Enable **Proxy Protocol v2** in the tunnel so lockouts see the real visitor IP.
+
+On Windows, start with `docker compose --profile internet up -d --build` instead, and stop with `docker compose --profile internet down`. If it fails, check `docker logs werkbank-caddy`.
+
+#### Local AI assistant
+
+On Linux:
+
+```bash
+bash ki-einrichten.sh              # default model qwen3.5:4b
+bash ki-einrichten.sh qwen3.5:2b   # smaller model
+```
+
+The script asks before it downloads several GB (Ollama, a language model and Whisper for voice input). The AI may use up to 75 % of the CPU cores and 10 GB of RAM (`WB_KI_RAM`). Afterwards, allow the *AI assistant* tile for your users under **Admin**.
+
+#### Power consumption
+
+The **System** page can show the current power draw. The measuring service is **not part of this repository**. Werkbank expects an HTTP service that answers `GET /api/power` like this:
+
+```json
+{"power_watt": 12.7}
+```
+
+- **Address:** `http://host.docker.internal:5005` (port 5005 on the same machine). Change it with `WB_STROM_URL` in `.env`. Check it with `curl http://<server-ip>:5005/api/power`.
+- **Button "open power dashboard":** appears only when you open Werkbank through a home network or Tailscale address. It leads to the same host name on the service's port, so the service should run on the same machine.
+- **No such service:** the field says that the dashboard is not responding. To hide it, change the line in `docker-compose.yml` to `- WB_STROM_URL=` (an empty value in `.env` is not enough).
+
+### 5. Day to day
+
+| Task | Linux | Windows |
+|---|---|---|
+| Start, or apply changes | `bash start.sh` | `start.bat` |
+| Stop (data is kept) | `bash stop.sh` | `stop.bat` |
+| Back up all data | `bash sichern.sh` | `sichern.bat` |
+| Update | back up, `git pull`, `bash start.sh` | back up, `git pull`, `start.bat` |
+| Read the log | `docker compose logs -f` | `docker compose logs -f` |
+
+The container starts again by itself after a reboot (on Windows together with Docker Desktop).
+
+**Restore or move to another Linux machine:**
+
+1. Copy the backup next to `start.sh` and name it exactly **`werkbank-daten.tgz`** (`sichern.sh` adds the date to the name, so rename it).
+2. Run `bash start.sh`. The backup is imported if there is no data yet.
+3. To **replace** existing data, first run `bash stop.sh` and `docker volume rm werkbank_werkbank-daten`. This permanently deletes the current data.
+
+Backups contain all accounts and entries. Keep them private.
+
+### Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| Other devices cannot open the site | Linux: `sudo ufw allow 8443/tcp && sudo ufw allow 8081/tcp`. Windows: see the firewall note above. |
+| *"Die Ersteinrichtung geht nur aus dem eigenen Netz"* (first-time setup is only possible from your own network) | Open the site with the local IP, not through your domain. |
+| Docker, update or device tiles are empty | Check the cron job with `crontab -l`, then run `python3 host/sammeln.py --alles` and read the error. |
+| Site does not start | `docker inspect -f '{{.State.Health.Status}}' werkbank` should say `healthy`; otherwise read `docker compose logs werkbank`. |
+| No button to the power dashboard | You are using the internet address. Open Werkbank with the local IP. |
 
 ---
 
@@ -125,6 +265,7 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_OWNER` | `admin` | User name of the first account (only used during first-time setup) |
 | `WB_HTTP_PORT` | `8081` | HTTP port (redirects to HTTPS outside localhost) |
 | `WB_HTTPS_PORT` | `8443` | HTTPS port |
+| `WB_HTTPS_BIND` | `0.0.0.0` | Address of the HTTPS port. `127.0.0.1` for this machine only |
 | `WB_HTTP_BIND` | `127.0.0.1` | `0.0.0.0` to reach HTTP from your network |
 | `WB_TLS_SAN` | `DNS:localhost,IP:127.0.0.1` | Hostnames/IPs for the self-signed certificate |
 | `WB_DOMAIN` | – | Your public domain (Caddy profile) |
@@ -138,30 +279,22 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_KI_CPUSET` | *(all)* | CPU cores shared by Ollama and Whisper, e.g. `0-2` (set by `ki-einrichten.sh`) |
 | `WB_STT_MODEL` / `WB_STT_THREADS` | `small` / `3` | Whisper model and threads for voice input |
 | `WB_OLLAMA_URL` | `http://ollama:11434` | Address of Ollama |
+| `WB_STT_URL` | `http://whisper:8080` | Address of the speech recognition |
 | `WB_JELLYFIN_URL` | `http://host.docker.internal:8096` | Your Jellyfin server |
 | `WB_MSG_QUOTA_MB` | `300` | Attachment storage per user in the messenger |
-
-### Making it reachable from the internet
-
-```bash
-WB_DOMAIN=your-domain.com WB_TRUST_PROXY=1 docker compose --profile internet up -d --build
-```
-
-This starts **Caddy** in front of the app, with automatic Let's Encrypt certificates and HSTS.
-
-- **Router port forwarding:** also set `WB_PUBLIC_BIND=0.0.0.0` and forward ports 80 and 443.
-- **Tunnel on the same machine** (e.g. **playit.gg**): keep the default, point the tunnel to ports 80/443. If the tunnel sends the PROXY protocol, enable it there so lockouts see the real visitor IP.
-
-Put the variables into `.env` so they survive restarts. Before you expose it, finish the first-time setup and enable 2FA.
+| `WB_MSG_TOTAL_MB` | `2000` | Attachment storage for all users together |
+| `WB_RAM` | `1g` | Memory limit of the Werkbank container |
+| `WB_STROM_URL` | `http://host.docker.internal:5005` | Power consumption service, see [Power consumption](#power-consumption) |
 
 ---
 
 ## Data & backups
 
-All data lives in the Docker volume `werkbank_werkbank-daten`.
-- **Full backup:** `bash sichern.sh` (Linux) or `sichern.bat` (Windows).
-- **Restore / move to another machine:** put `werkbank-daten.tgz` next to `start.sh` and run `bash start.sh`. The backup is imported automatically.
+All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, settings, entries, encrypted messages, logs and the certificate.
+
+- **Full backup and restore:** see [Day to day](#5-day-to-day). Backups are not made automatically; the *Updates & backups* page warns when the last one is older than 7 days.
 - **Per user:** everyone can export and import their own data as JSON under *My account*.
+- **AI models** are stored in separate volumes and are not part of the backup.
 
 ---
 
@@ -176,22 +309,42 @@ All data lives in the Docker volume `werkbank_werkbank-daten`.
 ├── ki-eintragen-sprachen.js # AI assistant: entry commands, dates and times in the other languages
 ├── uebersetzen.js       # translates recipes and news with the local model, cached
 ├── sprachen.js          # loads the translations and adds them to the pages
-├── i18n/                # translations, one line per text: German¦English¦Français¦Español¦日本語¦中文
 ├── bericht.js           # weekly report: groups and summarises news
+├── i18n/                # translations, one line per text: German¦English¦Français¦Español¦日本語¦中文
+├── host/sammeln.py      # collects server data for the cockpit and admin tiles (cron)
+├── status/              # results of the collector (created on the server, not in Git)
 ├── werkzeug/skins.py    # draws the template backgrounds (public/assets/skins.css)
-├── host/sammeln.py      # collects server data for the cockpit (cron)
 ├── public/
 │   ├── index.html       # start page
 │   ├── login.html       # login, 2FA, password reset
-│   ├── assets/          # shared JS (core.js) and design system (base.css)
-│   └── apps/            # one HTML file per app
+│   ├── assets/          # shared JS (core.js), design system (base.css, neu.css), settings, cockpit, search
+│   └── apps/            # one HTML file per app, plus account and admin
 ├── Dockerfile
-├── docker-compose.yml   # app + optional Caddy (profile "internet")
+├── docker-compose.yml   # app + optional Caddy (profile "internet"), Ollama and Whisper (profile "ki")
 ├── Caddyfile
-└── start.sh / start.bat, stop.*, sichern.*
+├── .env.example         # template for your settings
+├── start.sh / start.bat, stop.*, sichern.*
+├── ki-einrichten.sh     # sets up the local AI
+├── hochladen.sh         # commit and push (needs local Git hooks that are not part of the repository)
+├── ANLEITUNG.md         # German manual
+└── LICENSE
 ```
 
 **Tech:** Node.js 22 (standard library only), vanilla JavaScript, HTML and CSS, the Web Crypto API, Docker and Caddy.
+
+---
+
+## Making changes
+
+After editing the code, rebuild with `bash start.sh` (Windows: `start.bat`).
+
+| Change | Also adjust |
+|---|---|
+| New app | add the page in `public/apps/`, register it in `public/assets/core.js` (`APPS`) and `server.js` (`APPS`) |
+| New file in the main folder | add it to `Dockerfile` (`COPY`) and allow it in `.gitignore`, which blocks everything else |
+| New or changed German text | add a line in `i18n/*.txt`, otherwise it stays German in all languages |
+| Data format of an app | update `TARGETS` in `ki-eintragen.js` if the AI can create entries there |
+| Template backgrounds | edit `werkzeug/skins.py` and run `python3 werkzeug/skins.py`; do not edit `skins.css` by hand |
 
 ---
 

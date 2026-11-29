@@ -1,0 +1,2 @@
+Dein aktuelles Passwort brauchst du nicht noch einmal, du hast dich gerade damit angemeldet.¦You don't need to enter your current password again, you just signed in with it.¦Pas besoin de ressaisir ton mot de passe actuel, tu viens de te connecter avec.¦No hace falta que vuelvas a escribir tu contraseña actual, acabas de entrar con ella.¦今ログインに使ったばかりなので、現在のパスワードをもう一度入力する必要はありません。¦无需再次输入当前密码，你刚刚就是用它登录的。
+Bitte gib dein aktuelles Passwort ein¦Please enter your current password¦Saisis ton mot de passe actuel¦Escribe tu contraseña actual¦現在のパスワードを入力してください¦请输入当前密码

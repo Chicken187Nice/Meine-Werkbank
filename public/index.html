@@ -402,7 +402,7 @@ async function live() {
     docker: async () => { const d = await api('/api/docker').catch(() => null); if (!d) return; const bad = d.containers.filter(c => c.problem).length;
       setLive('docker', d.stale ? '<span class="bad">● keine aktuellen Daten</span>' : `<span class="dot"></span>${d.containers.filter(c => c.state === 'running').length}/${d.containers.length} laufen${bad ? ` · <span class="bad">${bad} auffällig</span>` : ''}`); },
     wartung: async () => { const d = await api('/api/wartung').catch(() => null); if (!d) return; if (d.stale) return setLive('wartung', '<span class="bad">● keine aktuellen Daten</span>'); const a = d.apt || {}, disk = (d.disks || []).find(x => x.mount === '/');
-      setLive('wartung', `<span class="dot"></span>${a.count ?? '?'} Updates${disk ? ` · Platte ${disk.percent} %` : ''}${d.backups.length ? '' : ' · <span class="bad">keine Sicherung</span>'}`); },
+      setLive('wartung', `<span class="dot"></span>${a.count ?? '?'} Updates${disk ? ` · Platte ${disk.percent} %` : ''}${(d.disks || []).filter(x => /^\/(mnt|media)\//.test(x.mount)).map(x => ` · ${esc(x.mount.split('/').pop().toUpperCase())} ${x.percent} %`).join('')}${d.backups.length ? '' : ' · <span class="bad">keine Sicherung</span>'}`); },
     geraete: async () => { const d = await api('/api/geraete').catch(() => null); if (!d || !d.t) return; const neu = d.devices.filter(x => !x.known).length;
       setLive('geraete', `<span class="dot"></span>${d.devices.filter(x => x.online).length} online${neu ? ` · <span class="bad">${neu} neu</span>` : ''}`); },
     kalender: async () => { const d = await get('kalender', { events: [] }), bis = ymd(WBKalender.plus(WBKalender.day(T), 6)); const n = (d.events || []).reduce((s, e) => s + WBKalender.tage(e, T, bis).length, 0); if (n) setLive('kalender', `<span class="dot"></span>${n} Termin${n > 1 ? 'e' : ''} in 7 Tagen`); },
@@ -410,7 +410,7 @@ async function live() {
     merkliste: async () => { const d = await get('merkliste', { items: [] }), n = s => d.items.filter(i => i.status === s).length; if (d.items.length) setLive('merkliste', `<span class="dot"></span>${n('offen')} geplant · ${n('laeuft')} läuft`); },
     ablage: async () => { const d = await get('ablage', { items: [] }); if (d.items.length) setLive('ablage', `<span class="dot"></span>${d.items.length} abgelegt`); },
     pakete: async () => { const d = await get('pakete', { pakete: [] }); const n = d.pakete.filter(p => !p.done).length; if (n) setLive('pakete', `<span class="dot"></span>${n} offen`); },
-    system: async () => { const s = await api('/api/system').catch(() => null); if (s) setLive('system', `<span class="dot"></span>RAM ${Math.round((1 - s.mem.free / s.mem.total) * 100)} %${s.disk ? ' · Disk ' + Math.round((1 - s.disk.free / s.disk.total) * 100) + ' %' : ''}`); }
+    system: async () => { const s = await api('/api/system').catch(() => null); if (s) setLive('system', `<span class="dot"></span>RAM ${Math.round((1 - s.mem.free / s.mem.total) * 100)} %${s.disk ? ' · Disk ' + Math.round((1 - s.disk.free / s.disk.total) * 100) + ' %' : ''}${(s.drives || []).map(d => ` · ${esc(d.name)} ${d.percent} %`).join('')}`); }
   };
   await Promise.all(Object.entries(jobs).filter(([k]) => has(k)).map(([, f]) => f().catch(() => {})));
   Object.keys(jobs).filter(k => !seen.has(k)).forEach(k => L(k, '')); // z. B. alle Aufgaben erledigt: alte Zeile entfernen

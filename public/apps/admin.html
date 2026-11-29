@@ -166,7 +166,7 @@ async function showPw(who, pw, must, existing, before) {
   $('#pwWho').textContent = who; $('#pwShow').textContent = pw;
   const f = $('#f'), has2fa = !!before?.totp, need2fa = f.require2fa.checked && !has2fa;
   $('#pwSteps').replaceChildren(...[`${who} öffnet ${location.origin} und meldet sich mit dem Namen „${who}“ und diesem Passwort an.`, has2fa && 'Danach den Code aus der Authenticator-App eingeben. Ist das Handy weg, setz hier die 2FA zurück.',
-    must && 'Eigenes Passwort festlegen. Bei „Aktuelles Passwort“ gehört das von oben hinein.', need2fa && 'Zwei-Faktor einrichten. Zur Bestätigung gilt dann das neue, eigene Passwort.'].filter(Boolean).map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+    must && 'Eigenes Passwort festlegen.', need2fa && 'Zwei-Faktor einrichten. Zur Bestätigung gilt dann das neue, eigene Passwort.'].filter(Boolean).map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
   $('#pwDlg').showModal();
   const info = copied => { $('#pwInfo').textContent = [copied ? 'Ist in der Zwischenablage.' : 'Kopieren ging nicht automatisch: markiere das Passwort und kopiere es von Hand.', must ? 'Beim nächsten Anmelden muss ein eigenes Passwort festgelegt werden.' : '', existing ? 'Sperren wegen Fehlversuchen sind aufgehoben.' : ''].filter(Boolean).join(' '); };
   $('#pwCopy').onclick = async () => info(await copyPw(pw)); info(await copyPw(pw));

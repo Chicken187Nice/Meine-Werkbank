@@ -35,9 +35,12 @@ async function load() {
   $('#warn').innerHTML = d.warnings.length ? d.warnings.map(w => `<div class="panel"><b class="${w.bad ? 'bad' : ''}">⚠ ${esc(w.text)}</b> <span class="mute">· ${esc(w.sub)}</span></div>`).join('') : '<div class="panel good">✓ Alles in Ordnung</div>';
   if (d.missing) { $('#kpi').innerHTML = $('#apt').innerHTML = $('#disks').innerHTML = $('#backups').innerHTML = ''; return; }
   const a = d.apt || {}, b = d.backups[0], root = d.disks.find(x => x.mount === '/') || d.disks[0], age = b ? Math.floor((Date.now() - b.t) / 864e5) : null;
+  const extra = d.disks.filter(x => x !== root && /^\/(mnt|media)\//.test(x.mount));
   $('#kpi').innerHTML = stat('Updates', a.count ?? '?', a.security ? `${a.security} davon sicherheitsrelevant` : 'keine Sicherheitsupdates', a.security ? 'bad' : '')
     + stat('Letzte Sicherung', b ? (age ? `vor ${age} T` : 'heute') : 'keine', b ? when(b.t) : `Hinweis ab ${d.backupDays} Tagen`, !b || Date.now() - b.t > d.backupDays * 864e5 ? 'bad' : 'good')
-    + stat('Platte ' + esc(root?.mount || ''), root ? root.percent + ' %' : '?', root ? size(root.free) + ' frei' : '', root && root.percent >= d.diskWarn ? 'bad' : '');
+    + stat('Platte ' + esc(root?.mount || ''), root ? root.percent + ' %' : '?', root ? size(root.free) + ' frei' : '', root && root.percent >= d.diskWarn ? 'bad' : '')
+    + extra.map(x => stat('Platte ' + esc(x.mount), x.percent + ' %', size(x.free) + ' frei', x.percent >= d.diskWarn ? 'bad' : '')).join('');
+  $('#kpi').className = extra.length ? 'g4' : 'g3';
   $('#apt').innerHTML = (d.reboot ? `<p class="bad" style="font-size:14px;margin-bottom:10px">↻ Neustart nötig seit ${when(d.reboot.since)}${d.reboot.pkgs.length ? ': ' + esc(d.reboot.pkgs.join(', ')) : ''}</p>` : '')
     + (a.error ? `<p class="bad">${esc(a.error)}</p>` : a.count ? `<p style="font-size:14px">Installieren auf dem Server: <code>sudo apt update &amp;&amp; sudo apt upgrade</code></p><div class="pk">${a.names.map((n, i) => `<span class="chip ${i < a.security ? 'bad' : ''}" ${i < a.security ? 'title="Sicherheitsupdate"' : ''}>${i < a.security ? '⚠ ' : ''}${esc(n)}</span>`).join('')}${a.count > a.names.length ? `<span class="chip">+ ${a.count - a.names.length} weitere</span>` : ''}</div>` : '<div class="empty">Keine Updates offen</div>')
     + `<p class="mute" style="font-size:12px;margin-top:12px">Paketliste zuletzt aktualisiert: ${when(a.listFrom)}</p>`;

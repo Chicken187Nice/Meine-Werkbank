@@ -27,8 +27,13 @@
   .m { padding: 9px 13px; border-radius: 14px; border-bottom-left-radius: 4px; background: var(--bg3); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 90px; }
   .me .m { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; }
   .m a { color: inherit; text-decoration: underline; }
-  .m .meta { font: 10px var(--f-mono); opacity: .7; margin-top: 3px; display:flex; gap: 8px; justify-content: flex-end; align-items:center; white-space: nowrap; }
-  .ticks.read { opacity: 1; font-weight: 700; }
+  .m .meta { font: 10px var(--f-mono); margin-top: 3px; display:flex; gap: 8px; justify-content: flex-end; align-items:center; white-space: nowrap; }
+  .m .meta > :not(.ticks.read) { opacity: .7; }
+  .ticks { display: inline-flex; align-items: center; justify-content: center; height: 17px; }
+  .ticks svg { width: 19px; height: 12px; display: block; }
+  /* Gelesen: rot in einer hellen Kapsel, damit man es auch auf einer roten Blase sieht */
+  .ticks.read { color: #d60f2c; background: #fff; border-radius: 999px; padding: 0 6px; box-shadow: 0 1px 3px rgba(0,0,0,.22); }
+  .ticks.read svg path { stroke-width: 2.4; }
   .m.bad { border-color: var(--bad); color: var(--bad); background: transparent; }
   .quote { display:block; width: 100%; text-align:left; border:0; border-left: 3px solid currentColor; background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; border-radius: 6px; padding: 5px 9px; margin-bottom: 6px; font-weight: 400; font-size: 12.5px; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; max-width: 320px; }
   .quote b { display:block; font-size: 11px; }
@@ -88,7 +93,7 @@ const ITER = 600000, INFO = te.encode('werkbank-msg-v1'), FILE_MAX = 8 * 1024 * 
 const QUICK = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 const EMOJI = '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😍 🥰 😘 😎 🤓 🤔 🤨 😐 🙄 😏 😬 😴 🥱 😋 😛 😜 🤪 🤯 🥳 😢 😭 😤 😠 😡 🤬 😱 😳 🥺 😇 🤗 🤫 🫡 💀 👀 👍 👎 👌 ✌️ 🤞 👊 👏 🙌 🙏 💪 🫶 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 🔥 ✨ ⭐ 🎉 🎂 🎁 ✅ ❌ ❓ ❗ 💯 ⚡ ☕ 🍕 🍔 🍻 ⚽ 🎮 💻 📱 🚗 🏠 📅 ⏰'.split(' ');
 let me = null, keys = null, contacts = [], sel = null, conv = [], prefs = { lastRead: {}, verified: {} }, es = null, myFp = '';
-let peerRead = 0, reply = null, editing = null, pending = null, drafts = {}, typingFrom = {}, convSeq = 0, view = new Map(), findTerm = '';
+let peerRead = 0, peerGot = 0, reply = null, editing = null, pending = null, drafts = {}, typingFrom = {}, convSeq = 0, view = new Map(), findTerm = '';
 const blobs = new Map(); // Anhang-ID -> Promise der lokalen Adresse (entschlüsselt, nur in diesem Tab)
 const svg = d => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`; // eigene Symbole, unabhängig von Emoji-Schriften
 const IC = {
@@ -143,6 +148,14 @@ async function encryptMsg(payload, to, ttl) {
   m.sig = b64(await S.sign({ name: 'ECDSA', hash: 'SHA-256' }, keys.sg, te.encode(sigStr(m))));
   return m;
 }
+// Der Inhalt kommt von der Gegenseite: nur erwartete Arten übernehmen, sonst könnte eine gebastelte Nachricht den Chat lahmlegen
+function tame(p) {
+  const s = v => typeof v === 'string' ? v : '', out = {};
+  for (const k of ['t', 're', 'edit', 'react', 'e']) if (s(p[k])) out[k] = p[k];
+  const f = p.file;
+  if (f && typeof f === 'object' && /^[a-f0-9]{32}$/.test(s(f.id))) out.file = { id: f.id, k: s(f.k), iv: s(f.iv), name: s(f.name), mime: s(f.mime), size: Number(f.size) || 0, ...(Number(f.voice) > 0 ? { voice: Number(f.voice) } : {}) };
+  return out;
+}
 async function decryptMsg(m, partner) {
   try {
     if (!((m.from === me.id && m.to === partner.id) || (m.from === partner.id && m.to === me.id))) throw new Error('gehört nicht in diesen Chat');
@@ -156,14 +169,18 @@ async function decryptMsg(m, partner) {
     const pt = new Uint8Array(await S.decrypt({ name: 'AES-GCM', iv: ub64(m.iv), additionalData: te.encode(m.from + '>' + m.to) }, ck, ub64(m.ct)));
     let end = pt.indexOf(0); if (end < 0) end = pt.length;
     const p = JSON.parse(td.decode(pt.slice(0, end))); if (!p || typeof p !== 'object') throw new Error('unlesbar');
-    return { p, ok: true };
+    return { p: tame(p), ok: true };
   } catch (e) { return { p: { t: 'Nicht entschlüsselbar: ' + (e.message || 'Schlüssel passt nicht (Tresor wurde neu eingerichtet?)') }, ok: false }; }
 }
 
 // ---------- Anhänge ----------
 // Nur diese Typen werden direkt angezeigt. Alles andere gibt es ausschließlich als Download (nie als Seite öffnen).
 const IMG = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], AUD = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/x-m4a', 'audio/aac'];
-const safeName = n => String(n || 'datei').replace(/[\x00-\x1f\x7f\/\\:*?"<>|‪-‮⁦-⁩]/g, '_').replace(/^\.+/, '_').slice(-120) || 'datei';
+const safeName = n => String(n || 'datei').replace(/[\x00-\x1f\x7f-\x9f\/\\:*?"<>|\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, '_').replace(/^\.+/, '_').slice(-120).replace(/[. ]+$/, '') || 'datei';
+// Dateiarten, die beim Öffnen Programme starten oder Programme enthalten können. Davor wird nachgefragt.
+const RISKY = new Set(('exe msi msix msp appx bat cmd com scr pif cpl ps1 psm1 vbs vbe js jse mjs wsf wsh hta jar class sh bash zsh run bin appimage deb rpm flatpakref snap apk aab ipa dmg pkg app command desktop py pyw rb pl php lnk url reg inf scf gadget msc dll sys iso img vhd vhdx ' +
+  'docm dotm xlsm xltm xlam xlsb xll pptm potm ppam ppsm one html htm xhtml shtml mht mhtml svg chm zip rar 7z tar gz tgz bz2 xz cab').split(' '));
+const risky = name => { const parts = safeName(name).toLowerCase().split('.'); return parts.length < 2 || RISKY.has(parts.pop().trim()); };
 const sizeText = n => n >= 1048576 ? (n / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB';
 const mimeOf = f => String(f.mime || '').split(';')[0].toLowerCase();
 async function upload(file, to) {
@@ -235,7 +252,7 @@ function headline() {
 async function openConv(id) {
   if (sel && $('#txt') && !editing) drafts[sel.id] = $('#txt').value; // Entwürfe bleiben nur im Arbeitsspeicher
   stopRec(false); sel = contacts.find(c => c.id === id); if (!sel) return; const my = ++convSeq;
-  reply = editing = pending = null; findTerm = ''; conv = []; peerRead = 0; $('#chat').classList.add('open'); drawContacts();
+  reply = editing = pending = null; findTerm = ''; conv = []; peerRead = 0; peerGot = 0; $('#chat').classList.add('open'); drawContacts();
   const dis = sel.pub ? '' : 'disabled';
   $('#pane').innerHTML = `<div class="pane-h"><button class="ghost icon back" data-act="back" aria-label="Zurück">←</button><span class="av">${esc(sel.name[0].toUpperCase())}</span><div class="grow"><b>${esc(sel.name)}</b><div id="sub" class="mute" style="font-size:12px"></div></div>
     <button class="sm ghost" data-act="find" title="Im Chat suchen" aria-label="Im Chat suchen">${IC.find}</button>${sel.pub ? `<button class="sm ${sel.changed ? 'danger' : ''}" id="fp" title="Sicherheitsnummer prüfen">${IC.shield}<span class="${sel.changed ? '' : 'long'}">${sel.changed ? '⚠ Schlüssel prüfen' : 'Sicherheitsnummer'}</span></button>` : ''}
@@ -257,7 +274,7 @@ async function openConv(id) {
   const partner = sel, [list, read] = await Promise.all([api('/api/msg/conv/' + id), api('/api/msg/read/' + id).catch(() => ({ ts: 0 }))]);
   const done = []; for (const m of list) done.push({ ...m, dec: await decryptMsg(m, partner) });
   if (my !== convSeq || !keys) return; // inzwischen wurde ein anderer Chat geöffnet
-  const have = new Set(done.map(m => m.id)); conv = done.concat(conv.filter(m => !have.has(m.id))); peerRead = Math.max(peerRead, read.ts);
+  const have = new Set(done.map(m => m.id)); conv = done.concat(conv.filter(m => !have.has(m.id))); peerRead = Math.max(peerRead, read.ts); peerGot = Math.max(peerGot, read.got || 0);
   drawMsgs(); markRead(); if (matchMedia('(min-width: 761px)').matches) $('#txt').focus();
 }
 function grow() { const t = $('#txt'); if (!t) return; t.style.height = '42px'; t.style.height = Math.min(160, t.scrollHeight + 2) + 'px'; }
@@ -279,6 +296,14 @@ function attachment(f) {
   if (kind === 'file') return `<div class="att"><button type="button" class="file" data-file="${esc(f.id)}">${IC.file} <span translate="no">${esc(safeName(f.name))}</span> · ${sizeText(+f.size || 0)}</button></div>`;
   return `<div class="att" data-media="${esc(f.id)}" data-kind="${kind}"><span style="font-size:12px;opacity:.7">${kind === 'img' ? 'Bild' : 'Sprachnachricht'} wird entschlüsselt …</span></div>`;
 }
+// Ein Haken: beim Server angekommen. Zwei: zugestellt. Zwei in Rot: gelesen.
+const tickSvg = d => `<svg viewBox="0 0 19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ONE = tickSvg('M5 6.4 8.4 9.8 15 2.4'), TWO = tickSvg('M1.4 6.4 4.8 9.8 11.4 2.4M8.6 9.2l.6.6 7.9-7.4');
+function ticks(ts) {
+  const state = ts <= peerRead ? 'read' : ts <= peerGot ? 'got' : 'sent';
+  const label = { read: 'gelesen', got: 'zugestellt', sent: 'gesendet' }[state];
+  return `<span class="ticks ${state}" role="img" title="${label}" aria-label="${label}">${state === 'sent' ? ONE : TWO}</span>`;
+}
 function drawMsgs(stick = true) {
   const box = $('#msgs'); if (!box) return; view = build(); const now = Date.now(); let lastDay = '', hits = 0;
   const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80, open = box.querySelector('.mw.act')?.dataset.ref;
@@ -289,7 +314,7 @@ function drawMsgs(stick = true) {
     const quote = v.p.re ? `<button type="button" class="quote" data-jump="${esc(v.p.re)}"><b>${view.has(v.p.re) ? esc(who(view.get(v.p.re).m.from)) : ''}</b><span ${view.get(v.p.re)?.p.file ? '' : 'translate="no"'}>${esc(preview(view.get(v.p.re)).slice(0, 120))}</span></button>` : '';
     return sep + `<div class="mw ${mine ? 'me' : 'them'} ${hit ? 'hit' : ''} ${open === key ? 'act' : ''}" data-ref="${esc(key)}">
       <div class="tools">${m.dec.ok ? QUICK.slice(0, 4).map(e => `<button type="button" data-react="${e}" title="Reagieren">${e}</button>`).join('') + `<button type="button" data-act="more" title="Weitere Reaktionen">＋</button><button type="button" data-act="reply" title="Antworten">↩</button>${v.text ? '<button type="button" data-act="copy" title="Kopieren">⧉</button>' : ''}${mine && !v.p.file ? '<button type="button" data-act="edit" title="Bearbeiten">✎</button>' : ''}` : ''}${mine ? '<button type="button" data-act="del" title="Für beide löschen">✕</button>' : ''}</div>
-      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? `<span class="ticks ${m.ts <= peerRead ? 'read' : ''}" title="${m.ts <= peerRead ? 'gelesen' : 'gesendet'}">${m.ts <= peerRead ? '✓✓' : '✓'}</span>` : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
+      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? ticks(m.ts) : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
       ${Object.keys(counts).length ? `<div class="reacts">${Object.entries(counts).map(([e, c]) => `<button type="button" data-react="${esc(e)}" class="${c.mine ? 'mine' : ''}">${esc(e)}${c.n > 1 ? ' ' + c.n : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('') || '<div class="empty" style="margin:auto;border:0">Noch keine Nachrichten. Sag Hallo.</div>';
   for (const el of $$('[data-media]', box)) { const old = media.get(el.dataset.media); if (old) { el.replaceWith(old); continue; } loadMedia(el); }
   if ($('#findN')) $('#findN').textContent = findTerm ? hits + ' Treffer' : '';
@@ -366,6 +391,7 @@ function connect() {
   es.onopen = async () => { if (opened) { await loadContacts(); if (sel) openConv(sel.id); } opened = true; }; // nach Verbindungsabbruch Verpasstes nachladen
   es.onmessage = async e => { const ev = JSON.parse(e.data); if (!keys) return;
     if (ev.type === 'msg') { const m = ev.msg, other = m.from === me.id ? m.to : m.from; delete typingFrom[m.from];
+      if (m.from !== me.id && !m.quiet) api('/api/msg/delivered/' + m.from, { method: 'POST', body: { ts: m.ts } }).catch(() => {});
       const c = contacts.find(x => x.id === other);
       if (sel && other === sel.id) { const my = convSeq, dec = await decryptMsg(m, sel); if (my !== convSeq || !keys || conv.some(x => x.id === m.id)) return; conv.push({ ...m, dec }); drawMsgs(m.from === me.id); headline(); }
       if (c && !m.quiet) { c.last = m.ts; c.lastFrom = m.from; if (m.from === other && !(sel?.id === other && !document.hidden && document.hasFocus())) c.unread++; }
@@ -374,6 +400,7 @@ function connect() {
     if (ev.type === 'del') { const gone = conv.find(m => m.id === ev.id); if (gone) { conv = conv.filter(m => m !== gone); if (reply === ref(gone) || editing === ref(gone)) cancelBanner(); drawMsgs(false); } loadContacts(); }
     if (ev.type === 'typing') { typingFrom[ev.from] = Date.now() + 5000; drawContacts(); headline(); setTimeout(() => { drawContacts(); headline(); }, 5100); }
     if (ev.type === 'read' && sel?.id === ev.from) { peerRead = Math.max(peerRead, ev.ts); drawMsgs(false); }
+    if (ev.type === 'got' && sel?.id === ev.from) { peerGot = Math.max(peerGot, ev.ts); drawMsgs(false); }
     if (ev.type === 'presence') { const c = contacts.find(x => x.id === ev.id); if (c) { c.online = ev.online; drawContacts(); headline(); } }
     if (ev.type === 'keys') { clearTimeout(loading); loading = setTimeout(loadContacts, 200); } };
 }
@@ -388,7 +415,9 @@ document.addEventListener('click', async e => {
   const r = e.target.closest('[data-react]'); if (r) return react(mw.dataset.ref, r.dataset.react);
   const j = e.target.closest('[data-jump]'); if (j) { const t = $$('#msgs .mw').find(x => x.dataset.ref === j.dataset.jump); if (t) { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.classList.add('act'); } else toast('Die Nachricht gibt es nicht mehr'); return; }
   const f = e.target.closest('[data-file]'); if (f) { const v = [...view.values()].find(x => x.p.file?.id === f.dataset.file); if (!v) return;
-    try { const a = document.createElement('a'); a.href = await fileUrl(v.p.file); a.download = safeName(v.p.file.name); a.click(); } catch (err) { toast(err.message || 'Anhang nicht lesbar'); } return; }
+    const name = safeName(v.p.file.name);
+    if (v.m.from !== me.id && risky(name) && !confirm(`${name}\nDiese Datei kann ein Programm sein oder eines enthalten und deinem Gerät schaden.\nDer Server kann sie nicht auf Viren prüfen, weil sie verschlüsselt ist.\nTrotzdem herunterladen?`)) return;
+    try { const a = document.createElement('a'); a.href = await fileUrl(v.p.file); a.download = name; a.click(); } catch (err) { toast(err.message || 'Anhang nicht lesbar'); } return; }
   if (e.target.matches('.att img')) { $('#zoomImg').src = e.target.src; return $('#zoomDlg').showModal(); }
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (!act) { if (mw && !e.target.closest('a, audio')) mw.classList.toggle('act'); return; } // Handy: Antippen zeigt die Aktionen

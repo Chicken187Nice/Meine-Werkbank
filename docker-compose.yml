@@ -23,6 +23,8 @@ services:
       - WB_TRUST_PROXY=${WB_TRUST_PROXY:-0}
       # Jellyfin auf demselben Server. Nur die Werkbank spricht mit dieser Adresse, nie der Browser.
       - WB_JELLYFIN_URL=${WB_JELLYFIN_URL:-http://host.docker.internal:8096}
+      # Strom-Dashboard auf demselben Server (Anzeige "Stromverbrauch" auf der Seite System)
+      - WB_STROM_URL=${WB_STROM_URL:-http://host.docker.internal:5005}
       # Lokale KI (Dienst "ollama" unten). Das erste Modell, das vorausgewählt ist:
       - WB_OLLAMA_URL=${WB_OLLAMA_URL:-http://ollama:11434}
       - WB_KI_MODEL=${WB_KI_MODEL:-qwen3.5:4b}
@@ -31,9 +33,20 @@ services:
       - WB_KI_CPUS=${WB_KI_CPUS:-3}
       # Spracheingabe beim KI-Assistenten (Dienst "whisper" unten)
       - WB_STT_URL=${WB_STT_URL:-http://whisper:8080}
+      # Messenger-Anhänge: Grenze je Konto und für alle zusammen (MB). Unter 2 GB freiem Platz wird nichts mehr angenommen.
+      - WB_MSG_QUOTA_MB=${WB_MSG_QUOTA_MB:-300}
+      - WB_MSG_TOTAL_MB=${WB_MSG_TOTAL_MB:-2000}
     networks: [default, sprache]
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    # Abgeschottet: Programmdateien nur lesbar (geschrieben wird nur nach /data), keine Sonderrechte, begrenzte Mittel
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    pids_limit: 200
+    mem_limit: ${WB_RAM:-1g}
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
 
   # ---- Optional: aus dem Internet erreichbar, mit echtem Let's-Encrypt-Zertifikat ----

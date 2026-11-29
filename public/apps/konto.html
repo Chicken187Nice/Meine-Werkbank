@@ -19,8 +19,9 @@
       <button class="primary">Name speichern</button></form>
     <form class="panel stack" id="pwF"><div class="label">Passwort ändern</div>
       <p class="faint" style="font-size:12px">Mindestens 10 Zeichen. Unter 16 Zeichen drei Zeichenarten (Groß, klein, Ziffer, Sonderzeichen). Tipp: Eine Passphrase aus 4–5 Wörtern ist stark und gut zu merken.</p>
-      <label class="field"><span>Aktuelles Passwort</span><input type="password" id="old" autocomplete="current-password" required></label>
-      <p class="faint" style="font-size:12px" id="oldHint">Das Passwort, mit dem du dich zuletzt angemeldet hast.</p>
+      <div class="stack" id="oldBox"><label class="field"><span>Aktuelles Passwort</span><input type="password" id="old" autocomplete="current-password" required></label>
+      <p class="faint" style="font-size:12px" id="oldHint">Das Passwort, mit dem du dich zuletzt angemeldet hast.</p></div>
+      <p class="faint hide" style="font-size:12px" id="oldSkip">Dein aktuelles Passwort brauchst du nicht noch einmal, du hast dich gerade damit angemeldet.</p>
       <label class="field"><span>Neues Passwort (mind. 10 Zeichen)</span><input type="password" id="new1" autocomplete="new-password" required minlength="10"></label>
       <label class="field"><span>Wiederholen</span><input type="password" id="new2" autocomplete="new-password" required></label>
       <div class="notice hide" role="alert"></div>
@@ -70,8 +71,11 @@ WBPass.attach($('#new1'), { neu: true, repeat: $('#new2'), name: () => me?.name 
 $('#pwF').onsubmit = e => { e.preventDefault(); const form = e.target, o = $('#old').value, n = $('#new1').value;
   if (n !== $('#new2').value) return note(form, 'Die neuen Passwörter stimmen nicht überein.', '', 'Gib bei „Neues Passwort“ und „Wiederholen“ genau dasselbe ein.');
   busy(form, 'Speichere …', async () => {
-    let vault; try { vault = await rewrap(o, n); } catch (err) { if (/Tresor/.test(err.message)) throw err; throw Object.assign(new Error('Aktuelles Passwort falsch'), { hint: 'Damit konnte dein Messenger-Tresor nicht geöffnet werden. Es wurde nichts geändert.' }); }
-    await api('/api/auth/password', { method: 'POST', body: { old: o, pass: n, vault } }); form.reset();
+    const free = me.oldFree;
+    let vault; if (!free) try { vault = await rewrap(o, n); } catch (err) { if (/Tresor/.test(err.message)) throw err; throw Object.assign(new Error('Aktuelles Passwort falsch'), { hint: 'Damit konnte dein Messenger-Tresor nicht geöffnet werden. Es wurde nichts geändert.' }); }
+    try { await api('/api/auth/password', { method: 'POST', body: free ? { pass: n } : { old: o, pass: n, vault } }); }
+    catch (err) { if (free) { me.oldFree = (await api('/api/auth/me').then(r => r.user, () => me)).oldFree; oldField(); } throw err; }
+    form.reset(); me.oldFree = false;
     const done = 'Ab jetzt gilt nur noch das neue Passwort. Deine anderen Geräte wurden abgemeldet. Fragt der Browser, ob er es speichern soll, sag Ja.';
     if (!me.mustChange) { note(form, 'Passwort geändert.', 'ok', done); sess(); return; }
     if (me.setup2fa) { sessionStorage.setItem('wb-konto-pw', '1'); setTimeout(() => location.reload(), 700); note(form, 'Passwort geändert.', 'ok', 'Weiter mit Zwei-Faktor …'); }
@@ -115,6 +119,8 @@ $('#all').onclick = async () => { if (confirm('Auf allen Geräten abmelden, auch
 $('#imp').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const r = await api('/api/backup', { method: 'POST', body: JSON.parse(await f.text()) }); toast(r.restored + ' Bereiche wiederhergestellt'); } catch (err) { toast('Fehler: ' + err.message); } };
 $('#nameF').onsubmit = async e => { e.preventDefault(); note(e.target, ''); try { const r = await api('/api/auth/name', { method: 'POST', body: { display: $('#dname').value } });
   me.display = r.display; me.shown = r.shown; $('#dname').value = r.display; $('#hello').textContent = 'Hallo ' + r.shown; $('#wb-user span').textContent = r.shown; note(e.target, 'Gespeichert.', 'ok', `Du wirst jetzt als „${r.shown}“ angezeigt. Anmelden tust du dich weiter mit „${me.name}“.`); } catch (err) { fail(e.target, err); } };
+// Das Feld für das aktuelle Passwort nur zeigen, wenn der Server es verlangt
+function oldField() { $('#oldBox').classList.toggle('hide', !!me.oldFree); $('#oldSkip').classList.toggle('hide', !me.oldFree); $('#old').required = !me.oldFree; if (me.oldFree) $('#old').value = ''; }
 // Pflicht-Schritte für neue Zugänge: zeigt, was erledigt ist und was jetzt dran ist
 let forced = null;
 function steps() {
@@ -132,7 +138,7 @@ function steps() {
   if (me.cockpit && !me.setup2fa && !me.mustChange) api('/api/data/cockpit').then(saved => { $('#ckBox').classList.remove('hide');
     WB.Cockpit.settings($('#ckSet'), WB.Cockpit.normalize(saved), c => WB.Store.set('cockpit', c)); }).catch(e => toast(e.message));
   $('#sub').textContent = `${me.owner ? 'Owner' : me.admin ? 'Admin' : 'Nutzer'} · Zugriff auf ${me.apps.length} Apps${me.expires ? ' · Zugang bis ' + new Date(me.expires).toLocaleDateString('de-DE') : ''}`;
-  steps();
+  steps(); oldField();
   if (me.mustChange) $('#oldHint').textContent = 'Das Passwort, mit dem du dich gerade angemeldet hast, zum Beispiel das vom Admin.';
   if (sessionStorage.getItem('wb-konto-pw')) { sessionStorage.removeItem('wb-konto-pw'); if (me.setup2fa) note($('#pwF'), 'Passwort geändert.', 'ok', 'Ab jetzt gilt nur noch das neue Passwort. Beim Bestätigen von Zwei-Faktor gibst du das neue ein.'); }
   tfa(); sess(); })();

@@ -1,0 +1,6 @@
+Stromverbrauch¦Power consumption¦Consommation électrique¦Consumo eléctrico¦消費電力¦功耗
+Nur Prozessor und Arbeitsspeicher. An der Steckdose ist es mehr.¦Processor and memory only. The draw at the wall socket is higher.¦Processeur et mémoire seulement. À la prise, c’est davantage.¦Solo procesador y memoria. En el enchufe es más.¦プロセッサーとメモリのみ。コンセントでの消費はこれより多くなります。¦仅处理器和内存。插座处的实际功耗更高。
+Strom-Dashboard öffnen¦Open power dashboard¦Ouvrir le tableau de bord électrique¦Abrir el panel de consumo¦電力ダッシュボードを開く¦打开功耗面板
+Das Strom-Dashboard lässt sich nur im Heimnetz öffnen.¦The power dashboard can only be opened on the home network.¦Le tableau de bord électrique ne s’ouvre que sur le réseau domestique.¦El panel de consumo solo se puede abrir en la red de casa.¦電力ダッシュボードは自宅のネットワーク内でのみ開けます。¦功耗面板只能在家庭网络中打开。
+Aktueller Wert, alle 3 Sekunden¦Current value, every 3 seconds¦Valeur actuelle, toutes les 3 secondes¦Valor actual, cada 3 segundos¦現在の値（3秒ごと）¦当前数值，每 3 秒更新
+Das Strom-Dashboard antwortet gerade nicht¦The power dashboard is not responding right now¦Le tableau de bord électrique ne répond pas pour le moment¦El panel de consumo no responde ahora mismo¦電力ダッシュボードが応答していません¦功耗面板目前没有响应
