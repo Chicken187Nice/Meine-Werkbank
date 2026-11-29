@@ -1,0 +1,242 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Ziel (€)¦Goal (€)¦Objectif (€)¦Meta (€)¦目標（€）¦目标（€）
+Schon gespart (€)¦Already saved (€)¦Déjà épargné (€)¦Ya ahorrado (€)¦貯金済み（€）¦已存（€）
+Du arbeitest¦You're working¦Tu travailles¦Estás trabajando¦勤務中¦工作中
+Feierabend¦Done for the day¦Journée finie¦Fin de la jornada¦退勤済み¦已下班
+Nicht eingestempelt¦Not clocked in¦Pas pointé¦Sin fichar¦未打刻¦未打卡
+Pause seit {0} Uhr · gearbeitet {1}¦Break since {0} · worked {1}¦Pause depuis {0} · travaillé {1}¦Pausa desde las {0} · trabajado {1}¦{0}から休憩中・勤務 {1}¦{0} 起休息 · 已工作 {1}
+Seit {0} Uhr · Pause {1}¦Since {0} · break {1}¦Depuis {0} · pause {1}¦Desde las {0} · pausa {1}¦{0}から・休憩 {1}¦自 {0} 起 · 休息 {1}
+· Soll erreicht gegen {0} Uhr¦· target reached around {0}¦· objectif atteint vers {0}¦· objetivo hacia las {0}¦・{0}ごろ所定時間に到達¦· 预计 {0} 达到应工时
+· Soll erreicht, {0} drüber¦· target reached, {0} over¦· objectif atteint, {0} de plus¦· objetivo cumplido, {0} de más¦・所定時間に到達、{0}超過¦· 已达应工时，超出 {0}
+{0} bis {1} Uhr · Pause {2} · Soll {3}¦{0} to {1} · break {2} · target {3}¦{0} à {1} · pause {2} · prévu {3}¦{0} a {1} · pausa {2} · objetivo {3}¦{0}～{1}・休憩 {2}・所定 {3}¦{0} 至 {1} · 休息 {2} · 应工时 {3}
+Heute ist {0}.¦Today is {0}.¦Aujourd'hui : {0}.¦Hoy es {0}.¦今日は{0}です。¦今天是{0}。
+Soll heute: {0} Stunden¦Target today: {0} hours¦Prévu aujourd'hui : {0} heures¦Objetivo de hoy: {0} horas¦今日の所定：{0}時間¦今日应工时：{0} 小时
+Heute ist kein Arbeitstag.¦Today is not a working day.¦Aujourd'hui n'est pas un jour travaillé.¦Hoy no es día laborable.¦今日は勤務日ではありません。¦今天不是工作日。
+Pause beenden¦End break¦Finir la pause¦Terminar pausa¦休憩終了¦结束休息
+Gehen¦Clock out¦Pointer la sortie¦Fichar salida¦退勤¦下班打卡
+Wieder einstempeln¦Clock in again¦Pointer de nouveau¦Volver a fichar¦再度出勤¦重新打卡
+Kommen¦Clock in¦Pointer l'entrée¦Fichar entrada¦出勤¦上班打卡
+Ab {0} Stunden sind mindestens {1} Minuten Pause vorgeschrieben.¦From {0} hours on, a break of at least {1} minutes is required.¦À partir de {0} heures, une pause d'au moins {1} minutes est obligatoire.¦A partir de {0} horas es obligatoria una pausa de al menos {1} minutos.¦{0}時間以上の場合、{1}分以上の休憩が義務です。¦工作满 {0} 小时后，必须至少休息 {1} 分钟。
+Mehr als {0} Stunden an einem Tag sind {1}nicht erlaubt.¦More than {0} hours in one day are {1}not allowed.¦Plus de {0} heures par jour sont {1}interdites.¦Más de {0} horas en un día {1}no están permitidas.¦1日{0}時間を超える勤務は{1}認められていません。¦一天超过 {0} 小时是{1}不允许的。
+unter 18¦under 18¦moins de 18 ans¦menor de 18¦18歳未満¦未满 18 岁
+Bei {0} fehlt „Gehen“. Trag die Zeit unten nach.¦“Clock out” is missing on {0}. Add the time below.¦La sortie manque le {0}. Ajoute l'heure ci-dessous.¦Falta la salida del {0}. Añade la hora abajo.¦{0}の退勤がありません。下で時刻を追加してください。¦{0} 缺少下班时间。请在下方补填。
+von {0} Stunden¦of {0} hours¦sur {0} heures¦de {0} horas¦{0}時間中¦共 {0} 小时
+Stundenkonto¦Hours account¦Compte d'heures¦Cuenta de horas¦時間残高¦工时账户
+Plusstunden¦Surplus hours¦Heures en plus¦Horas a favor¦超過時間¦盈余工时
+Minusstunden¦Missing hours¦Heures en moins¦Horas en contra¦不足時間¦欠缺工时
+Dieser Monat¦This month¦Ce mois-ci¦Este mes¦今月¦本月
+{0} zum Soll¦{0} vs. target¦{0} par rapport au prévu¦{0} respecto al objetivo¦所定との差 {0}¦与应工时相差 {0}
+Urlaubstage¦Holiday days¦Jours de congé¦Días de vacaciones¦休暇日数¦休假天数
+Wieder eingestempelt, die Unterbrechung zählt als Pause¦Clocked in again, the interruption counts as a break¦Pointé de nouveau, l'interruption compte comme pause¦Fichado de nuevo; la interrupción cuenta como pausa¦再度出勤しました。中断は休憩になります¦已重新打卡，中断时间计为休息
+Eingestempelt um {0} Uhr¦Clocked in at {0}¦Entrée pointée à {0}¦Entrada fichada a las {0}¦{0}に出勤しました¦{0} 已上班打卡
+Eingestempelt um¦Clocked in at¦Entrée pointée à¦Entrada fichada a las¦出勤時刻：¦上班打卡时间
+Pause gestartet¦Break started¦Pause commencée¦Pausa iniciada¦休憩を開始しました¦休息开始
+Ausgestempelt um {0} Uhr, {1} Stunden gearbeitet¦Clocked out at {0}, worked {1} hours¦Sortie à {0}, {1} heures travaillées¦Salida a las {0}, {1} horas trabajadas¦{0}に退勤、勤務{1}時間¦{0} 下班打卡，工作 {1} 小时
+Pause beendet¦Break ended¦Pause terminée¦Pausa terminada¦休憩を終了しました¦休息结束
+Tag löschen¦Delete day¦Supprimer le jour¦Eliminar día¦この日を削除¦删除当天
+Nicht gespeichert: Bei „Betrieb“ fehlt die Uhrzeit bei „Von“¦Not saved: for “Company” the “From” time is missing¦Non enregistré : pour « Entreprise », le début manque¦No guardado: en «Empresa» falta la hora de «Desde»¦保存できません：「会社」には開始時刻が必要です¦未保存：“公司”类型缺少开始时间
+Nicht gespeichert: „Von“ fehlt¦Not saved: “From” is missing¦Non enregistré : le début manque¦No guardado: falta «Desde»¦保存できません：開始がありません¦未保存：缺少开始时间
+Nicht gespeichert: „Bis“ fehlt¦Not saved: “To” is missing¦Non enregistré : la fin manque¦No guardado: falta «Hasta»¦保存できません：終了がありません¦未保存：缺少结束时间
+Noch nichts eingetragen¦Nothing entered yet¦Rien de saisi pour l'instant¦Aún no hay nada anotado¦まだ記録がありません¦尚无记录
+Pause (Min)¦Break (min)¦Pause (min)¦Pausa (min)¦休憩（分）¦休息（分钟）
+Gearbeitet (Std)¦Worked (h)¦Travaillé (h)¦Trabajado (h)¦勤務（時間）¦实际（小时）
+Soll (Std)¦Target (h)¦Prévu (h)¦Objetivo (h)¦所定（時間）¦应工时（小时）
+Tage gespeichert¦days saved¦jours enregistrés¦días guardados¦日分を保存¦天已保存
+Nicht gespeichert: Wähle mindestens einen Arbeitstag¦Not saved: choose at least one working day¦Non enregistré : choisis au moins un jour travaillé¦No guardado: elige al menos un día laborable¦保存できません：勤務日を1日以上選んでください¦未保存：请至少选择一个工作日
+Gespeichert¦Saved¦Enregistré¦Guardado¦保存しました¦已保存
+Ein- und ausstempeln, Pausen mitschreiben und sehen, wie dein Stundenkonto steht. Nur für dich, ersetzt nicht die Zeiterfassung im Betrieb.¦Clock in and out, note breaks and see how your hours account stands. Just for you; it doesn't replace your company's time recording.¦Pointe, note les pauses et suis ton compte d'heures. Pour toi seulement ; ne remplace pas le pointage de l'entreprise.¦Ficha entradas y salidas, anota pausas y mira tu cuenta de horas. Solo para ti; no sustituye el registro de la empresa.¦出退勤と休憩を記録し、時間残高を確認できます。個人用であり、会社の勤怠管理の代わりにはなりません。¦打卡上下班、记录休息并查看工时账户。仅供个人使用，不能替代公司的考勤。
+Als CSV speichern¦Save as CSV¦Enregistrer en CSV¦Guardar como CSV¦CSVで保存¦保存为 CSV
+Vorige Woche¦Previous week¦Semaine précédente¦Semana anterior¦前の週¦上一周
+Nächste Woche¦Next week¦Semaine suivante¦Semana siguiente¦次の週¦下一周
+Gearbeitet¦Worked¦Travaillé¦Trabajado¦勤務¦实际工时
+Stundenkonto: Es zählen nur eingetragene, abgeschlossene Tage. Urlaub, Krank und Feiertag zählen wie gearbeitet, „Zeitausgleich“ baut Plusstunden ab.¦Hours account: only entered, completed days count. Holiday, sick and public holidays count as worked; “Time off in lieu” reduces surplus hours.¦Compte d'heures : seuls les jours saisis et terminés comptent. Congés, maladie et fériés comptent comme travaillés ; la « Récupération » diminue les heures en plus.¦Cuenta de horas: solo cuentan los días anotados y terminados. Vacaciones, bajas y festivos cuentan como trabajados; «Compensación de horas» reduce las horas a favor.¦時間残高：入力済みで完了した日のみ集計します。休暇・病欠・祝日は勤務扱い、「代休」は超過時間を減らします。¦工时账户：仅计算已录入且完成的日期。休假、病假和节假日按出勤计算，“调休”会扣减盈余工时。
+Wochenstunden laut Vertrag¦Weekly hours by contract¦Heures hebdomadaires du contrat¦Horas semanales según contrato¦契約上の週労働時間¦合同周工时
+Startstand Stundenkonto (Stunden, auch negativ)¦Opening balance of the hours account (hours, may be negative)¦Solde de départ du compte (heures, négatif possible)¦Saldo inicial de la cuenta (horas, puede ser negativo)¦時間残高の初期値（時間、マイナス可）¦工时账户初始余额（小时，可为负数）
+Arbeitstage¦Working days¦Jours travaillés¦Días laborables¦勤務日¦工作日
+Bundesland (für Feiertage)¦State (for public holidays)¦Land (pour les jours fériés)¦Estado federado (para festivos)¦州（祝日用）¦所属州（用于节假日）
+Ich bin unter 18 (strengere Pausen- und Höchstzeiten)¦I'm under 18 (stricter break and maximum times)¦J'ai moins de 18 ans (pauses et durées plus strictes)¦Tengo menos de 18 (pausas y máximos más estrictos)¦18歳未満です（休憩と上限が厳しくなります）¦我未满 18 岁（休息和最长工时规定更严格）
+Pro Monat¦Per month¦Par mois¦Al mes¦月額¦每月
+{0} aktive Abos¦{0} active subscriptions¦{0} abonnements actifs¦{0} suscripciones activas¦契約中のサブスク{0}件¦{0} 项有效订阅
+Pro Jahr¦Per year¦Par an¦Al año¦年額¦每年
+≈ {0} Arbeitsstunden à {1}¦≈ {0} working hours at {1}¦≈ {0} heures de travail à {1}¦≈ {0} horas de trabajo a {1}¦時給{1}で約{0}時間分¦约等于 {0} 个工时（时薪 {1}）
+Nächste Frist¦Next deadline¦Prochain délai¦Próximo plazo¦次の期限¦下一个期限
+Gespart / Jahr¦Saved / year¦Économisé / an¦Ahorrado / año¦年間の節約額¦每年节省
+durch {0} Kündigungen¦through {0} cancellations¦grâce à {0} résiliations¦gracias a {0} cancelaciones¦{0}件の解約による¦通过 {0} 次退订
+gekündigt am {0}¦cancelled on {0}¦résilié le {0}¦cancelado el {0}¦{0}に解約¦于 {0} 退订
+gekündigt am¦cancelled on¦résilié le¦cancelado el¦解約日¦退订日期
+Kündigen bis <0>{0}</0> ({1}) · verlängert {2}{3}¦Cancel by <0>{0}</0> ({1}) · renews {2}{3}¦Résilier avant le <0>{0}</0> ({1}) · renouvellement {2}{3}¦Cancela antes del <0>{0}</0> ({1}) · se renueva {2}{3}¦解約期限<0>{0}</0>（{1}）・更新 {2}{3}¦请在 <0>{0}</0> 前退订（{1}）· {2}续订{3}
+heute!¦today!¦aujourd'hui !¦¡hoy!¦今日です！¦今天！
+in {0} Tagen¦in {0} days¦dans {0} jours¦en {0} días¦あと{0}日¦{0} 天后
+· <0>aktuelle Frist verpasst</0>¦· <0>current deadline missed</0>¦· <0>délai actuel manqué</0>¦· <0>plazo actual perdido</0>¦・<0>今回の期限は過ぎました</0>¦· <0>本期期限已错过</0>
+Nutzung:¦Usage:¦Utilisation :¦Uso:¦利用頻度：¦使用频率：
+Reaktivieren¦Reactivate¦Réactiver¦Reactivar¦再開する¦重新启用
+Gekündigt ✓¦Cancelled ✓¦Résilié ✓¦Cancelado ✓¦解約済み ✓¦已退订 ✓
+Noch keine Abos. Fang mit dem teuersten an.¦No subscriptions yet. Start with the most expensive one.¦Pas encore d'abonnements. Commence par le plus cher.¦Aún no hay suscripciones. Empieza por la más cara.¦サブスクはまだありません。一番高いものから登録しましょう。¦还没有订阅。先从最贵的开始。
+Noch nichts gekündigt.¦Nothing cancelled yet.¦Rien de résilié pour l'instant.¦Aún no has cancelado nada.¦解約したものはまだありません。¦尚未退订任何项目。
+Keine Kandidaten¦No candidates¦Aucun candidat¦Sin candidatos¦候補はありません¦没有待定项
+Abo bearbeiten¦Edit subscription¦Modifier l'abonnement¦Editar suscripción¦サブスクを編集¦编辑订阅
+Neues Abo¦New subscription¦Nouvel abonnement¦Nueva suscripción¦新しいサブスク¦新建订阅
+Abo löschen?¦Delete subscription?¦Supprimer l'abonnement ?¦¿Eliminar la suscripción?¦このサブスクを削除しますか？¦删除该订阅？
+Stark. {0} pro Jahr gespart¦Great. {0} saved per year¦Bravo. {0} économisés par an¦Genial. {0} ahorrados al año¦素晴らしい。年間{0}の節約です¦太棒了。每年节省 {0}
+Stark.¦Great.¦Bravo.¦Genial.¦素晴らしい。¦太棒了。
+pro Jahr gespart¦saved per year¦économisés par an¦ahorrados al año¦年間の節約¦每年节省
+Keine aktiven Abos¦No active subscriptions¦Aucun abonnement actif¦Sin suscripciones activas¦契約中のサブスクはありません¦没有有效订阅
+02 · Alltag¦02 · Everyday¦02 · Quotidien¦02 · Día a día¦02 · 日常¦02 · 日常
+Jedes Abo mit Verlängerungsdatum und Kündigungsfrist. Rot heißt: jetzt entscheiden. Die Fristen kannst du als Kalenderdatei mit Erinnerung exportieren.¦Every subscription with renewal date and notice period. Red means: decide now. You can export the deadlines as a calendar file with reminders.¦Chaque abonnement avec date de renouvellement et préavis. Rouge : décide maintenant. Les échéances s'exportent en fichier agenda avec rappel.¦Cada suscripción con fecha de renovación y preaviso. En rojo: decide ya. Puedes exportar los plazos como archivo de calendario con recordatorio.¦各サブスクの更新日と解約予告期間を管理します。赤は今すぐ判断が必要です。期限はリマインダー付きのカレンダーファイルに書き出せます。¦记录每项订阅的续订日期和退订提前期。红色表示需要立即决定。期限可导出为带提醒的日历文件。
+Fristen → Kalender (.ics)¦Deadlines → calendar (.ics)¦Échéances → agenda (.ics)¦Plazos → calendario (.ics)¦期限 → カレンダー（.ics）¦期限 → 日历（.ics）
++ Abo¦+ Subscription¦+ Abonnement¦+ Suscripción¦+ サブスク¦+ 订阅
+Kill-Kandidaten¦Kill candidates¦Candidats à résilier¦Candidatas a cancelar¦解約候補¦建议退订
+Bewerte bei jedem Abo, wie oft du es nutzt. Teure, selten genutzte Abos landen hier.¦Rate for each subscription how often you use it. Expensive, rarely used ones end up here.¦Indique la fréquence d'utilisation de chaque abonnement. Les chers et peu utilisés arrivent ici.¦Puntúa cuánto usas cada suscripción. Las caras y poco usadas aparecen aquí.¦各サブスクの利用頻度を評価してください。高くてあまり使わないものがここに表示されます。¦为每项订阅评估使用频率。价格高且很少使用的会列在这里。
+Nach Kategorie / Monat¦By category / month¦Par catégorie / mois¦Por categoría / mes¦カテゴリ別・月額¦按类别 / 月
+Abos nach nächster Frist¦Subscriptions by next deadline¦Abonnements par prochaine échéance¦Suscripciones por próximo plazo¦期限が近い順¦按最近期限排列
+Gekündigt¦Cancelled¦Résiliés¦Canceladas¦解約済み¦已退订
+z. B. Streaming, Fitnessstudio¦e.g. streaming, gym¦p. ex. streaming, salle de sport¦p. ej., streaming, gimnasio¦例：動画配信、ジム¦例如：流媒体、健身房
+Preis (€)¦Price (€)¦Prix (€)¦Precio (€)¦料金（€）¦价格（€）
+monatlich¦monthly¦mensuel¦mensual¦毎月¦每月
+Kündigungsfrist¦Notice period¦Préavis¦Preaviso¦解約予告期間¦退订提前期
+Monate¦Months¦Mois¦Meses¦か月¦个月
+Musik¦Music¦Musique¦Música¦音楽¦音乐
+Software¦Software¦Logiciels¦Software¦ソフトウェア¦软件
+Fitness¦Fitness¦Sport¦Deporte¦フィットネス¦健身
+Mobilfunk¦Mobile¦Mobile¦Móvil¦携帯電話¦手机套餐
+Versicherung¦Insurance¦Assurance¦Seguro¦保険¦保险
+Zeitung¦Newspaper¦Journal¦Periódico¦新聞¦报纸
+Gaming¦Gaming¦Jeux vidéo¦Videojuegos¦ゲーム¦游戏
+Cloud¦Cloud¦Cloud¦Nube¦クラウド¦云服务
+· wird {0}¦· turns {0}¦· aura {0} ans¦· cumple {0}¦・{0}歳になります¦· 满 {0} 岁
+· wird¦· turns¦· aura¦· cumple¦・年齢：¦· 将满
+Leg deinen ersten Countdown an: Urlaub, Geburtstag, Prüfung …¦Create your first countdown: holiday, birthday, exam …¦Crée ton premier compte à rebours : vacances, anniversaire, examen …¦Crea tu primera cuenta atrás: vacaciones, cumpleaños, examen …¦最初のカウントダウンを作りましょう：旅行、誕生日、試験など¦创建第一个倒计时：假期、生日、考试……
+Silvester¦New Year's Eve¦Saint-Sylvestre¦Nochevieja¦大みそか¦除夕
+Ostersonntag¦Easter Sunday¦Dimanche de Pâques¦Domingo de Pascua¦復活祭¦复活节
+Sommeranfang¦Start of summer¦Début de l'été¦Inicio del verano¦夏の始まり¦夏季开始
+Wochenende¦Weekend¦Week-end¦Fin de semana¦週末¦周末
+{0}: <0>{1}</0> Tage¦{0}: <0>{1}</0> days¦{0} : <0>{1}</0> jours¦{0}: <0>{1}</0> días¦{0}：<0>{1}</0>日¦{0}：<0>{1}</0> 天
+Countdown bearbeiten¦Edit countdown¦Modifier le compte à rebours¦Editar cuenta atrás¦カウントダウンを編集¦编辑倒计时
+Uhrzeit (optional)¦Time (optional)¦Heure (facultative)¦Hora (opcional)¦時刻（任意）¦时间（可选）
+Löschen?¦Delete?¦Supprimer ?¦¿Eliminar?¦削除しますか？¦删除？
+16 · Werkzeug¦16 · Tool¦16 · Outil¦16 · Herramienta¦16 · ツール¦16 · 工具
+Worauf freust du dich, was steht an? Geburtstage und Jahrestage wiederholen sich automatisch jedes Jahr.¦What are you looking forward to, what's coming up? Birthdays and anniversaries repeat automatically every year.¦Qu'attends-tu avec impatience ? Anniversaires et dates commémoratives se répètent chaque année.¦¿Qué esperas con ganas, qué se acerca? Cumpleaños y aniversarios se repiten solos cada año.¦楽しみな予定は何ですか？誕生日や記念日は毎年自動で繰り返されます。¦期待什么，有什么安排？生日和纪念日每年自动重复。
+einmalig¦once¦une fois¦una vez¦1回のみ¦仅一次
+Feste Termine (automatisch)¦Fixed dates (automatic)¦Dates fixes (automatiques)¦Fechas fijas (automáticas)¦固定の日付（自動）¦固定日期（自动）
+{0} XP · noch {1} bis Level {2}¦{0} XP · {1} more to level {2}¦{0} XP · encore {1} jusqu'au niveau {2}¦{0} XP · faltan {1} para el nivel {2}¦{0} XP・レベル{2}まであと{1}¦{0} XP · 距离 {2} 级还差 {1}
+Heute {0} von {1} erledigt¦{0} of {1} done today¦{0} sur {1} faites aujourd'hui¦{0} de {1} hechos hoy¦今日は{1}件中{0}件完了¦今天已完成 {0}/{1}
+Lv {0}¦Lv {0}¦Niv. {0}¦Nv. {0}¦Lv {0}¦{0} 级
+Leg dir Belohnungen fest¦Set yourself rewards¦Fixe-toi des récompenses¦Ponte recompensas¦ごほうびを決めましょう¦给自己设定奖励
+Erster Haken¦First tick¦Première coche¦Primera marca¦初めてのチェック¦第一次打卡
+7er-Serie¦7-day streak¦Série de 7¦Racha de 7¦7日連続¦连续 7 天
+30er-Serie¦30-day streak¦Série de 30¦Racha de 30¦30日連続¦连续 30 天
+100 Haken¦100 ticks¦100 coches¦100 marcas¦100回達成¦打卡 100 次
+Perfekter Tag¦Perfect day¦Journée parfaite¦Día perfecto¦パーフェクトな一日¦完美的一天
+Umbenennen¦Rename¦Renommer¦Cambiar nombre¦名前を変更¦重命名
+Beste Serie {0} · insgesamt {1}×¦Best streak {0} · {1}× in total¦Meilleure série {0} · {1}× au total¦Mejor racha {0} · {1}× en total¦最長連続 {0}・合計{1}回¦最长连续 {0} · 累计 {1} 次
+Tage Serie¦day streak¦jours d'affilée¦días de racha¦日連続¦天连续
+Leg deine erste Gewohnheit an. Lieber klein und täglich als groß und selten.¦Create your first habit. Better small and daily than big and rare.¦Crée ta première habitude. Mieux vaut petite et quotidienne que grande et rare.¦Crea tu primer hábito. Mejor pequeño y diario que grande y esporádico.¦最初の習慣を作りましょう。大きくてたまによりも、小さく毎日がおすすめです。¦创建第一个习惯。小而每天坚持，胜过大而偶尔。
+Level {0}!¦Level {0}!¦Niveau {0} !¦¡Nivel {0}!¦レベル{0}！¦达到 {0} 级！
+Belohnung: {0}¦Reward: {0}¦Récompense : {0}¦Recompensa: {0}¦ごほうび：{0}¦奖励：{0}
+Belohnung:¦Reward:¦Récompense :¦Recompensa:¦ごほうび：¦奖励：
+Gewohnheit löschen?¦Delete habit?¦Supprimer l'habitude ?¦¿Eliminar el hábito?¦この習慣を削除しますか？¦删除该习惯？
+Gewohnheit bearbeiten¦Edit habit¦Modifier l'habitude¦Editar hábito¦習慣を編集¦编辑习惯
+Belohnung bearbeiten¦Edit reward¦Modifier la récompense¦Editar recompensa¦ごほうびを編集¦编辑奖励
+Belohnung¦Reward¦Récompense¦Recompensa¦ごほうび¦奖励
+Ab Level¦From level¦À partir du niveau¦Desde el nivel¦解放レベル¦解锁等级
+04 · Alltag¦04 · Everyday¦04 · Quotidien¦04 · Día a día¦04 · 日常¦04 · 日常
+Klein anfangen, jeden Tag abhaken. Jeder Haken bringt Punkte, Serien geben einen Bonus und alle paar Level schaltest du eine eigene Belohnung frei.¦Start small, tick off every day. Each tick earns points, streaks give a bonus and every few levels you unlock a reward of your own.¦Commence petit, coche chaque jour. Chaque coche rapporte des points, les séries donnent un bonus et tous les quelques niveaux tu débloques une récompense.¦Empieza poco a poco y marca cada día. Cada marca da puntos, las rachas dan bonus y cada pocos niveles desbloqueas una recompensa propia.¦小さく始めて毎日チェック。チェックでポイント、連続でボーナス、数レベルごとに自分で決めたごほうびが解放されます。¦从小处开始，每天打卡。每次打卡得分，连续打卡有加成，每升几级就能解锁你设定的奖励。
+Neue Gewohnheit, z. B. 20 Min lesen¦New habit, e.g. read for 20 min¦Nouvelle habitude, p. ex. lire 20 min¦Nuevo hábito, p. ej., leer 20 min¦新しい習慣（例：20分読書）¦新习惯，例如阅读 20 分钟
+Fortschritt¦Progress¦Progression¦Progreso¦進み具合¦进度
+Level <0></0>¦Level <0></0>¦Niveau <0></0>¦Nivel <0></0>¦レベル <0></0>¦等级 <0></0>
+Belohnungen¦Rewards¦Récompenses¦Recompensas¦ごほうび¦奖励
+Level¦Level¦Niveau¦Nivel¦レベル¦等级
+z. B. Kino-Abend¦e.g. cinema evening¦p. ex. soirée ciné¦p. ej., noche de cine¦例：映画の夜¦例如：看场电影
+Abzeichen¦Badges¦Badges¦Insignias¦バッジ¦徽章
+Geplant¦Planned¦Prévu¦Pendiente¦予定¦计划中
+Läuft¦In progress¦En cours¦En curso¦進行中¦进行中
+Stand: {0}¦Progress: {0}¦Avancement : {0}¦Avance: {0}¦現在の位置：{0}¦进度：{0}
+Bewertung¦Rating¦Évaluation¦Valoración¦評価¦评分
+{0} von 5 Sternen¦{0} of 5 stars¦{0} étoiles sur 5¦{0} de 5 estrellas¦5つ星中{0}¦{0} / 5 星
+▶ Anfangen¦▶ Start¦▶ Commencer¦▶ Empezar¦▶ 開始する¦▶ 开始
+✓ Fertig¦✓ Done¦✓ Terminé¦✓ Terminado¦✓ 完了¦✓ 完成
+Nochmal¦Again¦Encore¦Otra vez¦もう一度¦再来一次
+Noch nichts auf der Liste. Trag oben den ersten Titel ein.¦Nothing on the list yet. Enter the first title above.¦Rien dans la liste. Saisis le premier titre en haut.¦La lista está vacía. Escribe el primer título arriba.¦リストは空です。上から最初のタイトルを入力してください。¦清单还是空的。在上方添加第一个标题。
+Kein Treffer.¦No match.¦Aucun résultat.¦Sin resultados.¦該当なし。¦没有匹配项。
+Hier ist gerade nichts.¦Nothing here right now.¦Rien ici pour le moment.¦Aquí no hay nada ahora.¦ここには今何もありません。¦这里暂时没有内容。
+„{0}“ ist jetzt unter „{1}“¦“{0}” is now under “{1}”¦« {0} » est maintenant sous « {1} »¦«{0}» está ahora en «{1}»¦「{0}」を「{1}」に移動しました¦“{0}”现在位于“{1}”
+Steht schon auf der Liste¦Already on the list¦Déjà dans la liste¦Ya está en la lista¦すでにリストにあります¦已在清单中
+Eintrag bearbeiten¦Edit entry¦Modifier l'entrée¦Editar entrada¦項目を編集¦编辑条目
+Stand¦Progress¦Avancement¦Avance¦現在の位置¦进度
+Wie weit? (z. B. Staffel 2, Folge 4 oder Seite 120)¦How far? (e.g. season 2, episode 4 or page 120)¦Où en es-tu ? (p. ex. saison 2, épisode 4 ou page 120)¦¿Por dónde vas? (p. ej., temporada 2, episodio 4 o página 120)¦どこまで？（例：シーズン2第4話、120ページ）¦看到哪了？（例如第 2 季第 4 集或第 120 页）
+„{0}“ gelöscht¦“{0}” deleted¦« {0} » supprimé¦«{0}» eliminado¦「{0}」を削除しました¦已删除“{0}”
+Unter „Geplant“ steht nichts vom Typ {0}¦Nothing of type {0} under “Planned”¦Rien de type {0} dans « Prévu »¦En «Pendiente» no hay nada del tipo {0}¦「予定」に{0}はありません¦“计划中”没有{0}类型的条目
+Unter „Geplant“ steht noch nichts¦Nothing under “Planned” yet¦Rien dans « Prévu » pour l'instant¦Aún no hay nada en «Pendiente»¦「予定」はまだ空です¦“计划中”还没有内容
+Vorschlag: {0}¦Suggestion: {0}¦Suggestion : {0}¦Sugerencia: {0}¦おすすめ：{0}¦推荐：{0}
+Filme, Serien, Bücher und Spiele, die du noch vorhast, gerade anschaust oder schon durch hast.¦Films, series, books and games you still plan to enjoy, are on right now or have finished.¦Films, séries, livres et jeux prévus, en cours ou terminés.¦Películas, series, libros y juegos pendientes, en curso o terminados.¦これから楽しむ、いま楽しんでいる、見終えた映画・ドラマ・本・ゲーム。¦打算看、正在看或已经看完的电影、剧集、书籍和游戏。
+Was als Nächstes?¦What next?¦Et maintenant ?¦¿Qué sigue?¦次は何にする？¦接下来看什么？
+Nicht gespeichert: {0}¦Not saved: {0}¦Non enregistré : {0}¦No guardado: {0}¦保存できません：{0}¦未保存：{0}
+{0}<0>{1}{2} · {3} Zeichen</0>¦{0}<0>{1}{2} · {3} characters</0>¦{0}<0>{1}{2} · {3} caractères</0>¦{0}<0>{1}{2} · {3} caracteres</0>¦{0}<0>{1}{2}・{3}文字</0>¦{0}<0>{1}{2} · {3} 个字符</0>
+Angeheftet ·¦Pinned ·¦Épinglé ·¦Anclado ·¦固定・¦已置顶 ·
+Oben anheften¦Pin to top¦Épingler en haut¦Fijar arriba¦上部に固定¦置顶
+Noch nichts abgelegt. Was du hier einträgst, siehst du auf jedem Gerät, an dem du angemeldet bist.¦Nothing stored yet. What you enter here shows up on every device you're signed in on.¦Rien pour l'instant. Ce que tu saisis ici apparaît sur tous tes appareils connectés.¦Aún no hay nada. Lo que escribas aquí aparece en todos tus dispositivos conectados.¦まだ何もありません。ここに入力した内容は、ログイン中のすべての端末で表示されます。¦还没有内容。在此输入的内容会显示在你所有已登录的设备上。
+{0} von höchstens {1} Einträgen · aktualisiert sich von selbst¦{0} of at most {1} entries · updates by itself¦{0} entrées sur {1} max. · actualisation automatique¦{0} de {1} entradas como máximo · se actualiza solo¦{0}／最大{1}件・自動更新¦{0} / 最多 {1} 条 · 自动更新
+Da steht noch nichts¦There's nothing there yet¦Il n'y a encore rien¦Todavía no hay nada¦まだ何もありません¦还没有内容
+Die Ablage ist voll ({0}). Lösch zuerst etwas.¦The drop box is full ({0}). Delete something first.¦Le presse-papiers est plein ({0}). Supprime d'abord quelque chose.¦El portapapeles está lleno ({0}). Borra algo primero.¦テキスト置き場が満杯です（{0}）。先に何か削除してください。¦暂存区已满（{0}）。请先删除一些内容。
+Abgelegt¦Stored¦Déposé¦Guardado¦保存しました¦已暂存
+Die Zwischenablage ist leer¦The clipboard is empty¦Le presse-papiers est vide¦El portapapeles está vacío¦クリップボードは空です¦剪贴板是空的
+Der Browser erlaubt das nicht. Füg mit Strg + V ein.¦The browser doesn't allow that. Paste with Ctrl + V.¦Le navigateur ne le permet pas. Colle avec Ctrl + V.¦El navegador no lo permite. Pega con Ctrl + V.¦ブラウザが許可していません。Ctrl + Vで貼り付けてください。¦浏览器不允许此操作。请用 Ctrl + V 粘贴。
+Diesen Eintrag löschen?¦Delete this entry?¦Supprimer cette entrée ?¦¿Eliminar esta entrada?¦この項目を削除しますか？¦删除此条目？
+Überschrift¦Heading¦Titre¦Título¦見出し¦标题
+Der Eintrag wurde inzwischen gelöscht¦The entry has been deleted in the meantime¦L'entrée a été supprimée entre-temps¦La entrada se eliminó mientras tanto¦この項目はすでに削除されています¦该条目已被删除
+Texte, Links und Code-Schnipsel zwischen Handy und PC weiterreichen oder zum Wiederverwenden aufheben.¦Pass texts, links and code snippets between phone and PC or keep them for reuse.¦Fais passer textes, liens et bouts de code entre téléphone et PC, ou garde-les pour plus tard.¦Pasa textos, enlaces y fragmentos de código entre el móvil y el PC o guárdalos para reutilizarlos.¦テキスト・リンク・コード片をスマホとPCの間で受け渡したり、再利用のために保管したりできます。¦在手机和电脑之间传递文字、链接和代码片段，或保存起来以后再用。
+Überschrift (optional)¦Heading (optional)¦Titre (facultatif)¦Título (opcional)¦見出し（任意）¦标题（可选）
+Aus Zwischenablage¦From clipboard¦Depuis le presse-papiers¦Desde el portapapeles¦クリップボードから¦从剪贴板
+Ablegen¦Store¦Déposer¦Guardar¦保存¦暂存
+Strg + Enter legt ab. Keine Passwörter hier lagern: Die Texte liegen unverschlüsselt auf dem Server. Für Vertrauliches nimm den Messenger.¦Ctrl + Enter stores it. Don't keep passwords here: the texts are unencrypted on the server. Use the messenger for anything confidential.¦Ctrl + Entrée dépose. N'y mets pas de mots de passe : les textes sont stockés non chiffrés sur le serveur. Pour le confidentiel, utilise la messagerie.¦Ctrl + Intro lo guarda. No guardes contraseñas aquí: los textos están sin cifrar en el servidor. Para lo confidencial usa la mensajería.¦Ctrl + Enterで保存します。パスワードは置かないでください。テキストはサーバーに暗号化されずに保存されます。機密情報はメッセンジャーを使ってください。¦按 Ctrl + 回车暂存。请勿在此存放密码：文本在服务器上未加密。机密内容请使用聊天功能。
+Bestellt¦Ordered¦Commandé¦Pedido¦注文済み¦已下单
+Unterwegs¦On the way¦En route¦En camino¦輸送中¦运输中
+In Zustellung¦Out for delivery¦En livraison¦En reparto¦配達中¦派送中
+Abholbereit¦Ready for pickup¦À retirer¦Listo para recoger¦受取可能¦可取件
+Zugestellt¦Delivered¦Livré¦Entregado¦配達済み¦已送达
+Angekündigt¦Announced¦Annoncé¦Anunciado¦登録済み¦已预报
+Unbekannt¦Unknown¦Inconnu¦Desconocido¦不明¦未知
+Wird bei DHL abgefragt …¦Checking with DHL …¦Interrogation de DHL …¦Consultando a DHL …¦DHLに照会中 …¦正在向 DHL 查询 …
+{0} · <0>{1}</0> · seit {2}¦{0} · <0>{1}</0> · since {2}¦{0} · <0>{1}</0> · depuis {2}¦{0} · <0>{1}</0> · desde {2}¦{0}・<0>{1}</0>・{2}から¦{0} · <0>{1}</0> · 自 {2}
+Verfolgen ↗¦Track ↗¦Suivre ↗¦Seguir ↗¦追跡 ↗¦追踪 ↗
+Wieder öffnen¦Reopen¦Rouvrir¦Reabrir¦再開する¦重新打开
+✓ Erledigt¦✓ Done¦✓ Terminé¦✓ Hecho¦✓ 完了¦✓ 完成
+Gerade ist nichts unterwegs¦Nothing is on the way right now¦Rien en route pour le moment¦No hay nada en camino¦今は輸送中の荷物はありません¦目前没有在途包裹
+Noch nichts erledigt¦Nothing done yet¦Rien de terminé¦Aún nada terminado¦完了したものはまだありません¦还没有已完成项
+Ein Schlüssel ist hinterlegt. Neuer Stand etwa alle 2 Stunden.¦A key is stored. New status about every 2 hours.¦Une clé est enregistrée. Nouvel état toutes les 2 heures environ.¦Hay una clave guardada. Estado nuevo cada 2 horas aprox.¦キーが登録されています。約2時間ごとに状況を更新します。¦已保存密钥。约每 2 小时更新一次状态。
+Ohne Schlüssel setzt du den Stand selbst und folgst dem Link.¦Without a key you set the status yourself and follow the link.¦Sans clé, tu règles l'état toi-même et suis le lien.¦Sin clave pones tú el estado y sigues el enlace.¦キーがない場合は状況を手動で設定し、リンクから確認します。¦没有密钥时需手动设置状态，并点击链接查看。
+Nummer: 8 bis 40 Buchstaben oder Ziffern¦Number: 8 to 40 letters or digits¦Numéro : 8 à 40 lettres ou chiffres¦Número: de 8 a 40 letras o cifras¦番号は8～40文字の英数字¦单号：8 至 40 个字母或数字
+Hinzugefügt¦Added¦Ajouté¦Añadido¦追加しました¦已添加
+Sendung löschen?¦Delete shipment?¦Supprimer l'envoi ?¦¿Eliminar el envío?¦この荷物を削除しますか？¦删除该包裹？
+Sendung bearbeiten¦Edit shipment¦Modifier l'envoi¦Editar envío¦荷物を編集¦编辑包裹
+Inhalt / Shop¦Contents / shop¦Contenu / boutique¦Contenido / tienda¦中身・ショップ¦内容 / 商家
+Versanddienst¦Carrier¦Transporteur¦Transportista¦配送業者¦快递公司
+Schlüssel gespeichert¦Key saved¦Clé enregistrée¦Clave guardada¦キーを保存しました¦密钥已保存
+Schlüssel entfernt¦Key removed¦Clé retirée¦Clave quitada¦キーを削除しました¦密钥已移除
+DHL-Schlüssel entfernen?¦Remove DHL key?¦Retirer la clé DHL ?¦¿Quitar la clave de DHL?¦DHLキーを削除しますか？¦移除 DHL 密钥？
+Sendungsnummer eintragen, zum Beispiel für Outfit-Bestellungen. DHL meldet den Stand selbst, wenn ein Schlüssel hinterlegt ist.¦Enter tracking numbers, for example for outfit orders. DHL reports the status by itself if a key is stored.¦Saisis des numéros de suivi, p. ex. pour des commandes de vêtements. DHL transmet l'état si une clé est enregistrée.¦Introduce números de seguimiento, p. ej., de pedidos de ropa. DHL informa solo del estado si hay una clave.¦追跡番号を入力します（例：服の注文）。キーを登録するとDHLの状況が自動で反映されます。¦录入运单号，例如服装订单。保存密钥后 DHL 状态会自动更新。
+Neue Sendung¦New shipment¦Nouvel envoi¦Nuevo envío¦新しい荷物¦新包裹
+z. B. Hoodie von Pegador¦e.g. hoodie from Pegador¦p. ex. sweat de Pegador¦p. ej., sudadera de Pegador¦例：Pegadorのパーカー¦例如：Pegador 卫衣
+DHL-Schlüssel (Admin)¦DHL key (admin)¦Clé DHL (admin)¦Clave de DHL (administrador)¦DHLキー（管理者）¦DHL 密钥（管理员）
+API-Key von developer.dhl.com („Shipment Tracking - Unified“)¦API key from developer.dhl.com (“Shipment Tracking - Unified”)¦Clé API de developer.dhl.com (« Shipment Tracking - Unified »)¦Clave de API de developer.dhl.com («Shipment Tracking - Unified»)¦developer.dhl.comのAPIキー（「Shipment Tracking - Unified」）¦developer.dhl.com 的 API 密钥（“Shipment Tracking - Unified”）
+Mit Schlüssel schickt die Werkbank deine DHL-Sendungsnummern an DHL.¦With a key, Werkbank sends your DHL tracking numbers to DHL.¦Avec une clé, Werkbank envoie tes numéros de suivi DHL à DHL.¦Con clave, Werkbank envía tus números de seguimiento a DHL.¦キーを登録すると、WerkbankはDHLの追跡番号をDHLに送信します。¦使用密钥时，Werkbank 会将你的 DHL 运单号发送给 DHL。
+{0}, {1}. Stunde¦{0}, period {1}¦{0}, {1}e heure¦{0}, {1}.ª hora¦{0}・{1}限目¦{0} 第 {1} 节
+{0}, {1}. Stunde bearbeiten¦Edit {0}, period {1}¦Modifier {0}, {1}e heure¦Editar {0}, {1}.ª hora¦{0}・{1}限目を編集¦编辑{0}第 {1} 节
+Durchschnitt aus {0} Fächern¦Average over {0} subjects¦Moyenne sur {0} matières¦Media de {0} asignaturas¦{0}科目の平均¦{0} 门科目的平均分
+noch keine Noten¦no grades yet¦pas encore de notes¦aún sin notas¦成績はまだありません¦暂无成绩
+Schulaufgabe¦Written exam¦Devoir surveillé¦Examen escrito¦筆記試験¦笔试
+kleiner Leistungsnachweis¦minor assessment¦petite évaluation¦evaluación menor¦小テスト類¦平时考核
+· {0} · Klick zum Bearbeiten¦· {0} · click to edit¦· {0} · cliquer pour modifier¦· {0} · clic para editar¦・{0}・クリックで編集¦· {0} · 点击编辑
+· Klick zum Bearbeiten¦· click to edit¦· cliquer pour modifier¦· clic para editar¦・クリックで編集¦· 点击编辑
+Trag deine erste Note ein. Schulaufgaben zählen doppelt.¦Enter your first grade. Written exams count double.¦Saisis ta première note. Les devoirs surveillés comptent double.¦Anota tu primera nota. Los exámenes escritos cuentan doble.¦最初の成績を入力してください。筆記試験は2倍で計算します。¦录入第一个成绩。笔试按双倍计算。
+Note bearbeiten¦Edit grade¦Modifier la note¦Editar nota¦成績を編集¦编辑成绩
+Note zwischen 1 und 6¦Grade between 1 and 6¦Note entre 1 et 6¦Nota entre 1 y 6¦成績は1～6¦成绩须在 1 到 6 之间
+Berufsschul-Stundenplan und Noten mit Gewichtung. Klick auf ein Feld, um es zu bearbeiten. Die aktuelle Stunde ist markiert, und die Startseite zeigt dir die Stunden von heute.¦Vocational school timetable and weighted grades. Click a field to edit it. The current lesson is highlighted and the start page shows you today's lessons.¦Emploi du temps de l'école professionnelle et notes pondérées. Clique sur une case pour la modifier. Le cours actuel est mis en évidence et l'accueil montre les cours du jour.¦Horario del centro de formación y notas ponderadas. Haz clic en una casilla para editarla. La clase actual está marcada y la página de inicio muestra las de hoy.¦職業学校の時間割と重み付き成績。マスをクリックして編集します。現在の授業は強調表示され、スタートページに今日の授業が表示されます。¦职业学校课程表和加权成绩。点击格子即可编辑。当前课程会高亮显示，首页展示今天的课程。
+Stundenplan¦Timetable¦Emploi du temps¦Horario¦時間割¦课程表
+Noten¦Grades¦Notes¦Notas¦成績¦成绩
+Gesamtschnitt¦Overall average¦Moyenne générale¦Media general¦総合平均¦总平均分
+Note eintragen¦Enter grade¦Saisir une note¦Anotar nota¦成績を入力¦录入成绩
+Stegreifaufgabe / Ex (×1)¦Pop quiz (×1)¦Interrogation surprise (×1)¦Control sorpresa (×1)¦抜き打ちテスト（×1）¦随堂小测（×1）
+Mündlich (×1)¦Oral (×1)¦Oral (×1)¦Oral (×1)¦口頭（×1）¦口试（×1）
+Referat / Projekt (×1)¦Presentation / project (×1)¦Exposé / projet (×1)¦Exposición / proyecto (×1)¦発表・プロジェクト（×1）¦报告 / 项目（×1）
+Notiz, z. B. Thema¦Note, e.g. topic¦Note, p. ex. sujet¦Nota, p. ej., tema¦メモ（例：テーマ）¦备注，例如主题

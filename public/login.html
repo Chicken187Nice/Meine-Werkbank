@@ -29,6 +29,8 @@
   <form class="right stack" id="f" autocomplete="on">
     <div><div class="label" id="kicker">Anmelden</div><h2 style="margin-top:8px" id="title">Willkommen zurück</h2></div>
     <div id="msg" aria-live="polite"></div>
+    <label class="field" translate="no"><span id="langL">Sprache · Language</span><select id="lang" aria-label="Sprache · Language"></select></label>
+    <p class="faint hide" style="font-size:12px;margin-top:-6px" id="langHint">Die Sprache der Website. Jedes Konto kann in den Einstellungen eine eigene wählen.</p>
     <label class="field" id="nameF"><span>Nutzername</span><input id="name" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
     <label class="field" id="passF"><span>Passwort</span><input id="pass" type="password" autocomplete="current-password" required></label>
     <label class="field hide" id="pass2F"><span>Passwort wiederholen</span><input id="pass2" type="password" autocomplete="new-password"></label>
@@ -39,7 +41,9 @@
   </form>
 </div>
 <script>
-const { $, PHASE_NAME, applyTheme } = WB;
+const { $, PHASE_NAME, applyTheme, LANGS, LANG, rememberLang } = WB;
+$('#lang').innerHTML = Object.entries(LANGS).map(([c, n]) => `<option value="${c}" ${c === LANG ? 'selected' : ''}>${n}</option>`).join('');
+$('#lang').onchange = e => { rememberLang(e.target.value); location.reload(); };
 const qs = new URLSearchParams(location.search);
 let setup = false, need2fa = false, resetMode = false;
 const next = (() => { const n = qs.get('next') || '/'; return /^\/(?!\/)/.test(n) && !n.startsWith('/login') ? n : '/'; })();
@@ -53,7 +57,7 @@ if (qs.has('bye')) msg('Du wurdest überall abgemeldet.', 'ok', 'Melde dich mit 
 else if (qs.get('grund') === 'abgemeldet') msg('Du bist nicht mehr angemeldet.', 'info', 'Das passiert, wenn die Sitzung abgelaufen ist oder ein Admin dein Passwort neu gesetzt hat. Melde dich neu an.');
 WBPass.attach($('#pass'), { neu: true, active: () => setup || resetMode, repeat: $('#pass2'), name: () => $('#name').value.trim() });
 fetch('/api/auth/state').then(r => r.json()).then(s => { if (!s.setup) return $('#name').focus();
-  setup = true; $('#kicker').textContent = 'Ersteinrichtung'; $('#title').textContent = 'Hallo ' + s.owner + '!';
+  setup = true; $('#langHint').classList.remove('hide'); $('#kicker').textContent = 'Ersteinrichtung'; $('#title').textContent = 'Hallo ' + s.owner + '!';
   $('#name').value = s.owner; $('#name').readOnly = true; msg(''); $('#pass2F').classList.remove('hide'); $('#pass2').required = true; $('#pass').autocomplete = 'new-password';
   $('#btn').textContent = 'Owner-Konto anlegen'; $('#foot').textContent = 'Du wirst Owner und Admin. Nur du kannst weitere Nutzer anlegen. Mindestens 10 Zeichen, gern eine Passphrase.'; $('#pass').focus(); });
 const fehler = (title, hint, retryMin) => Object.assign(new Error(title), { hint, retryMin });
@@ -73,7 +77,7 @@ $('#f').onsubmit = async e => { e.preventDefault(); msg(''); const label = $('#b
     if (resetMode) { gleich();
       const d = await post('/api/auth/reset', { name: $('#name').value, code: $('#code').value, pass: $('#pass').value });
       $('#forgot').click(); $('#pass').value = $('#pass2').value = ''; $('#pass').dispatchEvent(new Event('input')); frei(); msg('Passwort geändert.', 'ok', 'Melde dich jetzt mit dem neuen Passwort und einem Code an. Alle Geräte wurden abgemeldet.' + (d.recoveryLeft != null && d.recoveryLeft < 3 ? ` Nur noch ${d.recoveryLeft} Wiederherstellungscodes übrig, erzeug unter Konto neue.` : '')); return; }
-    if (setup) { gleich(); await post('/api/auth/setup', { pass: $('#pass').value }); location.href = '/'; return; }
+    if (setup) { gleich(); await post('/api/auth/setup', { pass: $('#pass').value, lang: LANG }); location.href = '/'; return; }
     const d = await post('/api/auth/login', { name: $('#name').value, pass: $('#pass').value, code: need2fa ? $('#code').value : undefined });
     if (d.need2fa) { need2fa = true; $('#codeF').classList.remove('hide'); $('#nameF').classList.add('hide'); $('#passF').classList.add('hide'); $('#passF').nextElementSibling.classList.add('hide'); $('#title').textContent = 'Zweiter Faktor'; $('#btn').textContent = 'Bestätigen'; $('#code').focus(); $('#btn').disabled = false;
       msg('Passwort stimmt.', 'ok', 'Gib jetzt den 6-stelligen Code aus deiner Authenticator-App ein.'); return; }

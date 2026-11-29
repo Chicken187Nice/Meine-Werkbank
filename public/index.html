@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/cockpit.js"></script><script src="/assets/kalender-lib.js"></script>
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/cockpit.js"></script><script src="/assets/kalender-lib.js"></script><script src="/assets/suche.js"></script>
 <title>Werkbank</title>
 <style>
   .topbar { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
@@ -9,7 +9,16 @@
   .brand { display:flex; align-items:center; gap: 10px; font: 700 15px var(--f-display); letter-spacing: .1em; }
   .brand i { width: 26px; height: 26px; border-radius: 8px; display:grid; place-items:center; background: conic-gradient(from 200deg, #3ddc97, #5aa9ff, #a78bfa, #ff5a6e, #ffbd4a, #3ddc97); }
   .brand i::after { content:''; width: 12px; height: 12px; background: var(--bg); border-radius: 3px; }
-  .search { position: relative; } .search input { padding: 10px 14px 10px 40px; border-radius: calc(var(--r-sm) + 3px); background: var(--bg2); }
+  .search { position: relative; } .search input { padding: 10px 40px 10px 40px; text-overflow: ellipsis; border-radius: calc(var(--r-sm) + 3px); background: var(--bg2); }
+  .hits { position:absolute; z-index: 40; left: 50%; transform: translateX(-50%); top: calc(100% - 4px); width: min(640px, calc(100vw - 24px)); max-height: min(70vh, 520px); overflow:auto; background: var(--panel, var(--bg2)); border:1px solid var(--line2, var(--line)); border-radius: var(--r); box-shadow: 0 18px 50px rgba(0,0,0,.35); padding: 6px; }
+  .topbar .hits { backdrop-filter: none; }
+  .hits-h { display:flex; justify-content:space-between; gap:10px; padding: 6px 10px; font-size:12px; color: var(--faint); }
+  .hits-0 { padding: 10px; font-size:14px; color: var(--mute); }
+  .hits a { display:flex; gap:11px; align-items:center; padding: 9px 10px; border-radius: var(--r-sm); color: var(--text); text-decoration:none; }
+  .hits a:hover, .hits a.on { background: color-mix(in srgb, var(--g) 16%, transparent); }
+  .hits .hi { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius: 9px; background: color-mix(in srgb, var(--g) 18%, transparent); color: var(--g); }
+  .hits .ht { flex:1; min-width:0; } .hits .ht b { display:block; font-weight:600; font-size:14px; overflow-wrap:anywhere; } .hits small { display:block; font-size:12px; color: var(--mute); overflow-wrap:anywhere; }
+  .hits .ha { flex:none; text-align:right; font-size:12px; color: var(--mute); }
   .search svg { position:absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); }
   .search .kbd { position:absolute; right: 10px; top: 50%; transform: translateY(-50%); }
   .wrap { max-width: var(--wb-wh, 1240px); container-type: inline-size; }
@@ -52,6 +61,7 @@
   .fc div { text-align:center; padding: 8px 2px; border-radius: 10px; background: var(--bg); font-size: 11px; color: var(--mute); }
   .fc b { display:block; font: 600 14px var(--f-mono); color: var(--text); margin-top: 2px; }
   .sec { margin-top: 30px; }
+  .jump { display: none; } /* nur im neuen Stil, siehe neu.css */
   .sec-h { display:flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
   .sec-h h2 { font-size: 18px; display:flex; align-items:center; gap: 10px; }
   .sec-h h2 i { width: 12px; height: 12px; border-radius: 4px; background: var(--g); box-shadow: 0 0 0 4px color-mix(in srgb, var(--g) 18%, transparent); }
@@ -150,7 +160,7 @@
 <header class="topbar"><div class="in">
   <div class="brand"><i></i><span id="brandName">WERKBANK</span></div>
   <label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input id="q" placeholder="App suchen und mit Enter öffnen …" autocomplete="off"><span class="kbd">/</span></label>
+    <input id="q" placeholder="Apps und eigene Einträge suchen …" autocomplete="off"><span class="kbd">/</span></label>
   <div class="row" style="gap:4px">
     <span class="chip" id="phase"></span>
     <button class="ghost icon hide" id="kiBtn" title="KI fragen" aria-label="KI fragen"></button>
@@ -264,7 +274,7 @@ const tile = (a, off) => { const p = P(), size = p.apps[a.id]?.size, ext = a.lin
   const acts = arranging ? `<button class="ghost move" data-shift="-1" title="nach vorn" aria-label="${esc(a.t)} nach vorn">‹</button><button class="ghost move" data-shift="1" title="nach hinten" aria-label="${esc(a.t)} nach hinten">›</button>`
     : !p.tileButtons ? '' : `${NOTIFY[a.id] ? `<button class="ghost bell ${notifyOn(a.id) ? 'on' : ''}" data-bell="${a.id}" title="${notifyOn(a.id) ? 'Hinweise auf der Startseite: an. ' : 'Hinweise aus. '}${esc(NOTIFY[a.id].l)}">${icon(notifyOn(a.id) ? 'bell' : 'belloff', 14)}</button>` : ''}
   <button class="ghost pin ${pinned ? 'on' : ''}" data-pin="${a.id}" title="${pinned ? 'Lösen' : 'Anheften'}">${icon('pin', 14)}</button>`;
-  return `<a class="tile${off ? ' off' : ''}${size ? ' ' + size : ''}" href="${a.link ? esc(a.url) : '/apps/' + a.id}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}${arranging ? ' draggable="true"' : ''} data-id="${a.id}" data-s="${esc((a.t + ' ' + a.d + ' ' + WB.groupLabel(a.g)).toLowerCase())}" style="--g:${WB.appColor(a)}">
+  return `<a class="tile${off ? ' off' : ''}${size ? ' ' + size : ''}" href="${a.link ? esc(a.url) : '/apps/' + a.id}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}${arranging ? ' draggable="true"' : ''} data-id="${a.id}" data-s="${esc([a.t, a.d, WB.groupLabel(a.g)].flatMap(x => window.WBI18N ? [x, WBI18N.t(x)] : [x]).join(' ').toLowerCase())}" style="--g:${WB.appColor(a)}">
   <span class="ico">${ico}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><div class="live"${a.link ? '' : ` data-live="${a.id}"`}></div><span class="tact">${acts}</span></a>`; };
 const groupList = () => { const known = [...Object.keys(GROUPS), LINKS], o = P().order.filter(g => known.includes(g)); return [...o, ...known.filter(g => !o.includes(g))]; };
 function sortTiles(list) { const p = P(), pos = id => { const i = p.tileOrder.indexOf(id); return i < 0 ? 1e6 : i; };
@@ -282,16 +292,36 @@ function tiles() {
   $('#recent').innerHTML = recent.map(a => tile(a)).join(''); $('#recentSec').classList.toggle('off', !p.showRecent || !recent.length);
   for (const id of ['#pins', '#recent']) { const el = $(id); if (p.cols) { el.dataset.cols = p.cols; el.style.setProperty('--cols', p.cols); } else delete el.dataset.cols; }
   const inGroup = g => all.filter(a => a.g === g);
-  const section = (g, label, desc, color, l, fold) => `<section class="sec${fold ? ' foldable' : ''}${fold && p.closed.includes(g) ? ' closed' : ''}" data-g="${esc(g)}"><div class="sec-h"${fold ? ` role="button" tabindex="0" aria-expanded="${!p.closed.includes(g)}"` : ''}><h2 style="--g:${color}"><i></i>${esc(label)}</h2><span>${esc(desc)}</span></div><div class="tiles"${cols}>${l.map(a => tile(a, off(a))).join('')}</div></section>`;
+  const section = (g, label, desc, color, l, fold) => `<section class="sec${fold ? ' foldable' : ''}${fold && p.closed.includes(g) ? ' closed' : ''}" data-g="${esc(g)}" style="--g:${color}"><div class="sec-h"${fold ? ` role="button" tabindex="0" aria-expanded="${!p.closed.includes(g)}"` : ''}><h2 style="--g:${color}"><i></i>${esc(label)}</h2><span>${esc(desc)}</span></div><div class="tiles"${cols}>${l.map(a => tile(a, off(a))).join('')}</div></section>`;
   $('#groups').innerHTML = (p.groupMode === 'eins'
     ? (all.length ? section('*', 'Alle Kacheln', '', 'var(--acc)', sortTiles(groupList().flatMap(inGroup)), false) : '')
     : groupList().map(g => { const l = inGroup(g); return l.length || (arranging && GROUPS[g]) ? section(g, WB.groupLabel(g), GROUPS[g]?.d || '', gc(g), sortTiles(l), p.foldable && !arranging) : ''; }).join(''))
     || '<div class="empty">Dir sind noch keine Seiten freigegeben. Frag den Admin.</div>';
+  jumpBar();
   $('#groups').classList.toggle('no-head', !p.groupHead);
   for (const el of [$('#groups'), $('#pinSec'), $('#recentSec')]) { el.classList.toggle('no-desc', !p.tileDesc); el.classList.toggle('no-live', !p.tileLive); el.classList.toggle('no-gdesc', !p.groupDesc); }
   filterTiles();
   live();
 }
+// Sprungleiste über den Bereichen: Klick führt hin und klappt auf
+function jumpBar() {
+  const secs = $$('#groups .sec'); if (secs.length < 3) return;
+  const nav = document.createElement('nav'); nav.className = 'jump'; nav.setAttribute('aria-label', 'Bereiche');
+  nav.innerHTML = secs.map(s => `<button type="button" data-jump="${esc(s.dataset.g)}" style="${esc(s.getAttribute('style') || '')}"><i></i>${esc(WB.groupLabel(s.dataset.g))}</button>`).join('');
+  nav.onclick = e => { const b = e.target.closest('[data-jump]'); if (!b) return; const g = b.dataset.jump;
+    if (P().closed.includes(g)) WB.setPrefs({ closed: P().closed.filter(x => x !== g) });
+    setTimeout(() => $$('#groups .sec').find(s => s.dataset.g === g)?.scrollIntoView({ behavior: P().motion ? 'smooth' : 'auto', block: 'start' }), 120); };
+  $('#groups').prepend(nav); topbarHeight(); markJump();
+}
+function topbarHeight() { document.documentElement.style.setProperty('--topbar-h', (P().headFix ? $('.topbar').offsetHeight : 0) + 'px'); }
+function markJump() {
+  const nav = $('#groups .jump'); if (!nav || !nav.offsetParent) return; const line = nav.getBoundingClientRect().bottom + 40, secs = $$('#groups .sec');
+  const cur = secs.filter(s => s.getBoundingClientRect().top < line).pop() || secs[0];
+  for (const b of nav.children) { const on = b.dataset.jump === cur?.dataset.g; if (on && !b.classList.contains('on')) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2 }); b.classList.toggle('on', on); }
+}
+let marking = 0;
+addEventListener('scroll', () => { marking ||= requestAnimationFrame(() => { marking = 0; markJump(); }); }, { passive: true });
+addEventListener('resize', () => { topbarHeight(); markJump(); });
 function setNotify(id, on) { hub.notify = { ...(hub.notify || {}), [id]: on }; Store.set('hub', hub); tiles(); loadToday(); }
 let undoEl;
 function undoToast(text, fn) {
@@ -397,6 +427,8 @@ const NOTIFY = {
   abos: { l: 'Kündigungsfristen in den nächsten 14 Tagen', def: true },
   finanzen: { l: 'Mehr ausgegeben als eingenommen, Sparziel erreicht', def: true },
   countdown: { l: 'Termine in den nächsten 14 Tagen', def: true },
+  haushalt: { l: 'Fällige Aufgaben im Haushalt', def: true },
+  fahrzeug: { l: 'TÜV, Versicherung oder Service in den nächsten 30 Tagen', def: true },
   reisen: { l: 'Reise in den nächsten 14 Tagen mit offener Packliste', def: true },
   kueche: { l: 'Offene Punkte auf der Einkaufsliste', def: false },
   fokus: { l: 'Heute noch keine Fokusrunde (ab 14 Uhr)', def: false },
@@ -448,6 +480,10 @@ const PRODUCERS = {
     if (o > i && i > 0) out.push({ text: 'Mehr ausgegeben als eingenommen', sub: `diesen Monat ${eur(o - i, 0)} im Minus`, val: eur(i - o, 0), bad: true });
     (d.goals || []).filter(g => g.saved >= g.target && !g.seen).forEach(g => out.push({ text: `Sparziel erreicht: ${g.name}`, sub: eur(g.target, 0) + ' zusammen', val: '✓' }));
     return out; },
+  haushalt: async T => { const d = await get('haushalt', { tasks: [] }); return d.tasks.map(t => ({ t, days: daysBetween(T, window.WBKalender.faellig(t)) })).filter(x => x.days <= 0).sort((a, b) => a.days - b.days).slice(0, 3)
+    .map(x => ({ text: x.t.n, sub: 'im Haushalt fällig', val: x.days ? `${-x.days} T` : 'heute', bad: x.days < 0 })); },
+  fahrzeug: async T => { const d = await get('fahrzeug', { cars: [] }); return d.cars.flatMap(c => [['tuev', 'Hauptuntersuchung (TÜV)'], ['vers', 'Versicherung'], ['service', 'Service / Inspektion']].filter(([k]) => c[k]).map(([k, label]) => ({ c, label, days: daysBetween(T, c[k]) })))
+    .filter(x => x.days <= 30).sort((a, b) => a.days - b.days).slice(0, 3).map(x => ({ text: x.label, sub: x.c.n, val: x.days < 0 ? '!' : x.days ? `${x.days} T` : 'heute', bad: x.days <= 7 })); },
   countdown: async (T, now) => { const d = await get('countdown', { items: [] });
     return d.items.map(it => { const t = new Date(it.date + 'T' + (it.time || '00:00')); if (it.kind === 'yearly') { t.setFullYear(now.getFullYear()); if (t < now && t.toDateString() !== now.toDateString()) t.setFullYear(now.getFullYear() + 1); } return { it, t, dd: Math.round((new Date(t.toDateString()) - new Date(now.toDateString())) / 864e5) }; })
       .filter(x => x.dd >= 0 && x.dd <= 14).sort((a, b) => a.dd - b.dd).slice(0, 2).map(x => ({ text: x.it.name, sub: x.t.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }), val: x.dd ? `${x.dd} T` : 'heute' })); },
@@ -554,8 +590,9 @@ function askName() {
 function filterTiles() { const q = $('#q').value.trim().toLowerCase(); for (const s of ['#pinSec', '#recentSec']) $(s).classList.toggle('hidden', !!q); $('#groups').classList.toggle('searching', !!q);
   $$('#groups .tile').forEach(t => t.classList.toggle('hidden', !!q && !q.split(/\s+/).every(w => t.dataset.s.includes(w))));
   $$('#groups .sec').forEach(s => s.classList.toggle('hidden', !s.querySelector(q ? '.tile:not(.hidden)' : '.tile:not(.off)'))); }
-$('#q').oninput = filterTiles;
-$('#q').onkeydown = e => { if (e.key === 'Enter') { const t = $('#groups .tile:not(.hidden)' + (e.target.value.trim() ? '' : ':not(.off)')); if (!t) return; used(t.dataset.id); t.target ? window.open(t.href, '_blank', 'noopener,noreferrer') : location.href = t.href; } if (e.key === 'Escape') { e.target.value = ''; filterTiles(); e.target.blur(); } };
+let finder = null; // Treffer in den eigenen Einträgen
+$('#q').oninput = () => { filterTiles(); finder?.update(); };
+$('#q').onkeydown = e => { if (finder?.key(e)) return; if (e.key === 'Enter') { const t = $('#groups .tile:not(.hidden)' + (e.target.value.trim() ? '' : ':not(.off)')); if (!t) { const a = finder?.first(); if (a) location.href = '/apps/' + a.id; return; } used(t.dataset.id); t.target ? window.open(t.href, '_blank', 'noopener,noreferrer') : location.href = t.href; } if (e.key === 'Escape') { e.target.value = ''; filterTiles(); e.target.blur(); } };
 document.addEventListener('keydown', e => { if (e.key === '/' && P().hotkeys && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
 // Zifferntasten öffnen die angehefteten Kacheln
 document.addEventListener('keydown', e => { if (!P().numberKeys || !/^[1-9]$/.test(e.key) || e.ctrlKey || e.altKey || e.metaKey || arranging || document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
@@ -594,6 +631,7 @@ layout();
 
 (async () => {
   me = await WB.me(); allowed = APPS.filter(a => me.apps.includes(a.id));
+  finder = window.WBSuche.create({ input: $('#q'), apps: () => allowed, api, esc, icon, color: a => gc(a.g), open: a => { used(a.id); location.href = '/apps/' + a.id; } });
   if (me.admin) { $('#adminBtn').classList.remove('hide'); $('#adminBtn').innerHTML = icon('admin', 15) + 'Verwaltung'; }
   $('#userBtn').innerHTML = icon('konto', 15) + esc(me.shown);
   $('#kiBtn').innerHTML = icon('ki', 18); WB.kiButton($('#kiBtn'), me, '');

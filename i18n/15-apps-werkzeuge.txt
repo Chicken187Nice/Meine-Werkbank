@@ -1,0 +1,114 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Millisekunden¦Milliseconds¦Millisecondes¦Milisegundos¦ミリ秒¦毫秒
+Bei dir¦Your time¦Chez toi¦Tu hora¦ローカル時刻¦本地时间
+Abstand zu jetzt¦Distance from now¦Écart avec maintenant¦Distancia desde ahora¦現在との差¦距现在
+Abgebrochen: Der Ausdruck rechnet zu lange. Meist liegt das an verschachtelten Wiederholungen wie (a+)+.¦Stopped: the expression computes too long. Usually caused by nested repetitions such as (a+)+.¦Interrompu : le calcul de l'expression est trop long. Cause fréquente : répétitions imbriquées comme (a+)+.¦Cancelado: la expresión tarda demasiado. Suele deberse a repeticiones anidadas como (a+)+.¦中止しました。式の計算に時間がかかりすぎます。多くは (a+)+ のような入れ子の繰り返しが原因です。¦已中止：表达式计算时间过长。通常由 (a+)+ 之类的嵌套重复引起。
+{0} Treffer¦{0} matches¦{0} correspondances¦{0} coincidencias¦{0}件一致¦{0} 处匹配
+Kein Treffer¦No match¦Aucune correspondance¦Sin coincidencias¦一致なし¦无匹配
+Treffer {0}:¦Match {0}:¦Correspondance {0} :¦Coincidencia {0}:¦一致 {0}：¦匹配 {0}：
+(veraltet)¦(outdated)¦(obsolète)¦(obsoleto)¦（非推奨）¦（已过时）
+Ausgestellt¦Issued¦Émis¦Emitido¦発行日時¦签发时间
+Gültig ab¦Valid from¦Valable dès¦Válido desde¦有効開始¦生效时间
+Läuft ab¦Expires¦Expire¦Caduca¦有効期限¦过期时间
+– abgelaufen¦– expired¦– expiré¦– caducado¦– 期限切れ¦– 已过期
+⚠ Das ist kein lesbares JWT (erwartet: drei Teile mit Punkten dazwischen).¦⚠ This isn't a readable JWT (expected: three parts separated by dots).¦⚠ JWT illisible (attendu : trois parties séparées par des points).¦⚠ No es un JWT legible (se esperan tres partes separadas por puntos).¦⚠ 読み取れるJWTではありません（ドットで区切られた3つの部分が必要です）。¦⚠ 不是可读取的 JWT（应为用点分隔的三部分）。
+Bitte als #rgb oder #rrggbb angeben¦Please enter it as #rgb or #rrggbb¦Indique-la sous la forme #rgb ou #rrggbb¦Indícalo como #rgb o #rrggbb¦#rgbか#rrggbbの形式で入力してください¦请按 #rgb 或 #rrggbb 格式输入
+Kontrast¦Contrast¦Contraste¦Contraste¦コントラスト¦对比度
+sehr gut (AAA)¦very good (AAA)¦très bon (AAA)¦muy bueno (AAA)¦非常に良い（AAA）¦很好（AAA）
+gut (AA)¦good (AA)¦bon (AA)¦bueno (AA)¦良い（AA）¦良好（AA）
+nur für große Schrift¦large text only¦grand texte seulement¦solo texto grande¦大きな文字のみ可¦仅适用于大号文字
+zu schwach¦too weak¦trop faible¦insuficiente¦不足¦对比度不足
+Das ist in diesem Zahlensystem keine gültige Zahl¦That isn't a valid number in this number system¦Ce n'est pas un nombre valide dans cette base¦No es un número válido en este sistema¦この進数では正しい数値ではありません¦在该进制中不是有效数字
+Kleinster Java-Typ¦Smallest Java type¦Plus petit type Java¦Tipo Java más pequeño¦最小のJava型¦最小的 Java 类型
+Bits¦Bits¦Bits¦Bits¦ビット¦位
+⚠ Höchstens 3000 Zeilen je Seite.¦⚠ At most 3000 lines per side.¦⚠ 3000 lignes par côté au maximum.¦⚠ Máximo 3000 líneas por lado.¦⚠ 片側最大3000行です。¦⚠ 每侧最多 3000 行。
+{0} Zeilen dazu, {1} weg¦{0} lines added, {1} removed¦{0} lignes ajoutées, {1} supprimées¦{0} líneas añadidas, {1} quitadas¦{0}行追加、{1}行削除¦新增 {0} 行，删除 {1} 行
+Kein Unterschied¦No difference¦Aucune différence¦Sin diferencias¦違いはありません¦没有差异
+Die kleinen Helfer beim Programmieren. Alles rechnet in deinem Browser, nichts davon wird an den Server geschickt oder gespeichert.¦The little helpers for programming. Everything runs in your browser; nothing is sent to the server or stored.¦Les petits outils du programmeur. Tout se calcule dans ton navigateur, rien n'est envoyé au serveur ni enregistré.¦Pequeñas ayudas para programar. Todo se calcula en tu navegador; nada se envía al servidor ni se guarda.¦プログラミングの便利ツール。すべてブラウザ内で処理し、サーバーへの送信も保存もしません。¦编程小工具。所有计算都在浏览器中进行，不会发送到服务器或保存。
+JSON Eingabe¦JSON input¦Entrée JSON¦Entrada JSON¦JSON入力¦JSON 输入
+Formatieren¦Format¦Formater¦Formatear¦整形¦格式化
+Verkleinern¦Minify¦Compacter¦Minimizar¦圧縮¦压缩
+Schlüssel sortieren¦Sort keys¦Trier les clés¦Ordenar claves¦キーを並べ替え¦按键排序
+Verfahren¦Method¦Méthode¦Método¦方式¦方式
+Text → Base64¦Text → Base64¦Texte → Base64¦Texto → Base64¦テキスト → Base64¦文本 → Base64
+Base64 → Text¦Base64 → text¦Base64 → texte¦Base64 → texto¦Base64 → テキスト¦Base64 → 文本
+Text → URL-kodiert¦Text → URL-encoded¦Texte → encodage URL¦Texto → codificado URL¦テキスト → URLエンコード¦文本 → URL 编码
+URL-kodiert → Text¦URL-encoded → text¦Encodage URL → texte¦Codificado URL → texto¦URLエンコード → テキスト¦URL 编码 → 文本
+Text → HTML-Zeichen¦Text → HTML entities¦Texte → entités HTML¦Texto → entidades HTML¦テキスト → HTMLエンティティ¦文本 → HTML 实体
+HTML-Zeichen → Text¦HTML entities → text¦Entités HTML → texte¦Entidades HTML → texto¦HTMLエンティティ → テキスト¦HTML 实体 → 文本
+Text → Hex¦Text → hex¦Texte → hexa¦Texto → hex¦テキスト → 16進数¦文本 → 十六进制
+Hex → Text¦Hex → text¦Hexa → texte¦Hex → texto¦16進数 → テキスト¦十六进制 → 文本
+Ergebnis als Eingabe¦Use result as input¦Résultat comme entrée¦Usar resultado como entrada¦結果を入力に使う¦将结果用作输入
+Eingabe¦Input¦Entrée¦Entrada¦入力¦输入
+Jetzt (Unix, Sekunden)¦Now (Unix, seconds)¦Maintenant (Unix, secondes)¦Ahora (Unix, segundos)¦現在（Unix秒）¦当前（Unix 秒）
+Zeitstempel (Sekunden oder Millisekunden)¦Timestamp (seconds or milliseconds)¦Horodatage (secondes ou millisecondes)¦Marca de tiempo (segundos o milisegundos)¦タイムスタンプ（秒またはミリ秒）¦时间戳（秒或毫秒）
+Oder Datum und Uhrzeit (deine Zeitzone)¦Or date and time (your time zone)¦Ou date et heure (ton fuseau)¦O fecha y hora (tu zona horaria)¦または日時（あなたのタイムゾーン）¦或日期和时间（你的时区）
+Ausdruck, z. B. (\d{2})\.(\d{2})\.¦Expression, e.g. (\d{2})\.(\d{2})\.¦Expression, p. ex. (\d{2})\.(\d{2})\.¦Expresión, p. ej., (\d{2})\.(\d{2})\.¦式（例：(\d{2})\.(\d{2})\.）¦表达式，例如 (\d{2})\.(\d{2})\.
+Regulärer Ausdruck¦Regular expression¦Expression régulière¦Expresión regular¦正規表現¦正则表达式
+Schalter: g i m s u y¦Flags: g i m s u y¦Options : g i m s u y¦Modificadores: g i m s u y¦フラグ：g i m s u y¦标志：g i m s u y
+Schalter¦Flags¦Options¦Modificadores¦フラグ¦标志
+Testtext¦Test text¦Texte de test¦Texto de prueba¦テスト文字列¦测试文本
+Ersetzen durch (optional, z. B. $2/$1)¦Replace with (optional, e.g. $2/$1)¦Remplacer par (facultatif, p. ex. $2/$1)¦Sustituir por (opcional, p. ej., $2/$1)¦置換後（任意、例：$2/$1）¦替换为（可选，例如 $2/$1）
+Ersetzung¦Replacement¦Remplacement¦Sustitución¦置換結果¦替换结果
+JavaScript-Schreibweise. In Java brauchst du in Zeichenketten doppelte Rückstriche.¦JavaScript syntax. In Java strings you need double backslashes.¦Syntaxe JavaScript. En Java, il faut doubler les barres obliques inverses dans les chaînes.¦Sintaxis de JavaScript. En Java necesitas barras invertidas dobles en las cadenas.¦JavaScriptの記法です。Javaの文字列ではバックスラッシュを2つ重ねます。¦JavaScript 写法。在 Java 字符串中需要双反斜杠。
+Text, dessen Prüfsumme du brauchst¦Text you need the checksum of¦Texte dont tu veux l'empreinte¦Texto del que necesitas la suma¦チェックサムを求めるテキスト¦需要计算校验值的文本
+Text für Prüfsumme¦Text for checksum¦Texte pour l'empreinte¦Texto para la suma¦チェックサム用テキスト¦校验用文本
+UUID erzeugen¦Generate UUIDs¦Générer des UUID¦Generar UUID¦UUIDを生成¦生成 UUID
+Anzahl¦Count¦Nombre¦Cantidad¦個数¦数量
+Token¦Token¦Jeton¦Token¦トークン¦令牌
+Der Inhalt wird nur angezeigt. Die Signatur wird <0>nicht</0> geprüft, ein Token kann also gefälscht sein.¦The content is only displayed. The signature is <0>not</0> checked, so a token may be forged.¦Le contenu est seulement affiché. La signature n'est <0>pas</0> vérifiée : un jeton peut être falsifié.¦El contenido solo se muestra. La firma <0>no</0> se comprueba, así que un token puede ser falso.¦内容を表示するだけで、署名は<0>検証しません</0>。偽造されたトークンの可能性もあります。¦仅显示内容。<0>不会</0>校验签名，因此令牌可能是伪造的。
+Kopf¦Header¦En-tête¦Cabecera¦ヘッダー¦头部
+Farbe wählen¦Choose colour¦Choisir la couleur¦Elegir color¦色を選ぶ¦选择颜色
+Farbe als Hex¦Colour as hex¦Couleur en hexa¦Color en hex¦16進数の色¦十六进制颜色
+Zweite Farbe (Hintergrund)¦Second colour (background)¦Deuxième couleur (fond)¦Segundo color (fondo)¦2色目（背景）¦第二种颜色（背景）
+Zweite Farbe wählen¦Choose second colour¦Choisir la deuxième couleur¦Elegir segundo color¦2色目を選ぶ¦选择第二种颜色
+Zweite Farbe als Hex¦Second colour as hex¦Deuxième couleur en hexa¦Segundo color en hex¦2色目の16進数¦第二种颜色的十六进制
+Beispieltext in dieser Farbkombination¦Sample text in this colour combination¦Texte d'exemple avec ces couleurs¦Texto de ejemplo con estos colores¦この配色のサンプル文字¦此配色的示例文字
+Dezimal¦Decimal¦Décimal¦Decimal¦10進数¦十进制
+Hexadezimal¦Hexadecimal¦Hexadécimal¦Hexadecimal¦16進数¦十六进制
+Binär¦Binary¦Binaire¦Binario¦2進数¦二进制
+Oktal¦Octal¦Octal¦Octal¦8進数¦八进制
+Vorher¦Before¦Avant¦Antes¦変更前¦之前
+Text vorher¦Text before¦Texte avant¦Texto anterior¦変更前のテキスト¦修改前文本
+Nachher¦After¦Après¦Después¦変更後¦之后
+Text nachher¦Text after¦Texte après¦Texto posterior¦変更後のテキスト¦修改后文本
+Leerzeichen am Rand ignorieren¦Ignore spaces at the edges¦Ignorer les espaces en bout de ligne¦Ignorar espacios en los extremos¦前後の空白を無視¦忽略首尾空格
+Mio¦M¦M¦M¦百万¦百万
+% vom Kreditbetrag¦% of the loan amount¦% du montant emprunté¦% del importe del préstamo¦％（借入額比）¦%（占贷款额）
+Zinsen¦Interest¦Intérêts¦Intereses¦利息¦利息
+Tilgung¦Repayment¦Amortissement¦Amortización¦元金返済¦本金偿还
+Restschuld¦Remaining debt¦Capital restant dû¦Deuda pendiente¦残債¦剩余贷款
+Gaming-PC¦Gaming PC¦PC de jeu¦PC para juegos¦ゲーミングPC¦游戏电脑
+Monitor¦Monitor¦Écran¦Monitor¦モニター¦显示器
+Kühlschrank¦Fridge¦Réfrigérateur¦Frigorífico¦冷蔵庫¦冰箱
+WLAN-Router¦Wi-Fi router¦Routeur Wi-Fi¦Router Wi-Fi¦Wi-Fiルーター¦无线路由器
+Fernseher¦TV¦Téléviseur¦Televisor¦テレビ¦电视机
+Waschmaschine (Ø)¦Washing machine (avg.)¦Lave-linge (moy.)¦Lavadora (media)¦洗濯機（平均）¦洗衣机（平均）
+Standby gesamt¦Total standby¦Veille au total¦Reposo en total¦待機電力の合計¦待机合计
+Neues Gerät¦New device¦Nouvel appareil¦Nuevo aparato¦新しい機器¦新设备
+% des Endwerts sind Erträge¦% of the final value are returns¦% de la valeur finale sont des gains¦% del valor final son rendimientos¦％が運用益¦%（最终价值中的收益占比）
+Kreditrate {0}/Monat · Kaufnebenkosten {1}¦Loan payment {0}/month · purchase costs {1}¦Mensualité {0}/mois · frais d'achat {1}¦Cuota {0}/mes · gastos de compra {1}¦返済額 {0}／月・購入諸費用 {1}¦月供 {0} · 购房附加费用 {1}
+Startmiete {0} · Differenz wird mit {1} % angelegt¦Starting rent {0} · the difference is invested at {1} %¦Loyer initial {0} · la différence est placée à {1} %¦Alquiler inicial {0} · la diferencia se invierte al {1} %¦当初家賃 {0}・差額は{1}％で運用¦起始租金 {0} · 差额按 {1}% 投资
+Modell: Annuitätendarlehen über 30 Jahre. Wer monatlich weniger zahlt, legt die Differenz an. Der Mieter legt das Eigenkapital zu Beginn an. Kaufnebenkosten in Bayern: Grunderwerbsteuer 3,5 % + Notar/Grundbuch ca. 2 % + ggf. Makler ca. 3,57 %. <0>{0}</0> liegt in diesem Szenario um {1} vorne. Ändere Wertsteigerung und Rendite – genau dort entscheidet es sich meistens.¦Model: annuity loan over 30 years. Whoever pays less per month invests the difference. The tenant invests the equity at the start. Purchase costs in Bavaria: property transfer tax 3.5 % + notary/land registry about 2 % + possibly agent about 3.57 %. In this scenario <0>{0}</0> is ahead by {1}. Change value growth and return – that's usually what decides it.¦Modèle : prêt à annuités sur 30 ans. Qui paie moins par mois place la différence. Le locataire place l'apport au départ. Frais d'achat en Bavière : droits de mutation 3,5 % + notaire/cadastre env. 2 % + éventuellement agence env. 3,57 %. Dans ce scénario, <0>{0}</0> l'emporte de {1}. Modifie la plus-value et le rendement : c'est souvent là que tout se joue.¦Modelo: préstamo de cuota fija a 30 años. Quien paga menos al mes invierte la diferencia. El inquilino invierte el capital propio al principio. Gastos de compra en Baviera: impuesto de transmisiones 3,5 % + notaría/registro aprox. 2 % + en su caso agencia aprox. 3,57 %. En este escenario <0>{0}</0> va por delante en {1}. Cambia la revalorización y la rentabilidad: ahí suele decidirse.¦モデル：30年の元利均等ローン。毎月の支払いが少ない側は差額を運用します。賃貸側は自己資金を最初に運用します。バイエルン州の購入諸費用：不動産取得税3.5％＋公証・登記約2％＋仲介手数料約3.57％（該当時）。このシナリオでは<0>{0}</0>が{1}有利です。値上がり率と利回りを変えてみてください。たいていそこで結果が決まります。¦模型：30 年等额本息贷款。月支出较少的一方将差额用于投资。租房方在开始时投资自有资金。巴伐利亚州购房附加费用：土地购置税 3.5% + 公证/登记约 2% +（如有）中介费约 3.57%。在此情景中，<0>{0}</0>领先 {1}。试着调整房产增值和投资收益——胜负通常取决于此。
+Kaufen¦Buying¦Acheter¦Comprar¦購入¦买房
+Mieten¦Renting¦Louer¦Alquilar¦賃貸¦租房
+Kreditbetrag¦Loan amount¦Montant emprunté¦Importe del préstamo¦借入額¦贷款金额
+Sollzins p. a.¦Interest rate p.a.¦Taux annuel¦Interés anual¦年利¦年利率
+Startbetrag¦Starting amount¦Capital de départ¦Importe inicial¦初期投資額¦初始金额
+Monatliche Rate¦Monthly instalment¦Versement mensuel¦Cuota mensual¦毎月の積立額¦每月金额
+Rendite p. a.¦Return p.a.¦Rendement annuel¦Rentabilidad anual¦年利回り¦年收益率
+Jährliche Erhöhung der Rate¦Yearly increase of the instalment¦Hausse annuelle du versement¦Subida anual de la cuota¦積立額の年間増加率¦每年定投增幅
+Kaufpreis¦Purchase price¦Prix d'achat¦Precio de compra¦購入価格¦购买价格
+Eigenkapital¦Equity¦Apport¦Capital propio¦自己資金¦首付自有资金
+Kaufnebenkosten¦Purchase costs¦Frais d'achat¦Gastos de compra¦購入諸費用¦购房附加费用
+Bauzins¦Mortgage rate¦Taux immobilier¦Interés hipotecario¦住宅ローン金利¦房贷利率
+Instandhaltung p. a.¦Maintenance p.a.¦Entretien annuel¦Mantenimiento anual¦維持費（年）¦年维护费
+Wertsteigerung p. a.¦Value growth p.a.¦Plus-value annuelle¦Revalorización anual¦年間値上がり率¦年增值率
+Kaltmiete vergleichbar¦Comparable rent excl. utilities¦Loyer équivalent hors charges¦Alquiler comparable sin gastos¦同等物件の家賃（光熱費別）¦同类房屋净租金
+Mietsteigerung p. a.¦Rent increase p.a.¦Hausse annuelle du loyer¦Subida anual del alquiler¦年間家賃上昇率¦年租金涨幅
+Rendite Geldanlage p. a.¦Investment return p.a.¦Rendement annuel du placement¦Rentabilidad anual de la inversión¦運用利回り（年）¦投资年收益率
+Betrachtungszeitraum¦Time span¦Durée observée¦Periodo considerado¦比較期間¦考察期限
+10 · Werkzeug¦10 · Tool¦10 · Outil¦10 · Herramienta¦10 · ツール¦10 · 工具
+Schieberegler bewegen, das Ergebnis rechnet sofort mit. Alle Werte sind vereinfachte Modelle zur Orientierung und keine Finanzberatung.¦Move the sliders and the result updates at once. All values are simplified models for orientation, not financial advice.¦Déplace les curseurs, le résultat suit aussitôt. Toutes les valeurs sont des modèles simplifiés à titre indicatif, sans conseil financier.¦Mueve los controles y el resultado cambia al momento. Todos los valores son modelos simplificados orientativos, no asesoramiento financiero.¦スライダーを動かすと結果がすぐ反映されます。数値は目安となる簡易モデルで、投資助言ではありません。¦拖动滑块，结果即时更新。所有数值均为简化模型，仅供参考，不构成理财建议。
+Kredit¦Loan¦Crédit¦Préstamo¦ローン¦贷款
+Stromkosten¦Electricity costs¦Coût de l'électricité¦Coste de electricidad¦電気代¦电费

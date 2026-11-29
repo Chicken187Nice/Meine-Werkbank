@@ -4,6 +4,8 @@
   const { $, $$, esc, icon, APPS, GROUPS, groupColor, appColor, groupLabel, THEMES, setPrefs, normalizePrefs, api, me, toast, download, loadScript, Store, design: D } = WB;
 
   const LINKS = 'Meine Links';
+  // Steht in jeder Sprache auch auf Englisch da, damit man die Auswahl immer wiederfindet
+  const LANG_LABEL = { de: 'Sprache · Language', en: 'Language', fr: 'Langue · Language', es: 'Idioma · Language', ja: '言語 · Language', zh: '语言 · Language' };
   // „Überrasch mich“ würfelt nur das Aussehen, nicht Aufbau, Kacheln und Bedienung
   const LOOK_KEYS = ['theme', 'skinBg', 'skinDeko', 'myBg', 'accent', 'colors', 'groups', 'cBg', 'cBg2', 'cBg3', 'cLine', 'cText', 'cMute', 'cGood', 'cWarn', 'cBad',
     'bg', 'patSize', 'patStrength', 'grad', 'grad1', 'grad2', 'gradAngle', 'img', 'imgDim', 'imgBlur', 'glow', 'glowPower', 'glowColor', 'alpha', 'blur', 'headAlpha', 'brightness', 'saturation', 'warmth',
@@ -192,9 +194,10 @@
   };
 
   // ---------- Zeichnen ----------
-  const ATTRS = ['vorlage', 'k', 'v', 'app', 'f', 'link', 'group', 'move', 'id', 'dir', 'act', 'look', 'vis', 'grpname', 'prof', 'i', 'new'];
+  const ATTRS = ['vorlage', 'k', 'v', 'app', 'f', 'link', 'group', 'move', 'id', 'dir', 'act', 'look', 'vis', 'grpname', 'prof', 'i', 'new', 'stil'];
   function mountCockpit(body) { const host = $('[data-ck]', body); if (host && ckCfg) WB.Cockpit.settings(host, ckCfg, c => { ckCfg = WB.Cockpit.normalize(c); Store.set('cockpit', ckCfg); document.dispatchEvent(new CustomEvent('wb-cockpit', { detail: ckCfg })); }); }
   function draw(keep) {
+    for (const b of $$('.set-stil button', dlg)) { const on = b.dataset.stil === P().stil; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
     const body = $('.set-body', dlg), y = keep ? body.scrollTop : 0, el = keep && body.contains(document.activeElement) ? document.activeElement : null;
     const focus = el ? el.tagName.toLowerCase() + ATTRS.map(a => el.dataset[a] !== undefined ? `[data-${a}="${CSS.escape(el.dataset[a])}"]` : '').join('') + (el.type ? `[type="${el.type}"]` : '') : '';
     const typed = $$('[data-new]', body).map(i => [i.dataset.new, i.value]);
@@ -273,13 +276,14 @@
     export: () => download('werkbank-einstellungen.json', JSON.stringify({ werkbankEinstellungen: 1, ui: P(), bild: D.getImage() || undefined }), 'application/json'),
     import: () => $('[data-file]', dlg).click(),
     tabreset: b => { if (!sure(b)) return; const def = normalizePrefs({}); if (tab === 'hintergrund') D.setImage(''); change(Object.fromEntries(TAB_KEYS[tab].map(k => [k, def[k]]))); toast('Bereich zurückgesetzt'); },
-    reset: b => { if (!sure(b)) return; D.setImage(''); change({ profiles: P().profiles }, true); toast('Einstellungen zurückgesetzt'); }
+    reset: b => { if (!sure(b)) return; D.setImage(''); change({ profiles: P().profiles, stil: P().stil }, true); toast('Einstellungen zurückgesetzt'); }
   };
 
   function onClick(e) {
     if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left) dlg.close(); return; }
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if ('close' in d) return dlg.close();
+    if (d.stil) { if (d.stil !== P().stil) change({ stil: d.stil }); return; }
     if ('undo' in d) { const last = history.pop(); if (!last) return; setPrefs(JSON.parse(last), true); lastKey = ''; b.disabled = !history.length; return draw(true); }
     if (d.tab) { tab = d.tab; query = ''; $('[data-search]', dlg).value = ''; return draw(); }
     if (d.k !== undefined) return change({ [d.k]: typeof P()[d.k] === 'number' ? Number(d.v) : d.v });
@@ -326,14 +330,27 @@
   function build() {
     dlg = document.createElement('dialog'); dlg.className = 'wb-set'; dlg.setAttribute('aria-label', 'Einstellungen');
     dlg.innerHTML = `<div class="set-head"><div class="row between"><div><h2>Einstellungen</h2><div class="faint" style="font-size:12px" data-who></div></div><span class="row" style="gap:6px"><button type="button" class="ghost sm" data-undo disabled>Rückgängig</button><button type="button" class="sm" data-close>Fertig</button></span></div>
+      <div class="set-lang" translate="no"><label><span>${icon('globe', 17)}<b>${LANG_LABEL[WB.LANG] || LANG_LABEL.de}</b></span><select data-lang aria-label="${LANG_LABEL[WB.LANG] || LANG_LABEL.de}">${Object.entries(WB.LANGS).map(([c, n]) => `<option value="${c}" ${c === WB.LANG ? 'selected' : ''}>${n}</option>`).join('')}</select></label><div data-langsite></div></div>
+      <div class="set-stil"><span><b>Aussehen</b><small>„Klassisch“ ist das frühere Erscheinungsbild.</small></span><div class="seg" role="group" aria-label="Aussehen">${[['neu', 'Neu'], ['klassisch', 'Klassisch']].map(([v, l]) => `<button type="button" data-stil="${v}">${l}</button>`).join('')}</div></div>
       <input type="search" data-search placeholder="Einstellung suchen …" aria-label="Einstellung suchen" autocomplete="off">
       <div class="set-tabs" role="tablist">${TABS.map(([id, t]) => `<button type="button" role="tab" data-tab="${id}">${esc(t)}</button>`).join('')}</div></div><div class="set-body"></div>`;
     document.body.appendChild(dlg);
     dlg.addEventListener('click', onClick); dlg.addEventListener('input', onInput); dlg.addEventListener('change', onChange);
+    $('[data-lang]', dlg).addEventListener('change', async e => { e.stopPropagation();
+      try { sessionStorage.setItem('wb-set-offen', location.pathname); await WB.setLang(e.target.value); } catch (x) { sessionStorage.removeItem('wb-set-offen'); e.target.value = WB.LANG; toast(x.message); } });
     dlg.addEventListener('toggle', e => { const k = e.target.dataset?.open; if (k) e.target.open ? opened.add(k) : opened.delete(k); }, true);
     dlg.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const n = e.target.dataset?.new; if (!n) return; e.preventDefault(); ACTIONS[n.startsWith('link') ? 'link' : n](); });
     // Vom Server geladene Einstellungen nachziehen, falls das Fenster schon offen ist
     document.addEventListener('wb-theme', () => { if (dlg.open && !dlg.contains(document.activeElement)) draw(true); });
+  }
+
+  // Nur der Owner: die gewählte Sprache zum Standard für alle ohne eigene Wahl machen
+  function siteLang() {
+    const box = $('[data-langsite]', dlg), show = user.owner && user.siteLang !== WB.LANG;
+    box.innerHTML = show ? `<button type="button" class="ghost sm">${esc(WB.LANGS[WB.LANG])}: <span translate="yes" data-t></span></button>` : '';
+    if (!show) return;
+    const t = box.querySelector('[data-t]'); t.textContent = window.WBI18N ? WBI18N.t('auch als Sprache der Website festlegen') : 'auch als Sprache der Website festlegen';
+    box.querySelector('button').onclick = async () => { try { const r = await api('/api/auth/lang', { method: 'POST', body: { lang: WB.LANG, site: true } }); user.siteLang = r.siteLang; siteLang(); toast('Sprache der Website gespeichert'); } catch (x) { toast(x.message); } };
   }
 
   async function open(which) {
@@ -344,7 +361,7 @@
     query = ''; $('[data-search]', dlg).value = '';
     try { if (!window.WBVorlagen) await loadScript('/assets/vorlagen.js'); D.needSkins(); D.needPixel(); } catch {}
     $('[data-who]', dlg).textContent = `Gilt nur für dein Konto (${user.shown})`;
-    draw(); if (!dlg.open) dlg.showModal();
+    siteLang(); draw(); if (!dlg.open) dlg.showModal();
     $(`.set-tabs [data-tab="${tab}"]`, dlg).focus();
     if (user.cockpit) try { if (!WB.Cockpit) await loadScript('/assets/cockpit.js');
       await Store.flush(); ckCfg = WB.Cockpit.normalize(await api('/api/data/cockpit')); if (tab === 'cockpit' || query) draw(true); } catch { toast('Cockpit-Einstellungen nicht ladbar'); }

@@ -1,0 +1,220 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Sport¦Sport¦Sport¦Deporte¦スポーツ¦运动
+Lesen¦Reading¦Lecture¦Lectura¦読書¦阅读
+Kochen¦Cooking¦Cuisine¦Cocina¦料理¦烹饪
+Fotografie¦Photography¦Photographie¦Fotografía¦写真¦摄影
+Französisch¦French¦Français¦Francés¦フランス語¦法语
+Spanisch¦Spanish¦Espagnol¦Español¦スペイン語¦西班牙语
+Italienisch¦Italian¦Italien¦Italiano¦イタリア語¦意大利语
+Russisch¦Russian¦Russe¦Ruso¦ロシア語¦俄语
+Türkisch¦Turkish¦Turc¦Turco¦トルコ語¦土耳其语
+Polnisch¦Polish¦Polonais¦Polaco¦ポーランド語¦波兰语
+Muttersprache¦Native language¦Langue maternelle¦Lengua materna¦母語¦母语
+fließend¦fluent¦courant¦fluido¦流暢¦流利
+Grundkenntnisse¦Basic knowledge¦Notions¦Nociones básicas¦基礎レベル¦基础
+Geburtsdatum¦Date of birth¦Date de naissance¦Fecha de nacimiento¦生年月日¦出生日期
+Geburtsort¦Place of birth¦Lieu de naissance¦Lugar de nacimiento¦出生地¦出生地
+Straße & Hausnummer¦Street & number¦Rue et numéro¦Calle y número¦番地¦街道门牌
+Staatsangehörigkeit¦Nationality¦Nationalité¦Nacionalidad¦国籍¦国籍
+Familienstand¦Marital status¦Situation familiale¦Estado civil¦配偶者の有無¦婚姻状况
+Website¦Website¦Site web¦Sitio web¦Webサイト¦个人网站
+LinkedIn / Xing¦LinkedIn / Xing¦LinkedIn / Xing¦LinkedIn / Xing¦LinkedIn / Xing¦LinkedIn / Xing
+Verfügbar ab¦Available from¦Disponible dès¦Disponible desde¦勤務可能日¦可到岗时间
+Briefdatum¦Letter date¦Date de la lettre¦Fecha de la carta¦手紙の日付¦信函日期
+Referenznummer¦Reference number¦Numéro de référence¦Número de referencia¦参照番号¦参考编号
+Eigener Betreff¦Own subject line¦Objet personnalisé¦Asunto propio¦件名（自由入力）¦自定义主题
+Gehaltsvorstellung¦Salary expectation¦Prétentions salariales¦Expectativa salarial¦希望給与¦期望薪资
+Zusätzlicher Absatz¦Additional paragraph¦Paragraphe supplémentaire¦Párrafo adicional¦追加の段落¦附加段落
+Anlagen¦Enclosures¦Pièces jointes¦Anexos¦添付書類¦附件
+Lebenslauf, Zeugnisse¦CV, certificates¦CV, diplômes¦Currículum, certificados¦履歴書、成績証明書¦简历、证书
+Januar¦January¦Janvier¦Enero¦1月¦一月
+Februar¦February¦Février¦Febrero¦2月¦二月
+März¦March¦Mars¦Marzo¦3月¦三月
+April¦April¦Avril¦Abril¦4月¦四月
+Mai¦May¦Mai¦Mayo¦5月¦五月
+Juni¦June¦Juin¦Junio¦6月¦六月
+Juli¦July¦Juillet¦Julio¦7月¦七月
+August¦August¦Août¦Agosto¦8月¦八月
+September¦September¦Septembre¦Septiembre¦9月¦九月
+Oktober¦October¦Octobre¦Octubre¦10月¦十月
+November¦November¦Novembre¦Noviembre¦11月¦十一月
+Dezember¦December¦Décembre¦Diciembre¦12月¦十二月
+bis heute¦until today¦à ce jour¦hasta hoy¦現在まで¦至今
+auf Ihrer Website¦on your website¦sur votre site¦en su página web¦貴社のWebサイト¦在贵公司网站上
+{0} Monat¦{0} month¦{0} mois¦{0} mes¦{0}か月¦{0} 个月
+Monat¦Month¦Mois¦Mes¦月¦月
+{0} Jahr¦{0} year¦{0} an¦{0} año¦{0}年¦{0} 年
+{0} (Freitext)¦{0} (free text)¦{0} (texte libre)¦{0} (texto libre)¦{0}（自由入力）¦{0}（自由填写）
+Auswählen¦Choose¦Choisir¦Elegir¦選択¦选择
+Eigenen Eintrag tippen und Enter drücken¦Type your own entry and press Enter¦Saisis ta propre entrée et appuie sur Entrée¦Escribe tu entrada y pulsa Intro¦自由に入力してEnterを押す¦输入自定义内容后按回车
+Eintrag löschen¦Delete entry¦Supprimer l'entrée¦Eliminar entrada¦項目を削除¦删除条目
+Eintrag nach oben¦Move entry up¦Monter l'entrée¦Subir entrada¦項目を上へ¦条目上移
+Wähl oben aus, was du angeben willst.¦Choose above what you want to include.¦Choisis ci-dessus ce que tu veux indiquer.¦Elige arriba lo que quieres incluir.¦記載したい項目を上から選んでください。¦在上方选择要填写的内容。
++ Weiterer Eintrag¦+ Another entry¦+ Autre entrée¦+ Otra entrada¦+ 項目を追加¦+ 再添加一条
+Bereich nach oben¦Move section up¦Monter la rubrique¦Subir sección¦欄を上へ¦板块上移
+Bereich nach unten¦Move section down¦Descendre la rubrique¦Bajar sección¦欄を下へ¦板块下移
+Bereich entfernen¦Remove section¦Retirer la rubrique¦Quitar sección¦欄を削除¦移除板块
+Persönliche Daten¦Personal details¦Informations personnelles¦Datos personales¦個人情報¦个人信息
+Bereich hinzufügen¦Add section¦Ajouter une rubrique¦Añadir sección¦欄を追加¦添加板块
+Ein Klick legt den Bereich an. Ist er schon da, kommt ein weiterer Eintrag dazu.¦One click creates the section. If it already exists, another entry is added.¦Un clic crée la rubrique. Si elle existe déjà, une entrée de plus s'ajoute.¦Un clic crea la sección. Si ya existe, se añade otra entrada.¦クリックで欄を作成します。すでにある場合は項目が追加されます。¦点击即可创建板块。若已存在则新增一条。
+Titel / Gesuchte Stelle¦Title / desired position¦Titre / poste recherché¦Título / puesto deseado¦肩書き・希望職種¦头衔 / 应聘职位
+E-Mail¦Email¦E-mail¦Correo¦メール¦邮箱
+Telefon¦Phone¦Téléphone¦Teléfono¦電話番号¦电话
+PLZ & Ort¦Postcode & city¦Code postal et ville¦Código postal y ciudad¦郵便番号・市区町村¦邮编和城市
+Empfänger¦Recipient¦Destinataire¦Destinatario¦宛先¦收件方
+Anrede¦Salutation¦Civilité¦Tratamiento¦敬称¦称呼
+Damen und Herren¦Sir or Madam¦Madame, Monsieur¦Señoras y señores¦ご担当者様¦敬启者
+Frau¦Ms¦Madame¦Sra.¦女性¦女士
+Herr¦Mr¦Monsieur¦Sr.¦男性¦先生
+Stelle & Start¦Position & start¦Poste et début¦Puesto e inicio¦職種と開始日¦职位与入职时间
+Eintritt¦Start date¦Prise de poste¦Incorporación¦入社日¦入职时间
+nach Absprache¦by arrangement¦selon accord¦a convenir¦応相談¦面议
+ab sofort¦immediately¦dès maintenant¦de inmediato¦即日¦立即到岗
+ab Datum …¦from a date …¦à partir du …¦a partir del …¦日付指定 …¦指定日期起 …
+eigener Text …¦own text …¦texte libre …¦texto propio …¦自由入力 …¦自定义文字 …
+Firma GmbH¦Company Ltd¦Entreprise SARL¦Empresa S. L.¦株式会社サンプル¦某某有限公司
+Nachname Ansprechperson¦Contact person's surname¦Nom de la personne de contact¦Apellido de la persona de contacto¦担当者の姓¦联系人姓氏
+Straße¦Street¦Rue¦Calle¦番地¦街道
+Stelle¦Position¦Poste¦Puesto¦職種¦职位
+Gefunden …¦Found via …¦Trouvé via …¦Encontrado en …¦求人を知った方法 …¦招聘信息来源 …
+Startdatum¦Start date¦Date de début¦Fecha de inicio¦開始日¦开始日期
+Ich kann … starten¦I can start …¦Je peux commencer …¦Puedo empezar …¦開始できる時期 …¦我可入职时间 …
+Warum diese Firma?¦Why this company?¦Pourquoi cette entreprise ?¦¿Por qué esta empresa?¦この会社を選ぶ理由¦为什么选择这家公司？
+Was reizt dich an genau dieser Firma?¦What appeals to you about this company in particular?¦Qu'est-ce qui t'attire dans cette entreprise précisément ?¦¿Qué te atrae precisamente de esta empresa?¦この会社の何に惹かれますか？¦这家公司最吸引你的是什么？
+Was bringst du mit?¦What do you bring?¦Qu'apportes-tu ?¦¿Qué aportas?¦あなたの強みは？¦你能带来什么？
+Erfahrungen und Projekte, die zur Stelle passen¦Experience and projects that fit the position¦Expériences et projets en lien avec le poste¦Experiencia y proyectos que encajan con el puesto¦職種に合う経験やプロジェクト¦与职位匹配的经验和项目
+Was macht dich aus?¦What defines you?¦Qu'est-ce qui te caractérise ?¦¿Qué te define?¦あなたらしさは？¦你有什么特点？
+Etwa {0} Seiten¦About {0} pages¦Environ {0} pages¦Unas {0} páginas¦約{0}ページ¦约 {0} 页
+Bereich „{0}“ mit allen Einträgen entfernen?¦Remove section “{0}” with all entries?¦Retirer la rubrique « {0} » et toutes ses entrées ?¦¿Quitar la sección «{0}» con todas sus entradas?¦欄「{0}」を項目ごと削除しますか？¦移除板块“{0}”及其所有条目？
+Einstieg¦Getting started¦Entrée en matière¦Inicio¦導入¦开场
+Erzählen Sie etwas über sich.¦Tell us something about yourself.¦Parlez-nous de vous.¦Háblenos de usted.¦自己紹介をしてください。¦请介绍一下你自己。
+Warum möchten Sie gerade bei uns arbeiten?¦Why do you want to work for us in particular?¦Pourquoi voulez-vous travailler chez nous ?¦¿Por qué quiere trabajar precisamente con nosotros?¦なぜ当社で働きたいのですか？¦你为什么想加入我们公司？
+Wie sind Sie auf unser Unternehmen aufmerksam geworden?¦How did you hear about our company?¦Comment avez-vous connu notre entreprise ?¦¿Cómo conoció nuestra empresa?¦当社をどのように知りましたか？¦你是怎么了解到我们公司的？
+Wo sehen Sie sich in fünf Jahren?¦Where do you see yourself in five years?¦Où vous voyez-vous dans cinq ans ?¦¿Dónde se ve dentro de cinco años?¦5年後の自分はどうなっていると思いますか？¦你认为五年后的自己会怎样？
+Warum sollten wir uns für Sie entscheiden?¦Why should we choose you?¦Pourquoi vous choisir ?¦¿Por qué deberíamos elegirle?¦あなたを採用すべき理由は何ですか？¦我们为什么应该选择你？
+Stärken & Schwächen¦Strengths & weaknesses¦Points forts et faibles¦Fortalezas y debilidades¦長所と短所¦优势与不足
+Was ist Ihre größte Stärke?¦What is your greatest strength?¦Quelle est votre plus grande qualité ?¦¿Cuál es su mayor fortaleza?¦あなたの最大の強みは何ですか？¦你最大的优势是什么？
+Nennen Sie eine Schwäche und wie Sie damit umgehen.¦Name a weakness and how you deal with it.¦Citez un point faible et votre manière de le gérer.¦Nombre una debilidad y cómo la maneja.¦短所とその対処法を教えてください。¦说出一个不足以及你如何应对。
+Wie würden Ihre Kollegen Sie beschreiben?¦How would your colleagues describe you?¦Comment vos collègues vous décriraient-ils ?¦¿Cómo le describirían sus compañeros?¦同僚はあなたをどう評すると思いますか？¦同事会如何形容你？
+Was motiviert Sie?¦What motivates you?¦Qu'est-ce qui vous motive ?¦¿Qué le motiva?¦あなたの原動力は何ですか？¦什么能激励你？
+Situationen¦Situations¦Mises en situation¦Situaciones¦状況別の質問¦情景问题
+Erzählen Sie von einem Fehler, den Sie gemacht haben, und was Sie daraus gelernt haben.¦Tell us about a mistake you made and what you learned from it.¦Racontez une erreur que vous avez commise et ce que vous en avez appris.¦Cuente un error que cometió y qué aprendió de él.¦あなたがした失敗と、そこから学んだことを教えてください。¦讲一个你犯过的错误以及从中学到了什么。
+Beschreiben Sie einen Konflikt im Team und wie er gelöst wurde.¦Describe a conflict in a team and how it was resolved.¦Décrivez un conflit dans une équipe et sa résolution.¦Describa un conflicto en un equipo y cómo se resolvió.¦チーム内の対立と、その解決方法を説明してください。¦描述一次团队冲突以及它是如何解决的。
+Wie gehen Sie vor, wenn Sie bei einer Aufgabe nicht weiterkommen?¦How do you proceed when you get stuck on a task?¦Comment procédez-vous quand vous bloquez sur une tâche ?¦¿Cómo procede cuando se atasca en una tarea?¦作業で行き詰まったとき、どう進めますか？¦任务遇到瓶颈时你会怎么做？
+Erzählen Sie von einem Projekt, auf das Sie stolz sind.¦Tell us about a project you are proud of.¦Parlez d'un projet dont vous êtes fier.¦Cuente un proyecto del que esté orgulloso.¦誇りに思うプロジェクトを教えてください。¦讲一个让你自豪的项目。
+Wie gehen Sie mit Zeitdruck um?¦How do you deal with time pressure?¦Comment gérez-vous la pression du temps ?¦¿Cómo gestiona la presión de tiempo?¦時間に追われるとき、どう対処しますか？¦你如何应对时间压力？
+IT / Entwicklung¦IT / development¦Informatique / développement¦Informática / desarrollo¦IT・開発¦IT / 开发
+Was ist der Unterschied zwischen einer Klasse und einem Objekt?¦What is the difference between a class and an object?¦Quelle est la différence entre une classe et un objet ?¦¿Cuál es la diferencia entre una clase y un objeto?¦クラスとオブジェクトの違いは何ですか？¦类和对象有什么区别？
+Erklären Sie Vererbung und Polymorphie mit einem Beispiel.¦Explain inheritance and polymorphism with an example.¦Expliquez l'héritage et le polymorphisme avec un exemple.¦Explique la herencia y el polimorfismo con un ejemplo.¦継承とポリモーフィズムを例を挙げて説明してください。¦举例说明继承和多态。
+Was ist der Unterschied zwischen einem Interface und einer abstrakten Klasse?¦What is the difference between an interface and an abstract class?¦Quelle est la différence entre une interface et une classe abstraite ?¦¿Cuál es la diferencia entre una interfaz y una clase abstracta?¦インターフェースと抽象クラスの違いは何ですか？¦接口和抽象类有什么区别？
+Wie funktioniert Git, und was ist ein Merge-Konflikt?¦How does Git work, and what is a merge conflict?¦Comment fonctionne Git et qu'est-ce qu'un conflit de fusion ?¦¿Cómo funciona Git y qué es un conflicto de fusión?¦Gitの仕組みと、マージコンフリクトとは何かを教えてください。¦Git 是如何工作的？什么是合并冲突？
+Was ist eine REST-API?¦What is a REST API?¦Qu'est-ce qu'une API REST ?¦¿Qué es una API REST?¦REST APIとは何ですか？¦什么是 REST API？
+Was ist Docker, und welches Problem löst es?¦What is Docker, and which problem does it solve?¦Qu'est-ce que Docker et quel problème résout-il ?¦¿Qué es Docker y qué problema resuelve?¦Dockerとは何で、どんな問題を解決しますか？¦什么是 Docker？它解决什么问题？
+Wie würden Sie einen Bug finden, der nur manchmal auftritt?¦How would you find a bug that only occurs sometimes?¦Comment trouveriez-vous un bogue qui n'apparaît que parfois ?¦¿Cómo encontraría un error que solo ocurre a veces?¦ときどきしか発生しないバグはどう見つけますか？¦你如何定位偶发的缺陷？
+Was bedeutet Clean Code für Sie?¦What does clean code mean to you?¦Que signifie le « clean code » pour vous ?¦¿Qué significa para usted el código limpio?¦あなたにとってクリーンコードとは何ですか？¦你如何理解整洁代码？
+Was ist der Unterschied zwischen SQL JOIN-Arten?¦What is the difference between the types of SQL JOIN?¦Quelle est la différence entre les types de JOIN en SQL ?¦¿Cuál es la diferencia entre los tipos de JOIN en SQL?¦SQLのJOINの種類の違いは何ですか？¦SQL 各种 JOIN 有什么区别？
+Was ist der Unterschied zwischen == und equals() in Java?¦What is the difference between == and equals() in Java?¦Quelle est la différence entre == et equals() en Java ?¦¿Cuál es la diferencia entre == y equals() en Java?¦Javaの==とequals()の違いは何ですか？¦Java 中 == 和 equals() 有什么区别？
+Rückfragen an die Firma¦Questions for the company¦Questions à l'entreprise¦Preguntas a la empresa¦企業への逆質問¦向公司提问
+Welche Fragen haben Sie an uns? (Tipp: Einarbeitung, Team, Technologien, Weiterbildung)¦What questions do you have for us? (Tip: onboarding, team, technologies, further training)¦Quelles questions avez-vous ? (Astuce : intégration, équipe, technologies, formation)¦¿Qué preguntas tiene? (Consejo: incorporación, equipo, tecnologías, formación)¦当社への質問はありますか？（ヒント：研修、チーム、技術、スキルアップ）¦你有什么想问我们的？（提示：入职培训、团队、技术、进修）
+Was erwarten Sie gehaltlich?¦What salary do you expect?¦Quelles sont vos prétentions salariales ?¦¿Qué salario espera?¦希望する給与はいくらですか？¦你期望的薪资是多少？
+Timer starten¦Start timer¦Lancer le minuteur¦Iniciar temporizador¦タイマー開始¦开始计时
+Stopp¦Stop¦Arrêter¦Parar¦停止¦停止
+Zeit um. Kurz und klar ist im Interview gut.¦Time's up. Short and clear works well in interviews.¦Temps écoulé. En entretien, court et clair, c'est bien.¦Se acabó el tiempo. En una entrevista conviene ser breve y claro.¦時間です。面接では簡潔で明確な回答が効果的です。¦时间到。面试时简短清晰最好。
+Laden fehlgeschlagen: {0}. Bitte die Seite neu laden.¦Loading failed: {0}. Please reload the page.¦Échec du chargement : {0}. Recharge la page.¦Error al cargar: {0}. Recarga la página.¦読み込みに失敗しました：{0}。ページを再読み込みしてください。¦加载失败：{0}。请刷新页面。
+auf StepStone¦on StepStone¦sur StepStone¦en StepStone¦StepStoneで¦在 StepStone 上
+auf Indeed¦on Indeed¦sur Indeed¦en Indeed¦Indeedで¦在 Indeed 上
+bei der Agentur für Arbeit¦at the employment agency¦à l'agence pour l'emploi¦en la oficina de empleo¦公共職業安定所で¦在就业局
+auf der Ausbildungsmesse¦at the training fair¦au salon de l'apprentissage¦en la feria de formación¦就職説明会で¦在职业教育展上
+12 · Werkzeug¦12 · Tool¦12 · Outil¦12 · Herramienta¦12 · ツール¦12 · 工具
+Lebenslauf und Anschreiben zusammenklicken, mit Live-Vorschau und als PDF druckbar. Dazu ein Interview-Training mit typischen Fragen.¦Click together a CV and cover letter, with live preview and printable as PDF. Plus interview training with typical questions.¦Compose CV et lettre de motivation en quelques clics, avec aperçu en direct et impression PDF. Avec un entraînement à l'entretien.¦Monta tu currículum y carta de presentación con vista previa y exportación a PDF. Además, entrenamiento de entrevistas con preguntas típicas.¦履歴書と添え状を組み立て、リアルタイムで確認してPDF印刷できます。よくある質問で面接練習も。¦点选生成简历和求职信，实时预览并可打印为 PDF。另有常见问题面试训练。
+Lebenslauf¦CV¦CV¦Currículum¦履歴書¦简历
+Anschreiben¦Cover letter¦Lettre de motivation¦Carta de presentación¦添え状¦求职信
+Interview¦Interview¦Entretien¦Entrevista¦面接¦面试
+Im Druckdialog „Als PDF speichern“ wählen¦In the print dialog choose “Save as PDF”¦Dans la fenêtre d'impression, choisis « Enregistrer en PDF »¦En el diálogo de impresión elige «Guardar como PDF»¦印刷画面で「PDFとして保存」を選んでください¦请在打印对话框中选择“另存为 PDF”
+So antwortest du gut: STAR¦How to answer well: STAR¦Bien répondre : STAR¦Cómo responder bien: STAR¦上手な答え方：STAR法¦回答技巧：STAR 法
+<0>S</0>ituation: Wo warst du? <1>T</1>ask: Was war die Aufgabe? <2>A</2>ction: Was hast <3>du</3> gemacht? <4>R</4>esult: Was kam dabei raus, und was hast du gelernt?¦<0>S</0>ituation: where were you? <1>T</1>ask: what was the task? <2>A</2>ction: what did <3>you</3> do? <4>R</4>esult: what came of it, and what did you learn?¦<0>S</0>ituation : où étais-tu ? <1>T</1>âche : quelle était la mission ? <2>A</2>ction : qu'as-<3>tu</3> fait ? <4>R</4>ésultat : qu'en est-il sorti et qu'as-tu appris ?¦<0>S</0>ituación: ¿dónde estabas? <1>T</1>area: ¿cuál era? <2>A</2>cción: ¿qué hiciste <3>tú</3>? <4>R</4>esultado: ¿qué salió y qué aprendiste?¦<0>S</0>ituation（状況）：どこで？ <1>T</1>ask（課題）：何が課題だった？ <2>A</2>ction（行動）：<3>あなた</3>は何をした？ <4>R</4>esult（結果）：結果と学んだことは？¦<0>S</0>ituation（情境）：当时在哪里？<1>T</1>ask（任务）：任务是什么？<2>A</2>ction（行动）：<3>你</3>做了什么？<4>R</4>esult（结果）：结果如何，你学到了什么？
+Stichpunkte zu deiner Antwort … (werden pro Frage gespeichert)¦Key points for your answer … (saved per question)¦Notes pour ta réponse … (enregistrées par question)¦Notas para tu respuesta … (se guardan por pregunta)¦回答のメモ …（質問ごとに保存）¦回答要点……（按问题分别保存）
+Nächste Frage →¦Next question →¦Question suivante →¦Siguiente pregunta →¦次の質問 →¦下一题 →
+Schwarz-Weiß¦Black-white¦Noir et blanc¦Blanco y negro¦白黒¦黑白
+Schwarz-Rot¦Black-red¦Noir et rouge¦Negro y rojo¦黒赤¦黑红
+Nicht mehr merken¦Remove from saved¦Ne plus garder¦Quitar de guardados¦保存を解除¦取消收藏
+Merken¦Save¦Garder¦Guardar¦保存する¦收藏
+Zum Produkt ↗¦To product ↗¦Voir le produit ↗¦Ver producto ↗¦商品ページ ↗¦查看商品 ↗
+· Größen: {0}¦· sizes: {0}¦· tailles : {0}¦· tallas: {0}¦・サイズ：{0}¦· 尺码：{0}
+· Größen:¦· sizes:¦· tailles :¦· tallas:¦・サイズ：¦· 尺码：
+Gemerkt am {0}¦Saved on {0}¦Gardé le {0}¦Guardado el {0}¦{0}に保存¦收藏于 {0}
+Looks werden aus den Shops zusammengestellt …¦Putting looks together from the shops …¦Composition des looks à partir des boutiques …¦Componiendo looks con las tiendas …¦ショップからコーデを作成中 …¦正在从商店组合造型……
+dauert etwa 20–40 Sekunden¦takes about 20–40 seconds¦environ 20 à 40 secondes¦tarda unos 20–40 segundos¦20～40秒ほどかかります¦大约需要 20–40 秒
+Neue Looks am Montag, {0}¦New looks on Monday, {0}¦Nouveaux looks lundi {0}¦Nuevos looks el lunes {0}¦次の新作は月曜日（{0}）¦周一（{0}）更新造型
+Noch keine Looks¦No looks yet¦Aucun look¦Aún no hay looks¦コーデはまだありません¦暂无造型
+{0} Der Server versucht es automatisch alle 30 Minuten erneut.¦{0} The server tries again automatically every 30 minutes.¦{0} Le serveur réessaie automatiquement toutes les 30 minutes.¦{0} El servidor lo reintenta cada 30 minutos.¦{0}サーバーは30分ごとに自動で再試行します。¦{0}服务器每 30 分钟自动重试。
+Die Shops konnten nicht geladen werden.¦The shops couldn't be loaded.¦Impossible de charger les boutiques.¦No se pudieron cargar las tiendas.¦ショップを読み込めませんでした。¦无法加载商店数据。
+passende Produkte¦matching products¦produits adaptés¦productos adecuados¦該当商品¦匹配商品
+Noch nichts gemerkt. Tipp auf ♡ bei einem Look.¦Nothing saved yet. Tap ♡ on a look.¦Rien de gardé. Touche ♡ sur un look.¦Aún no hay guardados. Toca ♡ en un look.¦保存はまだありません。コーデの♡をタップしてください。¦还没有收藏。点击造型上的 ♡。
+Style¦Style¦Style¦Estilo¦スタイル¦风格
+Outfits der Woche¦Outfits of the week¦Tenues de la semaine¦Conjuntos de la semana¦今週のコーデ¦本周穿搭
+Jeden Montag sechs neue Looks aus echten Produkten, oben slim und unten baggy, gemischt in Schwarz-Weiß und Schwarz-Rot. Jedes Bild ist das Originalfoto des Teils, und der Link führt genau zu diesem Produkt im Shop.¦Every Monday six new looks from real products, slim on top and baggy below, mixed in black-white and black-red. Each picture is the item's original photo, and the link leads straight to that product in the shop.¦Chaque lundi, six nouveaux looks avec de vrais produits, haut ajusté et bas ample, en noir-blanc et noir-rouge. Chaque image est la photo originale, et le lien mène au produit en boutique.¦Cada lunes seis looks nuevos con productos reales, arriba slim y abajo ancho, en blanco y negro y negro y rojo. Cada imagen es la foto original y el enlace lleva a ese producto en la tienda.¦毎週月曜、実在の商品で6つの新コーデを作成します。上はスリム、下はワイドで、白黒と黒赤のミックス。写真は商品のオリジナルで、リンクはショップの商品ページに直接つながります。¦每周一用真实商品生成六套新造型，上身修身、下身宽松，黑白与黑红混搭。图片为商品原图，链接直达商店对应商品。
+Gemerkt¦Saved¦Gardés¦Guardados¦保存済み¦已收藏
+Neu zusammenstellen¦Put together again¦Recomposer¦Recomponer¦作り直す¦重新组合
+Produkte, Fotos und Preise stammen direkt aus den Shops (Asphaltgold, mnml, Pegador, Represent). Verfügbarkeit und Preise können sich ändern. Größen siehst du beim Produkt.¦Products, photos and prices come straight from the shops (Asphaltgold, mnml, Pegador, Represent). Availability and prices may change. Sizes are shown on the product.¦Produits, photos et prix viennent directement des boutiques (Asphaltgold, mnml, Pegador, Represent). Disponibilité et prix peuvent changer. Les tailles figurent sur le produit.¦Productos, fotos y precios vienen de las tiendas (Asphaltgold, mnml, Pegador, Represent). Disponibilidad y precios pueden cambiar. Las tallas se ven en el producto.¦商品・写真・価格はショップ（Asphaltgold、mnml、Pegador、Represent）から直接取得しています。在庫と価格は変わることがあります。サイズは商品ごとに表示されます。¦商品、照片和价格直接来自商店（Asphaltgold、mnml、Pegador、Represent）。库存和价格可能变化。尺码见商品信息。
+SPIEGEL {0}s¦MIRROR {0}s¦MIROIR {0}s¦ESPEJO {0}s¦ミラー {0}秒¦镜像 {0}秒
+Vorbei: {0} Punkte¦Over: {0} points¦Fini : {0} points¦Fin: {0} puntos¦終了：{0}点¦结束：{0} 分
+Vorbei:¦Over:¦Fini :¦Fin:¦終了：¦结束：
+Snake mit Twist¦Snake with a twist¦Snake revisité¦Serpiente con giro¦ひと味違うスネーク¦花样贪吃蛇
+Leertaste zum Weiterspielen¦Space to continue¦Espace pour continuer¦Espacio para seguir¦スペースキーで再開¦按空格键继续
+Leertaste, Pfeiltaste oder Klick zum Starten¦Space, arrow key or click to start¦Espace, flèche ou clic pour démarrer¦Espacio, flecha o clic para empezar¦スペース・矢印キー・クリックで開始¦按空格、方向键或点击开始
+Warten …¦Waiting …¦Patiente …¦Espera …¦お待ちください …¦请等待……
+Noch nicht klicken¦Don't click yet¦Pas encore¦Aún no pulses¦まだクリックしないで¦先别点击
+JETZT!¦NOW!¦MAINTENANT !¦¡YA!¦今だ！¦现在！
+Zu früh!¦Too early!¦Trop tôt !¦¡Demasiado pronto!¦早すぎます！¦太早了！
+Klick für einen neuen Versuch¦Click to try again¦Clique pour réessayer¦Clic para otro intento¦クリックで再挑戦¦点击重试
+Blitz¦Lightning¦Éclair¦Relámpago¦電光石火¦闪电速度
+Sehr schnell¦Very fast¦Très rapide¦Muy rápido¦とても速い¦非常快
+Guter Durchschnitt¦Good average¦Bonne moyenne¦Buena media¦平均より良好¦中等偏上
+Etwas müde?¦A bit tired?¦Un peu fatigué ?¦¿Algo de sueño?¦少しお疲れ？¦有点累了？
+Kaffee holen¦Go get coffee¦Va prendre un café¦Ve a por un café¦コーヒー休憩を¦去喝杯咖啡吧
+Durchschnitt aus 5 Versuchen. Klick für eine neue Runde.¦Average of 5 attempts. Click for a new round.¦Moyenne sur 5 essais. Clique pour une nouvelle manche.¦Media de 5 intentos. Clic para otra ronda.¦5回の平均です。クリックで次のラウンド。¦5 次尝试的平均值。点击开始新一轮。
+Versuch {0}/5. Gleich geht's weiter …¦Attempt {0}/5. Continuing in a moment …¦Essai {0}/5. On enchaîne …¦Intento {0}/5. Enseguida seguimos …¦{0}/5回目。まもなく次へ …¦第 {0}/5 次。马上继续……
+08 · Spiel¦08 · Game¦08 · Jeu¦08 · Juego¦08 · ゲーム¦08 · 游戏
+Zwei kurze Spiele für zwischendurch. Highscores bleiben gespeichert.¦Two short games for in between. High scores are saved.¦Deux petits jeux pour les pauses. Les records sont conservés.¦Dos juegos cortos para ratos libres. Los récords se guardan.¦すきま時間の短いゲーム2つ。ハイスコアは保存されます。¦两款休闲小游戏。最高分会保存。
+Reaktionstest¦Reaction test¦Test de réflexes¦Test de reacción¦反応速度テスト¦反应测试
+Rekord¦Record¦Record¦Récord¦最高記録¦纪录
+Der Twist¦The twist¦La particularité¦El giro¦特別ルール¦特殊规则
+Apfel: +1¦Apple: +1¦Pomme : +1¦Manzana: +1¦リンゴ：+1¦苹果：+1
+Gold: +5, aber du wirst schneller¦Gold: +5, but you get faster¦Or : +5, mais tu accélères¦Oro: +5, pero vas más rápido¦金：+5、ただし加速¦金色：+5，但速度加快
+Spiegel: 6 s vertauschte Steuerung¦Mirror: controls swapped for 6 s¦Miroir : commandes inversées 6 s¦Espejo: controles invertidos 6 s¦ミラー：6秒間操作が反転¦镜子：6 秒内操作反向
+Schere: halbiert deine Länge¦Scissors: halves your length¦Ciseaux : divise ta longueur par deux¦Tijeras: te dejan en la mitad¦ハサミ：長さが半分に¦剪刀：长度减半
+Alle 5 Punkte wächst eine Mauer¦Every 5 points a wall grows¦Un mur pousse tous les 5 points¦Cada 5 puntos crece un muro¦5点ごとに壁が出現¦每 5 分长出一堵墙
+Portale verbinden zwei Felder¦Portals connect two squares¦Des portails relient deux cases¦Los portales unen dos casillas¦ポータルは2つのマスをつなぎます¦传送门连接两个格子
+Steuerung¦Controls¦Commandes¦Controles¦操作方法¦操作方式
+Pfeiltasten oder WASD · <0>Leertaste</0> Pause · am Handy wischen¦Arrow keys or WASD · <0>Space</0> pause · swipe on phones¦Flèches ou ZQSD/WASD · <0>Espace</0> pause · glisse sur mobile¦Flechas o WASD · <0>Espacio</0> pausa · desliza en el móvil¦矢印キーかWASD・<0>スペース</0>で一時停止・スマホはスワイプ¦方向键或 WASD · <0>空格键</0>暂停 · 手机上滑动
+Klick, um zu beginnen. Fünf Runden, sobald die Fläche aufleuchtet, sofort klicken.¦Click to begin. Five rounds; click at once when the area lights up.¦Clique pour commencer. Cinq manches : clique dès que la zone s'allume.¦Clic para empezar. Cinco rondas: pulsa en cuanto se ilumine.¦クリックで開始。全5回、画面が光ったらすぐクリック。¦点击开始。共五轮，区域亮起时立即点击。
+Diese Runde¦This round¦Cette manche¦Esta ronda¦今回¦本轮
+Bester Schnitt¦Best average¦Meilleure moyenne¦Mejor media¦最高平均¦最佳平均
+über 5 Versuche¦over 5 attempts¦sur 5 essais¦en 5 intentos¦5回の平均¦5 次平均
+Einordnung¦Rating¦Appréciation¦Valoración¦目安¦评定
+Menschen liegen meist bei 200–280 ms¦People usually score 200–280 ms¦La plupart des gens font 200–280 ms¦Lo habitual son 200–280 ms¦人の平均は200～280msほどです¦常人一般为 200–280 毫秒
+Preis¦Price¦Prix¦Precio¦価格¦价格
+Bauchgefühl¦Gut feeling¦Intuition¦Intuición¦直感¦直觉
+Option A¦Option A¦Option A¦Opción A¦選択肢A¦选项 A
+Option B¦Option B¦Option B¦Opción B¦選択肢B¦选项 B
+Option ↓ / Kriterium →¦Option ↓ / criterion →¦Option ↓ / critère →¦Opción ↓ / criterio →¦選択肢 ↓／基準 →¦选项 ↓ / 标准 →
+Gewicht¦Weight¦Poids¦Peso¦重み¦权重
+Füg Optionen hinzu¦Add options¦Ajoute des options¦Añade opciones¦選択肢を追加してください¦请添加选项
+<0>Knapp.</0> {0} und {1} trennen nur {2} Prozentpunkte. Frag dich: Bei welchem Ergebnis bist du erleichtert? Das ist deine Antwort.¦<0>Close.</0> Only {2} percentage points separate {0} and {1}. Ask yourself: which result would relieve you? That's your answer.¦<0>Serré.</0> Seuls {2} points séparent {0} et {1}. Demande-toi : quel résultat te soulagerait ? Voilà ta réponse.¦<0>Muy igualado.</0> Solo {2} puntos separan {0} y {1}. Pregúntate: ¿con qué resultado sentirías alivio? Esa es tu respuesta.¦<0>接戦です。</0>{0}と{1}の差はわずか{2}ポイント。どちらの結果ならほっとしますか？それが答えです。¦<0>难分高下。</0>{0} 与 {1} 仅相差 {2} 个百分点。问问自己：哪个结果让你松一口气？那就是答案。
+<0>{0}</0> liegt klar vorne (+{1} Punkte). Dein wichtigstes Kriterium ist <1>{2}</1>. Wenn du dort die Gewichtung um 1 änderst und sich das Ergebnis dreht, ist die Entscheidung weniger stabil, als sie aussieht.¦<0>{0}</0> is clearly ahead (+{1} points). Your most important criterion is <1>{2}</1>. If changing its weight by 1 flips the result, the decision is less stable than it looks.¦<0>{0}</0> l'emporte nettement (+{1} points). Ton critère principal est <1>{2}</1>. Si modifier son poids de 1 inverse le résultat, la décision est moins solide qu'il n'y paraît.¦<0>{0}</0> va claramente por delante (+{1} puntos). Tu criterio principal es <1>{2}</1>. Si al cambiar su peso en 1 se invierte el resultado, la decisión es menos firme de lo que parece.¦<0>{0}</0>が明らかに優勢です（+{1}ポイント）。最も重視する基準は<1>{2}</1>。その重みを1変えて結果が逆転するなら、判断は見かけほど安定していません。¦<0>{0}</0> 明显领先（+{1} 分）。你最看重的标准是<1>{2}</1>。如果把它的权重改动 1 就会逆转结果，说明这个决定没有看上去那么稳固。
+Mindestens zwei Optionen nötig.¦At least two options needed.¦Il faut au moins deux options.¦Se necesitan al menos dos opciones.¦選択肢が2つ以上必要です。¦至少需要两个选项。
+Option {0}¦Option {0}¦Option {0}¦Opción {0}¦選択肢{0}¦选项 {0}
+Option¦Option¦Option¦Opción¦選択肢¦选项
+Kriterium¦Criterion¦Critère¦Criterio¦基準¦标准
+Neue Matrix anfangen?¦Start a new matrix?¦Commencer une nouvelle matrice ?¦¿Empezar una matriz nueva?¦新しい表を作りますか？¦开始新的决策表？
+Mind. 2 Optionen¦At least 2 options¦2 options minimum¦Mínimo 2 opciones¦選択肢は2つ以上¦至少 2 个选项
+09 · Spiel¦09 · Game¦09 · Jeu¦09 · Juego¦09 · ゲーム¦09 · 游戏
+Wichtige Entscheidungen bekommen eine gewichtete Matrix, alles andere das Glücksrad. Tipp: Wenn dich das Ergebnis des Rads enttäuscht, weißt du, was du eigentlich willst.¦Important decisions get a weighted matrix, everything else the wheel of fortune. Tip: if the wheel's result disappoints you, you know what you really want.¦Aux grandes décisions une matrice pondérée, au reste la roue de la fortune. Astuce : si le résultat te déçoit, tu sais ce que tu veux vraiment.¦Las decisiones importantes tienen una matriz ponderada; el resto, la ruleta. Consejo: si el resultado te decepciona, ya sabes lo que quieres.¦大事な決断は重み付きの表で、それ以外はルーレットで。結果にがっかりしたら、本当の望みがわかります。¦重要决定用加权矩阵，其他交给幸运转盘。提示：如果转盘结果让你失望，你就知道自己真正想要什么了。
+Glücksrad¦Wheel of fortune¦Roue de la fortune¦Ruleta¦ルーレット¦幸运转盘
+Worum geht's? z. B. Welcher Laptop?¦What's it about? e.g. Which laptop?¦De quoi s'agit-il ? p. ex. quel portable ?¦¿De qué se trata? p. ej., ¿qué portátil?¦テーマは？（例：どのノートPC？）¦要决定什么？例如选哪台笔记本？
++ Option¦+ Option¦+ Option¦+ Opción¦+ 選択肢¦+ 选项
++ Kriterium¦+ Criterion¦+ Critère¦+ Criterio¦+ 基準¦+ 标准
+Neu¦New¦Nouveau¦Nuevo¦新規¦新建
+Gewicht 1–5: Wie wichtig ist dir das Kriterium? Bewertung 1–5: Wie gut erfüllt die Option es?¦Weight 1–5: how important is the criterion to you? Rating 1–5: how well does the option meet it?¦Poids 1–5 : importance du critère pour toi. Note 1–5 : dans quelle mesure l'option y répond.¦Peso 1–5: ¿cuánto te importa el criterio? Nota 1–5: ¿cuánto lo cumple la opción?¦重み1～5：基準の重要度。評価1～5：選択肢がどれだけ満たすか。¦权重 1–5：该标准对你有多重要？评分 1–5：该选项满足得如何？
+Gegencheck¦Cross-check¦Contre-vérification¦Comprobación¦念のため確認¦复核

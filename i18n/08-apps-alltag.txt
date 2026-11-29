@@ -1,0 +1,107 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Lila¦Purple¦Violet¦Morado¦紫¦紫色
+Türkis¦Turquoise¦Turquoise¦Turquesa¦水色¦青绿色
+Reise¦Trip¦Voyage¦Viaje¦旅行¦旅行
+Abo-Frist¦Subscription deadline¦Échéance d'abonnement¦Plazo de suscripción¦サブスク期限¦订阅期限
+wöchentlich¦weekly¦chaque semaine¦semanal¦毎週¦每周
+Termin bearbeiten¦Edit appointment¦Modifier le rendez-vous¦Editar cita¦予定を編集¦编辑日程
+öffnen¦open¦ouvrir¦abrir¦開く¦打开
+Mo¦Mon¦Lun¦Lun¦月¦周一
+Di¦Tue¦Mar¦Mar¦火¦周二
+Mi¦Wed¦Mer¦Mié¦水¦周三
+Do¦Thu¦Jeu¦Jue¦木¦周四
+Fr¦Fri¦Ven¦Vie¦金¦周五
+Sa¦Sat¦Sam¦Sáb¦土¦周六
+So¦Sun¦Dim¦Dom¦日¦周日
+{0}{1}, {2} Einträge¦{0}{1}, {2} entries¦{0}{1}, {2} entrées¦{0}{1}, {2} entradas¦{0}{1}、{2}件¦{0}{1}，{2} 条
++{0} weitere¦+{0} more¦+{0} de plus¦+{0} más¦他{0}件¦还有 {0} 项
+Nichts eingetragen.¦Nothing entered.¦Rien de prévu.¦Nada anotado.¦予定はありません。¦没有内容。
+und {0} weitere¦and {0} more¦et {0} de plus¦y {0} más¦他{0}件¦以及另外 {0} 项
+Die nächsten 30 Tage sind frei.¦The next 30 days are free.¦Les 30 prochains jours sont libres.¦Los próximos 30 días están libres.¦今後30日間は予定がありません。¦未来 30 天没有安排。
+<0></0>Feiertag¦<0></0>Public holiday¦<0></0>Jour férié¦<0></0>Festivo¦<0></0>祝日¦<0></0>法定节假日
+Neuer Termin¦New appointment¦Nouveau rendez-vous¦Nueva cita¦新しい予定¦新建日程
+Was?¦What?¦Quoi ?¦¿Qué?¦内容¦事项
+Bis (nur bei mehreren Tagen)¦Until (only for several days)¦Jusqu'au (si plusieurs jours)¦Hasta (solo si son varios días)¦終了日（複数日の場合）¦结束日期（仅多天时填写）
+jede Woche¦every week¦chaque semaine¦cada semana¦毎週¦每周
+jeden Monat¦every month¦chaque mois¦cada mes¦毎月¦每月
+jedes Jahr¦every year¦chaque année¦cada año¦毎年¦每年
+Wiederholen bis (leer = immer)¦Repeat until (empty = forever)¦Répéter jusqu'au (vide = toujours)¦Repetir hasta (vacío = siempre)¦繰り返しの終了日（空欄＝無期限）¦重复截止（留空表示一直重复）
+Termin gelöscht{0}¦Appointment deleted{0}¦Rendez-vous supprimé{0}¦Cita eliminada{0}¦予定を削除しました{0}¦已删除日程{0}
+Termin gelöscht¦Appointment deleted¦Rendez-vous supprimé¦Cita eliminada¦予定を削除しました¦已删除日程
+(alle Wiederholungen)¦(all repetitions)¦(toutes les répétitions)¦(todas las repeticiones)¦（すべての繰り返し）¦（所有重复项）
+Titel und Datum fehlen, nichts gespeichert¦Title and date missing, nothing saved¦Titre et date manquants, rien d'enregistré¦Faltan título y fecha, no se guardó nada¦件名と日付がないため保存していません¦缺少标题和日期，未保存
+Das Ende lag vor dem Anfang und wurde weggelassen¦The end was before the start and was left out¦La fin précédait le début et a été ignorée¦El final era anterior al inicio y se omitió¦終了が開始より前のため省略しました¦结束早于开始，已忽略
+Noch keine eigenen Termine zum Speichern¦No own appointments to save yet¦Pas encore de rendez-vous à enregistrer¦Aún no hay citas propias que guardar¦保存できる自分の予定がまだありません¦还没有可保存的个人日程
+Termine als Datei gespeichert¦Appointments saved as a file¦Rendez-vous enregistrés dans un fichier¦Citas guardadas en archivo¦予定をファイルに保存しました¦日程已保存为文件
+Feiertage: {0}¦Public holidays: {0}¦Jours fériés : {0}¦Festivos: {0}¦祝日：{0}¦节假日：{0}
+Deine Termine zusammen mit Feiertagen, fälligen Aufgaben, Countdowns, Reisen und Kündigungsfristen aus den anderen Kacheln.¦Your appointments together with public holidays, due tasks, countdowns, trips and cancellation deadlines from the other tiles.¦Tes rendez-vous avec jours fériés, tâches à échéance, comptes à rebours, voyages et délais de résiliation des autres tuiles.¦Tus citas junto con festivos, tareas pendientes, cuentas atrás, viajes y plazos de cancelación de las demás fichas.¦自分の予定に加え、祝日、期限のタスク、カウントダウン、旅行、他のタイルの解約期限を表示します。¦将你的日程与节假日、到期任务、倒计时、旅行及其他卡片中的退订期限汇总显示。
+Bundesland für Feiertage¦State for public holidays¦Land pour les jours fériés¦Estado federado para festivos¦祝日の州¦节假日所属州
+Als .ics speichern¦Save as .ics¦Enregistrer en .ics¦Guardar como .ics¦.icsで保存¦保存为 .ics
++ Termin¦+ Appointment¦+ Rendez-vous¦+ Cita¦+ 予定¦+ 日程
+Voriger Monat¦Previous month¦Mois précédent¦Mes anterior¦前の月¦上个月
+Nächster Monat¦Next month¦Mois suivant¦Mes siguiente¦次の月¦下个月
++ hier¦+ here¦+ ici¦+ aquí¦+ ここに追加¦+ 在此添加
+Als Nächstes (30 Tage)¦Coming up (30 days)¦À venir (30 jours)¦Próximamente (30 días)¦今後の予定（30日）¦即将到来（30 天）
+Offen¦Open¦À faire¦Pendiente¦未着手¦待办
+In Arbeit¦In progress¦En cours¦En curso¦進行中¦进行中
+Erledigt¦Done¦Terminé¦Hecho¦完了¦已完成
+● hoch¦● high¦● haute¦● alta¦● 高¦● 高
+Erledigt ✓¦Done ✓¦Terminé ✓¦Hecho ✓¦完了 ✓¦已完成 ✓
+Aufgabe bearbeiten¦Edit task¦Modifier la tâche¦Editar tarea¦タスクを編集¦编辑任务
+Spalte¦Column¦Colonne¦Columna¦列¦栏
+Drei Spalten, ziehen zum Verschieben. Überfällige Aufgaben werden rot, heute fällige gelb. Die Startseite zeigt dir, was heute dran ist.¦Three columns, drag to move. Overdue tasks turn red, those due today yellow. The start page shows you what's on today.¦Trois colonnes, glisse pour déplacer. Les tâches en retard passent au rouge, celles du jour au jaune. L'accueil montre ce qui t'attend aujourd'hui.¦Tres columnas; arrastra para mover. Las atrasadas se ponen en rojo y las de hoy en amarillo. La página de inicio te muestra lo de hoy.¦3つの列をドラッグで移動します。期限切れは赤、今日が期限は黄色になります。スタートページに今日の予定が表示されます。¦三栏，拖动即可移动。逾期任务显示红色，今天到期显示黄色。首页会显示今天要做的事。
+Heute & überfällig¦Today & overdue¦Aujourd'hui et en retard¦Hoy y atrasadas¦今日と期限切れ¦今天及逾期
+Diese Woche¦This week¦Cette semaine¦Esta semana¦今週¦本周
+Neue Aufgabe … (Enter)¦New task … (Enter)¦Nouvelle tâche … (Entrée)¦Nueva tarea … (Intro)¦新しいタスク …（Enter）¦新任务 …（回车）
+Priorität normal¦Priority normal¦Priorité normale¦Prioridad normal¦優先度：普通¦优先级：普通
+Priorität hoch¦Priority high¦Priorité haute¦Prioridad alta¦優先度：高¦优先级：高
+Priorität niedrig¦Priority low¦Priorité basse¦Prioridad baja¦優先度：低¦优先级：低
+Tag, z. B. Schule¦Tag, e.g. school¦Mot-clé, p. ex. école¦Etiqueta, p. ej., escuela¦タグ（例：学校）¦标签，例如学校
+Erledigte älter als 7 Tage entfernen¦Remove done tasks older than 7 days¦Supprimer les terminées de plus de 7 jours¦Quitar las hechas de hace más de 7 días¦7日以上前の完了タスクを削除¦删除 7 天前已完成的任务
+Ohne Titel¦Untitled¦Sans titre¦Sin título¦無題¦无标题
+Leg eine Notiz an oder wähl eine aus.¦Create a note or choose one.¦Crée ou choisis une note.¦Crea una nota o elige una.¦メモを作成するか選んでください。¦新建或选择一条笔记。
+# Überschrift - [ ] Aufgabe **fett**, *kursiv*, `code`¦# Heading - [ ] Task **bold**, *italic*, `code`¦# Titre - [ ] Tâche **gras**, *italique*, `code`¦# Título - [ ] Tarea **negrita**, *cursiva*, `code`¦# 見出し - [ ] タスク **太字**、*斜体*、`code`¦# 标题 - [ ] 任务 **加粗**、*斜体*、`code`
+Notiz löschen?¦Delete note?¦Supprimer la note ?¦¿Eliminar la nota?¦メモを削除しますか？¦删除这条笔记？
+Willkommen¦Welcome¦Bienvenue¦Te damos la bienvenida¦ようこそ¦欢迎
+13 · Werkzeug¦13 · Tool¦13 · Outil¦13 · Herramienta¦13 · ツール¦13 · 工具
+Markdown links, Vorschau rechts. Checklisten mit <0>- [ ]</0> lassen sich in der Vorschau abhaken. <1>Strg</1>+<2>K</2> sucht.¦Markdown on the left, preview on the right. Checklists with <0>- [ ]</0> can be ticked in the preview. <1>Ctrl</1>+<2>K</2> searches.¦Markdown à gauche, aperçu à droite. Les listes <0>- [ ]</0> se cochent dans l'aperçu. <1>Ctrl</1>+<2>K</2> pour chercher.¦Markdown a la izquierda, vista previa a la derecha. Las listas con <0>- [ ]</0> se marcan en la vista previa. <1>Ctrl</1>+<2>K</2> busca.¦左がMarkdown、右がプレビューです。<0>- [ ]</0>のチェックリストはプレビューでチェックできます。<1>Ctrl</1>+<2>K</2>で検索。¦左侧编写 Markdown，右侧预览。用 <0>- [ ]</0> 写的清单可在预览中勾选。<1>Ctrl</1>+<2>K</2> 搜索。
++ Notiz¦+ Note¦+ Note¦+ Nota¦+ メモ¦+ 笔记
+Suchen …¦Search …¦Chercher …¦Buscar …¦検索 …¦搜索 …
+Buchen¦Book¦Enregistrer¦Registrar¦記録する¦记账
+Betrag fehlt¦Amount is missing¦Montant manquant¦Falta el importe¦金額がありません¦缺少金额
+Geändert¦Changed¦Modifié¦Modificado¦変更しました¦已修改
+Gebucht¦Booked¦Enregistré¦Registrado¦記録しました¦已记账
+Einnahmen¦Income¦Revenus¦Ingresos¦収入¦收入
+{0} Buchungen¦{0} transactions¦{0} opérations¦{0} movimientos¦{0}件の記録¦{0} 笔账目
+Ausgaben¦Expenses¦Dépenses¦Gastos¦支出¦支出
+Bilanz¦Balance¦Solde¦Balance¦収支¦结余
+übrig diesen Monat¦left this month¦restant ce mois-ci¦quedan este mes¦今月の残り¦本月剩余
+Sparquote¦Savings rate¦Taux d'épargne¦Tasa de ahorro¦貯蓄率¦储蓄率
+% zum Vormonat¦% vs. last month¦% vs. mois précédent¦% frente al mes anterior¦％（前月比）¦%（环比上月）
+kein Vormonat¦no previous month¦pas de mois précédent¦sin mes anterior¦前月なし¦无上月数据
+Ziel: 20 %¦Target: 20 %¦Objectif : 20 %¦Objetivo: 20 %¦目標：20％¦目标：20%
+Noch keine Ausgaben in diesem Monat¦No expenses this month yet¦Pas encore de dépenses ce mois-ci¦Aún sin gastos este mes¦今月の支出はまだありません¦本月还没有支出
+Keine Buchungen¦No transactions¦Aucune opération¦Sin movimientos¦記録はありません¦没有账目
+Sparziel erreicht:¦Savings goal reached:¦Objectif d'épargne atteint :¦Meta de ahorro alcanzada:¦貯金目標を達成：¦储蓄目标达成：
++ Einzahlen¦+ Deposit¦+ Verser¦+ Aportar¦+ 入金¦+ 存入
+Leg ein Ziel an, z. B. Notgroschen¦Create a goal, e.g. emergency fund¦Crée un objectif, p. ex. épargne de précaution¦Crea una meta, p. ej., fondo de emergencia¦目標を作りましょう（例：緊急資金）¦创建一个目标，例如应急金
+Buchung löschen?¦Delete transaction?¦Supprimer l'opération ?¦¿Eliminar el movimiento?¦この記録を削除しますか？¦删除这笔账目？
+Änderung speichern¦Save change¦Enregistrer la modification¦Guardar cambio¦変更を保存¦保存修改
+Ziel löschen?¦Delete goal?¦Supprimer l'objectif ?¦¿Eliminar la meta?¦目標を削除しますか？¦删除该目标？
+Wie viel einzahlen (€)?¦How much to deposit (€)?¦Combien verser (€) ?¦¿Cuánto aportar (€)?¦入金額（€）は？¦存入多少（€）？
+Eingezahlt¦Deposited¦Versé¦Aportado¦入金しました¦已存入
+Typ¦Type¦Type¦Tipo¦種類¦类型
+Betrag¦Amount¦Montant¦Importe¦金額¦金额
+01 · Alltag¦01 · Everyday¦01 · Quotidien¦01 · Día a día¦01 · 日常¦01 · 日常
+Trag ein, was reinkommt und rausgeht. Die Übersicht rechnet Monat, Kategorien und Sparquote selbst aus.¦Enter what comes in and goes out. The overview works out month, categories and savings rate by itself.¦Saisis les entrées et sorties. L'aperçu calcule le mois, les catégories et le taux d'épargne.¦Anota lo que entra y sale. El resumen calcula solo el mes, las categorías y la tasa de ahorro.¦収入と支出を入力すると、月ごと・カテゴリ別の集計と貯蓄率が自動計算されます。¦记录收支，概览会自动计算当月、分类和储蓄率。
+Neue Buchung¦New transaction¦Nouvelle opération¦Nuevo movimiento¦新しい記録¦新账目
+Betrag (€)¦Amount (€)¦Montant (€)¦Importe (€)¦金額（€）¦金额（€）
+z. B. Wocheneinkauf¦e.g. weekly shop¦p. ex. courses de la semaine¦p. ej., compra semanal¦例：週の買い出し¦例如：每周采购
+Sparziele¦Savings goals¦Objectifs d'épargne¦Metas de ahorro¦貯金目標¦储蓄目标
++ Ziel¦+ Goal¦+ Objectif¦+ Meta¦+ 目標¦+ 目标
+Letzte 6 Monate¦Last 6 months¦6 derniers mois¦Últimos 6 meses¦直近6か月¦最近 6 个月
+<0></0>Ein¦<0></0>In¦<0></0>Entrées¦<0></0>Ingresos¦<0></0>収入¦<0></0>收入
+<0></0>Aus¦<0></0>Out¦<0></0>Sorties¦<0></0>Gastos¦<0></0>支出¦<0></0>支出
+Ausgaben nach Kategorie¦Expenses by category¦Dépenses par catégorie¦Gastos por categoría¦カテゴリ別の支出¦按类别统计支出
+Buchungen¦Transactions¦Opérations¦Movimientos¦収支の記録¦账目
+z. B. Neuer Laptop¦e.g. new laptop¦p. ex. nouveau portable¦p. ej., portátil nuevo¦例：新しいノートPC¦例如：新笔记本电脑

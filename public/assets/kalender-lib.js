@@ -37,7 +37,13 @@
       if (!ev.rep) break; }
     return [...new Set(out)];
   }
-  // Termine aus anderen Kacheln (nur lesen). data = { aufgaben, countdown, abos, reisen }
+  // Wann ist eine wiederkehrende Aufgabe aus dem Haushalt wieder dran?
+  function faellig(t) {
+    if (!t.last) return t.start || ymd(new Date());
+    const d = day(t.last), n = Math.max(1, Math.min(365, +t.every || 1));
+    return ymd(t.unit === 'm' ? months(d, n) : plus(d, n * (t.unit === 'w' ? 7 : 1)));
+  }
+  // Termine aus anderen Kacheln (nur lesen). data = { aufgaben, countdown, abos, reisen, haushalt, fahrzeug }
   function fremde(data, von, bis) {
     const out = [], add = (date, t, app) => { if (date >= von && date <= bis) out.push({ date, t, app }); };
     for (const t of data.aufgaben?.tasks || []) if (t.due && t.col !== 'fertig') add(t.due, t.t, 'aufgaben');
@@ -45,8 +51,10 @@
     for (const t of data.reisen?.trips || []) if (t.from) for (const s of tage({ date: t.from, end: t.to }, von, bis)) add(s, 'Reise: ' + t.dest, 'reisen');
     for (const a of data.abos?.abos || []) if (!a.cancelled && a.renew && a.interval > 0) { const base = day(a.renew);
       for (let i = 0; i < 400; i++) { const r = months(base, i * a.interval); const f = a.unit === 'd' ? plus(r, -a.notice) : a.unit === 'w' ? plus(r, -7 * a.notice) : months(r, -a.notice); const s = ymd(f); if (s > bis) break; add(s, 'Kündigungsfrist: ' + a.name, 'abos'); } }
+    for (const t of data.haushalt?.tasks || []) add(faellig(t), 'Haushalt: ' + t.n, 'haushalt');
+    for (const c of data.fahrzeug?.cars || []) for (const [k, name] of [['tuev', 'TÜV'], ['vers', 'Versicherung'], ['service', 'Service']]) if (c[k]) add(c[k], `${name}: ${c.n}`, 'fahrzeug');
     return out;
   }
   // Der Server (KI-Assistent) lädt diese Datei auch
-  (typeof window === 'object' ? window : module.exports).WBKalender = { LAENDER, feiertage, feiertag, tage, fremde, ymd, day, plus };
+  (typeof window === 'object' ? window : module.exports).WBKalender = { LAENDER, feiertage, feiertag, tage, faellig, fremde, ymd, day, plus };
 })();

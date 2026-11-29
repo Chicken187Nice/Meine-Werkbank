@@ -1,7 +1,8 @@
 FROM node:22-alpine
 RUN apk add --no-cache openssl tzdata
 WORKDIR /app
-COPY server.js jellyfin.js bericht.js ki.js ki-eintragen.js ./
+COPY server.js jellyfin.js bericht.js ki.js ki-eintragen.js ki-eintragen-sprachen.js uebersetzen.js sprachen.js ki-sprachen.js ./
+COPY i18n ./i18n
 COPY public ./public
 ENV PORT=8080 HTTPS_PORT=8443 DATA_DIR=/data TZ=Europe/Berlin NODE_ENV=production
 RUN mkdir -p /data && chown -R node:node /data /app

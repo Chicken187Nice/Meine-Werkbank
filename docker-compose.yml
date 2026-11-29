@@ -26,8 +26,12 @@ services:
       # Lokale KI (Dienst "ollama" unten). Das erste Modell, das vorausgewählt ist:
       - WB_OLLAMA_URL=${WB_OLLAMA_URL:-http://ollama:11434}
       - WB_KI_MODEL=${WB_KI_MODEL:-qwen3.5:4b}
+      - WB_KI_TRANSLATE_MODEL=${WB_KI_TRANSLATE_MODEL:-qwen3.5:4b}
       # Gleiche Grenze wie beim Dienst "ollama": höchstens 75 % der Prozessorkerne (3 von 4)
       - WB_KI_CPUS=${WB_KI_CPUS:-3}
+      # Spracheingabe beim KI-Assistenten (Dienst "whisper" unten)
+      - WB_STT_URL=${WB_STT_URL:-http://whisper:8080}
+    networks: [default, sprache]
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
@@ -68,12 +72,40 @@ services:
       - OLLAMA_NO_CLOUD=1
     # Obergrenzen, damit der Rest des Servers nicht ausgebremst wird
     cpus: ${WB_KI_CPUS:-3}
+    # Gleiche Kerne wie "whisper": Beide zusammen bleiben so unter 75 % (ki-einrichten.sh trägt die Kerne ein)
+    cpuset: "${WB_KI_CPUSET:-}"
     mem_limit: ${WB_KI_RAM:-10g}
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
 
+  # ---- Optional: Spracheingabe (Mikrofon beim KI-Assistenten). Wird mit  bash ki-einrichten.sh  eingerichtet. ----
+  # Ohne "ports" und in einem Netz ohne Internet: Nur die Werkbank erreicht den Dienst. Aufnahmen werden nicht gespeichert.
+  whisper:
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    profiles: ["ki"]
+    container_name: werkbank-whisper
+    command: ["[ -s /models/ggml-${WB_STT_MODEL:-small}.bin ] || { echo 'Sprachmodell fehlt: bash ki-einrichten.sh ausführen'; exec sleep infinity; }; exec whisper-server -m /models/ggml-${WB_STT_MODEL:-small}.bin -t ${WB_STT_THREADS:-3} -l auto -nt -sns --host 0.0.0.0 --port 8080"]
+    volumes:
+      - whisper-modelle:/models:ro
+    networks: [sprache]
+    user: "65534:65534"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cpus: ${WB_KI_CPUS:-3}
+    cpuset: "${WB_KI_CPUSET:-}"
+    mem_limit: 2g
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  sprache:
+    internal: true
+
 volumes:
   werkbank-daten:
   caddy-daten:
   ollama-modelle:
+  whisper-modelle:

@@ -1,0 +1,94 @@
+# Suche über eigene Einträge, Kacheln Haushalt, Fahrzeug und Wetter
+Treffer in deinen Einträgen¦Matches in your entries¦Résultats dans vos entrées¦Resultados en tus entradas¦自分の登録内容の検索結果¦在你的条目中找到的结果
+In deinen Einträgen¦In your entries¦Dans vos entrées¦En tus entradas¦自分の登録内容¦你的条目
+Nichts in deinen Einträgen gefunden.¦Nothing found in your entries.¦Rien trouvé dans vos entrées.¦No se encontró nada en tus entradas.¦登録内容には見つかりませんでした。¦在你的条目中没有找到。
+Haushalt¦Household¦Maison¦Hogar¦家事¦家务
+Fahrzeug¦Vehicle¦Véhicule¦Vehículo¦車両¦车辆
+Putzplan mit Fälligkeiten¦Cleaning plan with due dates¦Planning ménage avec échéances¦Plan de limpieza con fechas¦期限つき掃除計画¦带到期日的清洁计划
+Tankbuch, Verbrauch, TÜV¦Fuel log, consumption, inspection¦Carnet de pleins, consommation, contrôle¦Repostajes, consumo, ITV¦給油記録・燃費・車検¦加油记录、油耗、年检
+48 Stunden und 7 Tage¦48 hours and 7 days¦48 heures et 7 jours¦48 horas y 7 días¦48時間と7日間¦48 小时和 7 天
+Wiederkehrende Aufgaben: Du siehst, was fällig ist, und hakst es mit einem Klick ab.¦Recurring chores: see what is due and tick it off with one click.¦Tâches récurrentes : voyez ce qui est à faire et cochez-le en un clic.¦Tareas recurrentes: mira lo que toca y márcalo con un clic.¦繰り返しの家事：期限が来たものを確認して、ワンクリックで完了にできます。¦重复性家务：查看到期事项，点一下即可完成。
+Was ist zu tun?¦What needs doing?¦Qu'y a-t-il à faire ?¦¿Qué hay que hacer?¦やることは？¦要做什么？
+Wiederholen alle¦Repeat every¦Répéter tous les¦Repetir cada¦繰り返し間隔¦重复间隔
+Abstand¦Interval¦Intervalle¦Intervalo¦間隔¦间隔
+Einheit¦Unit¦Unité¦Unidad¦単位¦单位
+Wer? (optional)¦Who? (optional)¦Qui ? (facultatif)¦¿Quién? (opcional)¦担当（任意）¦谁？（可选）
+Bad putzen¦Clean the bathroom¦Nettoyer la salle de bain¦Limpiar el baño¦浴室の掃除¦打扫浴室
+Staubsaugen¦Vacuum¦Passer l'aspirateur¦Pasar la aspiradora¦掃除機がけ¦吸尘
+Müll rausbringen¦Take out the trash¦Sortir les poubelles¦Sacar la basura¦ゴミ出し¦倒垃圾
+Pflanzen gießen¦Water the plants¦Arroser les plantes¦Regar las plantas¦植物の水やり¦浇花
+Bettwäsche wechseln¦Change bed linen¦Changer les draps¦Cambiar las sábanas¦シーツ交換¦换床单
+Küche wischen¦Mop the kitchen¦Laver le sol de la cuisine¦Fregar la cocina¦台所の床拭き¦拖厨房地面
+Kühlschrank reinigen¦Clean the fridge¦Nettoyer le réfrigérateur¦Limpiar la nevera¦冷蔵庫の掃除¦清洁冰箱
+Fenster putzen¦Clean the windows¦Laver les vitres¦Limpiar las ventanas¦窓拭き¦擦窗户
+jeden Tag¦every day¦chaque jour¦cada día¦毎日¦每天
+alle {0} Tage¦every {0} days¦tous les {0} jours¦cada {0} días¦{0}日ごと¦每 {0} 天
+alle {0} Wochen¦every {0} weeks¦toutes les {0} semaines¦cada {0} semanas¦{0}週間ごと¦每 {0} 周
+alle {0} Monate¦every {0} months¦tous les {0} mois¦cada {0} meses¦{0}か月ごと¦每 {0} 个月
+seit {0} Tagen fällig¦{0} days overdue¦en retard de {0} jours¦atrasado {0} días¦{0}日超過¦已逾期 {0} 天
+seit gestern fällig¦due since yesterday¦à faire depuis hier¦pendiente desde ayer¦昨日が期限¦昨天到期
+morgen fällig¦due tomorrow¦à faire demain¦toca mañana¦明日が期限¦明天到期
+zuletzt {0}¦last {0}¦dernière fois {0}¦última vez {0}¦前回 {0}¦上次 {0}
+heute erledigt¦done today¦fait aujourd'hui¦hecho hoy¦今日完了¦今天已完成
+Jetzt fällig¦Due now¦À faire maintenant¦Toca ahora¦期限到来¦现在到期
+In den nächsten 7 Tagen¦In the next 7 days¦Dans les 7 prochains jours¦En los próximos 7 días¦今後7日間¦未来 7 天
+Erledigt in 7 Tagen¦Done in 7 days¦Faits en 7 jours¦Hechas en 7 días¦7日間の完了数¦7 天内完成
+Jetzt dran¦Up now¦À faire¦Pendiente ahora¦今やる¦现在要做
+Noch nichts angelegt. Tipp oben auf einen Vorschlag oder trag etwas Eigenes ein.¦Nothing yet. Tap a suggestion above or add your own.¦Rien pour l'instant. Touchez une suggestion ci-dessus ou ajoutez la vôtre.¦Aún no hay nada. Toca una sugerencia arriba o añade la tuya.¦まだ何もありません。上の候補を選ぶか、自分で追加してください。¦还没有内容。点上面的建议，或自行添加。
+Zuletzt erledigt¦Last done¦Dernière fois¦Última vez¦前回の完了日¦上次完成
+im Haushalt fällig¦due in the household¦à faire à la maison¦pendiente en casa¦家事の期限¦家务到期
+Fällige Aufgaben im Haushalt¦Due household chores¦Tâches ménagères à faire¦Tareas del hogar pendientes¦期限が来た家事¦到期的家务
+Tankbuch mit Verbrauch und Kosten, dazu Erinnerungen an Hauptuntersuchung, Versicherung und Service.¦Fuel log with consumption and costs, plus reminders for inspection, insurance and service.¦Carnet de pleins avec consommation et coûts, plus des rappels pour le contrôle technique, l'assurance et l'entretien.¦Registro de repostajes con consumo y costes, y avisos de ITV, seguro y revisión.¦燃費と費用の給油記録。車検・保険・点検のお知らせ付き。¦记录加油、油耗和费用，并提醒年检、保险和保养。
++ Fahrzeug¦+ Vehicle¦+ Véhicule¦+ Vehículo¦+ 車両¦+ 车辆
+Noch kein Fahrzeug. Leg oben eins an.¦No vehicle yet. Add one above.¦Aucun véhicule. Ajoutez-en un ci-dessus.¦Aún no hay vehículo. Añade uno arriba.¦車両がまだありません。上で追加してください。¦还没有车辆。请在上方添加。
+Termine¦Appointments¦Rendez-vous¦Citas¦予定¦日程
+Verbrauch in Litern je 100 km¦Consumption in litres per 100 km¦Consommation en litres aux 100 km¦Consumo en litros cada 100 km¦燃費（100kmあたりのL）¦油耗（升/100 公里）
+Tanken eintragen¦Log a fill-up¦Saisir un plein¦Anotar repostaje¦給油を記録¦记录加油
+Kilometerstand¦Mileage (km)¦Kilométrage¦Kilometraje¦走行距離¦里程表读数
+Liter¦Litres¦Litres¦Litros¦リットル¦升
+vollgetankt¦full tank¦plein complet¦depósito lleno¦満タン¦加满
+Weitere Kosten¦Other costs¦Autres frais¦Otros gastos¦その他の費用¦其他费用
+Wofür? z. B. Reifen¦What for? e.g. tyres¦Pour quoi ? p. ex. pneus¦¿Para qué? p. ej. neumáticos¦内容（例：タイヤ）¦用途？例如轮胎
+Hauptuntersuchung (TÜV)¦Vehicle inspection¦Contrôle technique¦Inspección técnica (ITV)¦車検¦年检
+Service / Inspektion¦Service¦Entretien / révision¦Revisión / mantenimiento¦点検・整備¦保养
+Nächste Hauptuntersuchung (TÜV)¦Next vehicle inspection¦Prochain contrôle technique¦Próxima ITV¦次回の車検¦下次年检
+Versicherung: nächster Termin¦Insurance: next date¦Assurance : prochaine échéance¦Seguro: próxima fecha¦保険：次回の期日¦保险：下次日期
+Nächster Service¦Next service¦Prochain entretien¦Próxima revisión¦次回の点検¦下次保养
+TÜV¦Inspection¦Contrôle technique¦ITV¦車検¦年检
+Service¦Service¦Entretien¦Revisión¦点検¦保养
+Den Verbrauch siehst du ab der zweiten vollen Tankfüllung.¦Consumption appears from the second full tank onwards.¦La consommation s'affiche à partir du deuxième plein complet.¦El consumo aparece a partir del segundo depósito lleno.¦燃費は2回目の満タン給油から表示されます。¦从第二次加满油起显示油耗。
+Verbrauch je Tankfüllung¦Consumption per fill-up¦Consommation par plein¦Consumo por repostaje¦給油ごとの燃費¦每次加油的油耗
+kein Datum¦no date¦aucune date¦sin fecha¦日付なし¦无日期
+seit {0} Tagen überfällig¦{0} days overdue¦en retard de {0} jours¦atrasado {0} días¦{0}日超過¦已逾期 {0} 天
+Ø Verbrauch¦Avg. consumption¦Consommation moy.¦Consumo medio¦平均燃費¦平均油耗
+Sprit je 100 km¦Fuel per 100 km¦Carburant aux 100 km¦Combustible cada 100 km¦100kmあたり燃料費¦每 100 公里油费
+Kosten in 12 Monaten¦Costs over 12 months¦Coûts sur 12 mois¦Gastos en 12 meses¦12か月の費用¦12 个月费用
+€/L¦€/L¦€/L¦€/L¦€/L¦€/L
+Teilfüllung¦partial fill¦plein partiel¦parcial¦部分給油¦未加满
+Noch keine Tankfüllung.¦No fill-ups yet.¦Aucun plein pour l'instant.¦Aún no hay repostajes.¦給油記録はまだありません。¦还没有加油记录。
+Noch keine weiteren Kosten.¦No other costs yet.¦Pas encore d'autres frais.¦Aún no hay otros gastos.¦その他の費用はまだありません。¦还没有其他费用。
+Neues Fahrzeug¦New vehicle¦Nouveau véhicule¦Nuevo vehículo¦新しい車両¦新车辆
+Fahrzeug bearbeiten¦Edit vehicle¦Modifier le véhicule¦Editar vehículo¦車両を編集¦编辑车辆
+Fahrzeug löschen¦Delete vehicle¦Supprimer le véhicule¦Eliminar vehículo¦車両を削除¦删除车辆
+Das Fahrzeug mit allen Einträgen löschen?¦Delete the vehicle with all its entries?¦Supprimer le véhicule et toutes ses entrées ?¦¿Eliminar el vehículo con todos sus datos?¦車両とすべての記録を削除しますか？¦删除该车辆及其全部记录？
+Der Kilometerstand passt nicht zum Datum der anderen Einträge. Trotzdem speichern?¦The mileage does not fit the dates of the other entries. Save anyway?¦Le kilométrage ne correspond pas aux dates des autres entrées. Enregistrer quand même ?¦El kilometraje no encaja con las fechas de los otros datos. ¿Guardar igualmente?¦走行距離が他の記録の日付と合いません。保存しますか？¦里程与其他记录的日期不符。仍要保存吗？
+Tankfüllung gespeichert¦Fill-up saved¦Plein enregistré¦Repostaje guardado¦給油を保存しました¦加油记录已保存
+TÜV, Versicherung oder Service in den nächsten 30 Tagen¦Inspection, insurance or service in the next 30 days¦Contrôle, assurance ou entretien dans les 30 prochains jours¦ITV, seguro o revisión en los próximos 30 días¦30日以内の車検・保険・点検¦30 天内的年检、保险或保养
+Die nächsten 48 Stunden und sieben Tage für deinen Ort. Quelle: Open-Meteo.¦The next 48 hours and seven days for your location. Source: Open-Meteo.¦Les 48 prochaines heures et sept jours pour votre lieu. Source : Open-Meteo.¦Las próximas 48 horas y siete días para tu lugar. Fuente: Open-Meteo.¦登録した場所の48時間と7日間の予報。出典：Open-Meteo。¦你所在地未来 48 小时和 7 天的天气。来源：Open-Meteo。
+Ort suchen, z. B. Berlin¦Search a place, e.g. Berlin¦Chercher un lieu, p. ex. Berlin¦Buscar lugar, p. ej. Berlín¦場所を検索（例：Berlin）¦搜索地点，例如 Berlin
+Wetter wird geladen …¦Loading weather …¦Chargement de la météo …¦Cargando el tiempo …¦天気を読み込み中 …¦正在加载天气 …
+Gewitter mit Hagel¦Thunderstorm with hail¦Orage avec grêle¦Tormenta con granizo¦ひょうを伴う雷雨¦雷暴伴冰雹
+Gefrierender Niesel¦Freezing drizzle¦Bruine verglaçante¦Llovizna helada¦着氷性の霧雨¦冻毛毛雨
+Gefrierender Regen¦Freezing rain¦Pluie verglaçante¦Lluvia helada¦着氷性の雨¦冻雨
+Schneegriesel¦Snow grains¦Neige en grains¦Cinarra¦霧雪¦米雪
+Temperatur je Stunde¦Temperature per hour¦Température par heure¦Temperatura por hora¦1時間ごとの気温¦逐小时气温
+Regenwahrscheinlichkeit je Stunde¦Chance of rain per hour¦Probabilité de pluie par heure¦Probabilidad de lluvia por hora¦1時間ごとの降水確率¦逐小时降水概率
+Temperatur, nächste 48 Stunden¦Temperature, next 48 hours¦Température, 48 prochaines heures¦Temperatura, próximas 48 horas¦気温（今後48時間）¦气温（未来 48 小时）
+Regenwahrscheinlichkeit¦Chance of rain¦Probabilité de pluie¦Probabilidad de lluvia¦降水確率¦降水概率
+Such oben deinen Ort. Er gilt dann auch für die Startseite.¦Search for your place above. It then also applies to the start page.¦Cherchez votre lieu ci-dessus. Il vaudra aussi pour la page d'accueil.¦Busca tu lugar arriba. También se usará en la página de inicio.¦上で場所を検索してください。ホーム画面にも反映されます。¦在上方搜索你的地点，首页也会使用它。
+Gefühlt¦Feels like¦Ressenti¦Sensación¦体感¦体感
+Luftfeuchte¦Humidity¦Humidité¦Humedad¦湿度¦湿度
+Sonnenaufgang¦Sunrise¦Lever du soleil¦Amanecer¦日の出¦日出
+Keinen Ort gefunden.¦No place found.¦Aucun lieu trouvé.¦No se encontró ningún lugar.¦場所が見つかりません。¦未找到地点。
+{0} T¦{0} d¦{0} j¦{0} d¦{0}日¦{0} 天
+Apps und eigene Einträge suchen …¦Search apps and your entries …¦Chercher des applis et vos entrées …¦Buscar apps y tus entradas …¦アプリと登録内容を検索 …¦搜索应用和你的条目 …

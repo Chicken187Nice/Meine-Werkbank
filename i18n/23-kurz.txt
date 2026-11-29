@@ -1,0 +1,234 @@
+# Kurze Wörter und zusammengesetzte Angaben
+abgebrochen¦cancelled¦annulé¦cancelado¦中止しました¦已中止
+abgelaufen¦expired¦expiré¦caducado¦期限切れ¦已过期
+abholbereit¦ready for pickup¦prêt à retirer¦listo para recoger¦受取可能¦待取件
+aktiv¦active¦actif¦activo¦有効¦启用
+aktuell¦current¦à jour¦actual¦最新¦当前
+alle¦all¦tous¦todos¦すべて¦全部
+angehalten¦paused¦en pause¦en pausa¦一時停止¦已暂停
+angeheftet¦pinned¦épinglé¦fijado¦固定中¦已置顶
+ausgeblendet¦hidden¦masqué¦oculto¦非表示¦已隐藏
+bearbeitet¦edited¦modifié¦editado¦編集済み¦已编辑
+bekannt¦known¦connu¦conocido¦登録済み¦已知
+deaktiviert¦disabled¦désactivé¦desactivado¦無効¦已停用
+entfernen¦remove¦retirer¦quitar¦削除¦移除
+erledigt¦done¦fait¦hecho¦完了¦已完成
+erlaubt¦allowed¦autorisé¦permitido¦許可¦已允许
+fehlt¦missing¦manque¦falta¦不足¦缺少
+freigeschaltet¦granted¦autorisé¦habilitado¦利用可能¦已开通
+gelesen¦read¦lu¦leído¦既読¦已读
+geplant¦planned¦prévu¦planificado¦予定¦计划中
+gesehen¦watched¦vu¦visto¦視聴済み¦已看
+ungesehen¦unwatched¦non vu¦sin ver¦未視聴¦未看
+gesendet¦sent¦envoyé¦enviado¦送信済み¦已发送
+gespart¦saved¦économisé¦ahorrado¦貯蓄済み¦已存
+gespeichert¦saved¦enregistré¦guardado¦保存済み¦已保存
+gestapelt¦stacked¦empilé¦apilado¦積み重ね¦堆叠
+gestern¦yesterday¦hier¦ayer¦昨日¦昨天
+gestoppt¦stopped¦arrêté¦detenido¦停止中¦已停止
+heute¦today¦aujourd'hui¦hoy¦今日¦今天
+morgen¦tomorrow¦demain¦mañana¦明日¦明天
+übermorgen¦day after tomorrow¦après-demain¦pasado mañana¦明後日¦后天
+jetzt¦now¦maintenant¦ahora¦今¦现在
+sofort¦immediately¦tout de suite¦enseguida¦すぐ¦立即
+keine¦none¦aucun¦ninguno¦なし¦无
+keiner¦none¦aucun¦ninguno¦なし¦无
+keine gefunden¦none found¦aucune trouvée¦ninguna encontrada¦見つかりません¦未找到
+nichts¦nothing¦rien¦nada¦なし¦无
+nichts geplant¦nothing planned¦rien de prévu¦nada previsto¦予定なし¦暂无安排
+offen¦open¦ouvert¦pendiente¦未完了¦待办
+noch offen¦still open¦à faire¦pendiente¦未完了¦尚未完成
+leer¦empty¦vide¦vacío¦空¦空
+oft¦often¦souvent¦a menudo¦よく¦经常
+manchmal¦sometimes¦parfois¦a veces¦ときどき¦有时
+selten¦rarely¦rarement¦rara vez¦まれに¦很少
+privat¦private¦privé¦privado¦プライベート¦私有
+ruhig¦calm¦calme¦tranquilo¦静か¦平静
+schwach¦weak¦faible¦débil¦弱い¦弱
+stark¦strong¦fort¦fuerte¦強い¦强
+gut¦good¦bon¦bueno¦良好¦良好
+mittel¦medium¦moyen¦medio¦普通¦中
+hoch¦high¦élevé¦alto¦高¦高
+niedrig¦low¦faible¦bajo¦低¦低
+voll¦full¦plein¦lleno¦満杯¦已满
+kurz¦short¦court¦corto¦短い¦短
+lang¦long¦long¦largo¦長い¦长
+unbekannt¦unknown¦inconnu¦desconocido¦不明¦未知
+unlesbar¦unreadable¦illisible¦ilegible¦読み取れません¦无法读取
+unterschrieben¦signed¦signé¦firmado¦署名済み¦已签名
+unterwegs¦on the way¦en route¦en camino¦輸送中¦运输中
+zugestellt¦delivered¦livré¦entregado¦配達済み¦已送达
+zuletzt¦last¦dernièrement¦por última vez¦最終¦最近
+zusammen¦total¦au total¦en total¦合計¦合计
+vorbei¦over¦terminé¦pasado¦終了¦已结束
+warten¦waiting¦en attente¦esperando¦待機中¦等待中
+weiterschauen¦continue watching¦reprendre¦seguir viendo¦続きを見る¦继续观看
+wie bisher¦as before¦comme avant¦como antes¦変更なし¦保持原样
+einmalig¦once¦une fois¦una vez¦1回のみ¦仅一次
+verfügbar¦available¦disponible¦disponible¦利用可能¦可用
+gewusst¦known¦su¦sabido¦正解¦会
+oder¦or¦ou¦o¦または¦或
+bis¦to¦au¦hasta¦まで¦至
+von¦from¦de¦de¦から¦从
+aus¦off¦désactivé¦desactivado¦オフ¦关
+Uhr¦o'clock¦h¦h¦時¦时
+Öffnen¦Open¦Ouvrir¦Abrir¦開く¦打开
+Zahlen¦Numbers¦Nombres¦Números¦数値¦数字
+Kodieren¦Encoding¦Encodage¦Codificar¦エンコード¦编码
+Vergleich¦Compare¦Comparaison¦Comparación¦比較¦对比
+Auslastung von Prozessor und Arbeitsspeicher¦Processor and memory load¦Charge du processeur et de la mémoire¦Carga de procesador y memoria¦CPUとメモリの使用率¦处理器和内存占用
+Guten Tag,¦Good day,¦Bonjour,¦Buenas tardes,¦こんにちは、¦下午好，
+Liefert Daten¦Delivering data¦Envoie des données¦Envía datos¦データ受信中¦正在提供数据
+liefert Daten¦delivering data¦envoie des données¦envía datos¦データ受信中¦正在提供数据
+Prüfsummen gibt es nur über eine sichere Verbindung. Öffne die Werkbank über https://.¦Checksums need a secure connection. Open Werkbank via https://.¦Les sommes de contrôle exigent une connexion sécurisée. Ouvre Werkbank via https://.¦Las sumas de comprobación requieren una conexión segura. Abre Werkbank por https://.¦チェックサムは安全な接続でのみ利用できます。https://でWerkbankを開いてください。¦校验和仅在安全连接下可用。请通过 https:// 打开 Werkbank。
+# Überschrift - [ ] Aufgabe **fett**, *kursiv*, `code`¦# Heading\n\n- [ ] Task\n**bold**, *italic*, `code`¦# Titre\n\n- [ ] Tâche\n**gras**, *italique*, `code`¦# Título\n\n- [ ] Tarea\n**negrita**, *cursiva*, `code`¦# 見出し\n\n- [ ] タスク\n**太字**、*斜体*、`code`¦# 标题\n\n- [ ] 任务\n**粗体**、*斜体*、`code`
+z. B. Fachinformatiker für Anwendungsentwicklung¦e.g. IT specialist in application development¦p. ex. technicien en développement d'applications¦p. ej., técnico en desarrollo de aplicaciones¦例：アプリケーション開発のITスペシャリスト¦例如：应用开发方向 IT 专员
+z. B. Ich lerne schnell und bringe Projekte zu Ende.¦e.g. I learn quickly and finish my projects.¦p. ex. J'apprends vite et je termine mes projets.¦p. ej., Aprendo rápido y termino mis proyectos.¦例：覚えが早く、プロジェクトを最後までやり遂げます。¦例如：我学得快，做事有始有终。
+z. B. Junior Softwareentwickler (m/w/d)¦e.g. Junior software developer¦p. ex. Développeur logiciel junior¦p. ej., Desarrollador de software júnior¦例：ジュニアソフトウェア開発者¦例如：初级软件开发工程师
+z. B. Mittlere Reife¦e.g. secondary school certificate¦p. ex. brevet / diplôme de fin de collège¦p. ej., título de secundaria¦例：中等教育修了資格¦例如：中学毕业证书
+z. B. Englisch¦e.g. English¦p. ex. anglais¦p. ej., inglés¦例：英語¦例如：英语
+z. B. Favoriten¦e.g. Favourites¦p. ex. Favoris¦p. ej., Favoritos¦例：お気に入り¦例如：收藏
+z. B. „3 offen“¦e.g. “3 open”¦p. ex. « 3 à faire »¦p. ej., «3 pendientes»¦例：「3件未完了」¦例如“3 项待办”
+Trag unten die Adresse deines Pi-hole ein, z. B. <0>http://192.168.178.5</0> oder <1>http://pi.hole</1>.¦Enter your Pi-hole address below, e.g. <0>http://192.168.178.5</0> or <1>http://pi.hole</1>.¦Saisis ci-dessous l'adresse de ton Pi-hole, p. ex. <0>http://192.168.178.5</0> ou <1>http://pi.hole</1>.¦Escribe abajo la dirección de tu Pi-hole, p. ej., <0>http://192.168.178.5</0> o <1>http://pi.hole</1>.¦下にPi-holeのアドレスを入力してください（例：<0>http://192.168.178.5</0> または <1>http://pi.hole</1>）。¦请在下方输入 Pi-hole 地址，例如 <0>http://192.168.178.5</0> 或 <1>http://pi.hole</1>。
+Hinweise aus¦Notifications off¦Alertes désactivées¦Avisos desactivados¦通知オフ¦通知已关闭
+Hinweise auf der Startseite: an. {0}¦Home page alerts: on. {0}¦Alertes sur l'accueil : activées. {0}¦Avisos en inicio: activados. {0}¦ホームの通知：オン。{0}¦首页提醒：开启。{0}
+Hinweise aus. {0}¦Alerts off. {0}¦Alertes désactivées. {0}¦Avisos desactivados. {0}¦通知オフ。{0}¦提醒已关闭。{0}
+Offene Checklistenpunkte in angehefteten Notizen¦Open checklist items in pinned notes¦Cases non cochées dans les notes épinglées¦Puntos pendientes en notas fijadas¦固定メモの未完了チェック項目¦置顶笔记中未完成的清单项
+{0} offen¦{0} open¦{0} à faire¦{0} pendientes¦{0}件未完了¦{0} 项待办
+{0} online¦{0} online¦{0} en ligne¦{0} en línea¦{0}台オンライン¦{0} 在线
+{0} offline¦{0} offline¦{0} hors ligne¦{0} sin conexión¦{0}件オフライン¦{0} 离线
+{0} abgelegt¦{0} stored¦{0} enregistrés¦{0} guardados¦{0}件保存¦已存 {0} 条
+{0} unbekannt¦{0} unknown¦{0} inconnus¦{0} desconocidos¦{0}台不明¦{0} 个未知
+{0} aktiv¦{0} active¦{0} actifs¦{0} activos¦{0}件有効¦{0} 项启用
+{0} Hinweise¦{0} notices¦{0} alertes¦{0} avisos¦{0}件の通知¦{0} 条提醒
+{0} Warnung(en)¦{0} warning(s)¦{0} alerte(s)¦{0} advertencia(s)¦警告{0}件¦{0} 条警告
+{0} Updates insgesamt¦{0} updates in total¦{0} mises à jour au total¦{0} actualizaciones en total¦更新は合計{0}件¦共 {0} 项更新
+{0} % belegt¦{0} % used¦{0} % utilisés¦{0} % ocupado¦使用率{0}%¦已用 {0}%
+· {0} % belegt¦· {0} % used¦· {0} % utilisés¦· {0} % ocupado¦・使用率{0}%¦· 已用 {0}%
+{0} % blockiert¦{0} % blocked¦{0} % bloqués¦{0} % bloqueado¦{0}%ブロック¦拦截 {0}%
+{0} % frei¦{0} % free¦{0} % libres¦{0} % libre¦空き{0}%¦剩余 {0}%
+{0} frei¦{0} free¦{0} libres¦{0} libres¦空き{0}¦可用 {0}
+{0}/{1} laufen¦{0}/{1} running¦{0}/{1} actifs¦{0}/{1} en marcha¦{0}/{1}稼働中¦{0}/{1} 运行中
+{0} von {1}¦{0} of {1}¦{0} sur {1}¦{0} de {1}¦{1}中{0}¦{0} / {1}
+seit {0}¦for {0}¦depuis {0}¦desde hace {0}¦{0}前から¦已持续 {0}
+vor {0}¦{0} ago¦il y a {0}¦hace {0}¦{0}前¦{0}前
+{0} Std¦{0} h¦{0} h¦{0} h¦{0}時間¦{0} 小时
+seit {0} Std¦for {0} h¦depuis {0} h¦desde hace {0} h¦{0}時間前から¦已持续 {0} 小时
+vor {0} Std¦{0} h ago¦il y a {0} h¦hace {0} h¦{0}時間前¦{0} 小时前
+{0} T überfällig¦{0} d overdue¦{0} j de retard¦{0} d de retraso¦{0}日超過¦逾期 {0} 天
+{0} Tage¦{0} days¦{0} jours¦{0} días¦{0}日¦{0} 天
+{0} Uhr¦{0}¦{0}¦{0}¦{0}¦{0}
+um {0} Uhr¦at {0}¦à {0}¦a las {0}¦{0}に¦{0}
+heute um {0} Uhr¦today at {0}¦aujourd'hui à {0}¦hoy a las {0}¦今日{0}¦今天 {0}
+Heute · {0} Uhr¦Today · {0}¦Aujourd'hui · {0}¦Hoy · {0}¦今日・{0}¦今天 · {0}
+Alle {0}¦All {0}¦Tous {0}¦Todos {0}¦すべて {0}¦全部 {0}
+Fertig {0}¦Done {0}¦Terminés {0}¦Terminados {0}¦完了 {0}¦完成 {0}
+fertig {0}¦done {0}¦terminé {0}¦terminado {0}¦完了 {0}¦完成 {0}
+Geplant {0}¦Planned {0}¦Prévus {0}¦Planificados {0}¦予定 {0}¦计划 {0}
+Läuft {0}¦In progress {0}¦En cours {0}¦En curso {0}¦進行中 {0}¦进行中 {0}
+{0} Bit Entropie¦{0} bits of entropy¦{0} bits d'entropie¦{0} bits de entropía¦エントロピー{0}ビット¦{0} 位熵
+{0} % vom Kreditbetrag¦{0} % of the loan amount¦{0} % du montant emprunté¦{0} % del importe del préstamo¦借入額の{0}%¦占贷款额的 {0}%
+{0} % des Endwerts sind Erträge¦{0} % of the final value is returns¦{0} % de la valeur finale sont des gains¦{0} % del valor final son rendimientos¦最終額の{0}%が運用益¦最终金额中 {0}% 为收益
+eingetragen {0}¦added {0}¦ajouté {0}¦añadido {0}¦登録 {0}¦添加于 {0}
+{0} genutzt¦{0} used¦{0} utilisé¦{0} usado¦{0}利用¦使用 {0}
+erstellt {0}¦created {0}¦créé {0}¦creado {0}¦作成 {0}¦创建于 {0}
+{0} aus {1}¦{0} from {1}¦{0} sur {1}¦{0} de {1}¦{1}から{0}¦{0}，来自 {1}
+{0} bearbeiten¦Edit {0}¦Modifier {0}¦Editar {0}¦{0}を編集¦编辑 {0}
+{0} bis {1}¦{0} to {1}¦{0} à {1}¦{0} a {1}¦{0}～{1}¦{0} 至 {1}
+KW {0}¦Week {0}¦Semaine {0}¦Semana {0}¦第{0}週¦第 {0} 周
+{0} verworfen¦{0} discarded¦{0} écarté¦{0} descartado¦{0}を破棄しました¦已放弃{0}
+Größen: {0}¦Sizes: {0}¦Tailles : {0}¦Tallas: {0}¦サイズ：{0}¦尺码：{0}
+{0} · bei {1} · Größen: {2}¦{0} · at {1} · Sizes: {2}¦{0} · chez {1} · Tailles : {2}¦{0} · en {1} · Tallas: {2}¦{0}・{1}・サイズ：{2}¦{0} · {1} · 尺码：{2}
+{0} h {1} min¦{0} h {1} min¦{0} h {1} min¦{0} h {1} min¦{0}時間{1}分¦{0} 小时 {1} 分钟
+{0} min¦{0} min¦{0} min¦{0} min¦{0}分¦{0} 分钟
+{0} MIN¦{0} MIN¦{0} MIN¦{0} MIN¦{0}分¦{0} 分钟
+# Zutaten
+spaghetti¦spaghetti¦spaghetti¦espaguetis¦スパゲッティ¦意大利面
+knoblauch¦garlic¦ail¦ajo¦にんにく¦大蒜
+chili¦chilli¦piment¦guindilla¦唐辛子¦辣椒
+petersilie¦parsley¦persil¦perejil¦パセリ¦欧芹
+eier¦eggs¦œufs¦huevos¦卵¦鸡蛋
+tomaten (dose)¦tomatoes (canned)¦tomates (en boîte)¦tomate (en lata)¦トマト缶¦番茄罐头
+paprika¦pepper¦poivron¦pimiento¦パプリカ¦甜椒
+zwiebel¦onion¦oignon¦cebolla¦玉ねぎ¦洋葱
+kreuzkümmel¦cumin¦cumin¦comino¦クミン¦孜然
+brot¦bread¦pain¦pan¦パン¦面包
+kokosmilch¦coconut milk¦lait de coco¦leche de coco¦ココナッツミルク¦椰浆
+currypaste¦curry paste¦pâte de curry¦pasta de curry¦カレーペースト¦咖喱酱
+zucchini¦courgette¦courgette¦calabacín¦ズッキーニ¦西葫芦
+reis¦rice¦riz¦arroz¦米¦大米
+kidneybohnen¦kidney beans¦haricots rouges¦alubias rojas¦キドニービーンズ¦红腰豆
+mais¦sweetcorn¦maïs¦maíz¦コーン¦玉米
+hackfleisch¦minced meat¦viande hachée¦carne picada¦ひき肉¦肉末
+mehl¦flour¦farine¦harina¦小麦粉¦面粉
+milch¦milk¦lait¦leche¦牛乳¦牛奶
+zucker¦sugar¦sucre¦azúcar¦砂糖¦糖
+kartoffeln¦potatoes¦pommes de terre¦patatas¦じゃがいも¦土豆
+nudeln¦pasta¦pâtes¦pasta¦麺¦面条
+karotte¦carrot¦carotte¦zanahoria¦にんじん¦胡萝卜
+parmesan¦parmesan¦parmesan¦parmesano¦パルメザン¦帕玛森奶酪
+erbsen¦peas¦petits pois¦guisantes¦グリーンピース¦豌豆
+sojasoße¦soy sauce¦sauce soja¦salsa de soja¦しょうゆ¦酱油
+frühlingszwiebeln¦spring onions¦oignons nouveaux¦cebolletas¦万能ねぎ¦小葱
+linsen¦lentils¦lentilles¦lentejas¦レンズ豆¦扁豆
+gemüsebrühe¦vegetable stock¦bouillon de légumes¦caldo de verduras¦野菜ブイヨン¦蔬菜高汤
+lauch¦leek¦poireau¦puerro¦長ねぎ¦大葱
+sahne¦cream¦crème¦nata¦生クリーム¦淡奶油
+tortillas¦tortillas¦tortillas¦tortillas¦トルティーヤ¦玉米饼
+salat¦lettuce¦salade¦lechuga¦レタス¦生菜
+flammkuchenteig¦tarte flambée dough¦pâte à flammekueche¦masa de tarta flambeada¦タルトフランベ生地¦薄饼面皮
+schmand¦sour cream¦crème épaisse¦crema agria¦サワークリーム¦酸奶油
+speck¦bacon¦lardons¦beicon¦ベーコン¦培根
+feta¦feta¦feta¦feta¦フェタチーズ¦菲达奶酪
+butter¦butter¦beurre¦mantequilla¦バター¦黄油
+tomaten¦tomatoes¦tomates¦tomates¦トマト¦番茄
+gurke¦cucumber¦concombre¦pepino¦きゅうり¦黄瓜
+oliven¦olives¦olives¦aceitunas¦オリーブ¦橄榄
+lachs¦salmon¦saumon¦salmón¦サーモン¦三文鱼
+brokkoli¦broccoli¦brocoli¦brócoli¦ブロッコリー¦西兰花
+zitrone¦lemon¦citron¦limón¦レモン¦柠檬
+haferflocken¦rolled oats¦flocons d'avoine¦copos de avena¦オートミール¦燕麦片
+banane¦banana¦banane¦plátano¦バナナ¦香蕉
+haferdrink¦oat drink¦boisson d'avoine¦bebida de avena¦オーツミルク¦燕麦奶
+zimt¦cinnamon¦cannelle¦canela¦シナモン¦肉桂
+kichererbsen¦chickpeas¦pois chiches¦garbanzos¦ひよこ豆¦鹰嘴豆
+spinat¦spinach¦épinards¦espinacas¦ほうれん草¦菠菜
+currypulver¦curry powder¦curry en poudre¦curry en polvo¦カレー粉¦咖喱粉
+rote linsen¦red lentils¦lentilles corail¦lentejas rojas¦赤レンズ豆¦红扁豆
+tofu¦tofu¦tofu¦tofu¦豆腐¦豆腐
+falafel¦falafel¦falafel¦falafel¦ファラフェル¦炸豆丸
+couscous¦couscous¦couscous¦cuscús¦クスクス¦库斯库斯
+hummus¦hummus¦houmous¦hummus¦フムス¦鹰嘴豆泥
+sellerie¦celeriac¦céleri¦apionabo¦根セロリ¦根芹
+avocado¦avocado¦avocat¦aguacate¦アボカド¦牛油果
+limette¦lime¦citron vert¦lima¦ライム¦青柠
+erdnussbutter¦peanut butter¦beurre de cacahuète¦crema de cacahuete¦ピーナッツバター¦花生酱
+toast¦toast bread¦pain de mie¦pan de molde¦食パン¦吐司
+schinken¦ham¦jambon¦jamón¦ハム¦火腿
+ananas¦pineapple¦ananas¦piña¦パイナップル¦菠萝
+risottoreis¦risotto rice¦riz à risotto¦arroz para risotto¦リゾット米¦烩饭米
+champignons¦mushrooms¦champignons¦champiñones¦マッシュルーム¦口蘑
+mayonnaise¦mayonnaise¦mayonnaise¦mayonesa¦マヨネーズ¦蛋黄酱
+Womit kann ich helfen?¦How can I help?¦Comment puis-je t'aider ?¦¿En qué puedo ayudarte?¦何をお手伝いしましょうか？¦需要我帮什么？
+{0} Runden {1}¦{0} rounds {1}¦{0} manches {1}¦{0} rondas {1}¦{0}ラウンド（{1}）¦{0} 轮（{1}）
+# Wartezeile im KI-Chat: „Denkt nach … 5 s“
+{0} … {1} s¦{0} … {1} s¦{0} … {1} s¦{0} … {1} s¦{0} … {1}秒¦{0} … {1} 秒
+# Nachträge aus der Tiefensuche
+{0} Tage gespeichert¦{0} days saved¦{0} jours enregistrés¦{0} días guardados¦{0}日分を保存しました¦已保存 {0} 天
+{0} entfernt¦{0} removed¦{0} supprimés¦{0} eliminados¦{0}件を削除しました¦已删除 {0} 项
+{0} Meldungen¦{0} articles¦{0} articles¦{0} noticias¦記事{0}件¦{0} 条报道
+{0} Meldung¦{0} article¦{0} article¦{0} noticia¦記事{0}件¦{0} 条报道
+{0} Ereignisse aus {1} Meldungen¦{0} events from {1} articles¦{0} événements tirés de {1} articles¦{0} acontecimientos a partir de {1} noticias¦記事{1}件から{0}件の出来事¦从 {1} 条报道中整理出 {0} 个事件
+{0} Uhr selbst¦{0} by the user¦{0} par la personne elle-même¦{0} por la propia persona¦{0} 本人¦{0} 本人设置
+{0} Uhr von {1}¦{0} by {1}¦{0} par {1}¦{0} por {1}¦{0}（{1}）¦{0} 由 {1} 设置
+Passwort und Code aus der App¦Password and code from the app¦Mot de passe et code de l'application¦Contraseña y código de la aplicación¦パスワードとアプリのコード¦密码和应用中的验证码
+fertig.¦that's it.¦c'est tout.¦y listo.¦完了です。¦即可。
+dann eigenes Passwort festlegen¦then set your own password¦puis choisir son mot de passe¦después elegir una contraseña propia¦次に自分のパスワードを設定¦然后设置自己的密码
+dann Zwei-Faktor einrichten¦then set up two-factor¦puis configurer la double authentification¦después configurar la verificación en dos pasos¦次に二要素認証を設定¦然后设置两步验证
+dann sind die Seiten frei.¦then the pages are available.¦ensuite les pages sont accessibles.¦después las páginas quedan disponibles.¦完了するとページを利用できます。¦之后即可使用各页面。
+noch {0} Tage gültig¦valid for {0} more days¦encore valable {0} jours¦válido {0} días más¦残り{0}日有効¦还剩 {0} 天有效
+online seit {0} · noch {1} Tage gültig¦online since {0} · valid for {1} more days¦en ligne depuis {0} · encore valable {1} jours¦en línea desde {0} · válido {1} días más¦{0}からオンライン・残り{1}日有効¦自 {0} 起在线 · 还剩 {1} 天有效
+{0} T {1} Std {2} Min¦{0} d {1} h {2} min¦{0} j {1} h {2} min¦{0} d {1} h {2} min¦{0}日{1}時間{2}分¦{0} 天 {1} 小时 {2} 分钟
+Zutaten¦Ingredients¦Ingrédients¦Ingredientes¦材料¦食材
+https://example.com oder http://192.168.178.1¦https://example.com or http://192.168.178.1¦https://example.com ou http://192.168.178.1¦https://example.com o http://192.168.178.1¦https://example.com または http://192.168.178.1¦https://example.com 或 http://192.168.178.1
+Adresse mit http:// oder https:// angeben¦Enter an address starting with http:// or https://¦Indique une adresse en http:// ou https://¦Indica una dirección con http:// o https://¦http:// または https:// で始まるアドレスを入力してください¦请输入以 http:// 或 https:// 开头的地址

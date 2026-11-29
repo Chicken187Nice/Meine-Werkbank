@@ -79,6 +79,7 @@
 <script>
 WB.header('messenger');
 const { $, $$, esc, api, Store, toast } = WB;
+const tr = s => window.WBI18N?.t(s) ?? s;
 const S = crypto.subtle, te = new TextEncoder(), td = new TextDecoder();
 const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); };
 const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -275,7 +276,7 @@ const preview = v => v ? v.p.file ? (v.p.file.voice ? '🎤 Sprachnachricht' : '
 const who = id => id === me.id ? 'Du' : sel.name;
 function attachment(f) {
   const mime = mimeOf(f), kind = IMG.includes(mime) ? 'img' : AUD.includes(mime) ? 'audio' : 'file';
-  if (kind === 'file') return `<div class="att"><button type="button" class="file" data-file="${esc(f.id)}">${IC.file} <span>${esc(safeName(f.name))}</span> · ${sizeText(+f.size || 0)}</button></div>`;
+  if (kind === 'file') return `<div class="att"><button type="button" class="file" data-file="${esc(f.id)}">${IC.file} <span translate="no">${esc(safeName(f.name))}</span> · ${sizeText(+f.size || 0)}</button></div>`;
   return `<div class="att" data-media="${esc(f.id)}" data-kind="${kind}"><span style="font-size:12px;opacity:.7">${kind === 'img' ? 'Bild' : 'Sprachnachricht'} wird entschlüsselt …</span></div>`;
 }
 function drawMsgs(stick = true) {
@@ -285,10 +286,10 @@ function drawMsgs(stick = true) {
   box.innerHTML = [...view].map(([key, v]) => { const m = v.m, mine = m.from === me.id, d = new Date(m.ts).toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long' }); const sep = d !== lastDay ? `<div class="day">${d}</div>` : ''; lastDay = d;
     const hit = findTerm && preview(v).toLowerCase().includes(findTerm); if (hit) hits++;
     const counts = {}; for (const [from, e] of v.reacts) { counts[e] ||= { n: 0, mine: false }; counts[e].n++; if (from === me.id) counts[e].mine = true; }
-    const quote = v.p.re ? `<button type="button" class="quote" data-jump="${esc(v.p.re)}"><b>${view.has(v.p.re) ? esc(who(view.get(v.p.re).m.from)) : ''}</b>${esc(preview(view.get(v.p.re)).slice(0, 120))}</button>` : '';
+    const quote = v.p.re ? `<button type="button" class="quote" data-jump="${esc(v.p.re)}"><b>${view.has(v.p.re) ? esc(who(view.get(v.p.re).m.from)) : ''}</b><span ${view.get(v.p.re)?.p.file ? '' : 'translate="no"'}>${esc(preview(view.get(v.p.re)).slice(0, 120))}</span></button>` : '';
     return sep + `<div class="mw ${mine ? 'me' : 'them'} ${hit ? 'hit' : ''} ${open === key ? 'act' : ''}" data-ref="${esc(key)}">
       <div class="tools">${m.dec.ok ? QUICK.slice(0, 4).map(e => `<button type="button" data-react="${e}" title="Reagieren">${e}</button>`).join('') + `<button type="button" data-act="more" title="Weitere Reaktionen">＋</button><button type="button" data-act="reply" title="Antworten">↩</button>${v.text ? '<button type="button" data-act="copy" title="Kopieren">⧉</button>' : ''}${mine && !v.p.file ? '<button type="button" data-act="edit" title="Bearbeiten">✎</button>' : ''}` : ''}${mine ? '<button type="button" data-act="del" title="Für beide löschen">✕</button>' : ''}</div>
-      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) : ''}${linkify(v.text)}<div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? `<span class="ticks ${m.ts <= peerRead ? 'read' : ''}" title="${m.ts <= peerRead ? 'gelesen' : 'gesendet'}">${m.ts <= peerRead ? '✓✓' : '✓'}</span>` : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
+      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? `<span class="ticks ${m.ts <= peerRead ? 'read' : ''}" title="${m.ts <= peerRead ? 'gelesen' : 'gesendet'}">${m.ts <= peerRead ? '✓✓' : '✓'}</span>` : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
       ${Object.keys(counts).length ? `<div class="reacts">${Object.entries(counts).map(([e, c]) => `<button type="button" data-react="${esc(e)}" class="${c.mine ? 'mine' : ''}">${esc(e)}${c.n > 1 ? ' ' + c.n : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('') || '<div class="empty" style="margin:auto;border:0">Noch keine Nachrichten. Sag Hallo.</div>';
   for (const el of $$('[data-media]', box)) { const old = media.get(el.dataset.media); if (old) { el.replaceWith(old); continue; } loadMedia(el); }
   if ($('#findN')) $('#findN').textContent = findTerm ? hits + ' Treffer' : '';
@@ -304,7 +305,7 @@ async function loadMedia(el) {
 }
 function banners() {
   const b = $('#banners'); if (!b) return;
-  const row = (label, text) => `<div class="banner"><b>${label}</b><span class="grow mute">${esc(text)}</span><button type="button" class="ghost sm" data-act="cancel" aria-label="Abbrechen">✕</button></div>`;
+  const row = (label, text) => `<div class="banner"><b>${label}</b><span class="grow mute" translate="no">${esc(text)}</span><button type="button" class="ghost sm" data-act="cancel" aria-label="Abbrechen">✕</button></div>`;
   b.innerHTML = (reply ? row('↩ Antwort', preview(view.get(reply)).slice(0, 140)) : '') + (editing ? row('✎ Bearbeiten', preview(view.get(editing)).slice(0, 140)) : '') + (pending ? row(pending.voice ? '🎤 Aufnahme' : '📎 Anhang', `${pending.name} · ${sizeText(pending.blob.size)}`) : '');
 }
 function cancelBanner() { if (editing) { $('#txt').value = ''; grow(); } reply = editing = pending = null; banners(); }
@@ -369,7 +370,7 @@ function connect() {
       if (sel && other === sel.id) { const my = convSeq, dec = await decryptMsg(m, sel); if (my !== convSeq || !keys || conv.some(x => x.id === m.id)) return; conv.push({ ...m, dec }); drawMsgs(m.from === me.id); headline(); }
       if (c && !m.quiet) { c.last = m.ts; c.lastFrom = m.from; if (m.from === other && !(sel?.id === other && !document.hidden && document.hasFocus())) c.unread++; }
       if (sel?.id === other && document.hasFocus()) markRead(); drawContacts(); if (!c) loadContacts();
-      if (m.from !== me.id && !m.quiet && document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Neue Nachricht', { body: 'Von ' + (c?.name || '…') + ' (Inhalt verschlüsselt)' }); }
+      if (m.from !== me.id && !m.quiet && document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(tr('Neue Nachricht'), { body: tr('Von ' + (c?.name || '…') + ' (Inhalt verschlüsselt)') }); }
     if (ev.type === 'del') { const gone = conv.find(m => m.id === ev.id); if (gone) { conv = conv.filter(m => m !== gone); if (reply === ref(gone) || editing === ref(gone)) cancelBanner(); drawMsgs(false); } loadContacts(); }
     if (ev.type === 'typing') { typingFrom[ev.from] = Date.now() + 5000; drawContacts(); headline(); setTimeout(() => { drawContacts(); headline(); }, 5100); }
     if (ev.type === 'read' && sel?.id === ev.from) { peerRead = Math.max(peerRead, ev.ts); drawMsgs(false); }

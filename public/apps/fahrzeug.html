@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/kalender-lib.js"></script>
+<title>Fahrzeug</title>
+<style>
+  .due { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .due .v { font: 700 22px var(--f-display); margin-top: 6px; }
+  .due .soon .v { color: var(--acc); } .due .late .v { color: var(--bad); }
+  .chart { width:100%; height:180px; display:block; }
+  .chart rect { fill: var(--acc); } .chart g:hover rect.hit + rect { opacity:.75; } .chart rect.hit { fill: transparent; }
+  .chart text { fill: var(--mute); font: 11px var(--f-mono); }
+  .chart line { stroke: var(--line); stroke-width: 1; }
+  .fills { overflow-x:auto; }
+  .fills table { width:100%; border-collapse:collapse; font-size:14px; }
+  .fills th, .fills td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .fills th:first-child, .fills td:first-child { text-align:left; }
+  .fills th { font-weight:500; color: var(--mute); font-size:12px; }
+</style>
+</head><body>
+<main class="wrap">
+  <div class="page-head">
+    <div><div class="label">Alltag</div><h1>Fahrzeug</h1><p>Tankbuch mit Verbrauch und Kosten, dazu Erinnerungen an Hauptuntersuchung, Versicherung und Service.</p></div>
+    <div class="row"><div class="tabs" id="cars"></div><button id="addCar">+ Fahrzeug</button></div>
+  </div>
+  <div id="none" class="empty hide">Noch kein Fahrzeug. Leg oben eins an.</div>
+  <div id="main" class="stack hide">
+    <div class="panel"><div class="panel-h"><span class="label">Termine</span><button class="ghost sm" id="edit">Bearbeiten</button></div><div class="due" id="due"></div></div>
+    <div class="g4" id="stats"></div>
+    <div class="panel"><div class="panel-h"><span class="label">Verbrauch in Litern je 100 km</span></div><div id="chart"></div></div>
+    <div class="panel"><div class="panel-h"><span class="label">Tanken eintragen</span></div>
+      <form class="row" id="fill">
+        <label class="field"><span>Datum</span><input name="d" type="date" required></label>
+        <label class="field"><span>Kilometerstand</span><input name="km" type="number" min="0" max="3000000" step="1" required style="width:140px"></label>
+        <label class="field"><span>Liter</span><input name="l" type="number" min="0.1" max="500" step="0.01" required style="width:100px"></label>
+        <label class="field"><span>Preis in €</span><input name="eur" type="number" min="0" max="2000" step="0.01" required style="width:110px"></label>
+        <label class="switch"><input type="checkbox" name="full" checked><span>vollgetankt</span></label>
+        <button class="primary">Speichern</button>
+      </form>
+      <div class="fills" id="fills" style="margin-top:12px"></div>
+    </div>
+    <div class="panel"><div class="panel-h"><span class="label">Weitere Kosten</span></div>
+      <form class="row" id="cost">
+        <input name="d" type="date" required style="width:160px" aria-label="Datum">
+        <input name="eur" type="number" min="0" max="100000" step="0.01" placeholder="Betrag in €" required style="width:140px">
+        <input name="t" placeholder="Wofür? z. B. Reifen" maxlength="80" required class="grow" style="min-width:180px">
+        <button>Speichern</button>
+      </form>
+      <div class="list" id="costs" style="margin-top:12px"></div>
+    </div>
+  </div>
+</main>
+<script>
+WB.header('fahrzeug');
+const { $, esc, uid, today, Store, toast, daysBetween, eur } = WB;
+let D = { cars: [], sel: '' };
+const save = () => Store.set('fahrzeug', D);
+const car = () => D.cars.find(c => c.id === D.sel) || D.cars[0];
+const num = (v, n = 1) => v.toLocaleString('de-DE', { minimumFractionDigits: n, maximumFractionDigits: n });
+const date = s => new Date(s + 'T12:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const DUE = [['tuev', 'Hauptuntersuchung (TÜV)'], ['vers', 'Versicherung'], ['service', 'Service / Inspektion']];
+const fields = c => [{ k: 'n', l: 'Name', v: c.n || '', req: true }, { k: 'tuev', l: 'Nächste Hauptuntersuchung (TÜV)', type: 'date', v: c.tuev || '' }, { k: 'vers', l: 'Versicherung: nächster Termin', type: 'date', v: c.vers || '' }, { k: 'service', l: 'Nächster Service', type: 'date', v: c.service || '' }];
+
+// Verbrauch zwischen zwei vollen Tankfüllungen: alle Liter dazwischen geteilt durch die gefahrenen Kilometer
+function segments(c) {
+  const l = [...c.fills].sort((a, b) => a.km - b.km), out = []; let from = null, litres = 0;
+  for (const f of l) { if (from) litres += f.l; if (!f.full) continue; if (from && f.km > from.km) out.push({ d: f.d, km: f.km - from.km, l: litres, per: litres / (f.km - from.km) * 100 }); from = f; litres = 0; }
+  return out;
+}
+function chart(seg) {
+  if (!seg.length) return '<div class="empty">Den Verbrauch siehst du ab der zweiten vollen Tankfüllung.</div>';
+  const W = Math.max(300, $('#chart').clientWidth || 600), s = seg.slice(W < 500 ? -10 : -24), H = 180, top = 18, bottom = 22, max = Math.max(...s.map(x => x.per)) * 1.15, slot = (W - 30) / s.length, w = Math.max(8, Math.min(34, slot - 6)), y = v => H - bottom - v / max * (H - top - bottom);
+  const grid = [0.5, 1].map(k => { const v = Math.round(max / 1.15 * k); return v ? `<line x1="30" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v) + 4}">${v}</text>` : ''; }).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verbrauch je Tankfüllung">${grid}<line x1="30" x2="${W}" y1="${H - bottom}" y2="${H - bottom}"/>${s.map((x, i) => { const cx = 30 + slot * i + slot / 2, h = H - bottom - y(x.per), last = i === s.length - 1;
+    return `<g><title>${date(x.d)}: ${num(x.per)} L/100 km (${x.km} km)</title><rect class="hit" x="${cx - slot / 2}" y="0" width="${slot}" height="${H - bottom}"/><path fill="var(--acc)" d="M${cx - w / 2} ${H - bottom}v${-Math.max(0, h - 4)}q0-4 4-4h${w - 8}q4 0 4 4v${Math.max(0, h - 4)}z"/>${last || x.per === Math.max(...s.map(z => z.per)) ? `<text x="${cx}" y="${y(x.per) - 5}" text-anchor="middle">${num(x.per)}</text>` : ''}${i % Math.ceil(46 / slot) === 0 ? `<text x="${cx}" y="${H - 6}" text-anchor="middle">${date(x.d).slice(0, 5)}</text>` : ''}</g>`; }).join('')}</svg>`;
+}
+function render() {
+  const c = car(); $('#none').classList.toggle('hide', !!c); $('#main').classList.toggle('hide', !c);
+  $('#cars').innerHTML = D.cars.map(x => `<button type="button" data-car="${x.id}" class="${x === c ? 'on' : ''}" translate="no">${esc(x.n)}</button>`).join('');
+  $('#cars').classList.toggle('hide', D.cars.length < 1);
+  if (!c) return;
+  $('#due').innerHTML = DUE.map(([k, label]) => { if (!c[k]) return `<div class="sunk"><div class="label">${label}</div><div class="mute" style="margin-top:6px">kein Datum</div></div>`;
+    const d = daysBetween(today(), c[k]); return `<div class="sunk ${d < 0 ? 'late' : d <= 30 ? 'soon' : ''}"><div class="label">${label}</div><div class="v">${d < 0 ? `seit ${-d} Tagen überfällig` : d === 0 ? 'heute' : d === 1 ? 'morgen' : `in ${d} Tagen`}</div><div class="faint" style="font-size:12px">${date(c[k])}</div></div>`; }).join('');
+  const seg = segments(c), km = seg.reduce((a, x) => a + x.km, 0), l = seg.reduce((a, x) => a + x.l, 0);
+  const byKm = [...c.fills].sort((a, b) => a.km - b.km), dist = byKm.length > 1 ? byKm.at(-1).km - byKm[0].km : 0, fuel = byKm.slice(1).reduce((a, x) => a + x.eur, 0);
+  const since = new Date(); since.setDate(since.getDate() - 365); const from = WB.ymd(since);
+  const year = [...c.fills, ...c.costs].filter(x => x.d >= from).reduce((a, x) => a + x.eur, 0);
+  const stat = (label, v) => `<div class="panel stat"><div class="label">${label}</div><div class="v">${v}</div></div>`;
+  $('#stats').innerHTML = stat('Ø Verbrauch', km ? num(l / km * 100) + ' L' : '–') + stat('Sprit je 100 km', dist ? eur(fuel / dist * 100) : '–') + stat('Kosten in 12 Monaten', eur(year)) + stat('Kilometerstand', byKm.length ? byKm.at(-1).km.toLocaleString('de-DE') : '–');
+  $('#chart').innerHTML = chart(seg);
+  $('#fills').innerHTML = c.fills.length ? `<table><thead><tr><th>Datum</th><th>Kilometerstand</th><th>Liter</th><th>Preis</th><th>€/L</th><th></th></tr></thead><tbody>${[...c.fills].sort((a, b) => b.d.localeCompare(a.d) || b.km - a.km).slice(0, 60).map(f => `<tr><td>${date(f.d)}${f.full ? '' : ' <span class="chip">Teilfüllung</span>'}</td><td>${f.km.toLocaleString('de-DE')}</td><td>${num(f.l, 2)}</td><td>${eur(f.eur)}</td><td>${num(f.eur / f.l, 3)}</td><td><button class="ghost sm" data-fd="${f.id}" title="Löschen">✕</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Noch keine Tankfüllung.</div>';
+  $('#costs').innerHTML = c.costs.length ? [...c.costs].sort((a, b) => b.d.localeCompare(a.d)).slice(0, 60).map(x => `<div class="it"><span class="faint">${date(x.d)}</span><span class="grow" translate="no">${esc(x.t)}</span><b>${eur(x.eur)}</b><button class="ghost sm" data-cd="${x.id}" title="Löschen">✕</button></div>`).join('') : '<div class="faint" style="font-size:13px">Noch keine weiteren Kosten.</div>';
+}
+function edit(c, isNew) {
+  WB.editForm(isNew ? 'Neues Fahrzeug' : 'Fahrzeug bearbeiten', fields(c), isNew ? {} : { danger: 'Fahrzeug löschen' }).then(v => {
+    if (!v) return;
+    if (v === 'delete') { if (!confirm('Das Fahrzeug mit allen Einträgen löschen?')) return; D.cars = D.cars.filter(x => x !== c); D.sel = D.cars[0]?.id || ''; }
+    else { Object.assign(c, v, { n: v.n || c.n }); if (isNew) { D.cars.push(c); D.sel = c.id; } }
+    save(); render(); });
+}
+$('#addCar').onclick = () => edit({ id: uid(), n: '', tuev: '', vers: '', service: '', fills: [], costs: [] }, true);
+$('#edit').onclick = () => edit(car());
+$('#fill').onsubmit = e => { e.preventDefault(); const f = e.target, c = car(), x = { id: uid(), d: f.d.value, km: Math.round(+f.km.value), l: +f.l.value, eur: +f.eur.value, full: f.full.checked };
+  if (!x.d || !(x.l > 0) || !(x.km >= 0)) return;
+  const clash = c.fills.some(y => (y.d < x.d && y.km > x.km) || (y.d > x.d && y.km < x.km));
+  if (clash && !confirm('Der Kilometerstand passt nicht zum Datum der anderen Einträge. Trotzdem speichern?')) return;
+  c.fills.push(x); save(); render(); f.reset(); f.d.value = today(); toast('Tankfüllung gespeichert'); };
+$('#cost').onsubmit = e => { e.preventDefault(); const f = e.target; car().costs.push({ id: uid(), d: f.d.value, eur: +f.eur.value, t: f.t.value.trim() }); save(); render(); f.reset(); f.d.value = today(); };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, c = car();
+  if (d.car) { D.sel = d.car; save(); render(); }
+  if (d.fd && confirm('Löschen?')) { c.fills = c.fills.filter(x => x.id !== d.fd); save(); render(); }
+  if (d.cd && confirm('Löschen?')) { c.costs = c.costs.filter(x => x.id !== d.cd); save(); render(); } });
+addEventListener('resize', WB.debounce(() => { if (car()) $('#chart').innerHTML = chart(segments(car())); }, 150));
+(async () => { D = Object.assign(D, await Store.get('fahrzeug', D)); $('#fill').d.value = $('#cost').d.value = today(); render(); })();
+</script>
+</body></html>

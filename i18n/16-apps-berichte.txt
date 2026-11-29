@@ -1,0 +1,118 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Sparplan¦Savings plan¦Plan d'épargne¦Plan de ahorro¦積立¦定投计划
+Kaufen oder Mieten¦Buy or rent¦Acheter ou louer¦Comprar o alquilar¦購入か賃貸か¦买房还是租房
+Zinsen gesamt¦Total interest¦Total des intérêts¦Intereses totales¦利息総額¦利息总额
+Zurückgezahlt¦Paid back¦Remboursé¦Devuelto¦返済総額¦还款总额
+Restschuld & Zinsanteil pro Jahr¦Remaining debt & interest share per year¦Capital restant et intérêts par an¦Deuda pendiente e intereses por año¦年ごとの残債と利息割合¦每年剩余贷款与利息占比
+Strompreis¦Electricity price¦Prix de l'électricité¦Precio de la electricidad¦電気料金単価¦电价
+ct/kWh¦ct/kWh¦ct/kWh¦ct/kWh¦セント/kWh¦欧分/千瓦时
++ Gerät¦+ Device¦+ Appareil¦+ Aparato¦+ 機器¦+ 设备
+Watt¦Watts¦Watts¦Vatios¦ワット¦瓦
+Std/Tag¦h/day¦h/jour¦h/día¦時間/日¦小时/天
+Tage/Wo¦Days/wk¦Jours/sem.¦Días/sem.¦日/週¦天/周
+€ / Jahr¦€ / year¦€ / an¦€ / año¦€／年¦€ / 年
+Verbrauch¦Consumption¦Consommation¦Consumo¦消費電力量¦用电量
+kWh pro Jahr¦kWh per year¦kWh par an¦kWh al año¦kWh／年¦千瓦时/年
+Leistung steht meist auf dem Typenschild oder Netzteil. Für Dauerläufer wie den Kühlschrank: Jahresverbrauch vom Energielabel ÷ 8760 = Watt bei 24 h.¦The power rating is usually on the nameplate or power adapter. For continuous runners like the fridge: yearly consumption from the energy label ÷ 8760 = watts over 24 h.¦La puissance figure généralement sur la plaque ou le chargeur. Pour les appareils permanents comme le frigo : conso annuelle de l'étiquette énergie ÷ 8760 = watts sur 24 h.¦La potencia suele figurar en la placa o en el alimentador. Para aparatos continuos como el frigorífico: consumo anual de la etiqueta energética ÷ 8760 = vatios en 24 h.¦消費電力は銘板や電源アダプターに記載されています。冷蔵庫のように常時稼働する機器は、省エネラベルの年間消費電力量÷8760＝24時間稼働時のワット数です。¦功率通常标在铭牌或电源适配器上。冰箱等持续运行的设备：能效标签年耗电量 ÷ 8760 = 24 小时平均瓦数。
+Endwert¦Final value¦Valeur finale¦Valor final¦最終金額¦最终金额
+Selbst eingezahlt¦Paid in yourself¦Versé par toi¦Aportado por ti¦積立元本¦本金投入
+Zinseszins¦Compound interest¦Intérêts composés¦Interés compuesto¦複利の効果¦复利收益
+Vermögen pro Jahr¦Assets per year¦Patrimoine par an¦Patrimonio por año¦年ごとの資産¦逐年资产
+<0></0>eingezahlt¦<0></0>paid in¦<0></0>versé¦<0></0>aportado¦<0></0>元本¦<0></0>本金
+<0></0>Erträge¦<0></0>Returns¦<0></0>Gains¦<0></0>Rendimientos¦<0></0>運用益¦<0></0>收益
+Vermögen Käufer nach <0></0> J.¦Buyer's assets after <0></0> yrs¦Patrimoine acheteur après <0></0> ans¦Patrimonio del comprador a los <0></0> años¦<0></0>年後の購入側の資産¦<0></0> 年后买房者资产
+Vermögen Mieter nach <0></0> J.¦Tenant's assets after <0></0> yrs¦Patrimoine locataire après <0></0> ans¦Patrimonio del inquilino a los <0></0> años¦<0></0>年後の賃貸側の資産¦<0></0> 年后租房者资产
+Vermögensverlauf¦Asset history¦Évolution du patrimoine¦Evolución del patrimonio¦資産の推移¦资产走势
+<0></0>Kaufen¦<0></0>Buy¦<0></0>Acheter¦<0></0>Comprar¦<0></0>購入¦<0></0>买房
+<0></0>Mieten + anlegen¦<0></0>Rent + invest¦<0></0>Louer + placer¦<0></0>Alquilar e invertir¦<0></0>賃貸＋運用¦<0></0>租房 + 投资
+Keine Quellen¦No sources¦Aucune source¦Sin fuentes¦ソースがありません¦没有来源
+Woche {0}¦Week {0}¦Semaine {0}¦Semana {0}¦第{0}週¦第 {0} 周
+Das war wichtig¦What mattered¦Ce qui a compté¦Lo importante¦今週の重要な出来事¦本周要闻
+Nicht erreichbar: {0}¦Not reachable: {0}¦Injoignable : {0}¦Sin respuesta: {0}¦接続できません：{0}¦无法连接：{0}
+Dieser Bericht reicht erst bis zum {0} zurück, weil die Quellen nicht mehr liefern. Mit „Automatisch“ sammelt die Werkbank laufend, dann deckt der nächste Bericht die ganze Woche ab.¦This report only goes back to {0} because the sources deliver no more. With “Automatic”, Werkbank collects continuously and the next report covers the whole week.¦Ce bilan ne remonte qu'au {0}, les sources ne fournissant pas plus. Avec « Automatique », Werkbank collecte en continu et le prochain bilan couvrira toute la semaine.¦Este resumen solo llega hasta el {0} porque las fuentes no ofrecen más. Con «Automático», Werkbank recopila continuamente y el próximo cubrirá toda la semana.¦ソースの配信範囲のため、このレポートは{0}以降が対象です。「自動」にするとWerkbankが常時収集し、次回は1週間分をまとめます。¦由于来源提供的内容有限，本报告仅追溯到 {0}。开启“自动”后 Werkbank 会持续收集，下一份报告将覆盖整周。
+Die Themen vom {0}, ausgewertet aus {1} von {2}:¦Topics from {0}, analysed from {1} of {2}:¦Sujets depuis le {0}, tirés de {1} sur {2} :¦Temas desde el {0}, a partir de {1} de {2}:¦{0}以降の話題（{2}件中{1}件を分析）：¦自 {0} 起的话题，分析来源 {1}/{2}：
+Meldung¦item¦article¦noticia¦件の記事¦条消息
+Meldungen¦items¦articles¦noticias¦件の記事¦条消息
+Nachlesen¦Read more¦Lire¦Leer más¦記事を読む¦查看原文
+Diese Woche passte nichts zu deinen Stichwörtern.¦Nothing matched your keywords this week.¦Rien ne correspond à tes mots-clés cette semaine.¦Esta semana nada encaja con tus palabras clave.¦今週はキーワードに合う話題がありませんでした。¦本周没有匹配你关键词的内容。
+Die Quellen haben diese Woche nichts geliefert.¦The sources delivered nothing this week.¦Les sources n'ont rien fourni cette semaine.¦Las fuentes no aportaron nada esta semana.¦今週はソースから何も届きませんでした。¦本周来源没有提供内容。
+Erst eine Quelle hinzufügen¦Add a source first¦Ajoute d'abord une source¦Primero añade una fuente¦先にソースを追加してください¦请先添加来源
+Sammle …¦Collecting …¦Collecte …¦Recopilando …¦収集中 …¦正在收集 …
+Ereignis¦event¦événement¦suceso¦件の出来事¦件事
+Ereignisse¦events¦événements¦sucesos¦件の出来事¦件事
+Jetzt erstellen¦Create now¦Créer maintenant¦Crear ahora¦今すぐ作成¦立即生成
+URL muss mit http(s) beginnen¦URL must start with http(s)¦L'URL doit commencer par http(s)¦La URL debe empezar por http(s)¦URLはhttp(s)で始めてください¦网址必须以 http(s) 开头
+OK: {0} Einträge, z. B. „{1}…“¦OK: {0} entries, e.g. “{1}…”¦OK : {0} entrées, p. ex. « {1}… »¦OK: {0} entradas, p. ej., «{1}…»¦OK：{0}件（例：「{1}…」）¦正常：{0} 条，例如“{1}…”
+Erreichbar, aber keine Einträge erkannt¦Reachable, but no entries recognised¦Joignable, mais aucune entrée reconnue¦Responde, pero no se reconocen entradas¦接続できましたが項目を認識できません¦可以访问，但未识别到条目
+Nicht erreichbar:¦Not reachable:¦Injoignable :¦Sin respuesta:¦接続できません：¦无法连接：
+Quelle bearbeiten¦Edit source¦Modifier la source¦Editar fuente¦ソースを編集¦编辑来源
+Adresse (RSS/Atom)¦Address (RSS/Atom)¦Adresse (RSS/Atom)¦Dirección (RSS/Atom)¦アドレス（RSS/Atom）¦地址（RSS/Atom）
+Erst einen Bericht erstellen¦Create a report first¦Crée d'abord un bilan¦Primero crea un resumen¦先にレポートを作成してください¦请先生成报告
+wochenbericht-{0}.md¦weekly-report-{0}.md¦bilan-semaine-{0}.md¦resumen-semanal-{0}.md¦週間レポート-{0}.md¦每周报告-{0}.md
+# Wochenbericht {0}¦# Weekly report {0}¦# Bilan hebdomadaire {0}¦# Resumen semanal {0}¦# 週間レポート {0}¦# 每周报告 {0}
+17 · Automatik¦17 · Automation¦17 · Automatisation¦17 · Automatización¦17 · 自動化¦17 · 自动化
+Die wichtigsten Ereignisse der letzten 7 Tage, zusammengefasst aus deinen Quellen. Der Server sammelt selbstständig, auch wenn die Seite nicht offen ist.¦The most important events of the last 7 days, summarised from your sources. The server collects on its own, even when the page isn't open.¦Les événements marquants des 7 derniers jours, résumés à partir de tes sources. Le serveur collecte tout seul, même page fermée.¦Los sucesos más importantes de los últimos 7 días, resumidos de tus fuentes. El servidor recopila por sí solo, aunque la página esté cerrada.¦直近7日間の主な出来事を、登録したソースから要約します。ページを開いていなくてもサーバーが自動で収集します。¦根据你的来源汇总最近 7 天的重要事件。即使页面未打开，服务器也会自行收集。
+Als Markdown¦As Markdown¦En Markdown¦Como Markdown¦Markdownで保存¦导出 Markdown
+Automatisch¦Automatic¦Automatique¦Automático¦自動¦自动
+sammelt laufend und erstellt montags ab 7 Uhr den Bericht¦collects continuously and creates the report on Mondays from 7 am¦collecte en continu et crée le bilan le lundi dès 7 h¦recopila sin parar y crea el resumen los lunes desde las 7:00¦常時収集し、月曜7時以降にレポートを作成します¦持续收集，每周一 7 点后生成报告
+Wie viele Ereignisse¦How many events¦Nombre d'événements¦Cuántos sucesos¦出来事の数¦事件数量
+Stichwörter¦Keywords¦Mots-clés¦Palabras clave¦キーワード¦关键词
+z. B. Docker, KI, Bayern¦e.g. Docker, AI, Bavaria¦p. ex. Docker, IA, Bavière¦p. ej., Docker, IA, Baviera¦例：Docker、AI、バイエルン¦例如：Docker、AI、巴伐利亚
+Ereignisse zu deinen Stichwörtern werden bevorzugt.¦Events matching your keywords are preferred.¦Les événements liés à tes mots-clés sont prioritaires.¦Se priorizan los sucesos con tus palabras clave.¦キーワードに合う出来事を優先します。¦优先显示匹配关键词的事件。
+Nur Ereignisse zu meinen Stichwörtern¦Only events matching my keywords¦Uniquement les événements liés à mes mots-clés¦Solo sucesos con mis palabras clave¦キーワードに合う出来事のみ¦仅显示匹配关键词的事件
+Quellen (RSS/Atom)¦Sources (RSS/Atom)¦Sources (RSS/Atom)¦Fuentes (RSS/Atom)¦ソース（RSS/Atom）¦来源（RSS/Atom）
+Testen¦Test¦Tester¦Probar¦テスト¦测试
+Archiv¦Archive¦Archives¦Archivo¦アーカイブ¦存档
+Noch kein Bericht. Klick auf „Jetzt erstellen“.¦No report yet. Click “Create now”.¦Aucun bilan. Clique sur « Créer maintenant ».¦Aún no hay resumen. Pulsa «Crear ahora».¦レポートはまだありません。「今すぐ作成」を押してください。¦还没有报告。请点击“立即生成”。
+Zeitraum¦Period¦Période¦Periodo¦期間¦时间段
+Kurzprofil¦Profile summary¦Profil en bref¦Perfil breve¦プロフィール概要¦个人简介
+Zwei bis drei Sätze: Wer bist du, was kannst du, was suchst du?¦Two to three sentences: who are you, what can you do, what are you looking for?¦Deux à trois phrases : qui es-tu, que sais-tu faire, que cherches-tu ?¦Dos o tres frases: ¿quién eres, qué sabes hacer, qué buscas?¦2～3文で：どんな人か、何ができるか、何を探しているか。¦两三句话：你是谁、会什么、在寻找什么？
+Berufserfahrung¦Work experience¦Expérience professionnelle¦Experiencia laboral¦職歴¦工作经历
+Firma¦Company¦Entreprise¦Empresa¦会社名¦公司
+Technologien¦Technologies¦Technologies¦Tecnologías¦使用技術¦技术
+Schwerpunkte¦Focus areas¦Points forts¦Áreas principales¦重点分野¦重点方向
+Note¦Grade¦Note¦Nota¦成績¦成绩
+Inhalte¦Contents¦Contenus¦Contenidos¦内容¦内容
+Praktikum¦Internship¦Stage¦Prácticas¦インターンシップ¦实习
+Bildung¦Education¦Formation¦Formación¦学歴¦教育经历
+Abschluss¦Qualification¦Diplôme¦Título¦修了資格¦学历 / 证书
+Notenschnitt¦Grade average¦Moyenne¦Nota media¦平均成績¦平均分
+Beschreibung¦Description¦Description¦Descripción¦説明¦描述
+Studium¦University studies¦Études supérieures¦Estudios universitarios¦大学での学び¦大学学习
+Studiengang¦Degree programme¦Filière¦Carrera¦専攻¦专业
+Hochschule¦University¦Établissement¦Universidad¦大学¦院校
+Weiterbildung & Zertifikate¦Further training & certificates¦Formation continue et certificats¦Formación continua y certificados¦研修・資格¦培训与证书
+Zertifikat / Kurs¦Certificate / course¦Certificat / cours¦Certificado / curso¦資格・講座¦证书 / 课程
+Anbieter¦Provider¦Organisme¦Entidad¦提供元¦机构
+Link¦Link¦Lien¦Enlace¦リンク¦链接
+Projekte¦Projects¦Projets¦Proyectos¦プロジェクト¦项目
+Projektname¦Project name¦Nom du projet¦Nombre del proyecto¦プロジェクト名¦项目名称
+Für wen¦For whom¦Pour qui¦Para quién¦依頼元¦服务对象
+Ehrenamt¦Volunteering¦Bénévolat¦Voluntariado¦ボランティア¦志愿服务
+Verein / Organisation¦Club / organisation¦Association / organisation¦Asociación / organización¦団体・組織¦社团 / 组织
+Auszeichnungen¦Awards¦Distinctions¦Premios¦受賞歴¦荣誉奖项
+Auszeichnung¦Award¦Distinction¦Premio¦賞¦奖项
+Verliehen von¦Awarded by¦Décernée par¦Concedido por¦授与者¦颁发机构
+Referenzen¦References¦Références¦Referencias¦推薦者¦推荐人
+Funktion¦Position held¦Fonction¦Cargo¦役職¦职务
+E-Mail / Telefon¦Email / phone¦E-mail / téléphone¦Correo / teléfono¦メール・電話¦邮箱 / 电话
+Skills¦Skills¦Compétences¦Competencias¦スキル¦技能
+Netzwerke¦Networks¦Réseaux¦Redes¦ネットワーク¦网络
+MS Office¦MS Office¦MS Office¦MS Office¦MS Office¦MS Office
+Teamfähigkeit¦Teamwork¦Esprit d'équipe¦Trabajo en equipo¦協調性¦团队合作
+Zuverlässigkeit¦Reliability¦Fiabilité¦Fiabilidad¦責任感¦可靠
+Selbstständigkeit¦Independence¦Autonomie¦Autonomía¦自主性¦独立工作能力
+Sprachen¦Languages¦Langues¦Idiomas¦語学¦语言
+Sprache¦Language¦Langue¦Idioma¦言語¦语言
+Niveau¦Level¦Niveau¦Nivel¦レベル¦水平
+Nachweis¦Proof¦Justificatif¦Acreditación¦証明¦证明
+Führerschein¦Driving licence¦Permis de conduire¦Permiso de conducir¦運転免許¦驾驶执照
+Klasse B¦Class B¦Permis B¦Clase B¦普通免許（B）¦B 类
+Interessen¦Interests¦Centres d'intérêt¦Intereses¦趣味・関心¦兴趣爱好
+Programmieren¦Programming¦Programmation¦Programación¦プログラミング¦编程
+Homelab¦Homelab¦Homelab¦Homelab¦自宅サーバー¦家庭实验室
+Spieleentwicklung¦Game development¦Développement de jeux¦Desarrollo de videojuegos¦ゲーム開発¦游戏开发
+# Übersetzte Nachrichten
+Wird in deine Sprache übersetzt … bis dahin steht hier das Original. Noch offen: {0}¦Translating into your language … the original is shown until then. Remaining: {0}¦Traduction dans ta langue … l'original reste affiché en attendant. Restant : {0}¦Traduciendo a tu idioma … mientras tanto se muestra el original. Pendientes: {0}¦あなたの言語に翻訳中です。完了するまで原文を表示します。残り：{0}¦正在翻译成你的语言……完成前显示原文。剩余：{0}
+Übersetzung gerade nicht möglich. Teile stehen in der Originalsprache.¦Translation is not possible right now. Parts are shown in the original language.¦Traduction impossible pour le moment. Certaines parties restent dans la langue d'origine.¦Ahora no es posible traducir. Algunas partes están en el idioma original.¦現在翻訳できません。一部は原文のまま表示しています。¦暂时无法翻译，部分内容为原文。
+Automatisch übersetzt – kleine Fehler sind möglich. „Nachlesen“ führt zum Original.¦Translated automatically – small mistakes are possible. “Read more” leads to the original.¦Traduction automatique – de petites erreurs sont possibles. « Lire » mène à l'original.¦Traducción automática: puede haber pequeños errores. «Leer más» lleva al original.¦自動翻訳です。多少の誤りがある場合があります。「記事を読む」から原文を開けます。¦自动翻译，可能有少量错误。“查看原文”可打开原始报道。

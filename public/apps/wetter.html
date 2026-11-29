@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<title>Wetter</title>
+<style>
+  .now { display:flex; gap: 28px; flex-wrap:wrap; align-items:flex-end; }
+  .now .t { font: 700 72px/1 var(--f-display); letter-spacing:-.03em; }
+  .facts { display:flex; gap: 22px; flex-wrap:wrap; }
+  .facts .label { margin-bottom: 3px; } .facts b { font-size: 17px; }
+  .chartbox { overflow-x:auto; }
+  .chart { display:block; width:100%; min-width: 640px; }
+  .chart text { fill: var(--mute); font: 11px var(--f-mono); }
+  .chart line { stroke: var(--line); stroke-width:1; }
+  .chart .temp { fill:none; stroke: var(--acc); stroke-width:2; stroke-linejoin:round; }
+  .chart .hit { fill: transparent; } .chart g:hover .hit { fill: var(--line); opacity:.45; }
+  .chart .rain { fill: var(--c-ausbildung, var(--acc)); }
+  .days .it { display:grid; grid-template-columns: 120px 1fr 110px 90px 90px; gap: 10px; align-items:center; }
+  .days .tt { text-align:right; white-space:nowrap; }
+  @media (max-width: 640px) { .days .it { grid-template-columns: 1fr auto; } .days .it > :nth-child(n+4) { font-size:12px; color: var(--mute); } }
+</style>
+</head><body>
+<main class="wrap">
+  <div class="page-head">
+    <div><div class="label">Alltag</div><h1>Wetter</h1><p>Die nächsten 48 Stunden und sieben Tage für deinen Ort. Quelle: Open-Meteo.</p></div>
+    <form class="row" id="f" style="flex-wrap:nowrap"><input id="q" placeholder="Ort suchen, z. B. Berlin" autocomplete="off"><button>Suchen</button></form>
+  </div>
+  <div class="list panel hide" id="res"></div>
+  <div id="out" class="stack"><div class="empty">Wetter wird geladen …</div></div>
+</main>
+<script>
+WB.header('wetter');
+const { $, esc, Store } = WB;
+let hub = { city: null };
+const WMO = { 0: 'Klar', 1: 'Überwiegend klar', 2: 'Teils bewölkt', 3: 'Bedeckt', 45: 'Nebel', 48: 'Nebel', 51: 'Nieselregen', 53: 'Nieselregen', 55: 'Nieselregen', 61: 'Leichter Regen', 63: 'Regen', 65: 'Starker Regen', 71: 'Leichter Schnee', 73: 'Schnee', 75: 'Starker Schnee', 80: 'Schauer', 81: 'Schauer', 82: 'Heftige Schauer', 95: 'Gewitter', 96: 'Gewitter mit Hagel', 99: 'Gewitter mit Hagel' };
+const sky = c => WMO[c] || (c >= 56 && c <= 57 ? 'Gefrierender Niesel' : c >= 66 && c <= 67 ? 'Gefrierender Regen' : c === 77 ? 'Schneegriesel' : c >= 85 && c <= 86 ? 'Schneeschauer' : '–');
+const hm = s => s.slice(11, 16);
+function hours(h, deg) {
+  const n = h.time.length, W = 960, left = 34, slot = (W - left) / n;
+  const t = h.temperature_2m, lo = Math.floor(Math.min(...t) - 1), hi = Math.ceil(Math.max(...t) + 1), x = i => left + slot * i + slot / 2;
+  const frame = (i, H, label) => i % 6 === 0 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${label}</text>` : '';
+  const y = v => 12 + (hi - v) / (hi - lo) * 128, mid = Math.round((hi + lo) / 2);
+  const temp = `<svg class="chart" viewBox="0 0 ${W} 170" role="img" aria-label="Temperatur je Stunde">${[hi - 1, mid, lo + 1].map(v => `<line x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v) + 4}">${v}${deg}</text>`).join('')}
+    <polyline class="temp" points="${t.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>${t.map((v, i) => `<g><title>${hm(h.time[i])}: ${Math.round(v)}${deg}, ${sky(h.weather_code[i])}</title><rect class="hit" x="${x(i) - slot / 2}" y="0" width="${slot}" height="150"/>${i % 6 === 0 ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--acc)"/><text x="${x(i)}" y="${y(v) - 9}" text-anchor="middle">${Math.round(v)}</text>` : ''}${frame(i, 170, hm(h.time[i]))}</g>`).join('')}</svg>`;
+  const p = h.precipitation_probability, py = v => 8 + (100 - v) / 100 * 60;
+  const rain = `<svg class="chart" viewBox="0 0 ${W} 90" role="img" aria-label="Regenwahrscheinlichkeit je Stunde">${[100, 50].map(v => `<line x1="${left}" x2="${W}" y1="${py(v)}" y2="${py(v)}"/><text x="0" y="${py(v) + 4}">${v}%</text>`).join('')}<line x1="${left}" x2="${W}" y1="68" y2="68"/>
+    ${p.map((v, i) => `<g><title>${hm(h.time[i])}: ${v ?? 0} %</title><rect class="hit" x="${x(i) - slot / 2}" y="0" width="${slot}" height="70"/><rect class="rain" x="${x(i) - slot / 2 + 1}" y="${py(v || 0)}" width="${slot - 2}" height="${68 - py(v || 0)}" rx="2"/>${frame(i, 90, hm(h.time[i]))}</g>`).join('')}</svg>`;
+  return `<div class="panel"><div class="panel-h"><span class="label">Temperatur, nächste 48 Stunden</span></div><div class="chartbox">${temp}</div></div>
+    <div class="panel"><div class="panel-h"><span class="label">Regenwahrscheinlichkeit</span></div><div class="chartbox">${rain}</div></div>`;
+}
+async function load() {
+  const c = hub.city;
+  if (!c) { $('#out').innerHTML = '<div class="empty">Such oben deinen Ort. Er gilt dann auch für die Startseite.</div>'; return; }
+  const P = WB.getPrefs(), deg = P.tempUnit === 'f' ? '°F' : '°', wind = { kmh: 'km/h', ms: 'm/s', mph: 'mph' }[P.windUnit] || 'km/h';
+  try {
+    const params = new URLSearchParams({ latitude: c.lat, longitude: c.lon, timezone: 'auto', forecast_days: 7, forecast_hours: 48,
+      current: 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m',
+      hourly: 'temperature_2m,precipitation_probability,weather_code',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max' });
+    if (P.tempUnit === 'f') params.set('temperature_unit', 'fahrenheit'); if (P.windUnit === 'ms') params.set('wind_speed_unit', 'ms'); if (P.windUnit === 'mph') params.set('wind_speed_unit', 'mph');
+    const res = await fetch('https://api.open-meteo.com/v1/forecast?' + params); if (!res.ok) throw new Error();
+    const r = await res.json(), n = r.current, d = r.daily;
+    const fact = (l, v) => `<div><div class="label">${l}</div><b>${v}</b></div>`;
+    $('#out').innerHTML = `<div class="panel"><div class="panel-h"><span class="label" translate="no">${esc(c.name)}</span></div><div class="now"><div class="t">${Math.round(n.temperature_2m)}${deg}</div>
+      <div class="facts">${fact('Jetzt', sky(n.weather_code))}${fact('Gefühlt', Math.round(n.apparent_temperature) + deg)}${fact('Wind', Math.round(n.wind_speed_10m) + ' ' + wind)}${fact('Luftfeuchte', n.relative_humidity_2m + ' %')}${fact('Sonnenaufgang', hm(d.sunrise[0]))}${fact('Sonnenuntergang', hm(d.sunset[0]))}</div></div></div>
+      ${hours(r.hourly, deg)}
+      <div class="panel"><div class="panel-h"><span class="label">7 Tage</span></div><div class="list days">${d.time.map((t, i) => `<div class="it"><b>${i === 0 ? 'Heute' : new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long' })}</b><span>${sky(d.weather_code[i])}</span>
+        <span class="tt"><b>${Math.round(d.temperature_2m_max[i])}${deg}</b> <span class="mute">${Math.round(d.temperature_2m_min[i])}${deg}</span></span><span title="Regenwahrscheinlichkeit">☂ ${d.precipitation_probability_max[i] ?? 0} %</span><span title="Wind">${Math.round(d.wind_speed_10m_max[i])} ${wind}</span></div>`).join('')}</div></div>`;
+  } catch { $('#out').innerHTML = '<div class="empty">Wetterdienst gerade nicht erreichbar.</div>'; }
+}
+$('#f').onsubmit = async e => {
+  e.preventDefault(); const q = $('#q').value.trim(); if (!q) return;
+  const lang = window.WBI18N?.lang?.slice(0, 2) || 'de';
+  const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${lang}`).then(x => x.json()).catch(() => null);
+  const box = $('#res'); box.classList.remove('hide');
+  if (!r?.results?.length) { box.innerHTML = `<div class="faint">${r ? 'Keinen Ort gefunden.' : 'Wetterdienst gerade nicht erreichbar.'}</div>`; return; }
+  box.innerHTML = r.results.map((x, i) => `<div class="it"><span class="grow" translate="no">${esc(x.name)} <span class="faint">${esc([x.admin1, x.country].filter(Boolean).join(', '))}</span></span><button type="button" class="sm" data-c="${i}">Wählen</button></div>`).join('');
+  box.onclick = async ev => { const b = ev.target.closest('[data-c]'); if (!b) return; const x = r.results[+b.dataset.c];
+    hub = await Store.get('hub', hub) || hub; hub.city = { name: x.name, lat: x.latitude, lon: x.longitude }; await Store.set('hub', hub); box.classList.add('hide'); $('#q').value = ''; load(); };
+};
+(async () => { hub = Object.assign(hub, await Store.get('hub', hub)); load(); setInterval(() => { if (!document.hidden) load(); }, 15 * 60e3); })();
+</script>
+</body></html>

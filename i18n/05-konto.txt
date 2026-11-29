@@ -1,0 +1,121 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Du wirst gleich zur Startseite geleitet …¦You'll be taken to the start page in a moment …¦Redirection vers la page d'accueil …¦En un momento irás a la página de inicio …¦まもなくスタートページへ移動します …¦即将跳转到首页 …
+Wiederherstellungscodes¦Recovery codes¦Codes de récupération¦Códigos de recuperación¦リカバリーコード¦恢复代码
+<0>Jetzt sicher aufbewahren</0> (ausdrucken oder im Passwortmanager). Jeder Code funktioniert genau einmal, statt des Handy-Codes beim Login oder bei „Passwort vergessen“. Sie werden nur dieses eine Mal angezeigt.¦<0>Keep them safe now</0> (print them or put them in a password manager). Each code works exactly once, instead of the phone code at sign-in or for “Forgot password”. They are shown only this one time.¦<0>Mets-les en lieu sûr maintenant</0> (imprime-les ou range-les dans un gestionnaire de mots de passe). Chaque code ne sert qu'une fois, à la place du code du téléphone à la connexion ou pour « Mot de passe oublié ». Ils ne s'affichent que cette fois.¦<0>Guárdalos ahora en un lugar seguro</0> (imprímelos o ponlos en un gestor de contraseñas). Cada código sirve una sola vez, en lugar del código del móvil al iniciar sesión o en «Olvidé la contraseña». Solo se muestran esta vez.¦<0>今すぐ安全な場所に保管してください</0>（印刷するかパスワード管理ツールへ）。各コードは1回だけ、ログイン時や「パスワードを忘れた」でスマホのコードの代わりに使えます。表示は今回限りです。¦<0>请立即妥善保存</0>（打印或存入密码管理器）。每个代码只能使用一次，可在登录或“忘记密码”时代替手机验证码。仅显示这一次。
+Als Datei speichern¦Save as file¦Enregistrer en fichier¦Guardar como archivo¦ファイルに保存¦保存为文件
+Habe ich gesichert¦I've saved them¦C'est en lieu sûr¦Ya los guardé¦保管しました¦已保存好
+Werkbank – Wiederherstellungscodes für {0} {1} {2}¦Werkbank – recovery codes for {0} {1} {2}¦Werkbank – codes de récupération pour {0} {1} {2}¦Werkbank – códigos de recuperación de {0} {1} {2}¦Werkbank – {0}のリカバリーコード {1} {2}¦Werkbank – {0} 的恢复代码 {1} {2}
+Werkbank – Wiederherstellungscodes für¦Werkbank – recovery codes for¦Werkbank – codes de récupération pour¦Werkbank – códigos de recuperación de¦Werkbank – リカバリーコード：¦Werkbank – 恢复代码：
+Wiederherstellungscodes kopiert. Füge sie an einem sicheren Ort ein.¦Recovery codes copied. Paste them somewhere safe.¦Codes copiés. Colle-les en lieu sûr.¦Códigos copiados. Pégalos en un lugar seguro.¦リカバリーコードをコピーしました。安全な場所に貼り付けてください。¦恢复代码已复制。请粘贴到安全的地方。
+Kopieren ging nicht. Nimm „Als Datei speichern“.¦Copying didn't work. Use “Save as file”.¦La copie a échoué. Utilise « Enregistrer en fichier ».¦No se pudo copiar. Usa «Guardar como archivo».¦コピーできませんでした。「ファイルに保存」を使ってください。¦复制失败。请使用“保存为文件”。
+Fertig, deine Seiten sind freigeschaltet.¦Done, your pages are unlocked.¦Terminé, tes pages sont débloquées.¦Listo, tus páginas están desbloqueadas.¦完了です。ページが使えるようになりました。¦完成，你的页面已解锁。
+Zwei-Faktor-Anmeldung¦Two-factor sign-in¦Double authentification¦Inicio de sesión en dos pasos¦二要素認証¦双重验证登录
+<0>aktiv</0> Beim Login wird zusätzlich ein Code aus deiner Authenticator-App abgefragt. Mit 2FA kannst du dein Passwort bei „Passwort vergessen?“ selbst zurücksetzen.¦<0>active</0> At sign-in a code from your authenticator app is also required. With 2FA you can reset your password yourself via “Forgot password?”.¦<0>activée</0> La connexion demande aussi un code de ton appli d'authentification. Avec la 2FA, tu peux réinitialiser toi-même ton mot de passe via « Mot de passe oublié ? ».¦<0>activa</0> Al iniciar sesión se pide además un código de tu app de autenticación. Con 2FA puedes restablecer tú la contraseña en «¿Olvidaste la contraseña?».¦<0>有効</0> ログイン時に認証アプリのコードも必要です。2FAがあれば「パスワードを忘れた場合」から自分で再設定できます。¦<0>已启用</0> 登录时还需输入验证器应用中的代码。启用 2FA 后可通过“忘记密码？”自行重置密码。
+Noch {0} Wiederherstellungscodes übrig.¦{0} recovery codes left.¦Il reste {0} codes de récupération.¦Quedan {0} códigos de recuperación.¦リカバリーコードは残り{0}個です。¦还剩 {0} 个恢复代码。
+Code aus der App¦Code from the app¦Code de l'appli¦Código de la app¦アプリのコード¦应用中的验证码
+Neue Wiederherstellungscodes¦New recovery codes¦Nouveaux codes de récupération¦Nuevos códigos de recuperación¦リカバリーコードを再発行¦生成新的恢复代码
+Für dein Konto Pflicht, deshalb nicht abschaltbar. Neues Handy? {0}, danach richtest du sie neu ein.¦Required for your account, so it can't be switched off. New phone? {0}, then you set it up again.¦Obligatoire pour ton compte, donc impossible à désactiver. Nouveau téléphone ? {0}, puis tu la reconfigures.¦Obligatorio en tu cuenta, por eso no se puede desactivar. ¿Móvil nuevo? {0} y luego lo configuras de nuevo.¦このアカウントでは必須のため無効にできません。機種変更した場合は、{0}、その後もう一度設定します。¦你的账户必须启用，因此无法关闭。换了新手机？{0}，然后重新设置。
+Setz deine 2FA in der Verwaltung zurück¦Reset your 2FA in administration¦Réinitialise ta 2FA dans l'administration¦Restablece tu 2FA en la administración¦管理画面で2FAをリセットしてください¦请在管理页面重置你的 2FA
+Ein Admin setzt deine 2FA zurück¦An admin resets your 2FA¦Un admin réinitialise ta 2FA¦Un administrador restablece tu 2FA¦管理者が2FAをリセットします¦由管理员重置你的 2FA
+2FA ausschalten¦Switch off 2FA¦Désactiver la 2FA¦Desactivar 2FA¦2FAを無効にする¦关闭 2FA
+Code oder Wiederherstellungscode¦Code or recovery code¦Code ou code de récupération¦Código o código de recuperación¦コードまたはリカバリーコード¦验证码或恢复代码
+Deaktivieren¦Deactivate¦Désactiver¦Desactivar¦無効にする¦停用
+Neue Codes erzeugt. Die alten gelten nicht mehr.¦New codes generated. The old ones are no longer valid.¦Nouveaux codes générés. Les anciens ne sont plus valables.¦Códigos nuevos creados. Los anteriores ya no valen.¦新しいコードを発行しました。以前のコードは無効です。¦已生成新代码，旧代码失效。
+2FA wirklich ausschalten? Dann kannst du dein Passwort nicht mehr selbst zurücksetzen.¦Really switch off 2FA? Then you can no longer reset your password yourself.¦Vraiment désactiver la 2FA ? Tu ne pourras plus réinitialiser toi-même ton mot de passe.¦¿Seguro que quieres desactivar 2FA? Ya no podrás restablecer tú la contraseña.¦本当に2FAを無効にしますか？自分でパスワードを再設定できなくなります。¦确定关闭 2FA 吗？之后将无法自行重置密码。
+Abgebrochen.¦Cancelled.¦Annulé.¦Cancelado.¦キャンセルしました。¦已取消。
+2FA ist weiterhin aktiv.¦2FA is still active.¦La 2FA reste activée.¦2FA sigue activa.¦2FAは引き続き有効です。¦2FA 仍处于启用状态。
+2FA ist ausgeschaltet. Beim Anmelden reicht jetzt das Passwort.¦2FA is switched off. The password is now enough to sign in.¦La 2FA est désactivée. Le mot de passe suffit désormais.¦2FA está desactivada. Ahora basta la contraseña para entrar.¦2FAを無効にしました。ログインはパスワードのみになります。¦2FA 已关闭，现在仅凭密码即可登录。
+Dringend empfohlen, vor allem wenn die Werkbank aus dem Internet erreichbar ist: Ohne dein Handy kommt niemand rein, selbst mit Passwort. Und du kannst dein Passwort dann selbst zurücksetzen. Funktioniert mit Google Authenticator, Microsoft Authenticator, Aegis, 2FAS …¦Strongly recommended, especially if Werkbank is reachable from the internet: without your phone nobody gets in, even with the password. And you can then reset your password yourself. Works with Google Authenticator, Microsoft Authenticator, Aegis, 2FAS …¦Vivement recommandé, surtout si Werkbank est accessible depuis Internet : sans ton téléphone personne n'entre, même avec le mot de passe. Et tu peux alors le réinitialiser toi-même. Compatible avec Google Authenticator, Microsoft Authenticator, Aegis, 2FAS …¦Muy recomendable, sobre todo si se puede acceder a Werkbank desde internet: sin tu móvil no entra nadie, ni con la contraseña. Y así puedes restablecerla tú. Funciona con Google Authenticator, Microsoft Authenticator, Aegis, 2FAS …¦特にインターネットからアクセスできる場合は強く推奨します。パスワードを知られてもスマホがなければ入れません。パスワードも自分で再設定できるようになります。Google Authenticator、Microsoft Authenticator、Aegis、2FASなどに対応。¦强烈建议启用，尤其是当 Werkbank 可从互联网访问时：没有你的手机，即使知道密码也无法登录。你还能自行重置密码。支持 Google Authenticator、Microsoft Authenticator、Aegis、2FAS 等。
+Dein Passwort zur Bestätigung¦Your password to confirm¦Ton mot de passe pour confirmer¦Tu contraseña para confirmar¦確認のためのパスワード¦输入密码以确认
+Einrichten¦Set up¦Configurer¦Configurar¦設定する¦设置
+<0>Passwort bestätigt. So geht es weiter:</0><1></1>1. Authenticator-App öffnen, „Konto hinzufügen“ → „Schlüssel manuell eingeben“.<2></2>2. Name „Werkbank“, Typ zeitbasiert, Schlüssel von hier:¦<0>Password confirmed. Here's how to continue:</0><1></1>1. Open your authenticator app, “Add account” → “Enter key manually”.<2></2>2. Name “Werkbank”, type time-based, key from here:¦<0>Mot de passe confirmé. Voici la suite :</0><1></1>1. Ouvre l'appli d'authentification, « Ajouter un compte » → « Saisir la clé ».<2></2>2. Nom « Werkbank », type basé sur l'heure, clé ci-dessous :¦<0>Contraseña confirmada. Sigue así:</0><1></1>1. Abre la app de autenticación, «Añadir cuenta» → «Introducir clave».<2></2>2. Nombre «Werkbank», tipo basado en tiempo, clave de aquí:¦<0>パスワードを確認しました。次の手順：</0><1></1>1. 認証アプリを開き「アカウントを追加」→「キーを手動で入力」。<2></2>2. 名前は「Werkbank」、種類は時間ベース、キーはこちら：¦<0>密码已确认。接下来：</0><1></1>1. 打开验证器应用，“添加账户” →“手动输入密钥”。<2></2>2. 名称填“Werkbank”，类型选基于时间，密钥见下：
+Schlüssel kopieren¦Copy key¦Copier la clé¦Copiar clave¦キーをコピー¦复制密钥
+3. Den 6-stelligen Code eingeben, den die App jetzt anzeigt. Danach bekommst du Wiederherstellungscodes.¦3. Enter the 6-digit code the app now shows. Then you get recovery codes.¦3. Saisis le code à 6 chiffres affiché par l'appli. Tu recevras ensuite des codes de récupération.¦3. Escribe el código de 6 cifras que muestra la app. Después recibirás códigos de recuperación.¦3. アプリに表示される6桁のコードを入力します。その後リカバリーコードが発行されます。¦3. 输入应用当前显示的 6 位代码，之后会得到恢复代码。
+6-stelliger Code aus der App¦6-digit code from the app¦Code à 6 chiffres de l'appli¦Código de 6 cifras de la app¦アプリの6桁コード¦应用中的 6 位代码
+Aktivieren¦Activate¦Activer¦Activar¦有効にする¦启用
+Schlüssel kopiert¦Key copied¦Clé copiée¦Clave copiada¦キーをコピーしました¦密钥已复制
+Kopieren ging nicht. Tipp den Schlüssel ab.¦Copying didn't work. Type the key in by hand.¦La copie a échoué. Recopie la clé à la main.¦No se pudo copiar. Teclea la clave.¦コピーできませんでした。キーを手入力してください。¦复制失败，请手动输入密钥。
+2FA ist aktiv. Sichere jetzt die Wiederherstellungscodes.¦2FA is active. Save the recovery codes now.¦La 2FA est activée. Mets maintenant les codes de récupération en lieu sûr.¦2FA está activa. Guarda ahora los códigos de recuperación.¦2FAが有効になりました。今すぐリカバリーコードを保管してください。¦2FA 已启用。请立即保存恢复代码。
+{0} · aktiv {1}¦{0} · active {1}¦{0} · actif {1}¦{0} · activo {1}¦{0}・最終操作 {1}¦{0} · 活跃于 {1}
+dieses Gerät¦this device¦cet appareil¦este dispositivo¦この端末¦本设备
+Abmelden¦Sign out¦Déconnecter¦Cerrar sesión¦ログアウト¦退出登录
+Auf allen Geräten abmelden, auch hier?¦Sign out on all devices, including this one?¦Déconnecter tous les appareils, y compris celui-ci ?¦¿Cerrar sesión en todos los dispositivos, también en este?¦この端末を含むすべての端末でログアウトしますか？¦在所有设备上退出登录（包括本设备）？
+Bereiche wiederhergestellt¦Sections restored¦Rubriques restaurées¦Secciones restauradas¦データを復元しました¦已恢复数据分区
+Fehler: {0}¦Error: {0}¦Erreur : {0}¦Error: {0}¦エラー：{0}¦错误：{0}
+Fehler:¦Error:¦Erreur :¦Error:¦エラー：¦错误：
+Hallo {0}¦Hello {0}¦Bonjour {0}¦Hola, {0}¦こんにちは、{0}さん¦你好，{0}
+Gespeichert.¦Saved.¦Enregistré.¦Guardado.¦保存しました。¦已保存。
+Du wirst jetzt als „{0}“ angezeigt. Anmelden tust du dich weiter mit „{1}“.¦You are now shown as “{0}”. You still sign in with “{1}”.¦Tu apparais désormais sous « {0} ». Tu continues à te connecter avec « {1} ».¦Ahora apareces como «{0}». Sigues iniciando sesión con «{1}».¦表示名は「{0}」になりました。ログインは引き続き「{1}」です。¦现在显示为“{0}”。登录时仍使用“{1}”。
+Eigenes Passwort festlegen (Formular „Passwort ändern“)¦Set your own password (form “Change password”)¦Définir ton mot de passe (formulaire « Changer de mot de passe »)¦Elige tu propia contraseña (formulario «Cambiar contraseña»)¦自分のパスワードを設定する（「パスワードの変更」フォーム）¦设置自己的密码（“修改密码”表单）
+Zwei-Faktor einrichten (Pflicht für dein Konto)¦Set up two-factor (required for your account)¦Configurer la double authentification (obligatoire pour ton compte)¦Configurar dos factores (obligatorio en tu cuenta)¦二要素認証を設定する（このアカウントでは必須）¦设置双重验证（你的账户必须启用）
+Wiederherstellungscodes sichern, dann sind deine Seiten freigeschaltet¦Save the recovery codes, then your pages are unlocked¦Sauvegarder les codes de récupération, puis tes pages sont débloquées¦Guarda los códigos de recuperación y se desbloquean tus páginas¦リカバリーコードを保管するとページが使えます¦保存恢复代码后即可使用页面
+Danach sind deine Seiten freigeschaltet¦After that your pages are unlocked¦Ensuite tes pages sont débloquées¦Después se desbloquean tus páginas¦その後ページが使えるようになります¦之后即可使用页面
+So wird dein Zugang fertig¦How to finish your access¦Pour finaliser ton accès¦Así completas tu acceso¦利用開始までの手順¦完成账户开通的步骤
+← jetzt¦← now¦← maintenant¦← ahora¦← 現在¦← 当前
+{0} · Zugriff auf {1} Apps{2}¦{0} · access to {1} apps{2}¦{0} · accès à {1} applis{2}¦{0} · acceso a {1} apps{2}¦{0}・利用可能アプリ{1}個{2}¦{0} · 可访问 {1} 个应用{2}
+Owner¦Owner¦Propriétaire¦Propietario¦オーナー¦所有者
+Admin¦Admin¦Admin¦Administrador¦管理者¦管理员
+Nutzer¦User¦Utilisateur¦Usuario¦ユーザー¦用户
+· Zugang bis {0}¦· access until {0}¦· accès jusqu'au {0}¦· acceso hasta {0}¦・{0}まで利用可¦· 有效期至 {0}
+· Zugang bis¦· access until¦· accès jusqu'au¦· acceso hasta¦・利用期限¦· 有效期至
+Das Passwort, mit dem du dich gerade angemeldet hast, zum Beispiel das vom Admin.¦The password you just signed in with, for example the one from the admin.¦Le mot de passe avec lequel tu viens de te connecter, p. ex. celui de l'admin.¦La contraseña con la que acabas de entrar, por ejemplo la del administrador.¦今ログインに使ったパスワード（管理者から受け取ったものなど）。¦你刚才登录所用的密码，例如管理员给你的密码。
+Ab jetzt gilt nur noch das neue Passwort. Beim Bestätigen von Zwei-Faktor gibst du das neue ein.¦From now on only the new password works. When confirming two-factor, enter the new one.¦Désormais seul le nouveau mot de passe est valable. Saisis le nouveau pour confirmer la double authentification.¦Desde ahora solo vale la contraseña nueva. Al confirmar los dos factores, escribe la nueva.¦今後は新しいパスワードのみ有効です。二要素認証の確認には新しいものを入力してください。¦从现在起只有新密码有效。确认双重验证时请输入新密码。
+Mein Name¦My name¦Mon nom¦Mi nombre¦表示名¦我的名称
+So wirst du angezeigt (Startseite, Messenger)¦How you are shown (start page, messenger)¦Comment tu apparais (accueil, messagerie)¦Así apareces (inicio, mensajería)¦表示される名前（スタートページ・メッセンジャー）¦显示名称（首页、聊天）
+Anmelden tust du dich weiter mit <0></0>. Leer lassen, um wieder diesen Namen zu zeigen.¦You still sign in with <0></0>. Leave empty to show this name again.¦Tu continues à te connecter avec <0></0>. Laisse vide pour réafficher ce nom.¦Sigues iniciando sesión con <0></0>. Déjalo vacío para volver a mostrar ese nombre.¦ログインは引き続き<0></0>です。空欄にするとこの名前が再び表示されます。¦登录时仍使用 <0></0>。留空则重新显示该名称。
+Name speichern¦Save name¦Enregistrer le nom¦Guardar nombre¦名前を保存¦保存名称
+Passwort ändern¦Change password¦Changer de mot de passe¦Cambiar contraseña¦パスワードの変更¦修改密码
+Mindestens 10 Zeichen. Unter 16 Zeichen drei Zeichenarten (Groß, klein, Ziffer, Sonderzeichen). Tipp: Eine Passphrase aus 4–5 Wörtern ist stark und gut zu merken.¦At least 10 characters. Below 16 characters, three character types (upper case, lower case, digit, special character). Tip: a passphrase of 4–5 words is strong and easy to remember.¦Au moins 10 caractères. En dessous de 16, trois types (majuscule, minuscule, chiffre, caractère spécial). Astuce : une phrase de 4–5 mots est robuste et facile à retenir.¦Al menos 10 caracteres. Con menos de 16, tres tipos (mayúscula, minúscula, cifra, símbolo). Consejo: una frase de 4–5 palabras es segura y fácil de recordar.¦10文字以上。16文字未満の場合は3種類（大文字・小文字・数字・記号）が必要です。4～5語のパスフレーズは強くて覚えやすいです。¦至少 10 个字符。少于 16 个字符时需包含三类字符（大写、小写、数字、特殊字符）。提示：4–5 个单词组成的短语既安全又好记。
+Aktuelles Passwort¦Current password¦Mot de passe actuel¦Contraseña actual¦現在のパスワード¦当前密码
+Das Passwort, mit dem du dich zuletzt angemeldet hast.¦The password you last signed in with.¦Le mot de passe de ta dernière connexion.¦La contraseña con la que entraste la última vez.¦直近のログインに使ったパスワード。¦你最近一次登录使用的密码。
+Neues Passwort (mind. 10 Zeichen)¦New password (at least 10 characters)¦Nouveau mot de passe (10 caractères min.)¦Contraseña nueva (mín. 10 caracteres)¦新しいパスワード（10文字以上）¦新密码（至少 10 个字符）
+Ändern¦Change¦Modifier¦Cambiar¦変更¦修改
+Danach werden alle anderen Sitzungen abgemeldet. Dein Messenger-Tresor wird automatisch mit dem neuen Passwort neu verschlüsselt.¦All other sessions are signed out afterwards. Your messenger vault is automatically re-encrypted with the new password.¦Toutes les autres sessions seront ensuite déconnectées. Ton coffre de messagerie est rechiffré automatiquement avec le nouveau mot de passe.¦Después se cerrarán las demás sesiones. Tu bóveda de mensajería se vuelve a cifrar automáticamente con la nueva contraseña.¦変更後、他のセッションはすべてログアウトされます。メッセンジャーの保管庫は新しいパスワードで自動的に再暗号化されます。¦之后其他会话都会退出登录。聊天保险库会自动用新密码重新加密。
+Angemeldete Geräte¦Signed-in devices¦Appareils connectés¦Dispositivos conectados¦ログイン中の端末¦已登录设备
+Aussehen und Verhalten¦Appearance and behaviour¦Apparence et comportement¦Aspecto y comportamiento¦外観と動作¦外观与行为
+Designs, Farben, Schrift, Startseite, Cockpit und Bedienung. Gilt nur für dein Konto. Du erreichst das auch überall über das Zahnrad oben rechts.¦Themes, colours, font, start page, cockpit and controls. Applies only to your account. You can also reach this anywhere via the gear at the top right.¦Thèmes, couleurs, police, accueil, cockpit et utilisation. Vaut pour ton compte uniquement. Accessible partout via la roue en haut à droite.¦Temas, colores, letra, inicio, cabina y manejo. Solo para tu cuenta. También accesible desde cualquier sitio con la rueda de arriba a la derecha.¦テーマ・色・フォント・スタートページ・コックピット・操作。あなたのアカウントのみに適用されます。右上の歯車からいつでも開けます。¦主题、颜色、字体、首页、仪表栏和操作。仅对你的账户生效。也可在任意页面点击右上角齿轮进入。
+Einstellungen öffnen¦Open settings¦Ouvrir les réglages¦Abrir ajustes¦設定を開く¦打开设置
+Cockpit auf der Startseite¦Cockpit on the start page¦Cockpit sur la page d'accueil¦Cabina en la página de inicio¦スタートページのコックピット¦首页仪表栏
+Welche Anzeigen links und rechts neben deinen Kacheln stehen. Änderungen werden sofort gespeichert.¦Which gauges appear left and right of your tiles. Changes are saved immediately.¦Quels indicateurs encadrent tes tuiles. Les changements sont enregistrés aussitôt.¦Qué indicadores aparecen a los lados de tus fichas. Los cambios se guardan al momento.¦タイルの左右に表示するメーター。変更はすぐに保存されます。¦卡片左右显示哪些仪表。更改会立即保存。
+Meine Daten¦My data¦Mes données¦Mis datos¦自分のデータ¦我的数据
+Sicherung aller deiner Einträge als JSON-Datei (ohne Messenger, der ist verschlüsselt).¦Backup of all your entries as a JSON file (without messenger, which is encrypted).¦Sauvegarde de toutes tes entrées en fichier JSON (sans la messagerie, qui est chiffrée).¦Copia de todas tus entradas en un archivo JSON (sin la mensajería, que está cifrada).¦すべての項目をJSONファイルでバックアップします（暗号化されたメッセンジャーを除く）。¦将你的全部条目备份为 JSON 文件（不含加密的聊天记录）。
+Sicherung herunterladen¦Download backup¦Télécharger la sauvegarde¦Descargar copia¦バックアップをダウンロード¦下载备份
+Sicherung einspielen¦Restore backup¦Importer une sauvegarde¦Restaurar copia¦バックアップを読み込む¦导入备份
+(Admins immer)¦(admins always)¦(admins : toujours)¦(administradores siempre)¦（管理者は常に）¦（管理员始终需要）
+Aktiv¦Active¦Actif¦Activo¦有効¦启用
+Offene Sitzungen¦Open sessions¦Sessions ouvertes¦Sesiones abiertas¦有効なセッション¦活动会话
+Mit 2FA¦With 2FA¦Avec 2FA¦Con 2FA¦2FAあり¦已启用 2FA
+{0} · {1} Sitzung(en){2}{3}{4}¦{0} · {1} session(s){2}{3}{4}¦{0} · {1} session(s){2}{3}{4}¦{0} · {1} sesión(es){2}{3}{4}¦{0}・セッション{1}件{2}{3}{4}¦{0} · {1} 个会话{2}{3}{4}
+Bearbeiten¦Edit¦Modifier¦Editar¦編集¦编辑
+nennt sich „{0}“¦goes by “{0}”¦se fait appeler « {0} »¦se hace llamar «{0}»¦表示名「{0}」¦自称“{0}”
+2FA fehlt noch¦2FA still missing¦2FA manquante¦Falta 2FA¦2FA未設定¦尚未启用 2FA
+2FA Pflicht¦2FA required¦2FA obligatoire¦2FA obligatorio¦2FA必須¦必须启用 2FA
+gesperrt bis {0}¦locked until {0}¦bloqué jusqu'à {0}¦bloqueado hasta {0}¦{0}までロック¦锁定至 {0}
+PW-Wechsel offen¦password change pending¦changement de mot de passe en attente¦cambio de contraseña pendiente¦パスワード変更待ち¦待修改密码
+noch nie angemeldet¦never signed in¦jamais connecté¦nunca ha entrado¦未ログイン¦从未登录
+· 2FA¦· 2FA¦· 2FA¦· 2FA¦・2FA¦· 2FA
+· bis {0}¦· until {0}¦· jusqu'au {0}¦· hasta {0}¦・{0}まで¦· 至 {0}
+· bis¦· until¦· jusqu'au¦· hasta¦・期限¦· 至
+alle Seiten¦all pages¦toutes les pages¦todas las páginas¦全ページ¦全部页面
+keine Seiten¦no pages¦aucune page¦ninguna página¦ページなし¦无页面
+· nur Admins¦· admins only¦· admins seulement¦· solo administradores¦・管理者のみ¦· 仅管理员
+Der Owner darf immer alles.¦The owner may always do everything.¦Le propriétaire a toujours tous les droits.¦El propietario siempre puede hacerlo todo.¦オーナーは常にすべての権限があります。¦所有者始终拥有全部权限。
+{0} von {1} freigegeben{2}¦{0} of {1} granted{2}¦{0} sur {1} autorisées{2}¦{0} de {1} habilitadas{2}¦{1}件中{0}件を許可{2}¦已开放 {0}/{1}{2}
+· Seiten nur für Admins zählen nicht mit¦· admin-only pages don't count¦· les pages réservées aux admins ne comptent pas¦· las páginas solo para administradores no cuentan¦・管理者専用ページは含みません¦· 仅管理员页面不计入
+Neuer Nutzer¦New user¦Nouvel utilisateur¦Nuevo usuario¦新規ユーザー¦新建用户
+Neues Passwort setzen (leer = unverändert)¦Set new password (empty = unchanged)¦Nouveau mot de passe (vide = inchangé)¦Poner contraseña nueva (vacío = sin cambios)¦新しいパスワードを設定（空欄＝変更なし）¦设置新密码（留空则不变）
+Startpasswort¦Initial password¦Mot de passe initial¦Contraseña inicial¦初期パスワード¦初始密码
+2FA zurücksetzen¦Reset 2FA¦Réinitialiser la 2FA¦Restablecer 2FA¦2FAをリセット¦重置 2FA
+Nutzer löschen¦Delete user¦Supprimer l'utilisateur¦Eliminar usuario¦ユーザーを削除¦删除用户
+Anmelden nicht möglich, der Zugang ist deaktiviert.¦Can't sign in, the account is deactivated.¦Connexion impossible, le compte est désactivé.¦No puede iniciar sesión, la cuenta está desactivada.¦アカウントが無効のためログインできません。¦无法登录，账户已停用。
+Anmelden nicht möglich, der Zugang ist abgelaufen.¦Can't sign in, the access has expired.¦Connexion impossible, l'accès a expiré.¦No puede iniciar sesión, el acceso ha caducado.¦利用期限が切れているためログインできません。¦无法登录，访问权限已过期。
+Passwort{0}¦Password{0}¦Mot de passe{0}¦Contraseña{0}¦パスワード{0}¦密码{0}
+und Code aus der App¦and code from the app¦et code de l'appli¦y código de la app¦とアプリのコード¦和应用验证码
+eigenes Passwort festlegen¦set own password¦définir son mot de passe¦poner contraseña propia¦パスワードの設定¦设置自己的密码
+Zwei-Faktor einrichten¦set up two-factor¦configurer la double authentification¦configurar dos factores¦二要素認証の設定¦设置双重验证
+, dann¦, then¦, puis¦, luego¦、その後¦，然后
+, dann sind die Seiten frei.¦, then the pages are available.¦, puis les pages sont disponibles.¦, y luego las páginas quedan libres.¦の後、ページが利用できます。¦，之后页面即可使用。
+, fertig.¦, done.¦, terminé.¦, listo.¦で完了です。¦，完成。
+Letzte Anmeldung¦Last sign-in¦Dernière connexion¦Último acceso¦最終ログイン¦最近登录
+noch nie¦never¦jamais¦nunca¦なし¦从未
+Passwort zuletzt gesetzt¦Password last set¦Mot de passe défini le¦Contraseña fijada por última vez¦パスワードの最終設定¦密码最近设置时间

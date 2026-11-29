@@ -24,6 +24,9 @@
     arbeitszeit: '<path d="M4 12V8h15v3M4 8v11h8M9 8V5h5v3"/><circle cx="17" cy="17" r="4.5"/><path d="M17 15v2l1.5 1"/>',
     merkliste: '<path d="M11 6h9M11 12h9M11 18h9M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/>',
     ablage: '<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.600 12 3z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>',
     ki: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM5.5 15.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>',
     devtools: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
     countdown: '<path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"/>',
@@ -44,6 +47,9 @@
     docker: '<path d="M3 13h18c0 4-3.5 7-9 7s-9-3-9-7z"/><path d="M6 13V9h4v4M10 13V9h4v4M10 9V5h4v4M14 13V9h4v4"/>',
     wartung: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
     geraete: '<rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 17h.01M11 17h.01M8 10a6 6 0 0 1 8 0M5 7a10 10 0 0 1 14 0"/>',
+    haushalt: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 14.5l2 2 4-4"/>',
+    fahrzeug: '<path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+    wetter: '<circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.5M1.5 8H3M3.4 3.4l1 1M12.6 3.4l-1 1"/><path d="M10 20h8a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 9 14a3 3 0 0 0 1 6z"/>',
     pakete: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10M7.5 5l9 4"/>',
     jellyfin: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5.5 3-5.5 3z"/>',
     cockpit: '<path d="M3 17a9 9 0 1 1 18 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4"/><path d="M5.5 17h1M17.5 17h1M12 9.5v1"/>',
@@ -76,6 +82,9 @@
     { id: 'abos', t: 'Abo-Killer', g: 'Alltag', d: 'Abos und Kündigungsfristen' },
     { id: 'kueche', t: 'Küche', g: 'Alltag', d: 'Vorrat, Wochenplan, Einkaufsliste' },
     { id: 'gewohnheiten', t: 'Gewohnheiten', g: 'Alltag', d: 'Streaks, Heatmap, Level' },
+    { id: 'haushalt', t: 'Haushalt', g: 'Alltag', d: 'Putzplan mit Fälligkeiten' },
+    { id: 'fahrzeug', t: 'Fahrzeug', g: 'Alltag', d: 'Tankbuch, Verbrauch, TÜV' },
+    { id: 'wetter', t: 'Wetter', g: 'Alltag', d: '48 Stunden und 7 Tage' },
     { id: 'aufgaben', t: 'Aufgaben', g: 'Organisation', d: 'Kanban mit Fälligkeiten' },
     { id: 'notizen', t: 'Notizen', g: 'Organisation', d: 'Markdown und Checklisten' },
     { id: 'countdown', t: 'Countdowns', g: 'Organisation', d: 'Urlaub, Geburtstage, Deadlines' },
@@ -122,6 +131,8 @@
   }
 
   // ---------- Server-API (Login-Session per Cookie, CSRF-Header) ----------
+  // Antworten mit selbst Eingetragenem oder Namen (für die Übersetzung wichtig, siehe i18n.js)
+  const OWN_DATA = /^\/api\/(?:data\/(?!ki\b)|auth\/me|msg\/(?:users|conv)|admin\/users|jf\/(?!status)|docker|geraete|monitor|news\/(?:reports\/|build)|outfits|rezepte)/;
   async function api(url, opt = {}) {
     const o = { method: opt.method || 'GET', headers: { 'X-WB': '1' }, cache: 'no-store' };
     if (opt.body !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }
@@ -132,6 +143,7 @@
     const txt = await r.text(); let data; try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
     if (r.status === 403 && data && data.setup2fa && location.pathname !== '/apps/konto') location.href = '/apps/konto';
     if (!r.ok) throw Object.assign(new Error((data && data.error) || ('Fehler ' + r.status)), { status: r.status, hint: data && data.hint, retryMin: data && data.retryMin });
+    if (OWN_DATA.test(url)) window.WBI18N?.keep(data); // Eigenes wird nicht übersetzt
     return data;
   }
   let meP = null;
@@ -145,6 +157,7 @@
       catch (e) { toast('Laden fehlgeschlagen: ' + e.message); return clone(def); }
     },
     set(key, val) {
+      if (key !== 'ki') window.WBI18N?.keep(val);
       clearTimeout(this._t[key]);
       const body = JSON.stringify(val);
       this._p[key] = body;
@@ -218,6 +231,13 @@
     });
   }
 
+  // Eingabetaste in Fenstern: Der Browser drückt sonst den ersten Knopf, also „Löschen“ oder „Abbrechen“
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.defaultPrevented || e.target.tagName !== 'INPUT' || /^(button|submit|reset|checkbox|radio|file)$/.test(e.target.type)) return;
+    const ok = [...(e.target.closest('dialog form[method=dialog]')?.querySelectorAll('button') || [])].find(b => b.type === 'submit' && !b.formNoValidate && !['cancel', 'delete'].includes(b.value));
+    if (ok) { e.preventDefault(); ok.click(); }
+  });
+
   // ---------- Kopfzeile für Unterseiten ----------
   // Knopf „KI fragen“: nur mit Freigabe sichtbar; der Chat wird erst beim ersten Öffnen geladen
   function kiButton(btn, u, page) {
@@ -254,7 +274,7 @@
     const setIcon = () => { tb.innerHTML = icon(themeIcon(), 17); };
     tb.onclick = cycleTheme; setIcon(); document.addEventListener('wb-theme', setIcon); document.addEventListener('wb-prefs', setIcon);
     el.querySelector('#wb-set').onclick = () => openSettings();
-    me().then(u => { el.querySelector('#wb-user span').textContent = u.shown; if (id !== 'ki') kiButton(el.querySelector('#wb-ki'), u, app ? app.id : ''); }).catch(() => {});
+    me().then(u => { rememberLang(); el.querySelector('#wb-user span').textContent = u.shown; if (id !== 'ki') kiButton(el.querySelector('#wb-ki'), u, app ? app.id : ''); }).catch(() => {});
     // Eigene Namen und Symbole nachziehen, sobald die Einstellungen da sind oder sich ändern
     document.addEventListener('wb-prefs', () => { if (!app) return; const q = s => document.querySelector(s); document.title = app.t + ' · Werkbank';
       el.querySelector('.crumb b').textContent = app.t; el.querySelector('.crumb .idx').textContent = groupLabel(app.g); const ic = q('.page-head .app-ico'); if (ic) ic.innerHTML = icon(app.id, 22); });
@@ -269,5 +289,14 @@
 
   async function logout(forced) { if (forced !== true && getPrefs().confirmLogout && !window.confirm('Wirklich überall abmelden?')) return; await Store.flush(); D.forget(); try { await api('/api/auth/logout', { method: 'POST' }); } catch {} location.href = '/login?bye=1'; }
 
-  window.WB = { editForm, api, me, logout, APPS, GROUPS, groupColor, isLight, icon, themeIcon, THEMES, normalizePrefs, setPrefs, openSettings, loadScript, getPrefs, appColor, groupLabel, design: D, Store, $, $$, esc, uid, eur, num, today, ymd, parseYmd, fmtDate, daysBetween, pf, debounce, toast, download, header, kiButton, applyTheme, cycleTheme, themeMode, phaseFor, PHASE_NAME };
+  // ---------- Sprache ----------
+  const LANGS = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', ja: '日本語', zh: '中文（简体）' };
+  const LANG = document.documentElement.lang.slice(0, 2) || 'de';
+  // Der Browser merkt sich die Sprache, damit auch die Anmeldeseite sie zeigt
+  const rememberLang = (code = LANG) => { document.cookie = `wb_lang=${code}; Path=/; Max-Age=31536000; SameSite=Lax`; };
+  async function setLang(code) { const r = await api('/api/auth/lang', { method: 'POST', body: { lang: code } }); rememberLang(code || r.siteLang); await Store.flush(); location.reload(); }
+  // Nach einem Sprachwechsel in den Einstellungen dort weitermachen
+  try { if (sessionStorage.getItem('wb-set-offen') === location.pathname) { sessionStorage.removeItem('wb-set-offen'); addEventListener('load', () => openSettings()); } } catch {}
+
+  window.WB = { LANGS, LANG, setLang, rememberLang, editForm, api, me, logout, APPS, GROUPS, groupColor, isLight, icon, themeIcon, THEMES, normalizePrefs, setPrefs, openSettings, loadScript, getPrefs, appColor, groupLabel, design: D, Store, $, $$, esc, uid, eur, num, today, ymd, parseYmd, fmtDate, daysBetween, pf, debounce, toast, download, header, kiButton, applyTheme, cycleTheme, themeMode, phaseFor, PHASE_NAME };
 })();

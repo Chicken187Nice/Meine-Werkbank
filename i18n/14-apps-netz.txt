@@ -1,0 +1,123 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+vor {0} Tagen¦{0} days ago¦il y a {0} jours¦hace {0} días¦{0}日前¦{0} 天前
+Noch nicht verbunden¦Not connected yet¦Pas encore connecté¦Aún sin conectar¦未接続¦尚未连接
+Ein Admin muss die Verbindung zum Pi-hole einrichten.¦An admin has to set up the connection to Pi-hole.¦Un admin doit configurer la connexion au Pi-hole.¦Un administrador debe configurar la conexión con Pi-hole.¦管理者がPi-holeへの接続を設定する必要があります。¦需要管理员配置与 Pi-hole 的连接。
+Schutz aktiv¦Protection active¦Protection active¦Protección activa¦保護は有効¦防护已启用
+Werbeblocker ausgeschaltet¦Ad blocker switched off¦Bloqueur de pub désactivé¦Bloqueador de anuncios apagado¦広告ブロッカーはオフ¦广告拦截已关闭
+Nicht erreichbar¦Not reachable¦Injoignable¦Sin conexión¦接続不可¦无法连接
+· Pi-hole v{0}{1}¦· Pi-hole v{0}{1}¦· Pi-hole v{0}{1}¦· Pi-hole v{0}{1}¦・Pi-hole v{0}{1}¦· Pi-hole v{0}{1}
+5 Min pausieren¦Pause 5 min¦Pause 5 min¦Pausar 5 min¦5分間停止¦暂停 5 分钟
+Ausschalten¦Switch off¦Désactiver¦Apagar¦オフにする¦关闭
+Wieder einschalten¦Switch on again¦Réactiver¦Volver a encender¦再びオンにする¦重新开启
+Warnungen ({0})¦Warnings ({0})¦Alertes ({0})¦Avisos ({0})¦警告（{0}）¦警告（{0}）
+<0>✓</0> Keine Warnungen vom Pi-hole.¦<0>✓</0> No warnings from Pi-hole.¦<0>✓</0> Aucune alerte du Pi-hole.¦<0>✓</0> Sin avisos de Pi-hole.¦<0>✓</0> Pi-holeからの警告はありません。¦<0>✓</0> Pi-hole 没有警告。
+Heute blockiert¦Blocked today¦Bloqué aujourd'hui¦Bloqueadas hoy¦本日のブロック¦今日拦截
+Anfragen heute¦Queries today¦Requêtes aujourd'hui¦Consultas hoy¦本日のクエリ¦今日查询
+Davon blockiert¦Of which blocked¦Dont bloquées¦De ellas bloqueadas¦ブロック率¦其中拦截
+Domains auf Blocklisten¦Domains on block lists¦Domaines sur les listes¦Dominios en listas de bloqueo¦ブロックリストのドメイン数¦拦截列表中的域名
+Aktive Geräte¦Active devices¦Appareils actifs¦Dispositivos activos¦アクティブな端末¦活跃设备
+Blocklisten aktualisiert: {0}¦Block lists updated: {0}¦Listes actualisées : {0}¦Listas actualizadas: {0}¦ブロックリスト更新：{0}¦拦截列表更新时间：{0}
+Verbindung einstellen (Admin)¦Set up connection (admin)¦Configurer la connexion (admin)¦Configurar conexión (administrador)¦接続設定（管理者）¦设置连接（管理员）
+Adresse des Pi-hole¦Address of the Pi-hole¦Adresse du Pi-hole¦Dirección de Pi-hole¦Pi-holeのアドレス¦Pi-hole 地址
+Tipp für v6: Lege im Pi-hole unter Einstellungen → Web-Oberfläche/API ein App-Passwort an und nimm das statt deines Login-Passworts. Der Werkbank-Container muss den Pi-hole im Netz erreichen können.¦Tip for v6: create an app password in Pi-hole under Settings → Web interface/API and use it instead of your login password. The Werkbank container must be able to reach the Pi-hole on the network.¦Astuce v6 : crée un mot de passe d'application dans Pi-hole (Réglages → Interface web/API) et utilise-le à la place de ton mot de passe. Le conteneur Werkbank doit pouvoir joindre le Pi-hole.¦Consejo para v6: crea en Pi-hole una contraseña de aplicación en Ajustes → Interfaz web/API y úsala en lugar de la tuya. El contenedor de Werkbank debe poder acceder a Pi-hole en la red.¦v6のヒント：Pi-holeの「設定 → Webインターフェース/API」でアプリパスワードを作成し、ログインパスワードの代わりに使います。WerkbankコンテナからPi-holeに接続できる必要があります。¦v6 提示：在 Pi-hole 的“设置 → Web 界面/API”中创建应用密码，用它代替登录密码。Werkbank 容器必须能在网络中访问 Pi-hole。
+Speichern und testen¦Save and test¦Enregistrer et tester¦Guardar y probar¦保存してテスト¦保存并测试
+Passwort (leer lassen = unverändert)¦Password (leave empty = unchanged)¦Mot de passe (vide = inchangé)¦Contraseña (vacío = sin cambios)¦パスワード（空欄＝変更なし）¦密码（留空表示不变）
+Passwort bzw. App-Passwort (v6) oder API-Token (v5)¦Password or app password (v6) or API token (v5)¦Mot de passe, mot de passe d'application (v6) ou jeton API (v5)¦Contraseña, contraseña de aplicación (v6) o token de API (v5)¦パスワード、アプリパスワード（v6）またはAPIトークン（v5）¦密码、应用密码（v6）或 API 令牌（v5）
+Verbunden ✓¦Connected ✓¦Connecté ✓¦Conectado ✓¦接続しました ✓¦已连接 ✓
+Gespeichert, aber: {0}¦Saved, but: {0}¦Enregistré, mais : {0}¦Guardado, pero: {0}¦保存しましたが：{0}¦已保存，但：{0}
+Gespeichert, aber:¦Saved, but:¦Enregistré, mais :¦Guardado, pero:¦保存しましたが：¦已保存，但：
+Werbeblocker wirklich ausschalten?¦Really switch off the ad blocker?¦Vraiment désactiver le bloqueur de pub ?¦¿Seguro que quieres apagar el bloqueador?¦本当に広告ブロッカーをオフにしますか？¦确定关闭广告拦截？
+Für 5 Minuten pausiert¦Paused for 5 minutes¦En pause pour 5 minutes¦Pausado 5 minutos¦5分間停止しました¦已暂停 5 分钟
+Ausgeschaltet¦Switched off¦Désactivé¦Apagado¦オフにしました¦已关闭
+Wieder aktiv¦Active again¦De nouveau actif¦Activo de nuevo¦再び有効になりました¦已重新启用
+Status, Warnungen und Statistik deines Pi-hole. Warnungen erscheinen auch auf der Startseite, wenn die Glocke an der Kachel an ist. Funktioniert mit Pi-hole v6 und v5.¦Status, warnings and statistics of your Pi-hole. Warnings also appear on the start page if the bell on the tile is on. Works with Pi-hole v6 and v5.¦État, alertes et statistiques de ton Pi-hole. Les alertes apparaissent aussi sur l'accueil si la cloche de la tuile est activée. Compatible Pi-hole v6 et v5.¦Estado, avisos y estadísticas de tu Pi-hole. Los avisos también salen en la página de inicio si la campana de la ficha está activada. Funciona con Pi-hole v6 y v5.¦Pi-holeの状態・警告・統計。タイルのベルがオンなら警告はスタートページにも表示されます。Pi-hole v6とv5に対応。¦Pi-hole 的状态、警告和统计。卡片铃铛开启时，警告也会显示在首页。支持 Pi-hole v6 和 v5。
+host:port, z. B. 192.168.178.5:53¦host:port, e.g. 192.168.178.5:53¦hôte:port, p. ex. 192.168.178.5:53¦host:puerto, p. ej., 192.168.178.5:53¦ホスト:ポート（例：192.168.178.5:53）¦主机:端口，例如 192.168.178.5:53
+domain:443, z. B. github.com:443¦domain:443, e.g. github.com:443¦domaine:443, p. ex. github.com:443¦dominio:443, p. ej., github.com:443¦ドメイン:443（例：github.com:443）¦域名:443，例如 github.com:443
+Internet (Cloudflare DNS)¦Internet (Cloudflare DNS)¦Internet (DNS Cloudflare)¦Internet (DNS de Cloudflare)¦インターネット（Cloudflare DNS）¦互联网（Cloudflare DNS）
+Google erreichbar¦Google reachable¦Google accessible¦Google accesible¦Googleへの接続¦Google 可访问
+Zuhause¦Home¦Maison¦Casa¦自宅¦家里
+Pi-hole DNS¦Pi-hole DNS¦DNS Pi-hole¦DNS de Pi-hole¦Pi-hole DNS¦Pi-hole DNS
+GitHub-Zertifikat¦GitHub certificate¦Certificat GitHub¦Certificado de GitHub¦GitHubの証明書¦GitHub 证书
+Zertifikate¦Certificates¦Certificats¦Certificados¦証明書¦证书
+Ausgefallen¦Down¦En panne¦Caídos¦停止中¦故障
+Zertifikats-Warnungen¦Certificate warnings¦Alertes de certificat¦Avisos de certificados¦証明書の警告¦证书警告
+Ø Antwortzeit¦Ø response time¦Temps de réponse moyen¦Tiempo medio de respuesta¦平均応答時間¦平均响应时间
+Zertifikat¦Certificate¦Certificat¦Certificado¦証明書¦证书
+offline seit {0}: {1}¦offline since {0}: {1}¦hors ligne depuis {0} : {1}¦sin conexión desde {0}: {1}¦{0}からオフライン：{1}¦自 {0} 起离线：{1}
+online seit {0}¦online since {0}¦en ligne depuis {0}¦en línea desde {0}¦{0}からオンライン¦自 {0} 起在线
+online seit¦online since¦en ligne depuis¦en línea desde¦オンライン開始：¦在线起始时间
+noch nicht geprüft¦not checked yet¦pas encore vérifié¦aún sin comprobar¦未確認¦尚未检查
+· noch {0} Tage gültig¦· valid for {0} more days¦· encore valable {0} jours¦· válido {0} días más¦・残り{0}日有効¦· 还剩 {0} 天有效
+· noch¦· still¦· encore¦· aún¦・残り¦· 还剩
+Tage gültig¦days valid¦jours de validité¦días de validez¦日間有効¦天有效
+Noch keine Dienste. {0}¦No services yet. {0}¦Aucun service. {0}¦Aún no hay servicios. {0}¦サービスはまだありません。{0}¦还没有服务。{0}
+Füg unten mit einem Klick welche hinzu oder leg eigene an.¦Add some below with one click or create your own.¦Ajoutes-en en un clic ci-dessous ou crée les tiens.¦Añade alguno abajo con un clic o crea los tuyos.¦下からワンクリックで追加するか、自分で作成してください。¦在下方一键添加，或自行创建。
+Ein Admin kann Dienste hinzufügen.¦An admin can add services.¦Un admin peut ajouter des services.¦Un administrador puede añadir servicios.¦サービスは管理者が追加できます。¦管理员可以添加服务。
+Alle Vorschläge sind schon drin.¦All suggestions are already in.¦Toutes les suggestions sont déjà ajoutées.¦Ya están todas las sugerencias.¦候補はすべて追加済みです。¦所有推荐项都已添加。
+Dienst bearbeiten¦Edit service¦Modifier le service¦Editar servicio¦サービスを編集¦编辑服务
+Neuer Dienst¦New service¦Nouveau service¦Nuevo servicio¦新しいサービス¦新建服务
+Dienst entfernen?¦Remove service?¦Retirer le service ?¦¿Quitar el servicio?¦このサービスを削除しますか？¦移除该服务？
+Geprüft¦Checked¦Vérifié¦Comprobado¦確認日時¦检查时间
+Der Server prüft jede Minute, ob deine Geräte und Dienste erreichbar sind: Webseiten (HTTP), Ports (TCP) und HTTPS-Zertifikate mit Ablaufwarnung. Ausfälle erscheinen auf der Startseite.¦Every minute the server checks whether your devices and services are reachable: websites (HTTP), ports (TCP) and HTTPS certificates with an expiry warning. Outages appear on the start page.¦Chaque minute, le serveur vérifie que tes appareils et services répondent : sites (HTTP), ports (TCP) et certificats HTTPS avec alerte d'expiration. Les pannes s'affichent sur l'accueil.¦Cada minuto el servidor comprueba si tus dispositivos y servicios responden: webs (HTTP), puertos (TCP) y certificados HTTPS con aviso de caducidad. Las caídas aparecen en la página de inicio.¦サーバーが毎分、端末やサービスに接続できるかを確認します：Webサイト（HTTP）、ポート（TCP）、期限警告付きのHTTPS証明書。障害はスタートページに表示されます。¦服务器每分钟检查设备和服务能否访问：网页（HTTP）、端口（TCP）以及带到期提醒的 HTTPS 证书。故障会显示在首页。
+Jetzt prüfen¦Check now¦Vérifier maintenant¦Comprobar ahora¦今すぐ確認¦立即检查
++ Dienst¦+ Service¦+ Service¦+ Servicio¦+ サービス¦+ 服务
+Schnell hinzufügen¦Quick add¦Ajout rapide¦Añadir rápido¦かんたん追加¦快速添加
+z. B. Router¦e.g. router¦p. ex. routeur¦p. ej., router¦例：ルーター¦例如：路由器
+z. B. Zuhause¦e.g. home¦p. ex. maison¦p. ej., casa¦例：自宅¦例如：家里
+Art der Prüfung¦Type of check¦Type de vérification¦Tipo de comprobación¦確認の種類¦检查类型
+Webseite / HTTP(S)-Adresse¦Website / HTTP(S) address¦Site web / adresse HTTP(S)¦Web / dirección HTTP(S)¦Webサイト / HTTP(S)アドレス¦网页 / HTTP(S) 地址
+Port erreichbar (TCP)¦Port reachable (TCP)¦Port accessible (TCP)¦Puerto accesible (TCP)¦ポート接続（TCP）¦端口可达（TCP）
+HTTPS-Zertifikat (Ablauf)¦HTTPS certificate (expiry)¦Certificat HTTPS (expiration)¦Certificado HTTPS (caducidad)¦HTTPS証明書（期限）¦HTTPS 证书（到期）
+Warnen, wenn das Zertifikat in weniger als … Tagen abläuft¦Warn when the certificate expires in less than … days¦Alerter si le certificat expire dans moins de … jours¦Avisar si el certificado caduca en menos de … días¦証明書の残りが…日未満で警告する¦证书剩余少于…天时发出警告
+Optionen¦Options¦Options¦Opciones¦オプション¦选项
+Länge¦Length¦Longueur¦Longitud¦長さ¦长度
+Großbuchstaben A–Z¦Upper case A–Z¦Majuscules A–Z¦Mayúsculas A–Z¦大文字 A–Z¦大写字母 A–Z
+Kleinbuchstaben a–z¦Lower case a–z¦Minuscules a–z¦Minúsculas a–z¦小文字 a–z¦小写字母 a–z
+Ziffern 0–9¦Digits 0–9¦Chiffres 0–9¦Cifras 0–9¦数字 0–9¦数字 0–9
+Sonderzeichen !#$%…¦Special characters !#$%…¦Caractères spéciaux !#$%…¦Símbolos !#$%…¦記号 !#$%…¦特殊字符 !#$%…
+Verwechselbare weglassen (l, 1, O, 0)¦Leave out look-alikes (l, 1, O, 0)¦Exclure les caractères ambigus (l, 1, O, 0)¦Omitir los parecidos (l, 1, O, 0)¦紛らわしい文字を除く（l、1、O、0）¦排除易混淆字符（l、1、O、0）
+Trenner¦Separator¦Séparateur¦Separador¦区切り文字¦分隔符
+Passphrasen sind leichter zu merken und trotzdem stark. Gut für das Master-Passwort deines Passwortmanagers.¦Passphrases are easier to remember and still strong. Good for your password manager's master password.¦Les phrases secrètes se retiennent mieux tout en restant robustes. Idéales comme mot de passe maître.¦Las frases de contraseña se recuerdan mejor y siguen siendo seguras. Buenas como contraseña maestra del gestor.¦パスフレーズは覚えやすく強力です。パスワード管理ツールのマスターパスワードに適しています。¦密码短语更易记且依然安全，适合作为密码管理器的主密码。
+Wörter¦Words¦Mots¦Palabras¦単語数¦单词数
+Leerzeichen¦Space¦Espace¦Espacio¦スペース¦空格
+Wörter groß schreiben¦Capitalise words¦Majuscule à chaque mot¦Palabras con mayúscula inicial¦単語の先頭を大文字にする¦单词首字母大写
+Eine Zahl anhängen¦Append a number¦Ajouter un chiffre¦Añadir un número¦数字を付け足す¦末尾添加数字
+PINs sind nur sicher, wenn nach wenigen Fehlversuchen gesperrt wird.¦PINs are only safe if there's a lockout after a few failed attempts.¦Les codes PIN ne sont sûrs qu'avec un blocage après quelques essais.¦Los PIN solo son seguros si hay bloqueo tras pocos intentos fallidos.¦PINは数回の失敗でロックされる場合にのみ安全です。¦只有在几次输错后会锁定的情况下，PIN 才安全。
+Stellen¦Digits¦Chiffres¦Dígitos¦桁数¦位数
+Bit Entropie¦bits of entropy¦bits d'entropie¦bits de entropía¦ビットのエントロピー¦比特熵
+Mrd. Jahre¦billion years¦milliards d'années¦mil millones de años¦十億年¦十亿年
+Mio. Jahre¦million years¦millions d'années¦millones de años¦百万年¦百万年
+Jahre¦years¦ans¦años¦年¦年
+Minuten¦minutes¦minutes¦minutos¦分¦分钟
+Sekunden¦seconds¦secondes¦segundos¦秒¦秒
+mehr als 1 Mio.¦more than 1 million¦plus d'un million¦más de 1 millón¦100万超¦超过 100 万
+{0} · Knacken bei 100 Mrd. Versuchen pro Sekunde: im Schnitt {1}¦{0} · cracking at 100 billion guesses per second: on average {1}¦{0} · cassage à 100 milliards d'essais par seconde : en moyenne {1}¦{0} · descifrado a 100.000 millones de intentos por segundo: de media {1}¦{0}・毎秒1000億回の試行で解読にかかる平均：{1}¦{0} · 按每秒 1000 亿次尝试破解平均需：{1}
+Schwach¦Weak¦Faible¦Débil¦弱い¦弱
+Mäßig¦Fair¦Moyen¦Regular¦やや弱い¦一般
+Gut¦Good¦Bon¦Bueno¦良い¦良好
+Stark¦Strong¦Fort¦Fuerte¦強い¦强
+Sehr stark¦Very strong¦Très fort¦Muy fuerte¦非常に強い¦非常强
+Kopiert. Zwischenablage später leeren¦Copied. Clear the clipboard later¦Copié. Vide le presse-papiers ensuite¦Copiado. Vacía luego el portapapeles¦コピーしました。後でクリップボードを消去してください¦已复制。稍后请清空剪贴板
+Kopieren nicht möglich¦Copying not possible¦Copie impossible¦No se puede copiar¦コピーできません¦无法复制
+ca. {0} Bit · {1}{2} · Knackzeit im Schnitt {3}¦about {0} bits · {1}{2} · average cracking time {3}¦env. {0} bits · {1}{2} · cassage en moyenne {3}¦unos {0} bits · {1}{2} · tiempo medio de descifrado {3}¦約{0}ビット・{1}{2}・解読時間の平均 {3}¦约 {0} 比特 · {1}{2} · 平均破解时间 {3}
+· enthält ein bekanntes Muster¦· contains a known pattern¦· contient un motif connu¦· contiene un patrón conocido¦・よくあるパターンを含みます¦· 含常见模式
+14 · Werkzeug¦14 · Tool¦14 · Outil¦14 · Herramienta¦14 · ツール¦14 · 工具
+Wird komplett in deinem Browser mit dem kryptografischen Zufallsgenerator erzeugt. Nichts davon wird gespeichert oder an den Server geschickt.¦Generated entirely in your browser with the cryptographic random generator. None of it is stored or sent to the server.¦Généré entièrement dans ton navigateur avec le générateur aléatoire cryptographique. Rien n'est enregistré ni envoyé au serveur.¦Se genera por completo en tu navegador con el generador aleatorio criptográfico. Nada se guarda ni se envía al servidor.¦暗号学的乱数生成器を使い、すべてブラウザ内で生成します。保存もサーバーへの送信もしません。¦完全在浏览器中使用加密随机数生成器生成，不会保存或发送到服务器。
+Passphrase¦Passphrase¦Phrase secrète¦Frase de contraseña¦パスフレーズ¦密码短语
+PIN¦PIN¦Code PIN¦PIN¦PIN¦PIN
+Neu erzeugen <0>Leertaste</0>¦Generate again <0>Space</0>¦Régénérer <0>Espace</0>¦Generar otra <0>Espacio</0>¦再生成 <0>スペース</0>¦重新生成 <0>空格键</0>
+Stärke¦Strength¦Robustesse¦Fortaleza¦強度¦强度
+Prüfen: wie stark ist ein bestehendes Passwort?¦Check: how strong is an existing password?¦Tester : quelle est la force d'un mot de passe ?¦Comprobar: ¿qué fuerza tiene una contraseña?¦確認：既存のパスワードの強さは？¦检测：现有密码有多强？
+Wird nur lokal geprüft¦Checked locally only¦Vérifié uniquement en local¦Solo se comprueba localmente¦端末内でのみ確認します¦仅在本地检测
+Noch nichts zum Kopieren¦Nothing to copy yet¦Rien à copier pour l'instant¦Aún no hay nada que copiar¦コピーするものがまだありません¦暂无可复制内容
+Die Eingabe ist leer.¦The input is empty.¦L'entrée est vide.¦La entrada está vacía.¦入力が空です。¦输入为空。
+Gültiges JSON, {0} Zeichen.¦Valid JSON, {0} characters.¦JSON valide, {0} caractères.¦JSON válido, {0} caracteres.¦正しいJSONです（{0}文字）。¦JSON 有效，共 {0} 个字符。
+(Zeile {0}, Spalte {1})¦(line {0}, column {1})¦(ligne {0}, colonne {1})¦(línea {0}, columna {1})¦（{0}行目、{1}列目）¦（第 {0} 行，第 {1} 列）
+Kein gültiges JSON: {0}{1}¦Not valid JSON: {0}{1}¦JSON non valide : {0}{1}¦JSON no válido: {0}{1}¦JSONが不正です：{0}{1}¦JSON 无效：{0}{1}
+Kein gültiges JSON:¦Not valid JSON:¦JSON non valide :¦JSON no válido:¦JSONが不正です：¦JSON 无效：
+Hex braucht Paare aus 0–9 und a–f¦Hex needs pairs of 0–9 and a–f¦L'hexadécimal exige des paires de 0–9 et a–f¦Hex necesita pares de 0–9 y a–f¦16進数は0～9とa～fの2文字ずつです¦十六进制需由 0–9、a–f 成对组成
+⚠ Lässt sich nicht umwandeln: {0}¦⚠ Can't be converted: {0}¦⚠ Conversion impossible : {0}¦⚠ No se puede convertir: {0}¦⚠ 変換できません：{0}¦⚠ 无法转换：{0}
+⚠ Lässt sich nicht umwandeln:¦⚠ Can't be converted:¦⚠ Conversion impossible :¦⚠ No se puede convertir:¦⚠ 変換できません：¦⚠ 无法转换：
+Die Eingabe passt nicht zu diesem Verfahren oder ist kein Text.¦The input doesn't fit this method or isn't text.¦L'entrée ne convient pas à cette méthode ou n'est pas du texte.¦La entrada no encaja con este método o no es texto.¦入力がこの方式に合わないか、テキストではありません。¦输入与该方式不匹配，或不是文本。
+Kein Ergebnis zum Übernehmen¦No result to use¦Aucun résultat à reprendre¦No hay resultado que usar¦使える結果がありません¦没有可使用的结果
+Kein gültiger Zeitpunkt¦Not a valid point in time¦Date non valide¦Momento no válido¦正しい日時ではありません¦不是有效的时间点

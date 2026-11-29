@@ -20,6 +20,11 @@
 !/bericht.js
 !/ki.js
 !/ki-eintragen.js
+!/ki-eintragen-sprachen.js
+!/uebersetzen.js
+!/sprachen.js
+!/ki-sprachen.js
+!/i18n/*.txt
 !/ki-einrichten.sh
 !/werkzeug/*.py
 !/start.sh

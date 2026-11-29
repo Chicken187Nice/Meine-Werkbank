@@ -1,0 +1,324 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Verbergen¦Hide¦Masquer¦Ocultar¦隠す¦隐藏
+Die Feststelltaste ist an.¦Caps Lock is on.¦Le verrouillage des majuscules est activé.¦Bloq Mayús está activado.¦Caps Lockがオンです。¦大写锁定已开启。
+Am Anfang oder Ende steht ein Leerzeichen. Das zählt als Teil des Passworts.¦There is a space at the start or end. It counts as part of the password.¦Il y a une espace au début ou à la fin. Elle fait partie du mot de passe.¦Hay un espacio al principio o al final. Cuenta como parte de la contraseña.¦先頭か末尾に空白があります。パスワードの一部とみなされます。¦开头或末尾有空格，它会算作密码的一部分。
+Die Wiederholung weicht noch ab¦The repetition doesn't match yet¦La répétition ne correspond pas encore¦La repetición aún no coincide¦確認用の入力がまだ一致しません¦两次输入尚不一致
+Beide Eingaben sind gleich¦Both entries match¦Les deux saisies sont identiques¦Las dos entradas coinciden¦2つの入力が一致しています¦两次输入一致
+Wieder möglich ab etwa {0}.¦Possible again from about {0}.¦De nouveau possible vers {0}.¦Disponible de nuevo hacia las {0}.¦{0}ごろから再び可能です。¦大约 {0} 起可再次尝试。
+Was steht heute und morgen an?¦What's on today and tomorrow?¦Qu'est-ce qui est prévu aujourd'hui et demain ?¦¿Qué hay hoy y mañana?¦今日と明日の予定は？¦今天和明天有什么安排？
+Trag morgen um 15 Uhr Zahnarzt in den Kalender ein¦Add dentist tomorrow at 3 pm to the calendar¦Ajoute dentiste demain à 15 h au calendrier¦Añade dentista mañana a las 15:00 al calendario¦明日15時に歯医者をカレンダーに追加して¦把明天15点看牙医添加到日历
+Erkläre mir den Unterschied zwischen Stack und Heap.¦Explain the difference between stack and heap.¦Explique-moi la différence entre pile et tas.¦Explícame la diferencia entre pila y montón.¦スタックとヒープの違いを説明して。¦解释一下栈和堆的区别。
+Hilf mir, eine freundliche E-Mail an meinen Ausbilder zu schreiben.¦Help me write a friendly email to my trainer.¦Aide-moi à écrire un e-mail aimable à mon formateur.¦Ayúdame a escribir un correo amable a mi tutor de prácticas.¦研修担当者への丁寧なメールを書くのを手伝って。¦帮我给培训导师写一封友好的邮件。
+Wofür habe ich diesen Monat am meisten ausgegeben?¦What did I spend the most on this month?¦Pour quoi ai-je le plus dépensé ce mois-ci ?¦¿En qué he gastado más este mes?¦今月いちばん多く使ったのは何？¦我这个月哪项开销最大？
+Wie weit bin ich bei meinen Sparzielen?¦How far along are my savings goals?¦Où en sont mes objectifs d'épargne ?¦¿Cómo van mis metas de ahorro?¦貯金目標はどこまで進んでいる？¦我的储蓄目标进展如何？
+Was sollte ich zuerst erledigen?¦What should I do first?¦Par quoi devrais-je commencer ?¦¿Qué debería hacer primero?¦まず何をすべき？¦我应该先做什么？
+Welche Aufgaben sind überfällig?¦Which tasks are overdue?¦Quelles tâches sont en retard ?¦¿Qué tareas están atrasadas?¦期限切れのタスクは？¦哪些任务逾期了？
+Neue Aufgabe: Berichtsheft abgeben bis Freitag¦New task: hand in training log by Friday¦Nouvelle tâche : rendre le carnet de formation avant vendredi¦Nueva tarea: entregar el cuaderno de prácticas antes del viernes¦新しいタスク：金曜までに研修日誌を提出¦新任务：周五前交实习记录
+Welche Termine habe ich in den nächsten zwei Wochen?¦Which appointments do I have in the next two weeks?¦Quels rendez-vous ai-je dans les deux prochaines semaines ?¦¿Qué citas tengo en las próximas dos semanas?¦今後2週間の予定は？¦未来两周我有哪些日程？
+Wann ist der nächste Feiertag?¦When is the next public holiday?¦Quand est le prochain jour férié ?¦¿Cuándo es el próximo festivo?¦次の祝日はいつ？¦下一个节假日是什么时候？
+Trag Freitag um 18 Uhr Training ein¦Add training on Friday at 6 pm¦Ajoute entraînement vendredi à 18 h¦Añade entrenamiento el viernes a las 18:00¦金曜18時にトレーニングを追加して¦添加周五18点训练
+Wie steht mein Stundenkonto?¦What's my time account balance?¦Où en est mon compte d'heures ?¦¿Cómo va mi saldo de horas?¦残業時間の残高は？¦我的工时账户情况如何？
+Wie viel habe ich diese Woche gearbeitet?¦How much have I worked this week?¦Combien ai-je travaillé cette semaine ?¦¿Cuánto he trabajado esta semana?¦今週はどれだけ働いた？¦我这周工作了多久？
+Was kann ich aus meinem Vorrat kochen?¦What can I cook with what I have?¦Que puis-je cuisiner avec mes réserves ?¦¿Qué puedo cocinar con lo que tengo?¦在庫で何が作れる？¦用现有食材能做什么？
+Schlag mir einen Essensplan für die Woche vor.¦Suggest a meal plan for the week.¦Propose-moi des menus pour la semaine.¦Propón un menú para la semana.¦今週の献立を提案して。¦帮我安排一周的食谱。
+Setz Milch und Eier auf die Einkaufsliste¦Add milk and eggs to the shopping list¦Ajoute du lait et des œufs à la liste de courses¦Añade leche y huevos a la lista de la compra¦牛乳と卵を買い物リストに追加して¦把牛奶和鸡蛋添加到购物清单
+Wo stehe ich bei meinen Noten?¦How are my grades looking?¦Où en sont mes notes ?¦¿Cómo van mis notas?¦成績はどんな状況？¦我的成绩怎么样？
+Wie bereite ich mich auf die nächste Klausur vor?¦How do I prepare for the next exam?¦Comment me préparer au prochain contrôle ?¦¿Cómo me preparo para el próximo examen?¦次の試験はどう準備すればいい？¦我该如何准备下一次考试？
+Welche Tage fehlen noch im Berichtsheft?¦Which days are still missing in the training log?¦Quels jours manquent encore dans le carnet ?¦¿Qué días faltan en el cuaderno?¦研修日誌で未記入の日は？¦实习记录还缺哪几天？
+Formuliere meine Einträge dieser Woche sauberer.¦Polish this week's entries.¦Reformule proprement mes entrées de cette semaine.¦Redacta mejor mis entradas de esta semana.¦今週の記録を整った文章にして。¦帮我润色本周的记录。
+Was kosten meine Abos im Jahr?¦What do my subscriptions cost per year?¦Combien coûtent mes abonnements par an ?¦¿Cuánto cuestan mis suscripciones al año?¦サブスクは年間いくら？¦我的订阅一年花多少钱？
+Welche Kündigungsfrist kommt als Nächstes?¦Which cancellation deadline is next?¦Quel est le prochain délai de résiliation ?¦¿Cuál es el próximo plazo de cancelación?¦次の解約期限は？¦下一个退订期限是哪个？
+Gibt es Probleme mit Containern?¦Are there problems with containers?¦Y a-t-il des problèmes avec des conteneurs ?¦¿Hay problemas con algún contenedor?¦コンテナに問題はある？¦容器有问题吗？
+Ist gerade etwas offline?¦Is anything offline right now?¦Quelque chose est-il hors ligne ?¦¿Hay algo desconectado ahora?¦今オフラインのものはある？¦现在有什么服务离线吗？
+Was muss am Server getan werden?¦What needs doing on the server?¦Que faut-il faire sur le serveur ?¦¿Qué hay que hacer en el servidor?¦サーバーで必要な作業は？¦服务器需要做哪些维护？
+Gab es auffällige Anmeldeversuche?¦Were there any suspicious sign-in attempts?¦Y a-t-il eu des tentatives de connexion suspectes ?¦¿Hubo intentos de acceso sospechosos?¦不審なログイン試行はあった？¦有可疑的登录尝试吗？
+Erkläre mir diesen regulären Ausdruck: ^\d{2}\.\d{2}\.\d{4}$¦Explain this regular expression: ^\d{2}\.\d{2}\.\d{4}$¦Explique-moi cette expression régulière : ^\d{2}\.\d{2}\.\d{4}$¦Explícame esta expresión regular: ^\d{2}\.\d{2}\.\d{4}$¦この正規表現を説明して：^\d{2}\.\d{2}\.\d{4}$¦解释这个正则表达式：^\d{2}\.\d{2}\.\d{4}$
+Verwerfen¦Discard¦Abandonner¦Descartar¦破棄¦丢弃
+Frag etwas …¦Ask something …¦Pose une question …¦Pregunta algo …¦質問を入力 …¦问点什么 …
+Deine Frage¦Your question¦Ta question¦Tu pregunta¦質問¦你的问题
+Fragen¦Ask¦Demander¦Preguntar¦質問する¦提问
+Aus: Die KI bekommt keine deiner Daten und antwortet schneller.¦Off: the AI gets none of your data and answers faster.¦Désactivé : l'IA ne reçoit aucune de tes données et répond plus vite.¦Desactivado: la IA no recibe tus datos y responde más rápido.¦オフ：AIはあなたのデータを受け取らず、速く回答します。¦关闭：AI 不会获得你的任何数据，回答更快。
+Meine Daten nutzen¦Use my data¦Utiliser mes données¦Usar mis datos¦自分のデータを使う¦使用我的数据
+Modell¦Model¦Modèle¦Modelo¦モデル¦模型
+Neuer Chat¦New chat¦Nouvelle discussion¦Chat nuevo¦新しいチャット¦新对话
+Läuft auf deinem Server. Die KI liest nur deine eigenen Kacheln und trägt erst nach deinem Klick etwas ein. Gesprochenes wandelt dein Server in Text um, die Aufnahme wird nicht gespeichert. Sie kann sich irren.¦Runs on your server. The AI only reads your own tiles and adds something only after you click. Your server turns speech into text; the recording is not saved. It can be wrong.¦Tourne sur ton serveur. L'IA ne lit que tes propres tuiles et n'ajoute rien sans ton clic. Ton serveur transcrit la parole ; l'enregistrement n'est pas conservé. Elle peut se tromper.¦Funciona en tu servidor. La IA solo lee tus propias fichas y añade algo únicamente tras tu clic. Tu servidor convierte la voz en texto; la grabación no se guarda. Puede equivocarse.¦自分のサーバーで動作します。AIはあなた自身のタイルだけを読み、クリックするまで登録しません。音声はサーバーで文字に変換され、録音は保存されません。誤ることがあります。¦运行在你的服务器上。AI 只读取你自己的卡片，且只有在你点击后才会添加内容。语音由你的服务器转成文字，录音不会保存。AI 可能出错。
+Gelesen: {0}¦Read: {0}¦Lu : {0}¦Leído: {0}¦参照：{0}¦已读取：{0}
+Gelesen:¦Read:¦Lu :¦Leído:¦参照：¦已读取：
+Keine Freigabe: {0}¦No access: {0}¦Accès non autorisé : {0}¦Sin permiso: {0}¦権限なし：{0}¦无权限：{0}
+Keine Freigabe:¦No access:¦Accès non autorisé :¦Sin permiso:¦権限なし：¦无权限：
+<0>✓ Eingetragen:</0> {0} <1>{1} öffnen</1>¦<0>✓ Added:</0> {0} <1>Open {1}</1>¦<0>✓ Ajouté :</0> {0} <1>Ouvrir {1}</1>¦<0>✓ Añadido:</0> {0} <1>Abrir {1}</1>¦<0>✓ 登録しました：</0> {0} <1>{1}を開く</1>¦<0>✓ 已添加：</0> {0} <1>打开{1}</1>
+kommt in „{0}“¦goes into “{0}”¦ira dans « {0} »¦irá a «{0}»¦「{0}」に登録¦将添加到“{0}”
+Eintragen¦Add¦Ajouter¦Añadir¦登録¦添加
+Mehr Angaben¦More details¦Plus de détails¦Más datos¦詳細項目¦更多信息
+Alle eintragen¦Add all¦Tout ajouter¦Añadir todo¦すべて登録¦全部添加
+Kopieren¦Copy¦Copier¦Copiar¦コピー¦复制
+Eingetragen¦Added¦Ajouté¦Añadido¦登録しました¦已添加
+<0>{0}</0><1>Womit kann ich helfen?</1>{1}¦<0>{0}</0><1>How can I help?</1>{1}¦<0>{0}</0><1>Comment puis-je t'aider ?</1>{1}¦<0>{0}</0><1>¿En qué puedo ayudarte?</1>{1}¦<0>{0}</0><1>どうお手伝いしましょうか？</1>{1}¦<0>{0}</0><1>需要我帮什么忙？</1>{1}
+Aufnahme beenden¦Stop recording¦Arrêter l'enregistrement¦Terminar grabación¦録音を終了¦结束录音
+Sprechen¦Speak¦Parler¦Hablar¦音声入力¦语音输入
+Mikrofon wird geöffnet …¦Opening microphone …¦Ouverture du micro …¦Abriendo el micrófono …¦マイクを起動中 …¦正在打开麦克风 …
+Ich höre zu {0} / {1}. Zum Beenden auf das Quadrat klicken.¦Listening {0} / {1}. Click the square to stop.¦J'écoute {0} / {1}. Clique sur le carré pour terminer.¦Escuchando {0} / {1}. Pulsa el cuadrado para terminar.¦聞き取り中 {0} / {1}。四角をクリックすると終了します。¦正在聆听 {0} / {1}。点击方块结束。
+Wird in Text umgewandelt … {0} s¦Turning into text … {0} s¦Transcription en cours … {0} s¦Convirtiendo en texto … {0} s¦文字に変換中 … {0}秒¦正在转成文字 … {0} 秒
+Ich habe nichts verstanden. Sprich etwas lauter oder näher am Mikrofon.¦I didn't understand anything. Speak a bit louder or closer to the microphone.¦Je n'ai rien compris. Parle un peu plus fort ou plus près du micro.¦No he entendido nada. Habla un poco más alto o más cerca del micrófono.¦聞き取れませんでした。もう少し大きな声で、マイクに近づいて話してください。¦没有听清。请说大声一点或靠近麦克风。
+Die Aufnahme ließ sich nicht lesen¦The recording could not be read¦L'enregistrement est illisible¦No se pudo leer la grabación¦録音を読み込めませんでした¦无法读取录音
+Keine Verbindung zum Server¦No connection to the server¦Pas de connexion au serveur¦Sin conexión con el servidor¦サーバーに接続できません¦无法连接服务器
+Hier kann der Browser nicht aufnehmen. Das Mikrofon braucht eine verschlüsselte Verbindung (https).¦The browser can't record here. The microphone needs an encrypted connection (https).¦Le navigateur ne peut pas enregistrer ici. Le micro exige une connexion chiffrée (https).¦Aquí el navegador no puede grabar. El micrófono necesita una conexión cifrada (https).¦ここでは録音できません。マイクには暗号化接続（https）が必要です。¦此处浏览器无法录音。麦克风需要加密连接（https）。
+Das Mikrofon ist nicht erlaubt. Erlaube es im Browser (Symbol links neben der Adresse).¦The microphone is not allowed. Allow it in the browser (icon to the left of the address).¦Le micro n'est pas autorisé. Autorise-le dans le navigateur (icône à gauche de l'adresse).¦El micrófono no está permitido. Permítelo en el navegador (icono a la izquierda de la dirección).¦マイクが許可されていません。ブラウザ（アドレス左のアイコン）で許可してください。¦麦克风未被允许。请在浏览器中允许（地址栏左侧图标）。
+Kein Mikrofon gefunden¦No microphone found¦Aucun micro trouvé¦No se encontró ningún micrófono¦マイクが見つかりません¦未找到麦克风
+Das Mikrofon lässt sich nicht öffnen¦The microphone can't be opened¦Impossible d'ouvrir le micro¦No se puede abrir el micrófono¦マイクを開けません¦无法打开麦克风
+Schnell¦Fast¦Rapide¦Rápido¦高速¦快速
+Genauer¦More accurate¦Plus précis¦Más preciso¦高精度¦更准确
+Die KI ist noch nicht bereit¦The AI is not ready yet¦L'IA n'est pas encore prête¦La IA aún no está lista¦AIはまだ準備中です¦AI 尚未就绪
+Frage wird vorbereitet …¦Preparing your question …¦Préparation de la question …¦Preparando la pregunta …¦質問を準備中 …¦正在准备问题 …
+Die KI liest¦The AI is reading¦L'IA lit¦La IA está leyendo¦AIが読み込み中¦AI 正在阅读
+schreibt …¦writing …¦rédaction …¦escribiendo …¦入力中 …¦正在输出 …
+Wartet, bis eine andere Antwort fertig ist¦Waiting for another answer to finish¦En attente de la fin d'une autre réponse¦Esperando a que termine otra respuesta¦他の回答の完了を待っています¦正在等待另一个回答完成
+Bereitet vor: {0}¦Preparing: {0}¦Préparation : {0}¦Preparando: {0}¦準備中：{0}¦正在准备：{0}
+Liest {0} und denkt nach¦Reading {0} and thinking¦Lecture de {0} puis réflexion¦Leyendo {0} y pensando¦{0}を読んで考えています¦正在读取{0}并思考
+Denkt nach¦Thinking¦Réflexion¦Pensando¦考えています¦正在思考
+gekürzt, frag „weiter“¦shortened, ask “continue”¦abrégé, demande « continue »¦acortado, pide «continúa»¦省略されました。「続けて」と入力してください¦已截断，可输入“继续”
+Die Antwort wurde unterbrochen¦The answer was interrupted¦La réponse a été interrompue¦La respuesta se interrumpió¦回答が中断されました¦回答被中断
+Den bisherigen Verlauf löschen?¦Delete the conversation so far?¦Supprimer la discussion ?¦¿Borrar la conversación?¦これまでの会話を削除しますか？¦要删除当前对话记录吗？
+Kopiert¦Copied¦Copié¦Copiado¦コピーしました¦已复制
+Kopieren ging nicht. Markiere den Text und drück Strg + C.¦Copying didn't work. Select the text and press Ctrl + C.¦La copie a échoué. Sélectionne le texte et appuie sur Ctrl + C.¦No se pudo copiar. Selecciona el texto y pulsa Ctrl + C.¦コピーできませんでした。テキストを選択して Ctrl + C を押してください。¦复制失败。请选中文字后按 Ctrl + C。
+{0} KI-Assistent¦{0} AI assistant¦{0} Assistant IA¦{0} Asistente de IA¦{0} AIアシスタント¦{0} AI 助手
+Große Ansicht¦Full view¦Grand format¦Vista grande¦大きく表示¦大视图
+Schließen¦Close¦Fermer¦Cerrar¦閉じる¦关闭
+Frag nach deinen Terminen, Aufgaben oder Finanzen, nach dem Server oder nach allem anderen. Das Sprachmodell läuft bei dir, nichts geht an einen fremden Dienst.¦Ask about your appointments, tasks or finances, about the server or anything else. The language model runs on your machine; nothing goes to an outside service.¦Pose des questions sur tes rendez-vous, tâches ou finances, sur le serveur ou sur tout autre sujet. Le modèle tourne chez toi, rien ne part vers un service externe.¦Pregunta por tus citas, tareas o finanzas, por el servidor o por cualquier otra cosa. El modelo funciona en tu equipo; nada va a un servicio externo.¦予定・タスク・家計、サーバー、その他何でも質問できます。言語モデルは手元で動き、外部サービスには何も送られません。¦可以询问你的日程、任务、财务、服务器或任何其他问题。语言模型在你本地运行，不会发送给任何外部服务。
+Ich lese und beschreibe nur deine eigenen Kacheln. Über Termine und Einträge anderer Personen gebe ich keine Auskunft und trage dort auch nichts ein. Nach deinen eigenen kannst du mich jederzeit fragen.¦I only read and describe your own tiles. I give no information about other people's appointments and entries, and I don't add anything there either. You can ask me about your own at any time.¦Je ne lis et ne décris que tes propres tuiles. Je ne donne aucune information sur les rendez-vous et entrées d'autres personnes et n'y ajoute rien. Tu peux m'interroger sur les tiennes à tout moment.¦Solo leo y describo tus propias fichas. No doy información sobre citas y anotaciones de otras personas, ni añado nada en ellas. Sobre las tuyas puedes preguntarme cuando quieras.¦私が読んで説明するのはあなた自身のタイルだけです。他の人の予定や記録については回答せず、登録もしません。ご自身の内容はいつでも質問できます。¦我只读取和说明你自己的卡片。关于他人的日程和记录，我不提供任何信息，也不会在那里添加内容。你可以随时询问自己的内容。
+Ollama antwortet mit Fehler {0}¦Ollama responds with error {0}¦Ollama renvoie l'erreur {0}¦Ollama responde con el error {0}¦Ollamaがエラー{0}を返しました¦Ollama 返回错误 {0}
+Unbekanntes Tonformat¦Unknown audio format¦Format audio inconnu¦Formato de audio desconocido¦不明な音声形式です¦未知的音频格式
+Die Aufnahme ist zu lang (höchstens {0} Sekunden)¦The recording is too long (at most {0} seconds)¦L'enregistrement est trop long ({0} secondes au maximum)¦La grabación es demasiado larga (máximo {0} segundos)¦録音が長すぎます（最大{0}秒）¦录音过长（最多 {0} 秒）
+Deine letzte Aufnahme wird noch erkannt¦Your last recording is still being recognised¦Ton dernier enregistrement est encore en cours d'analyse¦Tu última grabación aún se está procesando¦前の録音をまだ認識中です¦上一段录音仍在识别中
+Die Spracherkennung ist gerade ausgelastet¦Speech recognition is busy right now¦La reconnaissance vocale est occupée¦El reconocimiento de voz está ocupado¦音声認識が混み合っています¦语音识别当前繁忙
+Versuch es gleich noch einmal.¦Try again in a moment.¦Réessaie dans un instant.¦Inténtalo de nuevo en un momento.¦少し待ってからもう一度お試しください。¦请稍后重试。
+Whisper antwortet mit Fehler {0}¦Whisper responds with error {0}¦Whisper renvoie l'erreur {0}¦Whisper responde con el error {0}¦Whisperがエラー{0}を返しました¦Whisper 返回错误 {0}
+Die Spracherkennung hat zu lange gedauert¦Speech recognition took too long¦La reconnaissance vocale a pris trop de temps¦El reconocimiento de voz tardó demasiado¦音声認識に時間がかかりすぎました¦语音识别超时
+Die Spracherkennung läuft gerade nicht¦Speech recognition is not running right now¦La reconnaissance vocale ne fonctionne pas actuellement¦El reconocimiento de voz no está funcionando¦音声認識は現在動作していません¦语音识别当前未运行
+Die KI läuft gerade nicht (Ollama ist nicht erreichbar).¦The AI is not running (Ollama can't be reached).¦L'IA ne fonctionne pas (Ollama est injoignable).¦La IA no está funcionando (no se puede acceder a Ollama).¦AIが動作していません（Ollamaに接続できません）。¦AI 未运行（无法连接 Ollama）。
+Es ist noch kein Sprachmodell geladen.¦No language model has been loaded yet.¦Aucun modèle de langue n'est encore chargé.¦Aún no hay ningún modelo de lenguaje cargado.¦言語モデルがまだ読み込まれていません。¦尚未加载语言模型。
+Es fehlt eine Frage¦A question is missing¦Il manque une question¦Falta la pregunta¦質問がありません¦缺少问题
+Die Frage ist zu lang (höchstens 4000 Zeichen)¦The question is too long (at most 4000 characters)¦La question est trop longue (4000 caractères au maximum)¦La pregunta es demasiado larga (máximo 4000 caracteres)¦質問が長すぎます（最大4000文字）¦问题过长（最多 4000 个字符）
+Deine letzte Frage wird noch beantwortet¦Your last question is still being answered¦Ta dernière question est encore en cours¦Tu última pregunta aún se está respondiendo¦前の質問にまだ回答中です¦上一个问题仍在回答中
+Warte auf die Antwort oder drück dort „Abbrechen“.¦Wait for the answer or press “Cancel” there.¦Attends la réponse ou appuie sur « Annuler ».¦Espera la respuesta o pulsa «Cancelar».¦回答を待つか、そちらで「キャンセル」を押してください。¦请等待回答，或在那里点击“取消”。
+Daraus konnte ich keinen Eintrag machen. Schreib zum Beispiel „Trag morgen um 15 Uhr Zahnarzt in den Kalender ein“.{0}¦I couldn't turn that into an entry. For example, write “Add dentist tomorrow at 3 pm to the calendar”.{0}¦Je n'ai pas pu en faire une entrée. Écris par exemple « Ajoute dentiste demain à 15 h au calendrier ».{0}¦No he podido crear una entrada. Escribe, por ejemplo, «Añade dentista mañana a las 15:00 al calendario».{0}¦登録内容を作れませんでした。例：「明日15時に歯医者をカレンダーに追加して」{0}¦无法生成条目。例如可以写：“把明天15点看牙医添加到日历”。{0}
+Das Modell hat nichts geantwortet¦The model didn't answer¦Le modèle n'a rien répondu¦El modelo no respondió nada¦モデルから回答がありませんでした¦模型没有任何回应
+Die Antwort hat zu lange gedauert¦The answer took too long¦La réponse a pris trop de temps¦La respuesta tardó demasiado¦回答に時間がかかりすぎました¦回答超时
+Die Verbindung zur KI ist abgebrochen¦The connection to the AI was lost¦La connexion avec l'IA a été interrompue¦Se cortó la conexión con la IA¦AIとの接続が切れました¦与 AI 的连接已中断
+Unbekanntes Ziel¦Unknown destination¦Destination inconnue¦Destino desconocido¦不明な登録先です¦未知的目标
+Du hast keine Freigabe für „{0}“¦You don't have access to “{0}”¦Tu n'as pas accès à « {0} »¦No tienes permiso para «{0}»¦「{0}」の権限がありません¦你没有“{0}”的权限
+Die gespeicherten Daten dieser Kachel sind nicht lesbar. Es wurde nichts verändert.¦The saved data of this tile can't be read. Nothing was changed.¦Les données enregistrées de cette tuile sont illisibles. Rien n'a été modifié.¦No se pueden leer los datos de esta ficha. No se cambió nada.¦このタイルの保存データを読み込めません。何も変更していません。¦无法读取此卡片保存的数据。未做任何更改。
+In dieser Kachel ist kein Platz mehr¦There is no more room in this tile¦Il n'y a plus de place dans cette tuile¦No queda espacio en esta ficha¦このタイルにはもう空きがありません¦此卡片已没有空间
+Lebensmittel¦Food¦Alimentation¦Comida¦食費¦餐饮
+Wohnen¦Housing¦Logement¦Vivienda¦住居¦住房
+Mobilität¦Transport¦Transport¦Transporte¦交通¦交通
+Abos¦Subscriptions¦Abonnements¦Suscripciones¦サブスク¦订阅
+Kleidung¦Clothing¦Vêtements¦Ropa¦衣服¦服饰
+Gesundheit¦Health¦Santé¦Salud¦健康¦健康
+Geschenke¦Gifts¦Cadeaux¦Regalos¦プレゼント¦礼物
+Sonstiges¦Other¦Divers¦Otros¦その他¦其他
+Gehalt¦Salary¦Salaire¦Sueldo¦給与¦工资
+Nebenjob¦Side job¦Petit boulot¦Trabajo extra¦副業¦兼职
+Verkauf¦Sale¦Vente¦Venta¦売却¦出售
+Geschenk¦Gift¦Cadeau¦Regalo¦贈り物¦礼金
+Erstattung¦Refund¦Remboursement¦Reembolso¦返金¦退款
+Die gespeicherten Daten dieser Kachel haben ein unerwartetes Format¦The saved data of this tile has an unexpected format¦Les données de cette tuile ont un format inattendu¦Los datos de esta ficha tienen un formato inesperado¦このタイルの保存データは想定外の形式です¦此卡片保存的数据格式异常
+Diese Liste ist voll ({0}). Räum sie in der Kachel zuerst auf.¦This list is full ({0}). Clean it up in the tile first.¦Cette liste est pleine ({0}). Fais d'abord de la place dans la tuile.¦Esta lista está llena ({0}). Primero vacíala un poco en la ficha.¦このリストは満杯です（{0}）。先にタイルで整理してください。¦此列表已满（{0}）。请先在卡片中清理。
+Termin¦Appointment¦Rendez-vous¦Cita¦予定¦日程
+kurzer Titel ohne Datum und Uhrzeit¦short title without date and time¦titre court sans date ni heure¦título corto sin fecha ni hora¦日付と時刻を含まない短い件名¦不含日期和时间的简短标题
+Datum¦Date¦Date¦Fecha¦日付¦日期
+Uhrzeit (leer = ganztägig)¦Time (empty = all day)¦Heure (vide = toute la journée)¦Hora (vacío = todo el día)¦時刻（空欄＝終日）¦时间（留空表示全天）
+Bis (mehrtägig)¦Until (several days)¦Jusqu'au (plusieurs jours)¦Hasta (varios días)¦終了日（複数日）¦结束日期（多天）
+letzter Tag, nur bei mehrtägigen Terminen¦last day, only for events over several days¦dernier jour, seulement pour les événements sur plusieurs jours¦último día, solo para eventos de varios días¦最終日（複数日の予定のみ）¦最后一天，仅用于多天日程
+Wiederholung¦Repeat¦Répétition¦Repetición¦繰り返し¦重复
+Notiz¦Note¦Note¦Nota¦メモ¦备注
+Termin „{0}“ am {1}{2}¦Appointment “{0}” on {1}{2}¦Rendez-vous « {0} » le {1}{2}¦Cita «{0}» el {1}{2}¦予定「{0}」{1}{2}¦日程“{0}”，{1}{2}
+Aufgabe¦Task¦Tâche¦Tarea¦タスク¦任务
+Fällig am¦Due on¦Échéance¦Vence el¦期限日¦截止日期
+Fälligkeit¦Due date¦Échéance¦Fecha límite¦期限¦期限
+Priorität¦Priority¦Priorité¦Prioridad¦優先度¦优先级
+Stichwort¦Tag¦Mot-clé¦Etiqueta¦タグ¦标签
+Aufgabe „{0}“{1}¦Task “{0}”{1}¦Tâche « {0} »{1}¦Tarea «{0}»{1}¦タスク「{0}」{1}¦任务“{0}”{1}
+, fällig {0}¦, due {0}¦, échéance {0}¦, vence {0}¦、期限 {0}¦，截止 {0}
+Titel¦Title¦Titre¦Título¦タイトル¦标题
+Inhalt¦Content¦Contenu¦Contenido¦内容¦内容
+der Inhalt der Notiz¦the content of the note¦le contenu de la note¦el contenido de la nota¦メモの内容¦笔记内容
+Notiz „{0}“¦Note “{0}”¦Note « {0} »¦Nota «{0}»¦メモ「{0}」¦笔记“{0}”
+Einkaufsliste¦Shopping list¦Liste de courses¦Lista de la compra¦買い物リスト¦购物清单
+Artikel¦Item¦Article¦Artículo¦品目¦物品
+genau ein Artikel, gern mit Menge; mehrere Artikel = mehrere Einträge¦exactly one item, quantity welcome; several items = several entries¦un seul article, avec la quantité si possible ; plusieurs articles = plusieurs entrées¦un solo artículo, mejor con cantidad; varios artículos = varias entradas¦1品目のみ（分量も可）。複数の品目は複数の項目になります¦只填一种物品，可带数量；多种物品需分别添加
+„{0}“ steht schon auf der Einkaufsliste¦“{0}” is already on the shopping list¦« {0} » est déjà sur la liste de courses¦«{0}» ya está en la lista de la compra¦「{0}」はすでに買い物リストにあります¦“{0}”已在购物清单中
+„{0}“ auf der Einkaufsliste¦“{0}” on the shopping list¦« {0} » sur la liste de courses¦«{0}» en la lista de la compra¦「{0}」を買い物リストに¦购物清单中的“{0}”
+Vorrat¦Pantry¦Réserves¦Despensa¦在庫¦库存
+Zutat¦Ingredient¦Ingrédient¦Ingrediente¦食材¦食材
+genau eine Zutat; mehrere = mehrere Einträge¦exactly one ingredient; several = several entries¦un seul ingrédient ; plusieurs = plusieurs entrées¦un solo ingrediente; varios = varias entradas¦食材は1つ。複数の場合は複数の項目になります¦只填一种食材；多种需分别添加
+„{0}“ ist schon im Vorrat¦“{0}” is already in the pantry¦« {0} » est déjà dans les réserves¦«{0}» ya está en la despensa¦「{0}」はすでに在庫にあります¦“{0}”已在库存中
+„{0}“ im Vorrat¦“{0}” in the pantry¦« {0} » dans les réserves¦«{0}» en la despensa¦「{0}」を在庫に¦库存中的“{0}”
+Buchung¦Transaction¦Opération¦Movimiento¦収支の記録¦账目
+Art¦Type¦Type¦Tipo¦種類¦类型
+Ausgabe¦Expense¦Dépense¦Gasto¦支出¦支出
+Einnahme¦Income¦Revenu¦Ingreso¦収入¦收入
+Betrag in €¦Amount in €¦Montant en €¦Importe en €¦金額（€）¦金额（€）
+Kategorie¦Category¦Catégorie¦Categoría¦カテゴリ¦类别
+Wofür?¦What for?¦Pour quoi ?¦¿Para qué?¦内容は？¦用途？
+Sparziel¦Savings goal¦Objectif d'épargne¦Meta de ahorro¦貯金目標¦储蓄目标
+Zielbetrag in €¦Target amount in €¦Montant visé en €¦Importe objetivo en €¦目標金額（€）¦目标金额（€）
+Schon gespart in €¦Already saved in €¦Déjà épargné en €¦Ya ahorrado en €¦現在の貯金額（€）¦已存金额（€）
+Sparziel „{0}“¦Savings goal “{0}”¦Objectif d'épargne « {0} »¦Meta de ahorro «{0}»¦貯金目標「{0}」¦储蓄目标“{0}”
+Abo¦Subscription¦Abonnement¦Suscripción¦サブスク¦订阅
+Name¦Name¦Nom¦Nombre¦名前¦名称
+Preis in €¦Price in €¦Prix en €¦Precio en €¦料金（€）¦价格（€）
+Abrechnung¦Billing¦Facturation¦Facturación¦支払い周期¦计费周期
+vierteljährlich¦quarterly¦trimestriel¦trimestral¦3か月ごと¦每季度
+halbjährlich¦half-yearly¦semestriel¦semestral¦半年ごと¦每半年
+jährlich¦yearly¦annuel¦anual¦毎年¦每年
+Nächste Verlängerung¦Next renewal¦Prochain renouvellement¦Próxima renovación¦次回更新日¦下次续订
+Kündigungsfrist (Zahl)¦Notice period (number)¦Préavis (nombre)¦Preaviso (número)¦解約予告期間（数）¦退订提前期（数值）
+Frist in¦Notice in¦Préavis en¦Preaviso en¦期間の単位¦提前期单位
+Monaten¦months¦mois¦meses¦か月¦个月
+Wochen¦weeks¦semaines¦semanas¦週¦周
+Tagen¦days¦jours¦días¦日¦天
+Abo „{0}“¦Subscription “{0}”¦Abonnement « {0} »¦Suscripción «{0}»¦サブスク「{0}」¦订阅“{0}”
+Countdown¦Countdown¦Compte à rebours¦Cuenta atrás¦カウントダウン¦倒计时
+Uhrzeit¦Time¦Heure¦Hora¦時刻¦时间
+Countdown „{0}“ bis {1}¦Countdown “{0}” until {1}¦Compte à rebours « {0} » jusqu'au {1}¦Cuenta atrás «{0}» hasta el {1}¦カウントダウン「{0}」{1}まで¦倒计时“{0}”，目标 {1}
+Gewohnheit¦Habit¦Habitude¦Hábito¦習慣¦习惯
+Lieblingsessen bestellen¦Order favourite food¦Commander son plat préféré¦Pedir comida favorita¦好きな料理を注文する¦点爱吃的外卖
+Diese Gewohnheit gibt es schon¦This habit already exists¦Cette habitude existe déjà¦Este hábito ya existe¦この習慣はすでにあります¦该习惯已存在
+Gewohnheit „{0}“¦Habit “{0}”¦Habitude « {0} »¦Hábito «{0}»¦習慣「{0}」¦习惯“{0}”
+Film¦Film¦Film¦Película¦映画¦电影
+Serie¦Series¦Série¦Serie¦ドラマ¦剧集
+Buch¦Book¦Livre¦Libro¦本¦书
+Spiel¦Game¦Jeu¦Juego¦ゲーム¦游戏
+Status¦Status¦Statut¦Estado¦状態¦状态
+läuft¦in progress¦en cours¦en curso¦進行中¦进行中
+Das steht schon auf der Merkliste¦That is already on the watchlist¦C'est déjà dans la liste¦Ya está en la lista de pendientes¦すでに気になるリストにあります¦已在想看清单中
+„{0}“ auf der Merkliste¦“{0}” on the watchlist¦« {0} » dans la liste à voir¦«{0}» en la lista de pendientes¦「{0}」を気になるリストに¦想看清单中的“{0}”
+Text¦Text¦Texte¦Texto¦テキスト¦文本
+der abzulegende Text, wörtlich¦the text to store, word for word¦le texte à déposer, mot pour mot¦el texto que guardar, literal¦保存する本文（原文どおり）¦要暂存的原文
+Die Ablage ist voll. Lösch zuerst große Einträge.¦The drop box is full. Delete large entries first.¦Le presse-papiers est plein. Supprime d'abord de grosses entrées.¦El portapapeles está lleno. Borra primero las entradas grandes.¦テキスト置き場が満杯です。先に大きな項目を削除してください。¦暂存区已满。请先删除较大的条目。
+Eintrag in der Ablage{0}¦Drop box entry{0}¦Entrée du presse-papiers{0}¦Entrada del portapapeles{0}¦テキスト置き場の項目{0}¦暂存条目{0}
+Paket¦Parcel¦Colis¦Paquete¦荷物¦包裹
+Sendungsnummer¦Tracking number¦Numéro de suivi¦Número de seguimiento¦追跡番号¦运单号
+Dienst¦Carrier¦Transporteur¦Transportista¦配送業者¦快递公司
+Sonstige¦Other¦Autre¦Otro¦その他¦其他
+Sendungsnummer: 8 bis 40 Buchstaben oder Ziffern¦Tracking number: 8 to 40 letters or digits¦Numéro de suivi : 8 à 40 lettres ou chiffres¦Número de seguimiento: de 8 a 40 letras o cifras¦追跡番号は8～40文字の英数字¦运单号：8 至 40 个字母或数字
+Diese Nummer steht schon in der Liste¦This number is already in the list¦Ce numéro est déjà dans la liste¦Este número ya está en la lista¦この番号はすでに登録されています¦该单号已在列表中
+Paket {0}¦Parcel {0}¦Colis {0}¦Paquete {0}¦荷物 {0}¦包裹 {0}
+Schulnote¦School grade¦Note scolaire¦Calificación¦成績¦学校成绩
+Fach¦Subject¦Matière¦Asignatura¦科目¦科目
+Note (1–6)¦Grade (1–6)¦Note (1–6)¦Nota (1–6)¦成績（1～6）¦成绩（1–6）
+Ex / mündlich / Referat (×1)¦Pop quiz / oral / presentation (×1)¦Interro / oral / exposé (×1)¦Control / oral / exposición (×1)¦小テスト・口頭・発表（×1）¦小测 / 口试 / 报告（×1）
+Schulaufgabe (×2)¦Written exam (×2)¦Devoir surveillé (×2)¦Examen escrito (×2)¦筆記試験（×2）¦笔试（×2）
+Note {0} in {1}¦Grade {0} in {1}¦Note {0} en {1}¦Nota {0} en {1}¦{1}の成績 {0}¦{1} 成绩 {0}
+Betrieb¦Company¦Entreprise¦Empresa¦会社¦公司
+Berufsschule¦Vocational school¦École professionnelle¦Centro de formación¦職業学校¦职业学校
+Urlaub¦Holiday¦Congés¦Vacaciones¦休暇¦休假
+Krank¦Sick¦Maladie¦Baja¦病欠¦病假
+Feiertag¦Public holiday¦Jour férié¦Festivo¦祝日¦法定节假日
+Zeitausgleich¦Time off in lieu¦Récupération¦Compensación de horas¦代休¦调休
+Von¦From¦De¦Desde¦開始¦开始
+Bis¦To¦À¦Hasta¦終了¦结束
+Pause in Minuten¦Break in minutes¦Pause en minutes¦Pausa en minutos¦休憩（分）¦休息（分钟）
+Für den {0} steht schon etwas drin. Ändern kannst du es in der Kachel „Arbeitszeit“.¦There is already something for {0}. You can change it in the “Working hours” tile.¦Il y a déjà quelque chose pour le {0}. Tu peux le modifier dans la tuile « Temps de travail ».¦Ya hay algo para el {0}. Puedes cambiarlo en la ficha «Jornada laboral».¦{0}にはすでに記録があります。「勤務時間」タイルで変更できます。¦{0} 已有记录。可在“工时”卡片中修改。
+Bei „Betrieb“ fehlt die Uhrzeit bei „Von“¦For “Company” the “From” time is missing¦Pour « Entreprise », l'heure de début manque¦En «Empresa» falta la hora de «Desde»¦「会社」の場合は開始時刻が必要です¦“公司”类型缺少开始时间
+Bitte „Von“ und „Bis“ angeben¦Please enter “From” and “To”¦Indique le début et la fin¦Indica «Desde» y «Hasta»¦開始と終了を入力してください¦请填写开始和结束时间
+Arbeitszeit am {0}¦Working hours on {0}¦Temps de travail du {0}¦Jornada del {0}¦{0}の勤務時間¦{0} 工时
+Tag¦Day¦Jour¦Día¦日¦日期
+Tätigkeit¦Activity¦Activité¦Actividad¦作業内容¦工作内容
+was gemacht oder gelernt wurde¦what was done or learned¦ce qui a été fait ou appris¦lo que se hizo o aprendió¦行ったこと・学んだこと¦做了什么或学到了什么
+Ort¦Place¦Lieu¦Lugar¦場所¦地点
+Überbetrieblich¦Inter-company training¦Formation interentreprises¦Formación interempresarial¦社外合同研修¦跨企业培训
+Stunden¦Hours¦Heures¦Horas¦時間数¦小时数
+Das Berichtsheft hat nur Montag bis Freitag¦The training log only has Monday to Friday¦Le carnet de formation ne va que du lundi au vendredi¦El cuaderno de prácticas solo tiene de lunes a viernes¦研修日誌は月曜から金曜のみです¦实习记录仅包含周一至周五
+Diese Woche ist schon abgezeichnet¦This week has already been signed off¦Cette semaine est déjà signée¦Esta semana ya está firmada¦この週はすでに承認済みです¦本周记录已签字
+Die gespeicherte Woche hat ein unerwartetes Format¦The saved week has an unexpected format¦La semaine enregistrée a un format inattendu¦La semana guardada tiene un formato inesperado¦保存されている週の形式が不正です¦已保存的周记录格式异常
+Lernkarte¦Flashcard¦Carte mémo¦Tarjeta¦単語カード¦闪卡
+Frage¦Question¦Question¦Pregunta¦問題¦问题
+Antwort¦Answer¦Réponse¦Respuesta¦答え¦答案
+die Antwort; bitte ergänzen, wenn nicht genannt¦the answer; please complete it if none was given¦la réponse ; complète-la si elle n'est pas donnée¦la respuesta; complétala si no se indica¦答え（指定がなければ補ってください）¦答案；若未给出请补充
+Lernkarte „{0}“¦Flashcard “{0}”¦Carte mémo « {0} »¦Tarjeta «{0}»¦単語カード「{0}」¦闪卡“{0}”
+Packliste¦Packing list¦Liste des bagages¦Lista de equipaje¦持ち物リスト¦行李清单
+Einpacken¦Pack¦À emporter¦Meter en la maleta¦持ち物¦携带物品
+genau ein Gegenstand; mehrere = mehrere Einträge¦exactly one object; several = several entries¦un seul objet ; plusieurs = plusieurs entrées¦un solo objeto; varios = varias entradas¦品物は1つ。複数の場合は複数の項目になります¦只填一件物品；多件需分别添加
+Reiseziel (leer = nächste Reise)¦Destination (empty = next trip)¦Destination (vide = prochain voyage)¦Destino (vacío = próximo viaje)¦旅行先（空欄＝次の旅行）¦目的地（留空表示下一次旅行）
+Keine Reise nach „{0}“ gefunden¦No trip to “{0}” found¦Aucun voyage vers « {0} » trouvé¦No se encontró ningún viaje a «{0}»¦「{0}」への旅行が見つかりません¦未找到前往“{0}”的旅行
+Es gibt keine kommende Reise. Leg sie zuerst in der Kachel „Reiseplaner“ an.¦There is no upcoming trip. Create it in the “Trip planner” tile first.¦Aucun voyage à venir. Crée-le d'abord dans la tuile « Planificateur de voyage ».¦No hay ningún viaje próximo. Créalo primero en la ficha «Planificador de viajes».¦今後の旅行がありません。先に「旅行プランナー」タイルで作成してください。¦没有即将到来的旅行。请先在“旅行计划”卡片中创建。
+Das steht schon auf der Packliste¦That is already on the packing list¦C'est déjà dans la liste des bagages¦Ya está en la lista de equipaje¦すでに持ち物リストにあります¦已在行李清单中
+„{0}“ auf der Packliste für {1}¦“{0}” on the packing list for {1}¦« {0} » dans les bagages pour {1}¦«{0}» en el equipaje para {1}¦{1}の持ち物に「{0}」¦{1} 行李清单中的“{0}”
+bis {0} Uhr¦until {0}¦jusqu'à {0}¦hasta las {0}¦{0}まで¦至 {0}
+Es fehlen die Angaben¦The details are missing¦Les informations manquent¦Faltan los datos¦内容がありません¦缺少信息
+„{0}“ ist ungültig¦“{0}” is invalid¦« {0} » n'est pas valide¦«{0}» no es válido¦「{0}」が無効です¦“{0}”无效
+„{0}“ fehlt noch¦“{0}” is still missing¦Il manque « {0} »¦Falta «{0}»¦「{0}」が未入力です¦还缺少“{0}”
+„{0}“ ist kein gültiges Datum¦“{0}” is not a valid date¦« {0} » n'est pas une date valide¦«{0}» no es una fecha válida¦「{0}」は正しい日付ではありません¦“{0}”不是有效日期
+„{0}“ ist keine gültige Uhrzeit¦“{0}” is not a valid time¦« {0} » n'est pas une heure valide¦«{0}» no es una hora válida¦「{0}」は正しい時刻ではありません¦“{0}”不是有效时间
+„{0}“: bitte eine Zahl von {1} bis {2}¦“{0}”: please enter a number from {1} to {2}¦« {0} » : un nombre de {1} à {2}¦«{0}»: un número de {1} a {2}¦「{0}」は{1}～{2}の数値を入力してください¦“{0}”：请输入 {1} 到 {2} 之间的数字
+„{0}“ ist zu lang (höchstens {1} Zeichen)¦“{0}” is too long (at most {1} characters)¦« {0} » est trop long ({1} caractères au maximum)¦«{0}» es demasiado largo (máximo {1} caracteres)¦「{0}」が長すぎます（最大{1}文字）¦“{0}”过长（最多 {1} 个字符）
+Noch wach¦Still up¦Encore debout¦Aún despierto¦まだ起きていますね¦还没睡
+Guten Morgen¦Good morning¦Bonjour¦Buenos días¦おはようございます¦早上好
+Mahlzeit¦Enjoy your meal¦Bon appétit¦Buen provecho¦お昼の時間です¦午饭时间好
+Guten Tag¦Good day¦Bonjour¦Buenas tardes¦こんにちは¦你好
+Guten Abend¦Good evening¦Bonsoir¦Buenas tardes¦こんばんは¦晚上好
+Gute Nacht¦Good night¦Bonne nuit¦Buenas noches¦おやすみなさい¦晚安
+Überwiegend klar¦Mostly clear¦Plutôt dégagé¦Mayormente despejado¦おおむね晴れ¦大部晴朗
+Teils bewölkt¦Partly cloudy¦Partiellement nuageux¦Parcialmente nublado¦晴れ時々曇り¦局部多云
+Bedeckt¦Overcast¦Couvert¦Cubierto¦曇り¦阴
+Nebel¦Fog¦Brouillard¦Niebla¦霧¦雾
+Nieselregen¦Drizzle¦Bruine¦Llovizna¦霧雨¦毛毛雨
+Leichter Regen¦Light rain¦Pluie légère¦Lluvia ligera¦小雨¦小雨
+Regen¦Rain¦Pluie¦Lluvia¦雨¦雨
+Starker Regen¦Heavy rain¦Forte pluie¦Lluvia intensa¦大雨¦大雨
+Leichter Schnee¦Light snow¦Neige légère¦Nieve ligera¦小雪¦小雪
+Starker Schnee¦Heavy snow¦Fortes chutes de neige¦Nevada intensa¦大雪¦大雪
+Schauer¦Showers¦Averses¦Chubascos¦にわか雨¦阵雨
+Heftige Schauer¦Heavy showers¦Fortes averses¦Chubascos fuertes¦激しいにわか雨¦强阵雨
+Schneeschauer¦Snow showers¦Averses de neige¦Chubascos de nieve¦にわか雪¦阵雪
+Gewitter¦Thunderstorm¦Orage¦Tormenta¦雷雨¦雷暴
+Wetter¦Weather¦Météo¦Tiempo¦天気¦天气
+Leg deinen Ort fest, dann siehst du Wetter, Vorhersage und den Sonnenstand.¦Set your location to see the weather, the forecast and the position of the sun.¦Indique ton lieu pour voir la météo, les prévisions et la position du soleil.¦Indica tu localidad para ver el tiempo, la previsión y la posición del sol.¦場所を設定すると、天気・予報・太陽の位置が表示されます。¦设置所在地后可查看天气、预报和太阳位置。
+Ort wählen¦Choose location¦Choisir le lieu¦Elegir localidad¦場所を選ぶ¦选择地点
+ändern¦change¦modifier¦cambiar¦変更¦更改
+· gefühlt {0}° · {1} {2}¦· feels like {0}° · {1} {2}¦· ressenti {0}° · {1} {2}¦· sensación {0}° · {1} {2}¦・体感{0}°・{1} {2}¦· 体感 {0}° · {1} {2}
+Heute¦Today¦Aujourd'hui¦Hoy¦今日¦今天
+Wetterdienst gerade nicht erreichbar.¦Weather service not reachable right now.¦Service météo injoignable pour le moment.¦El servicio meteorológico no responde ahora.¦天気サービスに接続できません。¦暂时无法连接天气服务。
+Wählen¦Choose¦Choisir¦Elegir¦選択¦选择
+Nichts gefunden¦Nothing found¦Aucun résultat¦No se encontró nada¦見つかりません¦未找到结果
+nach vorn¦move up¦avancer¦adelantar¦前へ¦前移
+{0} nach vorn¦Move {0} forward¦Avancer {0}¦Adelantar {0}¦{0}を前へ¦将{0}前移
+nach hinten¦move back¦reculer¦atrasar¦後ろへ¦后移
+{0} nach hinten¦Move {0} back¦Reculer {0}¦Atrasar {0}¦{0}を後ろへ¦将{0}后移
+Hinweise auf der Startseite: an.¦Notifications on the start page: on.¦Alertes sur la page d'accueil : activées.¦Avisos en la página de inicio: activados.¦スタートページの通知：オン。¦首页提醒：开启。
+Hinweise aus.¦Notifications off.¦Alertes désactivées.¦Avisos desactivados.¦通知：オフ。¦提醒已关闭。
+Lösen¦Unpin¦Détacher¦Desanclar¦固定を解除¦取消固定
+Anheften¦Pin¦Épingler¦Anclar¦固定する¦固定
+Fahr über eine Kachel und klick auf die Stecknadel, um sie hier oben anzuheften.¦Hover over a tile and click the pin to keep it up here.¦Survole une tuile et clique sur l'épingle pour la garder ici en haut.¦Pasa el ratón sobre una ficha y pulsa la chincheta para fijarla aquí arriba.¦タイルにカーソルを合わせてピンをクリックすると、ここに固定できます。¦将鼠标移到卡片上并点击图钉，即可固定在此处顶部。
+Alle Kacheln¦All tiles¦Toutes les tuiles¦Todas las fichas¦すべてのタイル¦全部卡片
+Dir sind noch keine Seiten freigegeben. Frag den Admin.¦No pages have been shared with you yet. Ask the admin.¦Aucune page ne t'est encore ouverte. Demande à l'admin.¦Aún no tienes ninguna página habilitada. Pregunta al administrador.¦まだ利用できるページがありません。管理者に依頼してください。¦尚未向你开放任何页面。请联系管理员。
+Rückgängig¦Undo¦Annuler¦Deshacer¦元に戻す¦撤销
+{0}: Hinweise ausgeschaltet¦{0}: notifications switched off¦{0} : alertes désactivées¦{0}: avisos desactivados¦{0}：通知をオフにしました¦{0}：提醒已关闭
+{0}: Hinweise {1}¦{0}: notifications {1}¦{0} : alertes {1}¦{0}: avisos {1}¦{0}：通知{1}¦{0}：提醒{1}
+Kacheln ziehen oder mit ‹ › verschieben¦Drag tiles or move them with ‹ ›¦Fais glisser les tuiles ou déplace-les avec ‹ ›¦Arrastra las fichas o muévelas con ‹ ›¦タイルはドラッグか‹ ›で移動できます¦拖动卡片或用 ‹ › 移动
+Fertig¦Done¦Terminé¦Listo¦完了¦完成
+<0></0>Monat {0}¦<0></0>Month {0}¦<0></0>Mois {0}¦<0></0>Mes {0}¦<0></0>今月 {0}¦<0></0>本月 {0}
+<0></0>{0} Abos · {1}/Mon.¦<0></0>{0} subscriptions · {1}/mo.¦<0></0>{0} abonnements · {1}/mois¦<0></0>{0} suscripciones · {1}/mes¦<0></0>サブスク{0}件・月{1}¦<0></0>{0} 项订阅 · {1}/月
+<0></0>Heute {0}/{1}¦<0></0>Today {0}/{1}¦<0></0>Aujourd'hui {0}/{1}¦<0></0>Hoy {0}/{1}¦<0></0>今日 {0}/{1}¦<0></0>今天 {0}/{1}
+<0></0>{0} Notizen¦<0></0>{0} notes¦<0></0>{0} notes¦<0></0>{0} notas¦<0></0>メモ{0}件¦<0></0>{0} 条笔记
+<0></0>Heute {0} Min¦<0></0>Today {0} min¦<0></0>Aujourd'hui {0} min¦<0></0>Hoy {0} min¦<0></0>今日 {0}分¦<0></0>今天 {0} 分钟
+<0></0>{0} Links¦<0></0>{0} links¦<0></0>{0} liens¦<0></0>{0} enlaces¦<0></0>リンク{0}件¦<0></0>{0} 个链接
+<0></0>Schnitt {0}¦<0></0>Average {0}¦<0></0>Moyenne {0}¦<0></0>Media {0}¦<0></0>平均 {0}¦<0></0>平均 {0}
+<0></0>Snake-Rekord {0}¦<0></0>Snake record {0}¦<0></0>Record Snake {0}¦<0></0>Récord Snake {0}¦<0></0>スネーク最高 {0}¦<0></0>贪吃蛇纪录 {0}
+<0></0>Bestwert {0} WPM¦<0></0>Best {0} WPM¦<0></0>Record {0} MPM¦<0></0>Récord {0} PPM¦<0></0>最高 {0} WPM¦<0></0>最佳 {0} WPM
+<0></0>{0} Karten sicher¦<0></0>{0} cards mastered¦<0></0>{0} cartes maîtrisées¦<0></0>{0} tarjetas dominadas¦<0></0>習得カード{0}枚¦<0></0>已掌握 {0} 张卡
+<0></0>KW {0} · 6 Looks¦<0></0>Week {0} · 6 looks¦<0></0>Semaine {0} · 6 looks¦<0></0>Semana {0} · 6 looks¦<0></0>第{0}週・コーデ6点¦<0></0>第 {0} 周 · 6 套造型
+<0></0>E2E-verschlüsselt¦<0></0>E2E encrypted¦<0></0>Chiffré de bout en bout¦<0></0>Cifrado E2E¦<0></0>E2E暗号化¦<0></0>端到端加密
+<0></0>{0} % blockiert{1}¦<0></0>{0} % blocked{1}¦<0></0>{0} % bloqués{1}¦<0></0>{0} % bloqueado{1}¦<0></0>{0}％ブロック{1}¦<0></0>已拦截 {0}%{1}
+· <0>{0} Warnung{1}</0>¦· <0>{0} warning{1}</0>¦· <0>{0} alerte{1}</0>¦· <0>{0} aviso{1}</0>¦・<0>警告{0}件{1}</0>¦· <0>{0} 个警告{1}</0>
+Warnung{0}¦Warning{0}¦Alerte{0}¦Aviso{0}¦警告{0}¦警告{0}
+Warnung¦Warning¦Alerte¦Aviso¦警告¦警告
+● nicht erreichbar¦● not reachable¦● injoignable¦● sin conexión¦● 接続不可¦● 无法连接
+● {0} offline¦● {0} offline¦● {0} hors ligne¦● {0} sin conexión¦● {0}件オフライン¦● {0} 个离线
+<0></0>{0} Dienste online¦<0></0>{0} services online¦<0></0>{0} services en ligne¦<0></0>{0} servicios en línea¦<0></0>稼働中のサービス{0}件¦<0></0>{0} 个服务在线
+<0></0>24 h: {0} angemeldet · <1>{1} fehlgeschlagen</1>¦<0></0>24 h: {0} signed in · <1>{1} failed</1>¦<0></0>24 h : {0} connexions · <1>{1} échecs</1>¦<0></0>24 h: {0} accesos · <1>{1} fallidos</1>¦<0></0>24時間：ログイン{0}件・<1>失敗{1}件</1>¦<0></0>24 小时：{0} 次登录 · <1>{1} 次失败</1>
+● keine aktuellen Daten¦● no current data¦● pas de données récentes¦● sin datos recientes¦● 最新データなし¦● 暂无最新数据
+<0></0>{0}/{1} laufen{2}¦<0></0>{0}/{1} running{2}¦<0></0>{0}/{1} actifs{2}¦<0></0>{0}/{1} en marcha{2}¦<0></0>{0}/{1}稼働中{2}¦<0></0>{0}/{1} 运行中{2}
+· <0>{0} auffällig</0>¦· <0>{0} need attention</0>¦· <0>{0} à surveiller</0>¦· <0>{0} con problemas</0>¦・<0>要確認{0}件</0>¦· <0>{0} 个异常</0>

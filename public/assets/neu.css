@@ -1,0 +1,119 @@
+/* Neuer Stil (Einstellung „Aussehen: Neu“). Mit „Klassisch“ greift keine Regel dieser Datei.
+   Idee: Die Bereiche sind beschriftete Schubladen mit Farbkante, die Kacheln liegen flach darin.
+   :where() hält die Regeln schwach: Eigene Einstellungen (Kartenstil, Abstände, Kachelansicht, Vorlagen) gewinnen. */
+
+/* ---------- Alle Seiten ---------- */
+:where(:root[data-stil="neu"]) body .label { font: 600 13px/1.25 var(--f-body); letter-spacing: 0; text-transform: none; }
+:where(:root[data-stil="neu"]) body .panel { padding: 16px; background: var(--bg2); box-shadow: none; }
+:where(:root[data-stil="neu"]) body .top { margin-bottom: 18px; }
+:where(:root[data-stil="neu"]) body .page-head { align-items: center; margin-bottom: 16px; }
+:where(:root[data-stil="neu"]) body .page-head > div > .label:first-child { display: none; } /* steht schon in der Kopfzeile */
+:where(:root[data-stil="neu"]) body .page-head h1 { font-size: clamp(23px, 2.6vw, 30px); gap: 12px; }
+:where(:root[data-stil="neu"]) body .page-head p { margin-top: 5px; font-size: 14px; max-width: 70ch; }
+:where(:root[data-stil="neu"]) body .app-ico { width: 38px; height: 38px; border-radius: calc(var(--r) * .75); }
+:where(:root[data-stil="neu"]) body .panel > .label:first-child,
+:where(:root[data-stil="neu"]) body .panel-h { margin-bottom: 12px; color: var(--text); font-size: 15px; }
+:where(:root[data-stil="neu"]) body .panel-h > .label { color: var(--text); font-size: 15px; }
+:where(:root[data-stil="neu"]) body .stat .v { margin-top: 4px; font-size: 26px; }
+:where(:root[data-stil="neu"]) body .list > .it { border-radius: var(--r-sm); transition: background .12s; }
+:where(:root[data-stil="neu"]) body .list > .it:hover { background: color-mix(in srgb, var(--text) 4%, transparent); box-shadow: -8px 0 0 color-mix(in srgb, var(--text) 4%, transparent), 8px 0 0 color-mix(in srgb, var(--text) 4%, transparent); }
+:where(:root[data-stil="neu"]) body :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+
+/* ---------- Startseite: Übersicht ---------- */
+:where(:root[data-stil="neu"]) .hero { margin: 18px 0 18px; }
+:where(:root[data-stil="neu"]) .hero .card { padding: 18px; border-radius: var(--r); }
+:where(:root[data-stil="neu"]) .hero .clock { margin-top: 8px; font-size: min(calc(clamp(48px, 5.2vw, 74px) * var(--clk, 1)), 25cqw); }
+:where(:root[data-stil="neu"]) .hero .arc { margin-top: 14px; }
+:where(:root[data-stil="neu"]) .hero .ti { padding-top: 6px; padding-bottom: 6px; }
+:where(:root[data-stil="neu"]) .hero .wx .t { font-size: 44px; margin-top: 6px; }
+:where(:root[data-stil="neu"]) .hero .fc { margin-top: 12px; }
+
+/* ---------- Startseite: Sprungleiste ---------- */
+:where(:root[data-stil="neu"]) nav.jump { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; margin: 14px 0 0; position: sticky; top: var(--topbar-h, 0px); z-index: 20; scrollbar-width: none;
+  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
+:where(:root[data-stil="neu"]) nav.jump::-webkit-scrollbar { display: none; }
+:where(:root[data-stil="neu"]) .searching > nav.jump { display: none; }
+:where(:root[data-stil="neu"]) .jump button { flex: none; padding: 7px 13px; background: var(--bg2); border-color: var(--line); border-radius: 999px; font-weight: 600; }
+:where(:root[data-stil="neu"]) .jump button i { width: 9px; height: 9px; border-radius: 3px; background: var(--g); }
+:where(:root[data-stil="neu"]) .jump button:hover { border-color: var(--g); }
+:where(:root[data-stil="neu"]) .jump button.on { background: color-mix(in srgb, var(--g) 22%, var(--bg2)); border-color: var(--g); }
+
+/* ---------- Startseite: Angeheftet und Zuletzt als schmale Leiste ---------- */
+:where(:root[data-stil="neu"]) .sec.pinned { margin-top: 14px; }
+:where(:root[data-stil="neu"]) .sec.pinned .sec-h { margin-bottom: 8px; }
+:where(:root[data-stil="neu"]) .sec.pinned .sec-h h2 { font-size: 15px; }
+:where(:root[data-stil="neu"]) .sec.pinned .sec-h > span { display: none; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile { flex: 1 1 190px; max-width: 290px; min-height: 0; padding: 9px 40px 9px 10px; grid-template-columns: calc(34px * var(--icon, 1)) minmax(0,1fr); gap: 0 11px; align-content: center; background: var(--bg2); border-color: var(--line); }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .ico { grid-row: span 2; width: calc(34px * var(--icon, 1)); height: calc(34px * var(--icon, 1)); align-self: center; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile p { display: none; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .live { margin: 0; min-height: 0; }
+
+/* ---------- Startseite: Bereiche als Schubladen ---------- */
+:where(:root[data-stil="neu"]) div:has(> .sec) { container-type: inline-size; }
+:where(:root[data-stil="neu"]) div > .sec { display: grid; grid-template-columns: 168px minmax(0,1fr); gap: 0 12px; align-items: start; margin-top: 10px; padding: 10px 10px 10px 14px; border: 1px solid var(--line); border-radius: var(--r);
+  background: color-mix(in srgb, var(--bg2) var(--alpha, 100%), transparent); box-shadow: inset 4px 0 0 var(--g); scroll-margin-top: calc(var(--topbar-h, 0px) + 56px); }
+:where(:root[data-stil="neu"]) div > .sec.hidden { display: none; }
+:where(:root[data-stil="neu"]) div > .sec + .sec { margin-top: 20px; } /* Abstand zwischen den Bereichen */
+:where(:root[data-stil="neu"]) div > .sec .sec-h { flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; padding: 10px 4px 6px 2px; position: relative; min-width: 0; }
+:where(:root[data-stil="neu"]) div > .sec .sec-h h2 { font-size: 17px; }
+:where(:root[data-stil="neu"]) div > .sec .sec-h h2 i { display: none; }
+:where(:root[data-stil="neu"]) div > .sec .sec-h > span { font-size: 12.5px; line-height: 1.35; }
+:where(:root[data-stil="neu"]) div > .sec.foldable .sec-h::after { position: absolute; right: 4px; top: 10px; margin: 0; }
+:where(:root[data-stil="neu"]) div.no-head > .sec { grid-template-columns: minmax(0,1fr); }
+:where(:root[data-stil="neu"]) div > .sec.closed { padding-top: 4px; padding-bottom: 4px; }
+:where(:root[data-stil="neu"]) div > .sec .tiles { grid-template-columns: repeat(auto-fill, minmax(min(var(--tmin-u, var(--tmin, 208px)), 100%), 1fr)); gap: 4px; align-self: center; }
+:where(:root[data-stil="neu"]) div > .sec .tiles[data-cols] { grid-template-columns: repeat(auto-fill, minmax(max(var(--tmin-c, 150px), calc((100% - (var(--cols) - 1) * 12px) / var(--cols))), 1fr)); }
+:where(:root[data-stil="neu"]) .sec .tile { min-height: 62px; padding: 10px; gap: 1px 11px; grid-template-columns: calc(36px * var(--icon, 1)) minmax(0,1fr); align-content: center; background: transparent; border-color: transparent; }
+:where(:root[data-stil="neu"]) .sec .tile:is(:hover, :focus-visible) { transform: none; box-shadow: none; background: color-mix(in srgb, var(--g) 12%, var(--bg2)); }
+:where(:root[data-stil="neu"]) .sec .tile .ico { width: calc(36px * var(--icon, 1)); height: calc(36px * var(--icon, 1)); align-self: center; }
+:where(:root[data-stil="neu"]) .sec .tile .ico svg { width: calc(18px * var(--icon, 1)); height: calc(18px * var(--icon, 1)); }
+:where(:root[data-stil="neu"]) .sec .tile h3 { font-size: 14.5px; margin: 0; }
+:where(:root[data-stil="neu"]) .sec .tile p { font-size: 12px; line-height: 1.35; }
+:where(:root[data-stil="neu"]) .sec .tile .live { margin-top: 2px; min-height: 0; }
+:where(:root[data-stil="neu"]) .sec .tile .live:empty { display: none; }
+:where(:root[data-stil="neu"]) .sec .tile .tact { top: 4px; right: 4px; }
+:where(:root[data-stil="neu"]) .sec .tile .pin.on { opacity: 0; }
+:where(:root[data-stil="neu"]) .sec .tile:is(:hover, :focus-within) :is(.pin, .bell), :where(:root[data-stil="neu"]) .arranging .sec .tile .pin.on { opacity: 1; }
+:where(:root[data-stil="neu"]) .sec.pinned .tile .tact { top: 50%; transform: translateY(-50%); }
+
+@container (max-width: 700px) {
+  :where(:root[data-stil="neu"]) div > .sec { grid-template-columns: minmax(0,1fr); padding: 6px 8px 8px 12px; }
+  :where(:root[data-stil="neu"]) div > .sec .sec-h { flex-direction: row; align-items: baseline; gap: 10px; padding: 6px 24px 6px 2px; }
+  :where(:root[data-stil="neu"]) div > .sec .sec-h > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  :where(:root[data-stil="neu"]) div > .sec.foldable .sec-h::after { top: 6px; }
+}
+/* Handy: zwei Spalten, dafür ohne Beschreibung */
+@media (max-width: 560px) {
+  :where(:root[data-stil="neu"][data-tiles="karten"]) div > .sec .tiles:not([data-cols]) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile { padding: 8px 4px; gap: 1px 9px; grid-template-columns: calc(32px * var(--icon, 1)) minmax(0,1fr); }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile .ico { width: calc(32px * var(--icon, 1)); height: calc(32px * var(--icon, 1)); }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile h3 { font-size: 13.5px; overflow-wrap: anywhere; hyphens: auto; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile p { display: none; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile { flex-basis: 140px; padding-right: 8px; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile :is(.pin, .bell) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { :where(:root[data-stil="neu"]) * { scroll-behavior: auto !important; } }
+/* Wetter ohne Ort: eine schmale Zeile statt einer großen Fläche */
+:root[data-stil="neu"] .hero .wx:not(.off):has(> #setCity) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; align-self: start; }
+:root[data-stil="neu"] .hero .wx:has(> #setCity) p { margin: 0 !important; flex: 1 1 240px; }
+/* Handy: mehr Platz für die Namen */
+@media (max-width: 560px) {
+  :where(:root[data-stil="neu"]) body main.wrap { padding-left: 12px; padding-right: 12px; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile h3 { font-size: 13px; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile .live { flex-wrap: nowrap; align-items: baseline; }
+  :where(:root[data-stil="neu"]) div > .sec .sec-h h2 { flex: none; }
+}
+/* Überschriften mit Umschaltern: lieber als Ganzes umbrechen als die Knöpfe stapeln (am Handy dürfen sie umbrechen) */
+:where(:root[data-stil="neu"]) body .panel-h { flex-wrap: wrap; gap: 8px 10px; }
+@media (min-width: 561px) { :where(:root[data-stil="neu"]) body .panel-h .tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; } }
+:root[data-stil="neu"] .hero .wx:has(> #setCity) > .label { flex-basis: 100%; }
+/* Einstellungen „Abstände: kompakt“ und Listenansicht */
+:root[data-stil="neu"][data-density="kompakt"][data-tiles="karten"] div > .sec .tile { padding-top: 6px; padding-bottom: 6px; min-height: 50px; }
+:root[data-stil="neu"][data-tiles="liste"] .sec .tile .live { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) {
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile .live { display: block; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile .live .dot { display: inline-block; margin-right: 5px; vertical-align: middle; }
+}
+/* Beim Anordnen sind Stecknadel und Glocke auch am Handy da */
+@media (max-width: 560px) { :root[data-stil="neu"][data-tiles="karten"] .arranging .sec .tile :is(.pin, .bell) { display: inline-flex; } }

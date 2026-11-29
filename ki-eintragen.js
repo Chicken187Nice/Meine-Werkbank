@@ -6,6 +6,7 @@
 // fragenden Kontos und nur in Kacheln, die dieses Konto benutzen darf.
 'use strict';
 const crypto = require('crypto');
+const INTL = require('./ki-eintragen-sprachen.js'); // die anderen Sprachen der Website
 
 module.exports = ({ K }) => {
   const arr = v => Array.isArray(v) ? v : [];
@@ -193,7 +194,7 @@ module.exports = ({ K }) => {
   };
 
   // ---------- Ist das ein Auftrag zum Eintragen, und wohin? ----------
-  const STRONG = /(?<![a-zäöü])(?:trage?|trägst|eintragen|einzutragen|notiere?n?|notierst|füge?n?|fügst|hinzufügen|hinzuzufügen|vormerken|erinnere? mich|erinnerst|merk(?:e)? (?:dir|mir))(?![a-zäöü])/;
+  const STRONG = /(?<![a-zäöü])(?:trage?|trägst|eintragen|einzutragen|notiere?n?|notierst|füge?n?|fügst|hinzufügen|hinzuzufügen|vormerken|erinnere? mich|erinnerst|merk(?:e)? (?:dir|mir)|wecke? mich|stell(?:e|st)?\s+(?:(?:mir|bitte|mal)\s+){0,3}(?:(?:einen?|den)\s+)?(?:wecker|alarm))(?![a-zäöü])/;
   const WEAK = /(?<![a-zäöü])(?:erstelle?n?|anlegen|lege?|speichere?n?|setze?n?|packe?n?|schreibe?n?|buche?n?|mache?n?|übernimm|aufnehmen|nimm)(?![a-zäöü])/;
   const QUESTION = /^\s*(?:(?:und\s+)?(?:was|welche[a-z]*|wann|wie|wo|warum|wieso|wer|hab(?:e)? ich|hast du|ist|sind|gibt|steht|zeige?|liste|erkläre?|kann ich|darf ich|muss ich))(?![a-zäöü])/;
   const PREFIX = /^\s*(?:(?:bitte\s+)?neue[rsn]?\s+)?(termin|aufgabe|to-?do|notiz|countdown|abo|gewohnheit|buchung|ausgabe|einnahme|einkaufsliste|sparziel|lernkarte|karteikarte)\s*:|^\s*neue[rsn]?\s+(termin|aufgabe|to-?do|notiz|countdown|abo|gewohnheit|buchung|ausgabe|einnahme|sparziel|lernkarte|karteikarte)(?![a-zäöü])/;
@@ -205,11 +206,17 @@ module.exports = ({ K }) => {
   });
   // „… und setz Milch auf die Einkaufsliste“: Jeder Teil mit eigenem Verb hat sein eigenes Ziel
   const SPLIT = /(?:\s*;|\.\s|,?\s+und\s|,?\s+außerdem\s|,?\s+dann\s)\s*(?=(?:bitte\s+)?(?:trage?|setze?|packe?|füge?|schreibe?|notiere?|erstelle?|lege?|erinnere?|speichere?|buche?|merke?)\s)/;
-  function detect(message, before) {
+  // Erst in der Sprache der Website, sonst auf Deutsch (deutsche Aufträge gehen immer)
+  function detect(message, before, lang = 'de') {
+    if (lang === 'de') return detectDe(message, before);
+    const own = INTL.detect(lang, message, before, Object.keys(T), dates, times); if (own) return { ...own, lang };
+    const german = detectDe(message, before); return german && { ...german, lang: 'de' };
+  }
+  function detectDe(message, before) {
     const q = String(message).toLowerCase().trim(), parts = q.split(SPLIT);
-    if (parts.length > 1 && !QUESTION.test(q)) { const found = parts.map(x => detect(x)).filter(Boolean); if (found.length) return { targets: [...new Set(found.flatMap(x => x.targets))].slice(0, 3) }; }
+    if (parts.length > 1 && !QUESTION.test(q)) { const found = parts.map(x => detectDe(x)).filter(Boolean); if (found.length) return { targets: [...new Set(found.flatMap(x => x.targets))].slice(0, 3) }; }
     const follow = /^(?:und|auch|noch|ebenso|dasselbe|das gleiche)(?![a-zäöü])/.test(q) && q.length < 120 && !QUESTION.test(q);
-    if (before && follow && !STRONG.test(q) && !match(q).length) { const b = detect(before); return b ? { ...b, follow: true } : null; }
+    if (before && follow && !STRONG.test(q) && !match(q).length) { const b = detectDe(before); return b ? { ...b, follow: true } : null; }
     if (QUESTION.test(q)) return null;
     // „Buche 20 € …“ ist auch ohne genanntes Ziel eindeutig
     const prefix = PREFIX.exec(q), strong = STRONG.test(q) || (/^(?:bitte\s+)?buche?\s/.test(q) && /\d\s*(?:€|euro)/.test(q)), direct = named(q);
@@ -221,7 +228,7 @@ module.exports = ({ K }) => {
       if (/€|\beuro\b|ausgegeben|bezahlt/.test(q)) targets = ['finanzen'];
       else if (/\bgearbeitet\b/.test(q)) targets = ['arbeitszeit'];
       else if (/\b(?:film|serie|buch)\b/.test(q) && !times(q).length) targets = ['merkliste'];
-      else if (dates(q).length || times(q).length || /geburtstag/.test(q)) targets = ['kalender'];
+      else if (dates(q).length || times(q).length || /geburtstag|wecker|wecke? mich/.test(q)) targets = ['kalender'];
       else if (/erinner/.test(q)) targets = ['aufgaben'];
       else if (/(?<![a-zäöü])(?:notiere?|merk(?:e)? (?:dir|mir))(?![a-zäöü])/.test(q)) targets = ['notizen'];
     }
@@ -232,51 +239,59 @@ module.exports = ({ K }) => {
   const ex = f => f.typ === 'date' ? 'Datumsangabe wörtlich aus dem Auftrag, z. B. „nächsten Dienstag“ oder „3.12.“' : f.typ === 'time' ? 'Uhrzeit als HH:MM' : f.typ === 'zahl' ? 'nur die Zahl' : f.typ === 'wahl' ? 'eine von: ' + f.opts.map(o => o[0] ? (o[0] === o[1] ? o[0] : `${o[0]} (${o[1]})`) : `"" (${o[1]})`).join(', ') : '';
   const schema = targets => ({ type: 'object', required: targets, properties: Object.fromEntries(targets.map(id => [id, { type: 'array', maxItems: 12, items: { type: 'object', required: T[id].fields.map(f => f.k),
     properties: Object.fromEntries(T[id].fields.map(f => [f.k, f.typ === 'wahl' ? { type: 'string', enum: f.opts.map(o => o[0]) } : { type: 'string' }])) } }])) });
-  function prompt(targets, message, context) {
-    const system = ['Du zerlegst einen Auftrag auf Deutsch in Einträge für eine App. Antworte nur mit JSON.',
+  function prompt(targets, message, context, language = 'Deutsch') {
+    const system = [`Du zerlegst einen Auftrag auf ${language} in Einträge für eine App. Antworte nur mit JSON.`,
+      ...(language !== 'Deutsch' ? [`Titel, Notizen und alle freien Texte bleiben auf ${language}, genau wie im Auftrag. Übersetze sie nicht. Datumsangaben ebenfalls wörtlich auf ${language} übernehmen.`] : []),
       'Regeln: Erfinde nichts. Was nicht genannt ist, bleibt "". Pro Sache genau ein Eintrag; bei mehreren Tagen, Artikeln oder Dingen mehrere Einträge. Lege nur an, worum gebeten wird, sonst leere Liste. Titel kurz, ohne „trag ein“, Datum und Uhrzeit. Datumsangaben nicht umrechnen, sondern wörtlich übernehmen.',
       ...targets.map(id => `Liste "${id}" (${T[id].name}):\n${T[id].fields.map(f => `- ${f.k}: ${f.l}${[f.hint, ex(f)].filter(Boolean).map(x => '; ' + x).join('')}`).join('\n')}`)].join('\n\n');
     return [{ role: 'system', content: system }, { role: 'user', content: (context ? `Zusammenhang, nur um „das“ oder „auch“ zu verstehen:\n${context}\n\n` : '') + `Auftrag: ${message}` }];
   }
 
   // ---------- Antwort des Modells in geprüfte Vorschläge verwandeln ----------
-  function proposals(targets, raw, message, before) {
+  function proposals(targets, raw, message, before, lang = 'de') {
+    const other = Object.hasOwn(INTL.LANGS, lang) ? INTL.LANGS[lang] : null;
+    // Angaben aus anderen Sprachen in die deutsche Form bringen, dann liest sie derselbe Teil
+    const N = s => other ? other.norm(s) : s;
+    // In diesen Sprachen trennt das Komma Tausender: „1,200“
+    const plain = s => ['en', 'ja', 'zh'].includes(lang) ? s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1') : s;
     let j; try { j = JSON.parse(raw); } catch { return []; }
     const items = targets.flatMap(id => arr(j?.[id]).filter(x => x && typeof x === 'object').map(x => ({ id, x }))).slice(0, 12), out = [], seen = new Set();
     // Bei genau einem Eintrag gelten die Angaben aus dem Text: Das ist zuverlässiger als das Modell
-    const source = before ? before + '\n' + message : message, single = items.length === 1;
+    const raws = before ? before + '\n' + message : message, source = other ? raws + '\n' + N(raws) : raws, said = N(message), single = items.length === 1;
     for (const { id, x } of items) {
-      const t = T[id], inText = dates(message, t.back), clock = times(message), amounts = money(message), v = {};
+      const t = T[id], inText = dates(said, t.back), clock = times(said), amounts = money(said), v = {};
       for (const f of t.fields) {
         const model = typeof x[f.k] === 'string' || typeof x[f.k] === 'number' ? String(x[f.k]).trim() : '';
         if (f.typ === 'date') {
-          const own = model ? dates(model, t.back)[0]?.ymd || dates('am ' + model, t.back)[0]?.ymd : null, second = f.k === 'bis';
+          const m = model && N(model), own = m ? dates(m, t.back)[0]?.ymd || dates('am ' + m, t.back)[0]?.ymd : null, second = f.k === 'bis';
           let s = '';
           if (single && inText.length === 1) s = second ? '' : inText[0].ymd;
-          else if (single && inText.length === 2 && t.fields.some(y => y.k === 'bis' && y.typ === 'date') && /bis|–|-/.test(message)) s = inText[second ? 1 : 0].ymd;
+          else if (single && inText.length === 2 && t.fields.some(y => y.k === 'bis' && y.typ === 'date') && /bis|–|-/.test(said)) s = inText[second ? 1 : 0].ymd;
           else s = own || (!second && inText.length === 1 ? inText[0].ymd : '');
           if (!s && !second && !inText.length && !model && f.heute) s = today();
-          if (!s && !second && !inText.length && before) s = own || dates(before, t.back)[0]?.ymd || (f.heute ? today() : '');
+          if (!s && !second && !inText.length && before) s = own || dates(N(before), t.back)[0]?.ymd || (f.heute ? today() : '');
           v[f.k] = s;
         } else if (f.typ === 'time') {
-          const own = isTime(model) ? model : times(model)[0] || (/^\d{1,2}$/.test(model) ? times(model + ' Uhr')[0] : '') || '';
+          const own = isTime(model) ? model : times(N(model))[0] || (/^\d{1,2}$/.test(model) ? times(model + ' Uhr')[0] : '') || '';
           const second = f.k === 'bis';
           if (single && clock.length) v[f.k] = second ? (t.fields.some(y => y.k === 'von') ? clock[1] || '' : '') : clock[0];
-          else v[f.k] = clock.includes(own) || times(source).includes(own) ? own : '';
+          else v[f.k] = clock.includes(own) || times(N(raws)).includes(own) ? own : '';
         } else if (f.typ === 'zahl') {
-          let n = number(model);
+          let n = number(plain(model));
           if (single && f.k === 'betrag' && amounts.length === 1) n = amounts[0];
           // Zahlen, die nirgends stehen, hat das Modell erfunden
-          if (n !== null && !(amounts.includes(n) || (source.match(/\d+(?:[.,]\d+)?/g) || []).some(s => number(s) === n))) n = null;
+          if (n !== null && !(amounts.includes(n) || (plain(source).match(/\d+(?:[.,]\d+)?/g) || []).some(s => number(s) === n))) n = null;
           if (n !== null && (n < (f.min ?? -Infinity) || n > (f.max ?? Infinity))) n = null;
           v[f.k] = n === null ? '' : String(n).replace('.', ',');
         } else if (f.typ === 'wahl') v[f.k] = f.opts.some(o => o[0] === model) ? model : f.dflt ?? f.opts[0][0];
-        else v[f.k] = f.typ === 'lang' ? many(model, f.max) : one(model, f.max);
+        else { // Das Befehlswort gehört nicht in den Titel („Ajoute dentiste“ → „Dentiste“)
+          const text = other && f.typ === 'text' ? model.replace(other.lead, '') : model, clean = text && text !== model ? text[0].toUpperCase() + text.slice(1) : model;
+          v[f.k] = f.typ === 'lang' ? many(clean, f.max) : one(clean, f.max); }
       }
       // „bis 16 Uhr“ hat im Kalender kein eigenes Feld
-      if (id === 'kalender') { if (single && clock.length > 1 && !v.notiz) v.notiz = `bis ${clock[1]} Uhr`;
-        if (single && /\bjede[nrs]? (?:woche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|wöchentlich|\b(?:montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags)\b/i.test(message)) v.wiederholung = 'weekly';
-        else if (single && /jeden monat|monatlich/i.test(message)) v.wiederholung = 'monthly'; else if (single && /jedes jahr|jährlich|geburtstag/i.test(message)) v.wiederholung = 'yearly';
+      if (id === 'kalender') { if (single && clock.length > 1 && !v.notiz) v.notiz = other ? other.until(clock[1]) : `bis ${clock[1]} Uhr`;
+        if (single && /\bjede[nrs]? (?:woche|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)|wöchentlich|\b(?:montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags)\b/i.test(said)) v.wiederholung = 'weekly';
+        else if (single && /jeden monat|monatlich/i.test(said)) v.wiederholung = 'monthly'; else if (single && /jedes jahr|jährlich|geburtstag/i.test(said)) v.wiederholung = 'yearly';
         else if (!/jede|lich|geburtstag|montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags/i.test(source)) v.wiederholung = ''; }
       const main = t.fields.find(f => f.req && (f.typ === 'text' || f.typ === 'lang'));
       if (main && !v[main.k] && !t.fields.some(f => f.typ !== 'wahl' && f.k !== main.k && v[f.k])) continue; // leerer Eintrag

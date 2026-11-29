@@ -141,6 +141,46 @@ Die Kachel **Jellyfin** (Bereich Freizeit) zeigt Filme und Serien in der Werkban
 - Von unterwegs (playit) ist die Qualität auf „mittel“ voreingestellt. Umwandeln rechnet ohne Grafikkarte auf dem Prozessor.
 - Adresse ändern: `WB_JELLYFIN_URL` in `.env` (Standard `http://host.docker.internal:8096`).
 
+## Sprache
+
+Die Websiten gibt es auf **Deutsch, Englisch, Französisch, Spanisch, Japanisch und Chinesisch (vereinfacht)**.
+
+- **Beim Einrichten** wählst du oben auf der Anmeldeseite die Sprache der Website. Sie gilt für alle, die selbst nichts gewählt haben.
+- **Jeder Nutzer** stellt seine Sprache für sich um: Das Feld steht ganz oben in den Einstellungen und zeigt die gewählte Sprache.
+- **Sprache der Website später ändern** (nur Owner): in den Einstellungen die Sprache wählen und darunter **„… auch als Sprache der Website festlegen“** anklicken.
+- Auf der Anmeldeseite lässt sich die Sprache ebenfalls wählen; der Browser merkt sie sich.
+
+**In deiner Sprache** sind außerdem:
+
+- **Eintragen lassen** mit der KI (siehe KI-Assistent).
+- **Bewerbungsunterlagen:** Überschriften, Beschriftungen, die festen Sätze des Anschreibens, Datumsangaben und angeklickte Vorschläge. Was du selbst schreibst, bleibt, wie du es getippt hast – schreib deine eigenen Sätze also in der Sprache, in der die Bewerbung sein soll.
+- **Rezepte und Nachrichten aus dem Internet:** Die Werkbank übersetzt sie mit dem Sprachmodell auf deinem Server (siehe unten).
+
+Was **nicht** übersetzt wird: deine eigenen Einträge, Nachrichten im Messenger und die Namen aus deiner Jellyfin-Mediathek. Zahlen und Beträge behalten die deutsche Schreibweise. Heißt ein eigener Eintrag genau wie ein Wort der Oberfläche (etwa „Heute“), kann dieses Wort auf der betreffenden Seite deutsch bleiben. Japanisch und Chinesisch hat noch niemand geprüft, der die Sprache als Muttersprache spricht.
+
+**Übersetzungen ändern:** Die Texte stehen in `i18n/*.txt`, eine Zeile je Text: `Deutsch¦English¦Français¦Español¦日本語¦中文`. `{0}` steht für einen eingesetzten Wert, `<0>…</0>` für fett oder einen Link, `\n` für einen Zeilenumbruch. Eine leere Spalte bleibt deutsch. Danach neu bauen: `docker compose up -d --build` (mit denselben `--profile`-Angaben wie sonst).
+
+### Übersetzte Rezepte und Nachrichten
+
+- Dafür muss der KI-Assistent eingerichtet sein (Modell `qwen3.5:4b`, änderbar mit `WB_KI_TRANSLATE_MODEL` in `.env`). Nichts geht an einen Übersetzungsdienst. Wer die Kachel Rezepte oder Wochenbericht nutzen darf, bekommt die Übersetzung, auch ohne die KI-Kachel.
+- Es dauert: Namen und Überschriften nach etwa einer Minute, ein ganzes Rezept nach einigen Minuten, ein Wochenbericht nach etwa 10 bis 20 Minuten. Solange steht das Original da, die Seite lädt die Übersetzung von selbst nach. Jeder Text wird nur einmal übersetzt und dann gespeichert.
+- Rezepte werden beim Öffnen oder Übernehmen übersetzt, Wochenberichte im Hintergrund, sobald sie erstellt sind.
+- Fragen im KI-Chat gehen vor: Die Übersetzung pausiert dann.
+- Ein kleines Modell macht Fehler. Prüfe bei Rezepten Mengen und Zeiten am Original (Link im Rezept).
+
+## Aussehen: Neu oder Klassisch
+
+Es gibt zwei Erscheinungsbilder. Umschalten: **Zahnrad** oben rechts, ganz oben **Aussehen: Neu | Klassisch**. Das gilt nur für das eigene Konto, wirkt sofort und lässt sich genauso wieder zurückstellen. Deine Einträge und Einstellungen bleiben dabei erhalten.
+
+| | Neu (Standard) | Klassisch |
+|---|---|---|
+| Startseite | niedrigerer Kopfbereich; ohne Wetter-Ort nur eine schmale Zeile | wie vor dem Umbau |
+| Angeheftet und Zuletzt benutzt | kompakte Leiste | große Kacheln |
+| Bereiche | Sprungleiste, die beim Scrollen oben bleibt; jeder Bereich in einem Rahmen mit Farbkante, Name links | Überschriften untereinander |
+| App-Seiten | flachere Kopfzeile, ruhigere Flächen | wie vor dem Umbau |
+
+Eigene Einstellungen (Darstellung und Maße der Kacheln, Kartenstil, Abstände, Spalten, Vorlagen) gelten in beiden. **Alles auf Standard** und Vorlagen ändern das Aussehen nicht.
+
 ## Persönliche Einstellungen
 
 Das **Zahnrad** oben rechts (oder **Mein Konto**) öffnet die Einstellungen. Sie gelten nur für das eigene Konto, wirken sofort und lassen sich mit **Rückgängig** zurücknehmen. Das Suchfeld findet jede Einstellung.
@@ -183,7 +223,7 @@ Eine Vorlage stellt Farben, Hintergrund, Schrift, Form, Kachelansicht und Cockpi
 
 Der Wochenbericht fasst die **wichtigsten Ereignisse der letzten 7 Tage** zusammen, statt Meldungen aufzulisten. Meldungen zum selben Ereignis werden gebündelt; vorne steht, worüber mehrere Quellen, oft und an mehreren Tagen berichten. Stichwörter bevorzugen passende Ereignisse oder zeigen auf Wunsch nur diese.
 
-- Die Texte bestehen aus Sätzen der Quellen. Es ist kein KI-Dienst beteiligt, und außer den Feeds wird nichts abgerufen.
+- Die Texte bestehen aus Sätzen der Quellen. Es ist kein fremder KI-Dienst beteiligt, und außer den Feeds wird nichts abgerufen. Berichte in einer anderen Sprache als deiner übersetzt das Modell auf deinem Server (siehe **Sprache**).
 - Viele Feeds zeigen nur die letzten ein bis zwei Tage. Mit **Automatisch** sammelt der Server deshalb stündlich und erstellt montags ab 7 Uhr den Bericht.
 - Je mehr Quellen sich überschneiden, desto besser erkennt er, was wichtig war.
 
@@ -231,11 +271,27 @@ Sendungsnummer, Dienst und Inhalt eintragen. Automatischen Status gibt es nur f�
 (API „Shipment Tracking - Unified“), einzutragen auf der Pakete-Seite durch einen Admin. Dabei wird die Sendungsnummer an DHL übermittelt.
 Bei anderen Diensten den Stand selbst setzen; der Link öffnet die Verfolgung beim Anbieter.
 
+## Suche
+
+Das Suchfeld oben auf der Startseite findet Kacheln **und deine eigenen Einträge**: Notizen, Aufgaben, Termine, Countdowns, Merkliste, Ablage,
+Lesezeichen, Küche, Abos, Finanzen, Pakete, Schule, Reisen, Gewohnheiten, Berichtsheft, Haushalt und Fahrzeug. Ab zwei Zeichen erscheinen die Treffer,
+mit **Pfeil runter** und **Enter** öffnest du die Kachel dazu. Durchsucht wird nur, was dir selbst gehört und in Kacheln liegt, die du nutzen darfst.
+Messenger-Nachrichten sind verschlüsselt und werden nicht durchsucht.
+
+## Haushalt, Fahrzeug, Wetter
+
+- **Haushalt:** wiederkehrende Aufgaben anlegen (oder einen Vorschlag antippen) und mit **Erledigt** abhaken. Fälliges steht oben, auf der Startseite unter „Heute“ und im Kalender.
+- **Fahrzeug:** Fahrzeug anlegen, die Termine für Hauptuntersuchung, Versicherung und Service eintragen und beim Tanken Kilometerstand, Liter und Preis notieren.
+  Der Verbrauch wird von vollem Tank zu vollem Tank gerechnet, deshalb erscheint er ab der zweiten vollen Füllung. Erinnerungen kommen 30 Tage vorher.
+- **Wetter:** die nächsten 48 Stunden und sieben Tage für den Ort, der auch auf der Startseite gilt. Die Daten holt dein Browser direkt bei Open-Meteo; dabei werden die Koordinaten des Orts übermittelt.
+
+Neue Nutzer bekommen die drei Kacheln erst, wenn du sie in der **Verwaltung** freigibst.
+
 ## Kalender
 
 - **+ Termin** oder Doppelklick auf einen Tag. Termine können mehrtägig sein und sich wöchentlich, monatlich oder jährlich wiederholen.
 - Oben das **Bundesland** wählen, dann stimmen die Feiertage.
-- Zusätzlich erscheinen fällige Aufgaben, Countdowns, Reisen und Kündigungsfristen, aber nur aus Kacheln, die du selbst nutzen darfst. Ändern kannst du sie in der jeweiligen Kachel.
+- Zusätzlich erscheinen fällige Aufgaben, Countdowns, Reisen, Kündigungsfristen, Haushalt und Fahrzeugtermine, aber nur aus Kacheln, die du selbst nutzen darfst. Ändern kannst du sie in der jeweiligen Kachel.
 - **Als .ics speichern** erzeugt eine Datei mit deinen eigenen Terminen für Handy oder Outlook. Die Werkbank gleicht sich nicht selbst mit anderen Kalendern ab.
 
 ## Arbeitszeit
@@ -256,7 +312,7 @@ Neue Kacheln sieht zuerst nur der Owner. Für andere Nutzer gibst du sie in der 
 
 Ein Sprachmodell, das auf deinem eigenen Server läuft (Ollama). Nichts geht an einen fremden KI-Dienst.
 
-**Einrichten** (einmal, lädt mehrere Gigabyte):
+**Einrichten** (einmal, lädt mehrere Gigabyte, darin etwa 1 GB für die Spracheingabe):
 
 ```
 bash ki-einrichten.sh qwen3.5:4b qwen3.5:2b
@@ -277,6 +333,16 @@ Ohne Internet-Zugriff von außen lässt du `--profile internet` weg. Unter Windo
 - Nie Passwörter, Schlüssel oder den Messenger.
 - Mit abgewähltem **Meine Daten nutzen** gar nichts davon (antwortet dann schneller).
 
+### Sprechen statt tippen
+
+Der **Mikrofon-Knopf** neben dem Eingabefeld nimmt auf (höchstens 60 Sekunden). Ein zweiter Klick beendet die Aufnahme, danach steht der Text im Feld. Prüf ihn und drück **Fragen**: Abgeschickt wird nie von selbst. **Verwerfen** bricht ab.
+
+- Erkannt wird in der Sprache, die du für die Website eingestellt hast.
+- Die Erkennung läuft mit Whisper auf deinem Server. Die Aufnahme geht nirgendwo anders hin und wird nicht gespeichert.
+- Beim ersten Mal fragt der Browser nach dem Mikrofon. Es funktioniert nur über eine verschlüsselte Adresse (`https`) oder direkt am Server (`localhost`).
+- Ein paar Sekunden Sprache brauchen etwa 7 Sekunden zum Umwandeln. Namen und Fachwörter versteht das Modell nicht immer richtig.
+- Ein genaueres, aber langsameres Modell: `WB_STT_MODEL=medium` in `.env` eintragen und `bash ki-einrichten.sh` erneut ausführen (lädt etwa 1,5 GB).
+
 ### Eintragen lassen
 
 Schreib einfach, was wohin soll:
@@ -286,6 +352,16 @@ Schreib einfach, was wohin soll:
 - „Neue Aufgabe: Berichtsheft abgeben bis Freitag, hohe Priorität“
 - „Trag ein, dass ich gestern 12,50 € für Döner ausgegeben habe“
 
+Das geht in **der Sprache, die du für die Website eingestellt hast** (Deutsch geht immer), zum Beispiel:
+
+- „Add dentist tomorrow at 3 pm to the calendar“
+- « Ajoute dentiste demain à 15 h au calendrier »
+- «Añade leche y huevos a la lista de la compra»
+- 「明日15時に歯医者をカレンダーに追加して」
+- “把明天15点看牙医添加到日历”
+
+Einen Wecker gibt es nicht: „Stell einen Wecker morgen um 6“ wird ein Kalendereintrag, es klingelt nichts.
+
 Die KI **speichert nie von selbst**. Sie zeigt eine Karte mit den Angaben; du kannst sie ändern, mit **Eintragen** speichern oder **Verwerfen**. Datum, Uhrzeit und Beträge liest der Server selbst aus deinem Text.
 
 Möglich in: Kalender, Aufgaben, Notizen, Küche (Einkaufsliste, Vorrat), Finanzen (Buchung, Sparziel), Abo-Killer, Countdowns, Gewohnheiten, Merkliste, Ablage, Pakete, Schule (Note), Arbeitszeit, Berichtsheft, C#-Trainer (Lernkarte) und Reiseplaner (Packliste). Immer nur in Kacheln, die dein Konto benutzen darf, und nur bei deinen eigenen Einträgen. Ändern und Löschen geht nur in der Kachel selbst. Vorhandenes wird nie überschrieben.
@@ -294,7 +370,7 @@ Hast du dieselbe Kachel noch in einem anderen Fenster offen, lädt es beim näch
 
 ### Prozessor
 
-Die KI darf höchstens **75 %** des Prozessors nutzen (auf 4 Kernen also 3). `ki-einrichten.sh` rechnet das für deinen Rechner aus und trägt `WB_KI_CPUS` in `.env` ein.
+Die KI darf höchstens **75 %** des Prozessors nutzen (auf 4 Kernen also 3). Sprachmodell und Spracherkennung teilen sich dabei dieselben Kerne. `ki-einrichten.sh` rechnet das für deinen Rechner aus und trägt `WB_KI_CPUS`, `WB_KI_CPUSET` und `WB_STT_THREADS` in `.env` ein.
 
 **Modelle:** `qwen3.5:4b` ist voreingestellt (gründlicher), `qwen3.5:2b` ist schneller, schreibt aber öfter Ungenaues. Umschalten kannst du unter dem Eingabefeld.
 

@@ -13,10 +13,13 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
 ## Features
 
 ### The start page
+- **Six languages:** German, English, French, Spanish, Japanese and Chinese (simplified). The owner picks the site language during setup, and every user can switch their own at the top of the settings. Source texts are German; Japanese and Chinese have not been reviewed by native speakers.
 - **Tiles in colour-coded groups:** Everyday, Organisation, Apprenticeship, Style & Social, Leisure, Tools and Tech.
 - **"Today" feed:** shows what needs your attention, e.g. an unfinished training log, a due subscription or a Pi-hole warning.
 - **Notifications:** configurable per tile. Hover an icon to mute it, with undo.
 - **Pins, clock and weather.**
+- **Two appearances:** a new, clearer layout (jump bar, framed groups, compact pins) and the classic one, switchable per user at the top of the settings.
+- **Search:** finds tiles and your own entries across your apps.
 - **Personal settings:** themes, colours, background image, fonts, spacing, free tile arrangement, own groups and link tiles, saved views and much more, per user.
 - **51 one-click templates:** layouts, game-inspired looks (blocky, retro, neon and more), worlds, seasons and classics, with self-drawn backgrounds and an own pixel font. Not affiliated with any game publisher.
 - **Server cockpit:** car-style gauges and warning lamps at both sides (CPU, RAM, temperature, storage, network, uptime). Configurable per user.
@@ -26,9 +29,9 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
 
 | Group | Apps |
 |---|---|
-| **Everyday** | Finances & savings goals · Subscriptions · Kitchen · Habits · Parcels |
+| **Everyday** | Finances & savings goals · Subscriptions · Kitchen · Habits · Parcels · **Household** · **Vehicle** · **Weather** |
 | **Organisation** | **Calendar** · Kanban tasks · Notes · Countdowns · Focus timer · Bookmarks · Travel planner |
-| **Apprenticeship** | Training log (Berichtsheft) · School grades · Weekly summary of the news (RSS) · **C# trainer for Java developers** · Typing trainer · Explainers · Job applications · **Time clock** |
+| **Apprenticeship** | Training log (Berichtsheft) · School grades · Weekly summary of the news (RSS) · **C# trainer for Java developers** · Typing trainer · Explainers · Job applications (documents in your language) · **Time clock** |
 | **Style & Social** | **Weekly outfits** · **E2E-encrypted messenger** |
 | **Leisure & Tools** | Jellyfin · Watch & reading list · Mini games · Decision helper · Calculator · Password generator · Clipboard · **Developer tools** · **Local AI assistant** |
 | **Tech** | **Pi-hole** stats & warnings · **Uptime monitor** (HTTP/TCP/TLS) · System info |
@@ -38,13 +41,15 @@ The user interface is in **German**. The detailed German manual is in [ANLEITUNG
   - Track your pantry, plan your week and get the shopping list built for you.
   - Every recipe has a step-by-step **cooking mode** with timers.
   - Diet filter: all, vegetarian or vegan.
-  - Recipe search online via TheMealDB.
-- **Weekly report:** the most important events of the week, grouped and summarised on your own server from your RSS feeds (no AI service).
+  - Recipe search online via TheMealDB, translated into your language by the local AI model.
+- **Weekly report:** the most important events of the week, grouped and summarised on your own server from your RSS feeds (no AI service). Reports in another language are translated by your local AI model in the background.
 - **Outfits:** 6 new urban looks every Monday (slim top, baggy pants) in black & white or black & red. They come from real shop products with images and direct product links. Old weeks are deleted automatically.
 - **Messenger:** messages, files and voice notes are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, read receipts.
 - **Jellyfin:** browse and play your own Jellyfin library through the dashboard. The Jellyfin token stays on the server.
-- **Local AI assistant (optional):** a language model running on your own machine via Ollama. Ask it from its own page or from the button in the header of any page. It answers general questions and questions about your entries and your server. The server selects the data **before** the question is asked, using the same permissions as the apps, and only from the asking user's own folder. The model has no tools and cannot read anything else. It can also prepare entries (calendar, tasks, notes, shopping list, expenses and more); nothing is saved until you confirm. Limited to 75 % of the CPU. Set up with `bash ki-einrichten.sh` (downloads several GB).
-- **Calendar:** own and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips and cancellation deadlines from the other apps. Export as `.ics`.
+- **Local AI assistant (optional):** a language model running on your own machine via Ollama. Ask it from its own page or from the button in the header of any page. It answers general questions and questions about your entries and your server. The server selects the data **before** the question is asked, using the same permissions as the apps, and only from the asking user's own folder. The model has no tools and cannot read anything else. It can also prepare entries (calendar, tasks, notes, shopping list, expenses and more) from commands in any of the six languages; nothing is saved until you confirm. Voice input: record a question with the microphone button, Whisper (whisper.cpp) transcribes it on your own machine, you check the text and send it. Limited to 75 % of the CPU. Set up with `bash ki-einrichten.sh` (downloads several GB).
+- **Calendar:** own and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips, cancellation deadlines, chores and vehicle dates from the other apps. Export as `.ics`.
+- **Household:** recurring chores with due dates.
+- **Vehicle:** fuel log, consumption, and reminders for inspection, insurance and service.
 - **Time clock:** clock in and out, breaks, overtime balance, legal break warnings, CSV export.
 - **Clipboard:** pass texts and links between phone and PC.
 - **Developer tools:** JSON, Base64/URL/hex, Unix time, regex tester, hashes and UUIDs, JWT, colours and contrast, number bases, text diff. Everything runs in the browser.
@@ -128,7 +133,10 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_PROXY_ALLOW` | `172.16.0.0/12` | Networks that may send a PROXY protocol header (real visitor IP from a tunnel) |
 | `WB_KI` | *(unset)* | `1` starts the Ollama container with `start.sh` (set by `ki-einrichten.sh`) |
 | `WB_KI_MODEL` | `qwen3.5:4b` | Preselected model of the AI assistant |
+| `WB_KI_TRANSLATE_MODEL` | `qwen3.5:4b` | Model that translates recipes and news into the user's language |
 | `WB_KI_CPUS` / `WB_KI_RAM` | `3` / `10g` | Resource limits of the Ollama container. `ki-einrichten.sh` sets the CPU value to 75 % of the host's cores |
+| `WB_KI_CPUSET` | *(all)* | CPU cores shared by Ollama and Whisper, e.g. `0-2` (set by `ki-einrichten.sh`) |
+| `WB_STT_MODEL` / `WB_STT_THREADS` | `small` / `3` | Whisper model and threads for voice input |
 | `WB_OLLAMA_URL` | `http://ollama:11434` | Address of Ollama |
 | `WB_JELLYFIN_URL` | `http://host.docker.internal:8096` | Your Jellyfin server |
 | `WB_MSG_QUOTA_MB` | `300` | Attachment storage per user in the messenger |
@@ -164,6 +172,11 @@ All data lives in the Docker volume `werkbank_werkbank-daten`.
 ├── jellyfin.js          # Jellyfin proxy
 ├── ki.js                # AI assistant: permissions, data selection, Ollama
 ├── ki-eintragen.js      # AI assistant: proposes entries, validates and saves them after a click
+├── ki-sprachen.js       # AI assistant: question keywords for the other languages
+├── ki-eintragen-sprachen.js # AI assistant: entry commands, dates and times in the other languages
+├── uebersetzen.js       # translates recipes and news with the local model, cached
+├── sprachen.js          # loads the translations and adds them to the pages
+├── i18n/                # translations, one line per text: German¦English¦Français¦Español¦日本語¦中文
 ├── bericht.js           # weekly report: groups and summarises news
 ├── werkzeug/skins.py    # draws the template backgrounds (public/assets/skins.css)
 ├── host/sammeln.py      # collects server data for the cockpit (cron)

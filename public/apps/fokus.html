@@ -39,6 +39,7 @@
 <script>
 WB.header('fokus');
 const { $, esc, today, ymd, Store, toast } = WB;
+const tr = s => window.WBI18N?.t(s) ?? s;
 let D = { cfg: { f: 25, p: 5, l: 15, sound: true, auto: false }, log: [] };
 const save = () => Store.set('fokus', D);
 let phase = 'f', round = 0, endAt = 0, left = 0, total = 0, running = false, tick;
@@ -56,7 +57,7 @@ function beep() { if (!D.cfg.sound) return; try { const a = new AudioContext(); 
 function finish(skipped) {
   if (phase === 'f' && !skipped) { round++; D.log.push({ d: today(), m: D.cfg.f, task: $('#task').value.trim() || 'Ohne Aufgabe' }); D.log = D.log.filter(x => x.d >= ymd(new Date(Date.now() - 90*864e5))); save(); stats(); }
   if (phase === 'f') { if (skipped) round++; } beep();
-  if (!skipped && 'Notification' in window && Notification.permission === 'granted') new Notification(phase === 'f' ? 'Pause!' : 'Weiter geht\'s', { body: phase === 'f' ? 'Steh kurz auf.' : 'Nächste Fokusrunde.' });
+  if (!skipped && 'Notification' in window && Notification.permission === 'granted') new Notification(tr(phase === 'f' ? 'Pause!' : 'Weiter geht\'s'), { body: tr(phase === 'f' ? 'Steh kurz auf.' : 'Nächste Fokusrunde.') });
   const next = phase === 'f' ? (round % 4 === 0 ? 'l' : 'p') : 'f'; setPhase(next); if (D.cfg.auto && !skipped) start();
 }
 function start() { running = true; endAt = Date.now() + left * 1000; clearInterval(tick); tick = setInterval(() => { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; draw(); finish(false); } else draw(); }, 250); draw();

@@ -1,0 +1,125 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+an diesem Tag¦on this day¦ce jour-là¦ese día¦この日¦当天
+Datenmenge¦Data volume¦Volume de données¦Volumen de datos¦データ量¦数据量
+{0} empfangen · {1} gesendet¦{0} received · {1} sent¦{0} reçus · {1} envoyés¦{0} recibidos · {1} enviados¦受信 {0}・送信 {1}¦接收 {0} · 发送 {1}
+Adressen¦Addresses¦Adresses¦Direcciones¦アドレス¦地址
+verschiedene IPs¦different IPs¦IP différentes¦IP distintas¦件の異なるIP¦个不同 IP
+Status 400 und höher¦Status 400 and above¦Statut 400 et plus¦Estado 400 o superior¦ステータス400以上¦状态码 400 及以上
+{0}–{1} Uhr: {2} Anfragen, davon {3} Fehler¦{0}–{1} h: {2} requests, {3} of them errors¦{0}–{1} h : {2} requêtes, dont {3} erreurs¦{0}–{1} h: {2} peticiones, {3} con error¦{0}～{1}時：リクエスト{2}件、うちエラー{3}件¦{0}–{1} 时：{2} 个请求，其中 {3} 个错误
+Herkunft¦Origin¦Origine¦Origen¦アクセス元¦来源
+Zuletzt¦Last seen¦Dernier accès¦Último¦最終¦最近一次
+Keine Zugriffe¦No access¦Aucun accès¦Sin accesos¦アクセスなし¦无访问
+Zeit¦Time¦Heure¦Hora¦時刻¦时间
+Anfrage¦Request¦Requête¦Petición¦リクエスト¦请求
+Gesendet¦Sent¦Envoyé¦Enviado¦送信量¦发送量
+Dauer¦Duration¦Durée¦Duración¦所要時間¦耗时
+Erfasst werden nur Anfragen an die Werkbank, nicht der übrige Verkehr des Servers. Aufbewahrung: {0} Tage.¦Only requests to Werkbank are recorded, not the server's other traffic. Kept for {0} days.¦Seules les requêtes vers Werkbank sont enregistrées, pas le reste du trafic du serveur. Conservation : {0} jours.¦Solo se registran las peticiones a Werkbank, no el resto del tráfico del servidor. Se conservan {0} días.¦記録するのはWerkbankへのリクエストのみで、サーバーの他の通信は含みません。保存期間：{0}日。¦仅记录对 Werkbank 的请求，不含服务器的其他流量。保留 {0} 天。
+An diesem Tag gab es sehr viele Zugriffe, ältere Einträge können fehlen.¦There was a lot of traffic that day, older entries may be missing.¦Beaucoup d'accès ce jour-là, les entrées anciennes peuvent manquer.¦Ese día hubo muchísimos accesos; pueden faltar entradas antiguas.¦この日はアクセスが非常に多く、古い記録が欠けている可能性があります。¦当天访问量很大，较早的记录可能缺失。
+diese IP für diesen Namen¦this IP for this name¦cette IP pour ce nom¦esta IP para este nombre¦この名前に対するこのIP¦该 IP 对该名称
+diese IP für alle Konten¦this IP for all accounts¦cette IP pour tous les comptes¦esta IP para todas las cuentas¦全アカウントに対するこのIP¦该 IP 对所有账户
+Konto, nur für unbekannte Geräte¦account, unknown devices only¦compte, appareils inconnus seulement¦cuenta, solo dispositivos desconocidos¦アカウント（未知の端末のみ）¦账户，仅限未知设备
+Jellyfin verbinden¦Connect Jellyfin¦Connecter Jellyfin¦Conectar Jellyfin¦Jellyfin接続¦连接 Jellyfin
+Gesperrt bis¦Locked until¦Bloqué jusqu'à¦Bloqueado hasta¦解除時刻¦锁定至
+Gilt für¦Applies to¦Concerne¦Se aplica a¦対象¦适用范围
+Stufe¦Stage¦Niveau¦Nivel¦段階¦级别
+Aufheben¦Lift¦Lever¦Quitar¦解除¦解除
+Gerade ist nichts gesperrt¦Nothing is locked right now¦Aucun blocage en cours¦Ahora no hay nada bloqueado¦現在ロックはありません¦目前没有任何锁定
+in den letzten 24 Stunden¦in the last 24 hours¦ces dernières 24 heures¦en las últimas 24 horas¦直近24時間¦最近 24 小时
+Fehlgeschlagen¦Failed¦Échecs¦Fallidos¦失敗¦失败
+Adressen mit Fehlern¦Addresses with errors¦Adresses en erreur¦Direcciones con errores¦エラーのあるアドレス¦出错的地址
+verschiedene IPs, 24 Stunden¦different IPs, 24 hours¦IP différentes, 24 heures¦IP distintas, 24 horas¦異なるIP・24時間¦个不同 IP，24 小时内
+Eingegebener Name¦Name entered¦Nom saisi¦Nombre introducido¦入力された名前¦输入的名称
+Ergebnis¦Result¦Résultat¦Resultado¦結果¦结果
+kein solches Konto¦no such account¦aucun compte de ce nom¦no existe la cuenta¦該当アカウントなし¦无此账户
+neues Gerät¦new device¦nouvel appareil¦dispositivo nuevo¦新しい端末¦新设备
+Noch keine Anmeldeversuche¦No sign-in attempts yet¦Aucune tentative de connexion¦Aún no hay intentos de acceso¦ログイン試行はまだありません¦暂无登录尝试
+Alle aufheben¦Lift all¦Tout lever¦Quitar todos¦すべて解除¦全部解除
+Sperre für {0} aufgehoben¦Lockout for {0} lifted¦Blocage de {0} levé¦Bloqueo de {0} quitado¦{0}のロックを解除しました¦已解除 {0} 的锁定
+Wirklich alle?¦Really all of them?¦Vraiment tous ?¦¿Seguro que todos?¦本当にすべて？¦确定全部解除？
+Alle Sperren aufgehoben¦All lockouts lifted¦Tous les blocages levés¦Todos los bloqueos quitados¦すべてのロックを解除しました¦已解除全部锁定
+Stand {0}¦As of {0}¦État à {0}¦Datos de {0}¦{0}時点¦截至 {0}
+Wer ruft die Werkbank auf, und wer meldet sich an? Nur für Admins. Aktualisiert sich alle 10 Sekunden.¦Who is calling Werkbank, and who is signing in? Admins only. Refreshes every 10 seconds.¦Qui accède à Werkbank et qui se connecte ? Réservé aux admins. Actualisé toutes les 10 secondes.¦¿Quién accede a Werkbank y quién inicia sesión? Solo administradores. Se actualiza cada 10 segundos.¦誰がWerkbankにアクセスし、誰がログインしているか。管理者専用。10秒ごとに更新。¦谁在访问 Werkbank、谁在登录？仅限管理员。每 10 秒刷新。
+Zugriffe¦Requests¦Accès¦Accesos¦アクセス¦访问
+Anmeldungen¦Sign-ins¦Connexions¦Inicios de sesión¦ログイン¦登录
+Jede Herkunft¦Any origin¦Toute origine¦Cualquier origen¦すべてのアクセス元¦所有来源
+Tunnel (Internet)¦Tunnel (internet)¦Tunnel (Internet)¦Túnel (internet)¦トンネル（インターネット）¦隧道（互联网）
+Internet direkt¦Internet direct¦Internet direct¦Internet directo¦インターネット直接¦互联网直连
+in der Liste nur Fehler¦show only errors in the list¦n'afficher que les erreurs¦solo errores en la lista¦一覧はエラーのみ¦列表仅显示错误
+Anfragen pro Stunde¦Requests per hour¦Requêtes par heure¦Peticiones por hora¦1時間ごとのリクエスト¦每小时请求数
+Häufigste Adressen¦Most frequent addresses¦Adresses les plus fréquentes¦Direcciones más frecuentes¦多いアドレス¦访问最多的地址
+Letzte Zugriffe (höchstens 300)¦Latest requests (300 at most)¦Derniers accès (300 max.)¦Últimos accesos (máx. 300)¦直近のアクセス（最大300件）¦最近访问（最多 300 条）
+Alle Versuche¦All attempts¦Toutes les tentatives¦Todos los intentos¦すべての試行¦全部尝试
+Nur erfolgreiche¦Successful only¦Réussies seulement¦Solo correctos¦成功のみ¦仅成功
+Nur fehlgeschlagene¦Failed only¦Échouées seulement¦Solo fallidos¦失敗のみ¦仅失败
+Passwort richtig, Code fehlte¦Password correct, code missing¦Mot de passe correct, code manquant¦Contraseña correcta, faltaba el código¦パスワード正しい・コード未入力¦密码正确，缺少代码
+Aktuell gesperrt¦Currently locked¦Bloqués actuellement¦Bloqueados ahora¦現在のロック¦当前锁定
+Anmeldeversuche (höchstens 500)¦Sign-in attempts (500 at most)¦Tentatives de connexion (500 max.)¦Intentos de acceso (máx. 500)¦ログイン試行（最大500件）¦登录尝试（最多 500 条）
+Der Name ist das, was eingegeben wurde. Er beweist nicht, wer dahintersteckt. Passwörter und Codes werden nie gespeichert.¦The name is whatever was entered. It doesn't prove who is behind it. Passwords and codes are never stored.¦Le nom est ce qui a été saisi. Il ne prouve pas qui se cache derrière. Mots de passe et codes ne sont jamais enregistrés.¦El nombre es lo que se escribió. No demuestra quién hay detrás. Las contraseñas y los códigos nunca se guardan.¦名前は入力されたそのままの内容で、本人の証明にはなりません。パスワードとコードは保存しません。¦名称即输入内容，不能证明操作者身份。密码和代码从不保存。
+{0} Std¦{0} h¦{0} h¦{0} h¦{0}時間¦{0} 小时
+{0} Tagen¦{0} days¦{0} jours¦{0} días¦{0}日¦{0} 天
+startet neu¦restarting¦redémarre¦reiniciándose¦再起動中¦正在重启
+Auffällig¦Needs attention¦À surveiller¦Con problemas¦要確認¦异常
+alles unauffällig¦nothing unusual¦rien d'anormal¦todo normal¦異常なし¦一切正常
+alle Container zusammen¦all containers together¦tous les conteneurs réunis¦todos los contenedores juntos¦全コンテナの合計¦所有容器合计
+{0} % des Servers¦{0} % of the server¦{0} % du serveur¦{0} % del servidor¦サーバーの{0}％¦占服务器 {0}%
+Neustarts¦Restarts¦Redémarrages¦Reinicios¦再起動回数¦重启次数
+Noch keine Daten¦No data yet¦Pas encore de données¦Aún sin datos¦データがまだありません¦暂无数据
+Alle Container auf dem Server, nur zum Ansehen. Die Werte kommen jede Minute vom Server.¦All containers on the server, view only. The values arrive from the server every minute.¦Tous les conteneurs du serveur, en lecture seule. Les valeurs arrivent chaque minute.¦Todos los contenedores del servidor, solo para consultar. Los datos llegan cada minuto.¦サーバー上の全コンテナ（表示のみ）。値は毎分サーバーから届きます。¦服务器上的全部容器，仅供查看。数据每分钟从服务器更新。
+CPU in Prozent eines Kerns. „Neustarts“ zählt automatische Neustarts durch Docker seit dem Anlegen des Containers.¦CPU as a percentage of one core. “Restarts” counts automatic restarts by Docker since the container was created.¦CPU en pourcentage d'un cœur. « Redémarrages » compte les redémarrages automatiques par Docker depuis la création du conteneur.¦CPU en porcentaje de un núcleo. «Reinicios» cuenta los reinicios automáticos de Docker desde que se creó el contenedor.¦CPUは1コアに対する割合です。「再起動回数」はコンテナ作成以降にDockerが自動再起動した回数です。¦CPU 为单核百分比。“重启次数”统计容器创建以来 Docker 自动重启的次数。
+✓ Alles in Ordnung¦✓ Everything is fine¦✓ Tout va bien¦✓ Todo en orden¦✓ すべて正常¦✓ 一切正常
+{0} davon sicherheitsrelevant¦{0} of them security-relevant¦dont {0} de sécurité¦{0} de ellas de seguridad¦うちセキュリティ関連{0}件¦其中 {0} 个与安全相关
+keine Sicherheitsupdates¦no security updates¦aucune mise à jour de sécurité¦sin actualizaciones de seguridad¦セキュリティ更新なし¦无安全更新
+Letzte Sicherung¦Last backup¦Dernière sauvegarde¦Última copia¦最終バックアップ¦最近备份
+Hinweis ab {0} Tagen¦warning from {0} days¦alerte à partir de {0} jours¦aviso a partir de {0} días¦{0}日以上で警告¦超过 {0} 天提醒
+Platte {0}¦Disk {0}¦Disque {0}¦Disco {0}¦ディスク {0}¦磁盘 {0}
+↻ Neustart nötig seit {0}{1}¦↻ Restart required since {0}{1}¦↻ Redémarrage requis depuis {0}{1}¦↻ Reinicio necesario desde {0}{1}¦↻ {0}から再起動が必要{1}¦↻ 自 {0} 起需要重启{1}
+Installieren auf dem Server: <0>sudo apt update && sudo apt upgrade</0>¦Install on the server: <0>sudo apt update && sudo apt upgrade</0>¦Installer sur le serveur : <0>sudo apt update && sudo apt upgrade</0>¦Instalar en el servidor: <0>sudo apt update && sudo apt upgrade</0>¦サーバーでインストール：<0>sudo apt update && sudo apt upgrade</0>¦在服务器上安装：<0>sudo apt update && sudo apt upgrade</0>
+Keine Updates offen¦No updates pending¦Aucune mise à jour en attente¦No hay actualizaciones pendientes¦未適用の更新はありません¦没有待安装的更新
+Paketliste zuletzt aktualisiert: {0}¦Package list last updated: {0}¦Liste des paquets actualisée : {0}¦Lista de paquetes actualizada: {0}¦パッケージ一覧の最終更新：{0}¦软件包列表最近更新：{0}
+{0} % · {1} frei von {2}¦{0} % · {1} free of {2}¦{0} % · {1} libres sur {2}¦{0} % · {1} libres de {2}¦{0}％・{2}中{1}空き¦{0}% · 可用 {1} / {2}
+Noch keine Sicherung gefunden¦No backup found yet¦Aucune sauvegarde trouvée¦Aún no se ha encontrado ninguna copia¦バックアップが見つかりません¦尚未找到备份
+Was auf dem Server ansteht. Die Seite zeigt nur an und installiert nichts.¦What's due on the server. The page only shows it and installs nothing.¦Ce qui attend sur le serveur. La page ne fait qu'afficher, elle n'installe rien.¦Lo pendiente en el servidor. La página solo lo muestra y no instala nada.¦サーバーで対応が必要な項目。このページは表示するだけで何もインストールしません。¦服务器上的待办事项。此页面仅展示，不会安装任何内容。
+Werkbank-Sicherungen¦Werkbank backups¦Sauvegardes Werkbank¦Copias de Werkbank¦Werkbankのバックアップ¦Werkbank 备份
+Neue Sicherung auf dem Server: <0>cd ~/docker/werkbank && bash sichern.sh</0><1></1>Die Datei enthält Passwort-Hashes und 2FA-Schlüssel. Bewahre eine Kopie sicher außerhalb des Servers auf.¦New backup on the server: <0>cd ~/docker/werkbank && bash sichern.sh</0><1></1>The file contains password hashes and 2FA keys. Keep a copy safely off the server.¦Nouvelle sauvegarde sur le serveur : <0>cd ~/docker/werkbank && bash sichern.sh</0><1></1>Le fichier contient des empreintes de mots de passe et des clés 2FA. Garde une copie en lieu sûr hors du serveur.¦Nueva copia en el servidor: <0>cd ~/docker/werkbank && bash sichern.sh</0><1></1>El archivo contiene hashes de contraseñas y claves 2FA. Guarda una copia segura fuera del servidor.¦サーバーで新規バックアップ：<0>cd ~/docker/werkbank && bash sichern.sh</0><1></1>ファイルにはパスワードのハッシュと2FAキーが含まれます。コピーをサーバー外の安全な場所に保管してください。¦在服务器上新建备份：<0>cd ~/docker/werkbank && bash sichern.sh</0><1></1>文件包含密码哈希和 2FA 密钥。请在服务器之外安全保存一份副本。
+Online¦Online¦En ligne¦En línea¦オンライン¦在线
+beim letzten Durchlauf¦at the last scan¦lors du dernier passage¦en el último barrido¦前回の検索時¦最近一次扫描时
+bitte prüfen¦please check¦à vérifier¦revisar¦要確認¦请检查
+nichts Neues¦nothing new¦rien de neuf¦nada nuevo¦新しいものなし¦无新设备
+Gesehen¦Seen¦Vus¦Vistos¦検出済み¦已发现
+Geräte insgesamt¦devices in total¦appareils au total¦dispositivos en total¦台（合計）¦台设备（总计）
+Benennen¦Name it¦Nommer¦Poner nombre¦名前を付ける¦命名
+● online¦● online¦● en ligne¦● en línea¦● オンライン¦● 在线
+○ offline¦○ offline¦○ hors ligne¦○ sin conexión¦○ オフライン¦○ 离线
+ohne Namen¦unnamed¦sans nom¦sin nombre¦名前なし¦未命名
+dieser Server¦this server¦ce serveur¦este servidor¦このサーバー¦本服务器
+Router¦Router¦Routeur¦Router¦ルーター¦路由器
+Zufällige Adresse, z. B. „private WLAN-Adresse“ am Handy. Sie kann sich ändern.¦Random address, e.g. “private Wi-Fi address” on a phone. It can change.¦Adresse aléatoire, p. ex. « adresse Wi-Fi privée » sur un téléphone. Elle peut changer.¦Dirección aleatoria, p. ej., la «dirección Wi-Fi privada» del móvil. Puede cambiar.¦ランダムなアドレス（スマホの「プライベートWi-Fiアドレス」など）。変わることがあります。¦随机地址，例如手机的“私有无线局域网地址”。可能会变化。
+Kenne ich¦I know it¦Je le connais¦Lo conozco¦確認済みにする¦认识此设备
+Vergessen¦Forget¦Oublier¦Olvidar¦削除する¦忘记
+Gerät¦Device¦Appareil¦Dispositivo¦端末¦设备
+MAC-Adresse¦MAC address¦Adresse MAC¦Dirección MAC¦MACアドレス¦MAC 地址
+Zuerst gesehen¦First seen¦Vu la première fois¦Visto por primera vez¦初回検出¦首次发现
+Alles, was beim ersten Durchlauf am {0} da war, gilt als bekannt. Prüf die Liste einmal.¦Everything present at the first scan on {0} counts as known. Check the list once.¦Tout ce qui était présent au premier passage, le {0}, est considéré comme connu. Vérifie la liste une fois.¦Todo lo que estaba en el primer barrido del {0} se considera conocido. Revisa la lista una vez.¦{0}の初回検索で見つかった機器はすべて確認済み扱いです。一度一覧を確認してください。¦{0} 首次扫描时存在的设备均视为已知。请核对一次列表。
+Gesucht wird in {0}. Schlafende Geräte oder ein Gast-WLAN werden eventuell nicht gesehen.¦The search covers {0}. Sleeping devices or a guest Wi-Fi may not be seen.¦Recherche dans {0}. Les appareils en veille ou un Wi-Fi invité peuvent passer inaperçus.¦Se busca en {0}. Puede que no se vean dispositivos en reposo o una Wi-Fi de invitados.¦検索範囲：{0}。スリープ中の機器やゲストWi-Fiは検出できない場合があります。¦搜索范围：{0}。休眠设备或访客网络可能无法发现。
+deinem Heimnetz¦your home network¦ton réseau local¦tu red doméstica¦ホームネットワーク¦你的家庭网络
+Alle neuen Geräte als bekannt markieren?¦Mark all new devices as known?¦Marquer tous les nouveaux appareils comme connus ?¦¿Marcar todos los dispositivos nuevos como conocidos?¦新しい端末をすべて確認済みにしますか？¦将所有新设备标记为已知？
+Gerät aus der Liste entfernen? Taucht es wieder auf, gilt es als neu.¦Remove the device from the list? If it shows up again, it counts as new.¦Retirer l'appareil de la liste ? S'il réapparaît, il sera nouveau.¦¿Quitar el dispositivo de la lista? Si vuelve a aparecer, contará como nuevo.¦一覧から削除しますか？再び現れると新しい端末扱いになります。¦从列表中移除该设备？再次出现时将视为新设备。
+Gerät benennen¦Name device¦Nommer l'appareil¦Nombrar dispositivo¦端末に名前を付ける¦为设备命名
+Wer ist gerade im Netz? Der Server sucht alle 5 Minuten. Neue Geräte meldet die Startseite, bis du sie als bekannt markierst.¦Who is on the network right now? The server searches every 5 minutes. The start page reports new devices until you mark them as known.¦Qui est sur le réseau ? Le serveur cherche toutes les 5 minutes. L'accueil signale les nouveaux appareils tant que tu ne les marques pas comme connus.¦¿Quién está ahora en la red? El servidor busca cada 5 minutos. La página de inicio avisa de los nuevos hasta que los marques como conocidos.¦今ネットワークにいるのは？サーバーが5分ごとに検索します。確認済みにするまで、新しい機器はスタートページに通知されます。¦现在网络里有谁？服务器每 5 分钟扫描一次。新设备会在首页提醒，直到你标记为已知。
+Geräte¦Devices¦Appareils¦Dispositivos¦端末¦设备
+Alle als bekannt markieren¦Mark all as known¦Tout marquer comme connu¦Marcar todos como conocidos¦すべて確認済みにする¦全部标记为已知
+{0} Kerne · Last {1}¦{0} cores · load {1}¦{0} cœurs · charge {1}¦{0} núcleos · carga {1}¦{0}コア・負荷 {1}¦{0} 核 · 负载 {1}
+Speicher (Docker)¦Storage (Docker)¦Stockage (Docker)¦Almacenamiento (Docker)¦ストレージ（Docker）¦存储（Docker）
+Werkbank-Daten¦Werkbank data¦Données Werkbank¦Datos de Werkbank¦Werkbankのデータ¦Werkbank 数据
+{0} Nutzer · {1} Sitzungen¦{0} users · {1} sessions¦{0} utilisateurs · {1} sessions¦{0} usuarios · {1} sesiones¦ユーザー{0}人・セッション{1}件¦{0} 个用户 · {1} 个会话
+läuft seit {0}¦running since {0}¦actif depuis {0}¦en marcha desde {0}¦稼働時間 {0}¦已运行 {0}
+Rechnername¦Host name¦Nom de la machine¦Nombre del equipo¦ホスト名¦主机名
+System läuft seit¦System running for¦Système actif depuis¦Sistema en marcha¦システム稼働時間¦系统已运行
+Werkbank gestartet¦Werkbank started¦Démarrage de Werkbank¦Inicio de Werkbank¦Werkbankの起動¦Werkbank 启动时间
+{0}: CPU {1}% · RAM {2}%¦{0}: CPU {1}% · RAM {2}%¦{0} : CPU {1} % · RAM {2} %¦{0}: CPU {1} % · RAM {2} %¦{0}：CPU {1}％・RAM {2}％¦{0}：CPU {1}% · 内存 {2}%
+Verlauf sammelt sich in den nächsten Minuten¦The history builds up over the next few minutes¦L'historique se remplit dans les prochaines minutes¦El historial se irá llenando en los próximos minutos¦数分で推移が表示されます¦走势数据将在几分钟内逐步生成
+✓ Alles im grünen Bereich¦✓ Everything in the green¦✓ Tout est au vert¦✓ Todo en verde¦✓ すべて正常範囲¦✓ 一切正常
+Auslastung des Rechners, auf dem die Werkbank in Docker läuft. Werte alle 30 Sekunden, Verlauf der letzten Stunde. Wird es knapp, kommt ein Hinweis auf die Startseite.¦Load of the machine Werkbank runs on in Docker. Values every 30 seconds, history of the last hour. If it gets tight, a notice appears on the start page.¦Charge de la machine où Werkbank tourne dans Docker. Valeurs toutes les 30 secondes, historique d'une heure. En cas de manque, une alerte s'affiche sur l'accueil.¦Carga del equipo en el que Werkbank funciona con Docker. Valores cada 30 segundos, historial de la última hora. Si falta margen, aparece un aviso en la página de inicio.¦WerkbankがDockerで動くマシンの負荷。30秒ごとの値と直近1時間の推移。余裕がなくなるとスタートページに通知します。¦运行 Werkbank（Docker）的主机负载。每 30 秒取值，显示最近一小时走势。资源紧张时首页会提醒。
+Details¦Details¦Détails¦Detalles¦詳細¦详情
+<0></0>CPU¦<0></0>CPU¦<0></0>CPU¦<0></0>CPU¦<0></0>CPU¦<0></0>CPU
+<0></0>RAM¦<0></0>RAM¦<0></0>RAM¦<0></0>RAM¦<0></0>内存¦<0></0>内存

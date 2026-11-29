@@ -65,12 +65,15 @@ const CODE = [
 let D = { runs: [] }, mode = 'de', target = '', typed = '', start = 0, errors = 0, timer, done = false;
 const save = () => Store.set('tippen', D);
 
+// In anderen Sprachen wird der übersetzte Satz getippt; die Wörterliste kommt aus i18n/
+const tr = s => window.WBI18N?.t(s) ?? s;
+if (window.WBI18N) document.querySelector('[data-m="de"]').textContent = 'Text'; // in anderen Sprachen stehen dort keine deutschen Sätze
 function pick() {
   const src = mode === 'de' ? DE : CODE;
   if (mode === 'code') { const a = [...src].sort(() => Math.random()-.5).slice(0, 3); return a.join('\n'); }
   let t = src[Math.floor(Math.random()*src.length)];
-  if (t.length < 120) { let u; do { u = src[Math.floor(Math.random()*src.length)]; } while (u === t); t += ' ' + u; }
-  return t;
+  if (t.length < 120) { let u; do { u = src[Math.floor(Math.random()*src.length)]; } while (u === t); return tr(t) + ' ' + tr(u); }
+  return tr(t);
 }
 function reset() { target = pick(); typed = ''; start = 0; errors = 0; done = false; clearInterval(timer); $('#hidden').value = ''; draw(); stats(); $('#hidden').focus(); }
 function draw() {
@@ -96,7 +99,7 @@ function renderHist() {
   $('#best').textContent = r.length ? Math.round(best) : '–'; $('#avg').textContent = r.length ? `Ø ${Math.round(avg)} (letzte ${last.length})` : 'noch keine Runde';
   const mx = Math.max(10, ...last.map(x => x.wpm));
   $('#spark').innerHTML = last.length ? last.map(x => `<i style="height:${x.wpm/mx*100}%" title="${Math.round(x.wpm)} WPM · ${x.acc.toFixed(0)} %"></i>`).join('') : '<div class="faint" style="margin:auto">Tipp los, hier erscheinen deine Runden</div>';
-  $('#cnt').textContent = r.length + ' Runden ' + (mode === 'de' ? 'Deutsch' : 'Code');
+  $('#cnt').textContent = r.length + ' Runden ' + (mode === 'de' ? (window.WBI18N ? 'Text' : 'Deutsch') : 'Code');
 }
 $('#hidden').addEventListener('input', e => {
   if (done) return; const v = e.target.value;

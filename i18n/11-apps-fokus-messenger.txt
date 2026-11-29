@@ -1,0 +1,118 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Tag {0}¦Day {0}¦Jour {0}¦Día {0}¦{0}日目¦第 {0} 天
++ Programmpunkt¦+ Activity¦+ Activité¦+ Actividad¦+ 予定を追加¦+ 添加行程
+Was / wo?¦What / where?¦Quoi / où ?¦¿Qué / dónde?¦内容・場所¦做什么 / 去哪里？
+Noch nichts¦Nothing yet¦Encore rien¦Aún nada¦まだありません¦暂无
+Ziel¦Destination¦Destination¦Destino¦目的地¦目的地
+Budget (€)¦Budget (€)¦Budget (€)¦Presupuesto (€)¦予算（€）¦预算（€）
+Enddatum liegt vor dem Start¦End date is before the start¦La date de fin précède le début¦La fecha final es anterior al inicio¦終了日が開始日より前です¦结束日期早于开始日期
+Maximal 60 Tage¦60 days at most¦60 jours maximum¦Máximo 60 días¦最大60日まで¦最多 60 天
+Reise löschen?¦Delete trip?¦Supprimer le voyage ?¦¿Eliminar el viaje?¦この旅行を削除しますか？¦删除该旅行？
+Ausgabe bearbeiten¦Edit expense¦Modifier la dépense¦Editar gasto¦支出を編集¦编辑支出
+Wofür¦For what¦Objet¦Concepto¦内容¦用途
+11 · Werkzeug¦11 · Tool¦11 · Outil¦11 · Herramienta¦11 · ツール¦11 · 工具
+Eine Reise, eine Übersicht: Programm für jeden Tag, eine Packliste, die zur Reiseart passt, und das Budget mit Live-Stand.¦One trip, one overview: a plan for every day, a packing list that fits the kind of trip, and the budget with a live balance.¦Un voyage, une vue d'ensemble : un programme par jour, une liste de bagages adaptée et le budget en direct.¦Un viaje, un resumen: plan para cada día, una lista de equipaje según el tipo de viaje y el presupuesto al día.¦旅行ごとにまとめて管理：日ごとの予定、旅行タイプに合った持ち物リスト、リアルタイムの予算。¦一次旅行，一处总览：每日行程、匹配旅行类型的行李清单以及实时预算。
++ Neue Reise¦+ New trip¦+ Nouveau voyage¦+ Nuevo viaje¦+ 新しい旅行¦+ 新建旅行
+Reisen¦Trips¦Voyages¦Viajes¦旅行¦旅行
+Neue Reise¦New trip¦Nouveau voyage¦Nuevo viaje¦新しい旅行¦新建旅行
+z. B. Lissabon¦e.g. Lisbon¦p. ex. Lisbonne¦p. ej., Lisboa¦例：リスボン¦例如：里斯本
+Berge / Wandern¦Mountains / hiking¦Montagne / randonnée¦Montaña / senderismo¦登山・ハイキング¦登山 / 徒步
+Winter / Ski¦Winter / ski¦Hiver / ski¦Invierno / esquí¦冬・スキー¦冬季 / 滑雪
+Fokus¦Focus¦Concentration¦Concentración¦集中¦专注
+Lange Pause¦Long break¦Longue pause¦Pausa larga¦長い休憩¦长休息
+Start¦Start¦Démarrer¦Iniciar¦開始¦开始
+Fokus-Timer · Werkbank¦Focus timer · Werkbank¦Minuteur de concentration · Werkbank¦Temporizador de concentración · Werkbank¦集中タイマー・Werkbank¦专注计时器 · Werkbank
+Ohne Aufgabe¦No task¦Sans tâche¦Sin tarea¦タスクなし¦无任务
+Pause!¦Break!¦Pause !¦¡Pausa!¦休憩です！¦休息时间！
+Weiter geht's¦Carry on¦On continue¦Seguimos¦再開しましょう¦继续
+Steh kurz auf.¦Stand up for a moment.¦Lève-toi un instant.¦Levántate un momento.¦少し立ち上がりましょう。¦起来活动一下。
+Nächste Fokusrunde.¦Next focus round.¦Nouvelle session.¦Siguiente sesión.¦次の集中セッションです。¦下一个专注时段。
+{0} Min¦{0} min¦{0} min¦{0} min¦{0}分¦{0} 分钟
+Heute noch keine Runde¦No round yet today¦Aucune session aujourd'hui¦Hoy aún sin sesiones¦今日はまだありません¦今天还没有专注时段
+15 · Werkzeug¦15 · Tool¦15 · Outil¦15 · Herramienta¦15 · ツール¦15 · 工具
+25 Minuten eine Sache, dann 5 Minuten Pause, nach vier Runden eine lange Pause. Schreib vorher auf, woran du arbeitest. Am Ende siehst du, wo deine Zeit hinging.¦One thing for 25 minutes, then a 5-minute break, a long break after four rounds. Write down first what you're working on. At the end you see where your time went.¦25 minutes sur une chose, puis 5 de pause, une longue pause après quatre sessions. Note d'abord sur quoi tu travailles. À la fin, tu vois où est passé ton temps.¦25 minutos con una cosa, 5 de pausa y, tras cuatro rondas, una pausa larga. Anota antes en qué trabajas. Al final ves en qué se fue tu tiempo.¦25分ひとつのことに集中し、5分休憩。4回ごとに長い休憩。始める前に取り組む内容を書きましょう。最後に時間の使い道がわかります。¦专注一件事 25 分钟，休息 5 分钟，四轮后长休息。开始前写下要做的事，最后能看到时间花在哪里。
+Einstellungen (Minuten)¦Settings (minutes)¦Réglages (minutes)¦Ajustes (minutos)¦設定（分）¦设置（分钟）
+Ton am Ende¦Sound at the end¦Son à la fin¦Sonido al terminar¦終了時に音を鳴らす¦结束时提示音
+Nächste Phase automatisch starten¦Start the next phase automatically¦Lancer la phase suivante automatiquement¦Iniciar la siguiente fase automáticamente¦次のフェーズを自動で開始¦自动开始下一阶段
+Heute nach Aufgabe¦Today by task¦Aujourd'hui par tâche¦Hoy por tarea¦今日のタスク別¦今天按任务统计
+Woran arbeitest du gerade?¦What are you working on?¦Sur quoi travailles-tu ?¦¿En qué estás trabajando?¦今、何に取り組んでいますか？¦你正在做什么？
+Start <0>Leertaste</0>¦Start <0>Space</0>¦Démarrer <0>Espace</0>¦Iniciar <0>Espacio</0>¦開始 <0>スペース</0>¦开始 <0>空格键</0>
+Überspringen¦Skip¦Passer¦Saltar¦スキップ¦跳过
+Microsoft Learn: C#¦Microsoft Learn: C#¦Microsoft Learn : C#¦Microsoft Learn: C#¦Microsoft Learn：C#¦Microsoft Learn：C#
+Java-Dokumentation¦Java documentation¦Documentation Java¦Documentación de Java¦Javaドキュメント¦Java 文档
+Entwicklung¦Development¦Développement¦Desarrollo¦開発¦开发
+Wetter (DWD)¦Weather (DWD)¦Météo (DWD)¦Tiempo (DWD)¦天気（DWD）¦天气（DWD）
+Allgemein¦General¦Général¦General¦一般¦常规
+Lesezeichen bearbeiten¦Edit bookmark¦Modifier le favori¦Editar marcador¦ブックマークを編集¦编辑书签
+Gruppe¦Group¦Groupe¦Grupo¦グループ¦分组
+Deine wichtigsten Seiten an einem Ort, nach Gruppen sortiert. Mit <0>/</0> suchst du, Enter öffnet den ersten Treffer.¦Your most important pages in one place, sorted by group. Search with <0>/</0>, Enter opens the first match.¦Tes pages les plus utiles au même endroit, triées par groupe. Cherche avec <0>/</0>, Entrée ouvre le premier résultat.¦Tus páginas más importantes en un sitio, por grupos. Busca con <0>/</0>; Intro abre el primer resultado.¦大事なページをグループごとにまとめます。<0>/</0>で検索、Enterで最初の結果を開きます。¦常用网页集中管理，按分组排列。按 <0>/</0> 搜索，回车打开第一个结果。
+gehört nicht in diesen Chat¦doesn't belong to this chat¦n'appartient pas à cette discussion¦no pertenece a este chat¦このチャットのものではありません¦不属于此对话
+Absenderschlüssel fehlt¦Sender key missing¦Clé de l'expéditeur manquante¦Falta la clave del remitente¦送信者の鍵がありません¦缺少发送者密钥
+Signatur ungültig¦Invalid signature¦Signature non valide¦Firma no válida¦署名が無効です¦签名无效
+Nicht entschlüsselbar: {0}¦Can't be decrypted: {0}¦Indéchiffrable : {0}¦No se puede descifrar: {0}¦復号できません：{0}¦无法解密：{0}
+Nicht entschlüsselbar:¦Can't be decrypted:¦Indéchiffrable :¦No se puede descifrar:¦復号できません：¦无法解密：
+Schlüssel passt nicht (Tresor wurde neu eingerichtet?)¦Key doesn't match (was the vault set up again?)¦La clé ne correspond pas (coffre recréé ?)¦La clave no coincide (¿se creó de nuevo la bóveda?)¦鍵が一致しません（保管庫が作り直されましたか？）¦密钥不匹配（保险库是否重建过？）
+Upload fehlgeschlagen¦Upload failed¦Échec de l'envoi¦Error al subir¦アップロードに失敗しました¦上传失败
+ungültig¦invalid¦non valide¦no válido¦無効¦无效
+Datei nicht mehr vorhanden¦File no longer exists¦Le fichier n'existe plus¦El archivo ya no existe¦ファイルはもうありません¦文件已不存在
+Die Datei ist leer¦The file is empty¦Le fichier est vide¦El archivo está vacío¦ファイルが空です¦文件为空
+Zu groß: höchstens 8 MB pro Datei¦Too large: 8 MB per file at most¦Trop grand : 8 Mo par fichier maximum¦Demasiado grande: máximo 8 MB por archivo¦大きすぎます：1ファイル最大8MB¦过大：单个文件最多 8 MB
+Nur über HTTPS¦HTTPS only¦HTTPS uniquement¦Solo por HTTPS¦HTTPSのみ¦仅限 HTTPS
+Login-Passwort¦Sign-in password¦Mot de passe de connexion¦Contraseña de acceso¦ログインパスワード¦登录密码
+Setzt ein Admin dein Passwort zurück, wird der Tresor neu erzeugt. Alte Nachrichten sind dann nicht mehr lesbar. So soll es sein.¦If an admin resets your password, the vault is created anew. Old messages can then no longer be read. That's intentional.¦Si un admin réinitialise ton mot de passe, le coffre est recréé. Les anciens messages deviennent illisibles. C'est voulu.¦Si un administrador restablece tu contraseña, la bóveda se crea de nuevo y los mensajes antiguos ya no se pueden leer. Es intencionado.¦管理者がパスワードを再設定すると保管庫は作り直され、過去のメッセージは読めなくなります。これは仕様です。¦如果管理员重置你的密码，保险库会重新生成，旧消息将无法读取。这是有意设计的。
+Tresor entsperren¦Unlock vault¦Déverrouiller le coffre¦Desbloquear bóveda¦保管庫のロックを解除¦解锁保险库
+Tresor einrichten¦Set up vault¦Configurer le coffre¦Configurar bóveda¦保管庫を設定¦设置保险库
+Gib dein Login-Passwort ein. Damit wird dein privater Schlüssel nur in diesem Browser-Tab entschlüsselt.¦Enter your sign-in password. It is used to decrypt your private key only in this browser tab.¦Saisis ton mot de passe de connexion. Il sert à déchiffrer ta clé privée uniquement dans cet onglet.¦Escribe tu contraseña de acceso. Con ella se descifra tu clave privada solo en esta pestaña.¦ログインパスワードを入力してください。秘密鍵はこのブラウザタブ内でのみ復号されます。¦请输入登录密码。它仅用于在本浏览器标签页中解密你的私钥。
+Einmalig: Dein Browser erzeugt dein Schlüsselpaar. Der private Teil wird mit deinem Login-Passwort verschlüsselt (PBKDF2, 600.000 Runden) und gespeichert.¦One time only: your browser creates your key pair. The private part is encrypted with your sign-in password (PBKDF2, 600,000 rounds) and stored.¦Une seule fois : ton navigateur crée ta paire de clés. La partie privée est chiffrée avec ton mot de passe (PBKDF2, 600 000 itérations) puis enregistrée.¦Una sola vez: tu navegador crea tu par de claves. La parte privada se cifra con tu contraseña (PBKDF2, 600.000 iteraciones) y se guarda.¦初回のみ：ブラウザが鍵ペアを作成します。秘密鍵はログインパスワードで暗号化して保存します（PBKDF2、60万回）。¦仅需一次：浏览器生成你的密钥对。私钥用登录密码加密（PBKDF2，600,000 轮）后保存。
+Entsperren¦Unlock¦Déverrouiller¦Desbloquear¦ロック解除¦解锁
+Schlüssel erzeugen¦Generate keys¦Créer les clés¦Crear claves¦鍵を作成¦生成密钥
+Rechne …¦Calculating …¦Calcul …¦Calculando …¦計算中 …¦计算中 …
+Passwort falsch. Gemeint ist dein Login-Passwort.¦Wrong password. This means your sign-in password.¦Mot de passe incorrect. Il s'agit de celui de connexion.¦Contraseña incorrecta. Se refiere a la de acceso.¦パスワードが違います。ログインパスワードを入力してください。¦密码错误。这里指的是登录密码。
+entsperrt · E2E¦unlocked · E2E¦déverrouillé · E2E¦desbloqueado · E2E¦ロック解除済み・E2E¦已解锁 · 端到端
+Person suchen¦Find a person¦Chercher une personne¦Buscar persona¦相手を検索¦查找联系人
+Wähl links eine Person.¦Choose a person on the left.¦Choisis une personne à gauche.¦Elige una persona a la izquierda.¦左から相手を選んでください。¦请在左侧选择联系人。
+tippt …¦typing …¦écrit …¦escribiendo …¦入力中 …¦正在输入 …
+noch nicht eingerichtet¦not set up yet¦pas encore configuré¦aún sin configurar¦未設定¦尚未设置
+⚠ Schlüssel geändert¦⚠ Key changed¦⚠ Clé modifiée¦⚠ La clave cambió¦⚠ 鍵が変更されました¦⚠ 密钥已变更
+✓ geprüft¦✓ verified¦✓ vérifié¦✓ verificado¦✓ 確認済み¦✓ 已验证
+nicht geprüft¦not verified¦non vérifié¦sin verificar¦未確認¦未验证
+Niemand gefunden.¦Nobody found.¦Personne trouvé.¦No se encontró a nadie.¦該当する人はいません。¦未找到联系人。
+Noch niemand sonst hat Zugriff auf den Messenger. Benutzer legst du in der Verwaltung an.¦Nobody else has access to the messenger yet. You create users in administration.¦Personne d'autre n'a encore accès à la messagerie. Les utilisateurs se créent dans l'administration.¦Nadie más tiene aún acceso a la mensajería. Los usuarios se crean en la administración.¦他にメッセンジャーを使える人はまだいません。ユーザーは管理画面で作成します。¦还没有其他人可使用聊天。用户在管理页面中创建。
+Messenger · Werkbank¦Messenger · Werkbank¦Messagerie · Werkbank¦Mensajería · Werkbank¦メッセンジャー・Werkbank¦聊天 · Werkbank
+kann noch keine Nachrichten empfangen¦can't receive messages yet¦ne peut pas encore recevoir de messages¦aún no puede recibir mensajes¦まだメッセージを受け取れません¦暂时无法接收消息
+Zurück¦Back¦Retour¦Atrás¦戻る¦返回
+Im Chat suchen¦Search in chat¦Chercher dans la discussion¦Buscar en el chat¦チャット内を検索¦在对话中搜索
+Selbstzerstörung¦Self-destruct¦Autodestruction¦Autodestrucción¦自動削除¦阅后销毁
+∞ bleibt¦∞ stays¦∞ conservé¦∞ permanece¦∞ 残す¦∞ 保留
+24 Stunden¦24 hours¦24 heures¦24 horas¦24時間¦24 小时
+In diesem Chat suchen¦Search this chat¦Chercher dans cette discussion¦Buscar en este chat¦このチャットを検索¦搜索此对话
+Entschlüssle …¦Decrypting …¦Déchiffrement …¦Descifrando …¦復号中 …¦解密中 …
+Datei oder Bild anhängen¦Attach file or picture¦Joindre un fichier ou une image¦Adjuntar archivo o imagen¦ファイルや画像を添付¦添加文件或图片
+Anhängen¦Attach¦Joindre¦Adjuntar¦添付¦附件
+Emoji¦Emoji¦Émoji¦Emoji¦絵文字¦表情
+Sprachnachricht aufnehmen¦Record voice message¦Enregistrer un message vocal¦Grabar mensaje de voz¦ボイスメッセージを録音¦录制语音消息
+Sprachnachricht¦Voice message¦Message vocal¦Mensaje de voz¦ボイスメッセージ¦语音消息
+Senden¦Send¦Envoyer¦Enviar¦送信¦发送
+Sicherheitsnummer prüfen¦Check safety number¦Vérifier le numéro de sécurité¦Comprobar número de seguridad¦安全番号を確認¦核对安全码
+⚠ Schlüssel prüfen¦⚠ Check key¦⚠ Vérifier la clé¦⚠ Comprobar clave¦⚠ 鍵を確認¦⚠ 核对密钥
+Sicherheitsnummer¦Safety number¦Numéro de sécurité¦Número de seguridad¦安全番号¦安全码
+Nachricht …¦Message …¦Message …¦Mensaje …¦メッセージ …¦输入消息 …
+Noch nicht möglich¦Not possible yet¦Pas encore possible¦Aún no es posible¦まだ利用できません¦暂不可用
+🎤 Sprachnachricht¦🎤 Voice message¦🎤 Message vocal¦🎤 Mensaje de voz¦🎤 ボイスメッセージ¦🎤 语音消息
+Nachricht nicht mehr vorhanden¦Message no longer exists¦Le message n'existe plus¦El mensaje ya no existe¦メッセージはもうありません¦消息已不存在
+Du¦You¦Toi¦Tú¦自分¦你
+{0} wird entschlüsselt …¦Decrypting {0} …¦Déchiffrement de {0} …¦Descifrando {0} …¦{0}を復号中 …¦正在解密 {0} …
+Bild¦Picture¦Image¦Imagen¦画像¦图片
+Reagieren¦React¦Réagir¦Reaccionar¦リアクション¦回应
+Weitere Reaktionen¦More reactions¦Plus de réactions¦Más reacciones¦その他のリアクション¦更多回应
+Antworten¦Reply¦Répondre¦Responder¦返信¦回复
+Für beide löschen¦Delete for both¦Supprimer pour les deux¦Eliminar para ambos¦双方から削除¦双方删除
+Signatur geprüft¦Signature verified¦Signature vérifiée¦Firma verificada¦署名確認済み¦签名已验证
+Noch keine Nachrichten. Sag Hallo.¦No messages yet. Say hello.¦Aucun message. Dis bonjour.¦Aún no hay mensajes. Saluda.¦まだメッセージはありません。あいさつしてみましょう。¦还没有消息。打个招呼吧。
+Treffer¦Matches¦Résultats¦Resultados¦該当¦匹配
+⚠ Anhang nicht lesbar: {0}¦⚠ Attachment unreadable: {0}¦⚠ Pièce jointe illisible : {0}¦⚠ Adjunto ilegible: {0}¦⚠ 添付ファイルを読めません：{0}¦⚠ 附件无法读取：{0}
+⚠ Anhang nicht lesbar:¦⚠ Attachment unreadable:¦⚠ Pièce jointe illisible :¦⚠ Adjunto ilegible:¦⚠ 添付ファイルを読めません：¦⚠ 附件无法读取：
+Schlüssel passt nicht¦Key doesn't match¦La clé ne correspond pas¦La clave no coincide¦鍵が一致しません¦密钥不匹配
+↩ Antwort¦↩ Reply¦↩ Répondre¦↩ Responder¦↩ 返信¦↩ 回复
+✎ Bearbeiten¦✎ Edit¦✎ Modifier¦✎ Editar¦✎ 編集¦✎ 编辑
+🎤 Aufnahme¦🎤 Recording¦🎤 Enregistrement¦🎤 Grabación¦🎤 録音中¦🎤 录音中

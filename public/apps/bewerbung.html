@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/bewerbung-sprachen.js"></script>
 <title>Bewerbungs-Kit</title>
 <style>
   .bw { display: grid; grid-template-columns: minmax(380px, 470px) minmax(0,1fr); gap: 14px; align-items: start; }
@@ -35,7 +35,7 @@
   .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
   .grid2 > .wide { grid-column: 1 / -1; }
   @media (max-width: 480px) { .grid2 { grid-template-columns: minmax(0,1fr); } }
-  .dr { display: grid; grid-template-columns: 30px minmax(0,1fr) minmax(0,1fr) 62px; gap: 6px; align-items: center; font-size: 12px; color: var(--mute); }
+  .dr { display: grid; grid-template-columns: 30px minmax(0,1fr) minmax(0,1fr) minmax(62px,max-content); gap: 6px; align-items: center; font-size: 12px; color: var(--mute); }
   .dr + .dr { margin-top: 6px; } .dr label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
   .fl { font-size: 12px; color: var(--mute); display: block; margin-bottom: 6px; }
   .xrow { display: flex; gap: 6px; align-items: end; } .xrow > .field { flex: 1; min-width: 0; }
@@ -45,7 +45,7 @@
   .q { font: 600 24px/1.35 var(--f-display); min-height: 70px; }
   .timer { font: 700 48px var(--f-mono); }
   .dr select { padding-left: 6px; padding-right: 2px; }
-  @media (max-width: 480px) { .dr { grid-template-columns: 24px minmax(0,1.35fr) minmax(0,1fr) 56px; gap: 4px; } }
+  @media (max-width: 480px) { .dr { grid-template-columns: 24px minmax(0,1.35fr) minmax(0,1fr) minmax(56px,max-content); gap: 4px; } }
   /* Vorschau bleibt beim Ausfüllen im Blick */
   @media (min-width: 981px) { .view { position: sticky; top: 70px; max-height: calc(100vh / var(--wb-z, 1) - 86px); overflow: auto; } }
   @page { margin: 14mm 15mm; }
@@ -67,11 +67,11 @@
 
   <section id="t-cv" class="bw">
     <div class="stack ed" id="cvEd"></div>
-    <div class="stack view"><div class="row end no-print"><span class="mute" style="font-size:12px" id="cvPages"></span><span class="mute" style="font-size:12px">Im Druckdialog „Als PDF speichern“ wählen</span><button class="primary" data-print>Drucken / PDF</button></div><div class="paper" id="cvP"></div></div>
+    <div class="stack view"><div class="row end no-print"><span class="mute" style="font-size:12px" id="cvPages"></span><span class="mute" style="font-size:12px">Im Druckdialog „Als PDF speichern“ wählen</span><button class="primary" data-print>Drucken / PDF</button></div><div class="paper" id="cvP" translate="no"></div></div>
   </section>
   <section id="t-cl" class="hide bw">
     <div class="stack ed" id="clEd"></div>
-    <div class="stack view"><div class="row end no-print"><span class="mute" style="font-size:12px" id="clPages"></span><button class="primary" data-print>Drucken / PDF</button></div><div class="paper letter" id="clP"></div></div>
+    <div class="stack view"><div class="row end no-print"><span class="mute" style="font-size:12px" id="clPages"></span><button class="primary" data-print>Drucken / PDF</button></div><div class="paper letter" id="clP" translate="no"></div></div>
   </section>
   <section id="t-iv" class="hide side">
     <div class="panel stack">
@@ -91,6 +91,8 @@
 <script>
 WB.header('bewerbung');
 const { $, $$, esc, api, uid, Store, toast } = WB;
+// Sprache der Unterlagen = Sprache der Website
+const BW = window.WB_BW, L = BW.t, loc = BW.local;
 
 // ---------- Bausteine ----------
 const F = (k, l, on = false, t = 'text', ph = '') => ({ k, l, on, t, ph });
@@ -125,15 +127,15 @@ const CLX = [F('datum', 'Briefdatum', false, 'date'), F('ref', 'Referenznummer')
 // ---------- Datum ----------
 const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const YEARS = Array.from({ length: new Date().getFullYear() + 8 - 1959 }, (_, i) => String(new Date().getFullYear() + 8 - i));
-const my = (m, j) => j ? (m ? String(m).padStart(2, '0') + '/' + j : String(j)) : '';
+const my = L.my;
 function dateText(v) {
   if (!v) return ''; if (typeof v === 'string') return v;
   if ('j' in v || 'm' in v) return my(v.m, v.j);
   const a = my(v.vm, v.vj), b = v.heute ? '' : my(v.bm, v.bj);
-  if (v.heute) return a ? 'seit ' + a : 'bis heute';
-  return a && b ? (a === b ? a : a + ' – ' + b) : a || b;
+  if (v.heute) return a ? L.since(a) : L.untilNow;
+  return a && b ? (a === b ? a : a + L.span + b) : a || b;
 }
-const deDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '') ? s.split('-').reverse().join('.') : s || '';
+const docDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '') ? L.date(s) : s || '';
 // Alte Texteingaben („seit 09/2026“, „2024 – 2026“) in die Auswahl übernehmen, sonst als Freitext behalten
 function parseWhen(s) {
   let m; const ok = x => !x || (+x >= 1 && +x <= 12), n = x => x ? String(+x) : '', y = x => YEARS.includes(x);
@@ -146,7 +148,7 @@ function parseWhen(s) {
 // ---------- Daten ----------
 const newItem = type => ({ on: TYPES[type].fields.filter(f => f.on).map(f => f.k), f: {} });
 function newSection(type) { const T = TYPES[type]; return { id: uid(), type, title: '', ...(T.kind === 'text' ? { text: '' } : T.kind === 'tags' ? { tags: [] } : { items: [newItem(type)] }) }; }
-const emptyLetter = () => ({ company: '', anrede: 'allg', contact: '', street: '', zip: '', job: '', source: 'auf Ihrer Website', why: '', me: '', plus: '', start: { art: 'absprache', datum: '', frei: '' }, on: [], x: {} });
+const emptyLetter = () => ({ company: '', anrede: 'allg', contact: '', street: '', zip: '', job: '', source: BW.presets.source[0], why: '', me: '', plus: '', start: { art: 'absprache', datum: '', frei: '' }, on: [], x: {} });
 const fresh = name => ({ v: 2, cv: { name, role: '', mail: '', phone: '', city: '', color: '#e2561f', on: [], x: {}, sections: ['profil', 'ausbildung', 'bildung', 'skills', 'sprachen', 'hobby'].map(newSection) }, cl: emptyLetter(), notes: {} });
 // Kommas trennen, aber nicht innerhalb von Klammern
 const splitList = s => String(s || '').split(/,(?![^()]*\))/).map(x => x.trim()).filter(Boolean);
@@ -191,14 +193,14 @@ function control(fd, v) {
   if (fd.t === 'month') return `<div class="wide" data-date="${fd.k}"><span class="fl">${fd.l}</span><div class="dr"><span>am</span>${monthSel('m', v.m, 'Datum')}${yearSel('j', v.j, 'Datum')}<span></span></div></div>`;
   const val = typeof v === 'string' ? v : '';
   if (fd.t === 'area') return `<label class="field wide"><span>${fd.l}</span><textarea data-f="${fd.k}" placeholder="${esc(fd.ph)}">${esc(val)}</textarea></label>`;
-  return `<label class="field"><span>${fd.l}</span><input type="${fd.t}" data-f="${fd.k}" value="${esc(val)}" placeholder="${esc(fd.ph)}" ${LISTS[fd.k] ? `list="dl-${fd.k}"` : ''}></label>`;
+  return `<label class="field"><span>${fd.l}</span><input type="${fd.t}" data-f="${fd.k}" value="${esc(LISTS[fd.k] ? loc(fd.k, val) : val)}" placeholder="${esc(fd.ph)}" ${LISTS[fd.k] ? `list="dl-${fd.k}"` : ''}></label>`;
 }
 const toggles = (fields, on, attr) => fields.map(f => `<button type="button" class="chip ${on.includes(f.k) ? 'on' : ''}" ${attr}="${f.k}" aria-pressed="${on.includes(f.k)}">${on.includes(f.k) ? '✓' : '+'} ${f.l}</button>`).join('');
 function sectionHtml(s, i) {
   const T = TYPES[s.type]; let body;
   if (T.kind === 'text') body = `<textarea data-text style="min-height:100px" placeholder="${esc(T.ph)}">${esc(s.text)}</textarea>`;
   else if (T.kind === 'tags') body = `<div class="taglist">${tagHtml(s)}</div><input data-tagin placeholder="Eigenen Eintrag tippen und Enter drücken" enterkeyhint="done">
-    <div class="sugg">${T.sugg.map(x => `<button type="button" class="chip ${s.tags.includes(x) ? 'used' : ''}" data-act="sugg" data-val="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`;
+    <div class="sugg" translate="no">${T.sugg.map(x => loc(s.type, x)).map(x => `<button type="button" class="chip ${s.tags.some(t => loc(s.type, t) === x) ? 'used' : ''}" data-act="sugg" data-val="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`;
   else body = s.items.map((it, n) => `<div class="item" data-it="${n}"><div class="bar2">${toggles(T.fields, it.on, 'data-tog')}<span class="grow"></span>
       ${s.items.length > 1 ? `<button type="button" class="ghost sm" data-act="itup" title="Eintrag nach oben" ${n ? '' : 'disabled'}>↑</button>` : ''}<button type="button" class="ghost sm danger" data-act="delitem" title="Eintrag löschen">✕</button></div>
       <div class="grid2">${T.fields.filter(f => it.on.includes(f.k)).map(f => control(f, it.f[f.k])).join('') || '<span class="faint" style="font-size:12px">Wähl oben aus, was du angeben willst.</span>'}</div></div>`).join('')
@@ -206,7 +208,7 @@ function sectionHtml(s, i) {
   return `<div class="card" data-sec="${s.id}"><div class="card-h"><input class="name" data-title value="${esc(s.title)}" placeholder="${T.t}" aria-label="Überschrift">
     <button type="button" class="ghost sm" data-act="up" title="Bereich nach oben" ${i ? '' : 'disabled'}>↑</button><button type="button" class="ghost sm" data-act="down" title="Bereich nach unten" ${i < D.cv.sections.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="ghost sm danger" data-act="delsec" title="Bereich entfernen">✕</button></div>${body}</div>`;
 }
-const tagHtml = s => s.tags.map((t, n) => `<button type="button" class="chip" data-act="deltag" data-n="${n}" title="Entfernen">${esc(t)} ✕</button>`).join('');
+const tagHtml = s => s.tags.map((t, n) => `<button type="button" class="chip" data-act="deltag" data-n="${n}" title="Entfernen"><span translate="no">${esc(loc(s.type, t))}</span> ✕</button>`).join('');
 const extraHtml = (fields, obj) => fields.filter(f => obj.on.includes(f.k)).map(f => control(f, obj.x[f.k]).replace(/data-f=/g, 'data-x=')).join('');
 function drawCvEd() {
   const c = D.cv, base = (k, l, t = 'text', ph = '') => `<label class="field"><span>${l}</span><input type="${t}" data-k="${k}" value="${esc(c[k])}" placeholder="${ph}"></label>`;
@@ -225,7 +227,7 @@ function drawClEd() {
       <label class="field"><span>Anrede</span><select data-k="anrede"><option value="allg">Damen und Herren</option><option value="frau">Frau</option><option value="herr">Herr</option></select></label>
       ${inp('contact', 'Nachname Ansprechperson')}${inp('street', 'Straße')}${inp('zip', 'PLZ & Ort')}</div></div>
     <div class="card"><div class="card-h"><span class="label">Stelle & Start</span></div><div class="grid2">${inp('job', 'Stelle', 'z. B. Junior Softwareentwickler (m/w/d)')}
-      ${inp('source', 'Gefunden …', '', 'list="dl-source"')}
+      <label class="field"><span>Gefunden …</span><input data-k="source" value="${esc(loc('source', l.source))}" list="dl-source"></label>
       <label class="field"><span>Eintritt</span><select data-start="art"><option value="absprache">nach Absprache</option><option value="sofort">ab sofort</option><option value="datum">ab Datum …</option><option value="frei">eigener Text …</option></select></label>
       ${l.start.art === 'datum' ? `<label class="field"><span>Startdatum</span><input type="date" data-start="datum" value="${esc(l.start.datum)}"></label>` : l.start.art === 'frei' ? `<label class="field"><span>Ich kann … starten</span><input data-start="frei" value="${esc(l.start.frei)}"></label>` : ''}</div></div>
     <div class="card"><div class="card-h"><span class="label">Text</span></div><div class="grid2">${area('why', 'Warum diese Firma?', 'Was reizt dich an genau dieser Firma?')}${area('me', 'Was bringst du mit?', 'Erfahrungen und Projekte, die zur Stelle passen')}${area('plus', 'Was macht dich aus?', 'z. B. Ich lerne schnell und bringe Projekte zu Ende.')}</div></div>
@@ -235,46 +237,48 @@ function drawClEd() {
 
 // ---------- Vorschau ----------
 function entryHtml(s, it) {
-  const v = k => it.on.includes(k) ? dateText(it.f[k]).trim() : '';
+  const v = k => it.on.includes(k) ? loc(k, dateText(it.f[k]).trim()) : '';
   if (s.type === 'sprachen') return v('sprache') || v('niveau') ? `<div class="e"><div class="w">${esc(v('sprache'))}</div><div>${esc([v('niveau'), v('nachweis')].filter(Boolean).join(' · '))}</div></div>` : '';
-  const sub = [v('rolle'), v('org'), v('ort')].filter(Boolean).join(', ');
-  const lines = [['schule', 'Berufsschule'], ['abschluss', 'Abschluss'], ['note', s.type === 'zertifikat' ? 'Ergebnis' : 'Note'], ['fach', 'Schwerpunkte'], ['tech', 'Technologien'], ['link', ''], ['kontakt', '']]
-    .filter(([k]) => v(k)).map(([k, l]) => `<div class="sub">${l ? l + ': ' : ''}${esc(v(k))}</div>`).join('');
+  const sub = [v('rolle'), v('org'), v('ort')].filter(Boolean).join(L.list);
+  const lines = [['schule', L.labels.schule], ['abschluss', L.labels.abschluss], ['note', s.type === 'zertifikat' ? L.labels.result : L.labels.note], ['fach', L.labels.fach], ['tech', L.labels.tech], ['link', ''], ['kontakt', '']]
+    .filter(([k]) => v(k)).map(([k, l]) => `<div class="sub">${l ? l + L.colon : ''}${esc(v(k))}</div>`).join('');
   const when = v('datum') || v('am'), body = `${v('titel') ? `<b>${esc(v('titel'))}</b>` : ''}${sub ? `<div class="sub">${esc(sub)}</div>` : ''}${lines}${v('text') ? `<div class="sub pre">${esc(v('text'))}</div>` : ''}`;
   return when || body ? `<div class="e"><div class="w">${esc(when)}</div><div>${body}</div></div>` : '';
 }
 function pages(id) { const p = $('#' + id + 'P'); if (!p.offsetWidth) return; const n = Math.ceil((p.scrollHeight - 4) / (p.offsetWidth * 297 / 210)); $('#' + id + 'Pages').textContent = n > 1 && p.offsetWidth > 560 ? `Etwa ${n} Seiten` : ''; }
 function cv() {
   const c = D.cv, x = k => c.on.includes(k) ? String(c.x[k] || '').trim() : '';
-  const born = x('geburtsdatum') ? `geb. ${deDate(x('geburtsdatum'))}${x('geburtsort') ? ' in ' + x('geburtsort') : ''}` : x('geburtsort') ? 'Geburtsort: ' + x('geburtsort') : '';
-  const contact = [c.mail, c.phone, [x('strasse'), c.city].filter(Boolean).join(', ')].filter(Boolean);
-  const more = [born, x('nation') && 'Staatsangehörigkeit: ' + x('nation'), x('familie') && 'Familienstand: ' + x('familie'), x('web'), x('github'), x('linkedin'), x('verfuegbar') && 'Verfügbar ab ' + deDate(x('verfuegbar'))].filter(Boolean);
+  const born = x('geburtsdatum') ? L.born(docDate(x('geburtsdatum')), x('geburtsort')) : x('geburtsort') ? L.birthplace + L.colon + x('geburtsort') : '';
+  const contact = [c.mail, c.phone, [x('strasse'), c.city].filter(Boolean).join(L.list)].filter(Boolean);
+  const more = [born, x('nation') && L.nation + L.colon + x('nation'), x('familie') && L.family + L.colon + x('familie'), x('web'), x('github'), x('linkedin'), x('verfuegbar') && L.available(docDate(x('verfuegbar')))].filter(Boolean);
   const line = l => l.length ? `<div class="contact">${l.map(esc).join('  ·  ')}</div>` : '';
-  $('#cvP').style.setProperty('--pc', c.color);
+  $('#cvP').style.setProperty('--pc', c.color); $('#cvP').lang = L.html;
   $('#cvP').innerHTML = `<h1>${esc(c.name)}</h1><div class="role">${esc(c.role)}</div>${line(contact)}${line(more)}` + c.sections.map(s => {
     const T = TYPES[s.type]; let body;
     if (T.kind === 'text') body = s.text.trim() ? `<p class="pre">${esc(s.text.trim())}</p>` : '';
-    else if (T.kind === 'tags') body = s.tags.length ? `<div class="skills">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : '';
+    else if (T.kind === 'tags') body = s.tags.length ? `<div class="skills">${s.tags.map(t => `<span>${esc(loc(s.type, t))}</span>`).join('')}</div>` : '';
     else body = s.items.map(it => entryHtml(s, it)).join('');
-    return body ? `<h4>${esc(s.title || T.t)}</h4>${body}` : ''; }).join('');
+    return body ? `<h4>${esc(s.title || BW.sections?.[s.type] || T.t)}</h4>${body}` : ''; }).join('');
   pages('cv');
 }
 function cl() {
   const l = D.cl, c = D.cv, x = k => l.on.includes(k) ? String(l.x[k] || '').trim() : '', name = l.contact.trim();
-  const anrede = l.anrede === 'frau' && name ? `Sehr geehrte Frau ${name},` : l.anrede === 'herr' && name ? `Sehr geehrter Herr ${name},` : 'Sehr geehrte Damen und Herren,';
-  const person = name ? (l.anrede === 'frau' ? 'Frau ' : l.anrede === 'herr' ? 'Herrn ' : '') + name : '';
-  const start = { absprache: 'nach Absprache', sofort: 'ab sofort', datum: l.start.datum ? 'ab dem ' + deDate(l.start.datum) : 'nach Absprache', frei: l.start.frei.trim() || 'nach Absprache' }[l.start.art];
-  const subject = x('betreff') || `Bewerbung als ${l.job}`, p = t => t.trim() ? `<p class="pre">${esc(t.trim())}</p>` : '';
-  const when = x('datum') ? deDate(x('datum')) : new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const extras = [x('gehalt') && `Meine Gehaltsvorstellung liegt bei ${x('gehalt')}.`, x('frist') && `Meine Kündigungsfrist beträgt ${x('frist')}.`].filter(Boolean).join(' ');
-  $('#clP').style.setProperty('--pc', c.color);
+  const anrede = L.hello(l.anrede, name), person = name ? L.person(l.anrede, name) : '';
+  const art = l.start.art === 'sofort' ? 'now' : (l.start.art === 'datum' && l.start.datum) || (l.start.art === 'frei' && l.start.frei.trim()) ? 'own' : 'agree';
+  const start = art === 'now' ? L.now : art === 'agree' ? L.agree : l.start.art === 'datum' ? L.from(docDate(l.start.datum)) : l.start.frei.trim();
+  const subject = x('betreff') || L.subject(l.job), p = t => t.trim() ? `<p class="pre">${esc(t.trim())}</p>` : '';
+  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const when = docDate(x('datum') || today);
+  const extras = [x('gehalt') && L.salary(x('gehalt')), x('frist') && L.notice(x('frist'))].filter(Boolean).join(L.joiner);
+  const city = c.city.replace(/^\d{5}\s+/, ''), bye = name && L.byeNamed && l.anrede !== 'allg' ? L.byeNamed : L.bye;
+  $('#clP').style.setProperty('--pc', c.color); $('#clP').lang = L.html;
   $('#clP').innerHTML = `<div style="color:#666;font-size:12px">${[c.name, c.on.includes('strasse') ? c.x.strasse : '', c.city, c.mail, c.phone].filter(Boolean).map(esc).join(' · ')}</div>
   <div style="margin:28px 0">${[l.company, person, l.street, l.zip].filter(Boolean).map(esc).join('<br>')}</div>
-  <div style="text-align:right;color:#666">${c.city ? esc(c.city.replace(/^\d{5}\s+/, '')) + ', ' : ''}${esc(when)}</div>
-  <p style="font-weight:700;margin-top:18px;color:var(--pc)">${esc(subject)}${x('ref') ? `<br><span style="font-weight:400">Referenznummer: ${esc(x('ref'))}</span>` : ''}</p><p>${esc(anrede)}</p>
-  <p>mit großem Interesse habe ich Ihre Ausschreibung ${esc(l.source)} gelesen. ${esc(l.why)}</p>${p(l.me)}${p(l.plus)}${p(x('absatz'))}
-  <p>${extras ? esc(extras) + ' ' : ''}Ich kann ${esc(start)} bei Ihnen starten und freue mich auf ein persönliches Gespräch.</p><p>Mit freundlichen Grüßen<br><br>${esc(c.name)}</p>
-  ${x('ps') ? `<p>PS: ${esc(x('ps'))}</p>` : ''}${x('anlagen') ? `<p style="color:#666;font-size:12px">Anlagen: ${esc(x('anlagen'))}</p>` : ''}`;
+  <div style="text-align:right;color:#666">${esc(L.place(city, when))}</div>
+  <p style="font-weight:700;margin-top:18px;color:var(--pc)">${esc(subject)}${x('ref') ? `<br><span style="font-weight:400">${esc(L.ref + L.colon + x('ref'))}</span>` : ''}</p><p>${esc(anrede)}</p>
+  <p>${esc(L.intro(loc('source', l.source)))}${L.joiner}${esc(l.why)}</p>${p(l.me)}${p(l.plus)}${p(x('absatz'))}
+  <p>${extras ? esc(extras) + L.joiner : ''}${esc(L.start(start, art))}</p><p class="pre">${esc(bye)}<br><br>${esc(c.name)}</p>
+  ${x('ps') ? `<p>${esc(L.ps + x('ps'))}</p>` : ''}${x('anlagen') ? `<p style="color:#666;font-size:12px">${esc(L.attach + x('anlagen'))}</p>` : ''}`;
   pages('cl');
 }
 
@@ -344,14 +348,14 @@ const QS = {
   'IT / Entwicklung': ['Was ist der Unterschied zwischen einer Klasse und einem Objekt?', 'Erklären Sie Vererbung und Polymorphie mit einem Beispiel.', 'Was ist der Unterschied zwischen einem Interface und einer abstrakten Klasse?', 'Wie funktioniert Git, und was ist ein Merge-Konflikt?', 'Was ist eine REST-API?', 'Was ist Docker, und welches Problem löst es?', 'Wie würden Sie einen Bug finden, der nur manchmal auftritt?', 'Was bedeutet Clean Code für Sie?', 'Was ist der Unterschied zwischen SQL JOIN-Arten?', 'Was ist der Unterschied zwischen == und equals() in Java?'],
   'Rückfragen an die Firma': ['Welche Fragen haben Sie an uns? (Tipp: Einarbeitung, Team, Technologien, Weiterbildung)', 'Was erwarten Sie gehaltlich?']
 };
-let cat = 'Einstieg', qi = 0, tmr = null, left = 90;
+let cat = 'Einstieg', qi = 0, tmr = null, left = 90, asked = '';
 function drawQ() { $('#cats').innerHTML = Object.keys(QS).map(c => `<button class="chip ${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
-  const q = QS[cat][qi % QS[cat].length]; $('#q').textContent = q; $('#qMeta').textContent = `${cat} · ${qi % QS[cat].length + 1}/${QS[cat].length}`; $('#ans').value = D?.notes[q] || ''; resetT(); }
+  const q = asked = QS[cat][qi % QS[cat].length]; $('#q').textContent = q; $('#qMeta').textContent = `${cat} · ${qi % QS[cat].length + 1}/${QS[cat].length}`; $('#ans').value = D?.notes[q] || ''; resetT(); }
 function resetT() { clearInterval(tmr); tmr = null; left = 90; $('#timer').textContent = '1:30'; $('#timer').className = 'timer'; $('#tStart').textContent = 'Timer starten'; }
 $('#tStart').onclick = () => { if (tmr) return resetT(); $('#tStart').textContent = 'Stopp'; tmr = setInterval(() => { left--; $('#timer').textContent = `${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}`; $('#timer').className = 'timer ' + (left <= 10 ? 'bad' : left <= 30 ? 'warn' : 'acc'); if (left <= 0) { clearInterval(tmr); tmr = null; WB.toast('Zeit um. Kurz und klar ist im Interview gut.'); } }, 1000); };
 $('#qNext').onclick = () => { qi++; drawQ(); };
 $('#cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; qi = 0; drawQ(); } };
-$('#ans').oninput = () => { if (!D) return; D.notes[$('#q').textContent] = $('#ans').value; save(); };
+$('#ans').oninput = () => { if (!D) return; D.notes[asked] = $('#ans').value; save(); };
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#tabs button').forEach(x => x.classList.toggle('on', x===b)); ['cv','cl','iv'].forEach(t => $('#t-'+t).classList.toggle('hide', t !== b.dataset.t)); if (b.dataset.t !== 'iv') pages(b.dataset.t); };
 document.addEventListener('click', e => { if (e.target.closest('[data-print]')) window.print(); });
 (async () => {
@@ -360,7 +364,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-print]')) 
   try { [s, me] = await Promise.all([api('/api/data/bewerbung'), WB.me()]); }
   catch (e) { $('#cvEd').innerHTML = `<div class="card bad">Laden fehlgeschlagen: ${esc(e.message)}. Bitte die Seite neu laden.</div>`; return; }
   D = !s ? fresh(me.shown) : s.v === 2 ? s : migrate(s, me.shown);
-  document.body.insertAdjacentHTML('beforeend', Object.entries({ ...LISTS, source: ['auf Ihrer Website', 'auf StepStone', 'auf Indeed', 'bei der Agentur für Arbeit', 'auf der Ausbildungsmesse'] }).map(([k, l]) => `<datalist id="dl-${k}">${l.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`).join(''));
+  document.body.insertAdjacentHTML('beforeend', ['sprache', 'niveau', 'source'].map(k => [k, BW.presets[k]]).map(([k, l]) => `<datalist id="dl-${k}" translate="no">${l.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`).join(''));
   drawCvEd(); drawClEd(); cv(); cl(); drawQ();
 })();
 </script>

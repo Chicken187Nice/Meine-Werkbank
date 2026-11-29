@@ -92,6 +92,8 @@
       scrollbar: ['normal', ['normal', 'schmal', 'aus']], contrast: [false, 'bool'], motion: [true, 'bool'],
       // Kopfzeile
       headFix: [true, 'bool'], brand: ['', 24], showBrand: [true, 'bool'], showSearch: [true, 'bool'], showPhase: [true, 'bool'], showThemeBtn: [true, 'bool'], showCkBtn: [true, 'bool'], showNames: [true, 'bool'],
+      // Aussehen im Ganzen: „klassisch“ ist das frühere Erscheinungsbild
+      stil: ['neu', ['neu', 'klassisch']],
       // Startseite
       heroLayout: ['auto', ['auto', 'gestapelt']], clockAlign: ['links', ['links', 'mitte']],
       showClock: [true, 'bool'], showToday: [true, 'bool'], showWeather: [true, 'bool'], showPins: [true, 'bool'], showFoot: [true, 'bool'],
@@ -272,6 +274,7 @@
       if (p.cMute) set('--faint', mix(p.cMute, curBg(), .3));
       const attr = (k, v) => v === null ? delete r.dataset[k] : r.dataset[k] = v;
       for (const [k, v] of Object.entries({ bg: p.img ? 'schlicht' : p.bg, card: p.card, density: p.density, tiles: p.tiles, glow: +p.glow, tint: +p.tint, contrast: +p.contrast, motion: +p.motion, hover: p.hover, icons: p.icons, bar: p.tileBar, align: p.tileAlign, scrollbar: p.scrollbar, weight: p.weight, headfix: +p.headFix, cklines: +p.ckLines })) attr(k, v);
+      attr('stil', p.stil); if (p.stil === 'neu') need('link', '/assets/neu.css');
       attr('skin', skin && p.skinDeko ? id : null); attr('skinbg', skin && p.skinBg && !(p.img && imgData) ? id : null);
       if (skin) needSkins();
       const pixel = [p.font, p.headFont, p.numFont].includes('pixel'); if (pixel) needPixel();

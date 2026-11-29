@@ -1,0 +1,118 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+<0></0>{0} Updates{1}{2}¦<0></0>{0} updates{1}{2}¦<0></0>{0} mises à jour{1}{2}¦<0></0>{0} actualizaciones{1}{2}¦<0></0>更新{0}件{1}{2}¦<0></0>{0} 个更新{1}{2}
+· Platte {0} %¦· Disk {0} %¦· Disque {0} %¦· Disco {0} %¦・ディスク{0}％¦· 磁盘 {0}%
+· <0>keine Sicherung</0>¦· <0>no backup</0>¦· <0>pas de sauvegarde</0>¦· <0>sin copia</0>¦・<0>バックアップなし</0>¦· <0>无备份</0>
+· <0>{0} neu</0>¦· <0>{0} new</0>¦· <0>{0} nouveaux</0>¦· <0>{0} nuevos</0>¦・<0>新着{0}件</0>¦· <0>{0} 个新增</0>
+<0></0>{0} Termin{1} in 7 Tagen¦<0></0>{0} appointment{1} in 7 days¦<0></0>{0} rendez-vous{1} sous 7 jours¦<0></0>{0} cita{1} en 7 días¦<0></0>7日以内の予定{0}件{1}¦<0></0>7 天内 {0} 项日程{1}
+Heute {0} bis {1}¦Today {0} to {1}¦Aujourd'hui de {0} à {1}¦Hoy de {0} a {1}¦今日 {0}～{1}¦今天 {0} 至 {1}
+Pause¦Break¦Pause¦Pausa¦休憩¦休息
+Eingestempelt seit {0}¦Clocked in since {0}¦Pointé depuis {0}¦Fichado desde las {0}¦{0}から勤務中¦自 {0} 起上班中
+<0></0>{0} geplant · {1} läuft¦<0></0>{0} planned · {1} in progress¦<0></0>{0} prévus · {1} en cours¦<0></0>{0} pendientes · {1} en curso¦<0></0>予定{0}件・進行中{1}件¦<0></0>{0} 个计划中 · {1} 个进行中
+Fällige und überfällige Aufgaben¦Due and overdue tasks¦Tâches à faire et en retard¦Tareas pendientes y atrasadas¦期限当日・期限切れのタスク¦到期和逾期任务
+Termine heute und morgen¦Appointments today and tomorrow¦Rendez-vous aujourd'hui et demain¦Citas de hoy y mañana¦今日と明日の予定¦今明两天的日程
+Eingestempelt oder Ausstempeln vergessen¦Clocked in or forgot to clock out¦Pointé ou sortie oubliée¦Fichado u olvido de fichar la salida¦勤務中・退勤打刻忘れ¦上班中或忘记下班打卡
+Nächste Schulstunde heute¦Next lesson today¦Prochain cours aujourd'hui¦Próxima clase de hoy¦今日の次の授業¦今天的下一节课
+Berichtsheft der Woche unvollständig (ab Donnerstag) und fehlende Vorwochen¦This week's training log incomplete (from Thursday) and missing earlier weeks¦Carnet de la semaine incomplet (dès jeudi) et semaines précédentes manquantes¦Cuaderno de la semana incompleto (desde el jueves) y semanas anteriores pendientes¦今週の研修日誌の未記入（木曜以降）と過去の未記入週¦本周实习记录未完成（周四起）及缺失的往周
+Gewohnheiten, die heute noch offen sind¦Habits still open today¦Habitudes encore à faire aujourd'hui¦Hábitos pendientes hoy¦今日まだの習慣¦今天尚未完成的习惯
+Fällige Karteikarten im C#-Trainer¦Flashcards due in the C# trainer¦Cartes à réviser dans l'entraîneur C#¦Tarjetas pendientes en el entrenador de C#¦C#トレーナーの復習カード¦C# 训练中待复习的卡片
+Kündigungsfristen in den nächsten 14 Tagen¦Cancellation deadlines in the next 14 days¦Délais de résiliation sous 14 jours¦Plazos de cancelación en los próximos 14 días¦14日以内の解約期限¦未来 14 天内的退订期限
+Mehr ausgegeben als eingenommen, Sparziel erreicht¦Spent more than earned, savings goal reached¦Plus dépensé que gagné, objectif d'épargne atteint¦Gastos mayores que ingresos, meta de ahorro alcanzada¦支出超過・貯金目標達成¦支出超过收入、储蓄目标达成
+Termine in den nächsten 14 Tagen¦Appointments in the next 14 days¦Rendez-vous des 14 prochains jours¦Citas en los próximos 14 días¦今後14日間の予定¦未来 14 天的日程
+Reise in den nächsten 14 Tagen mit offener Packliste¦Trip in the next 14 days with an open packing list¦Voyage sous 14 jours avec bagages à compléter¦Viaje en 14 días con equipaje pendiente¦14日以内の旅行で未完了の持ち物リスト¦14 天内的旅行且行李未备齐
+Offene Punkte auf der Einkaufsliste¦Open items on the shopping list¦Articles restant sur la liste de courses¦Artículos pendientes en la lista de la compra¦買い物リストの未購入品¦购物清单中的待买项
+Heute noch keine Fokusrunde (ab 14 Uhr)¦No focus round yet today (from 2 pm)¦Pas encore de session de concentration aujourd'hui (dès 14 h)¦Aún sin sesión de concentración hoy (desde las 14:00)¦今日まだ集中セッションなし（14時以降）¦今天还没有专注时段（14 点起提醒）
+Offene Checklistenpunkte in angehefteten Notizen¦Open checklist items in pinned notes¦Cases non cochées dans les notes épinglées¦Casillas pendientes en notas ancladas¦固定メモの未完了チェック項目¦置顶笔记中未完成的清单项
+Ungelesene Nachrichten¦Unread messages¦Messages non lus¦Mensajes sin leer¦未読メッセージ¦未读消息
+Neuer Wochenbericht ist da (Montag und Dienstag)¦A new weekly report is here (Monday and Tuesday)¦Le nouveau bilan hebdomadaire est là (lundi et mardi)¦Ya está el nuevo resumen semanal (lunes y martes)¦新しい週間レポート（月・火）¦新的每周报告已生成（周一和周二）
+Neue Outfits der Woche (Montag und Dienstag)¦New outfits of the week (Monday and Tuesday)¦Nouvelles tenues de la semaine (lundi et mardi)¦Nuevos conjuntos de la semana (lunes y martes)¦今週の新コーデ（月・火）¦本周新穿搭（周一和周二）
+Pi-hole-Warnungen, Blocker aus oder nicht erreichbar¦Pi-hole warnings, blocker off or unreachable¦Alertes Pi-hole, blocage désactivé ou injoignable¦Avisos de Pi-hole, bloqueo apagado o inaccesible¦Pi-holeの警告・ブロッカー停止・接続不可¦Pi-hole 警告、拦截关闭或无法连接
+Ausgefallene Dienste und ablaufende Zertifikate¦Failed services and expiring certificates¦Services en panne et certificats expirant bientôt¦Servicios caídos y certificados a punto de caducar¦停止中のサービスと期限切れ間近の証明書¦故障服务和即将过期的证书
+Speicherplatz oder Arbeitsspeicher knapp¦Disk space or memory running low¦Espace disque ou mémoire presque saturés¦Poco espacio en disco o memoria¦ディスクやメモリの残量不足¦磁盘空间或内存不足
+Gesperrte Anmeldungen und viele Fehlversuche¦Locked sign-ins and many failed attempts¦Connexions bloquées et nombreux échecs¦Accesos bloqueados y muchos intentos fallidos¦ログインロックと多数の失敗¦登录被锁定及大量失败尝试
+Abgestürzte, neu gestartete oder „unhealthy“ Container¦Crashed, restarted or “unhealthy” containers¦Conteneurs plantés, redémarrés ou « unhealthy »¦Contenedores caídos, reiniciados o «unhealthy»¦停止・再起動・unhealthyのコンテナ¦崩溃、重启或状态“unhealthy”的容器
+Sicherung älter als 7 Tage, Platte voll, Updates, Neustart nötig¦Backup older than 7 days, disk full, updates, restart needed¦Sauvegarde de plus de 7 jours, disque plein, mises à jour, redémarrage requis¦Copia de más de 7 días, disco lleno, actualizaciones, reinicio necesario¦7日以上前のバックアップ・ディスク満杯・更新・要再起動¦备份超过 7 天、磁盘已满、有更新、需要重启
+Neue, unbekannte Geräte im Heimnetz¦New, unknown devices on the home network¦Nouveaux appareils inconnus sur le réseau¦Dispositivos nuevos y desconocidos en la red¦ホームネットワークの不明な新規機器¦家庭网络中出现未知新设备
+Pakete in Zustellung, abholbereit, zugestellt oder mit Problem¦Parcels out for delivery, ready for pickup, delivered or with a problem¦Colis en livraison, à retirer, livrés ou en difficulté¦Paquetes en reparto, listos para recoger, entregados o con problema¦配達中・受取可能・配達済み・問題ありの荷物¦派送中、待取、已送达或异常的包裹
+{0} Aufgaben fällig¦{0} tasks due¦{0} tâches à faire¦{0} tareas pendientes¦期限のタスク{0}件¦{0} 个到期任务
+{0} davon überfällig¦{0} of them overdue¦dont {0} en retard¦{0} de ellas atrasadas¦うち{0}件は期限切れ¦其中 {0} 个已逾期
+heute fällig¦due today¦à faire aujourd'hui¦vence hoy¦今日が期限¦今天到期
+Feiertag {0}¦Public holiday {0}¦Jour férié {0}¦Festivo {0}¦祝日 {0}¦节假日 {0}
+{0} um {1} Uhr¦{0} at {1}¦{0} à {1}¦{0} a las {1}¦{0} {1}時¦{0} {1} 点
+{0}, ganztägig¦{0}, all day¦{0}, toute la journée¦{0}, todo el día¦{0}・終日¦{0}，全天
+Ausstempeln vergessen¦Forgot to clock out¦Sortie non pointée¦Falta fichar la salida¦退勤打刻忘れ¦忘记下班打卡
+bei {0} Tag{1} fehlt die Zeit bei „Bis“¦on {0} day{1} the end time is missing¦l'heure de fin manque sur {0} jour{1}¦falta la hora de fin en {0} día{1}¦{0}日分{1}の終了時刻がありません¦有 {0} 天{1}缺少结束时间
+Du machst Pause¦You are on a break¦Tu es en pause¦Estás en pausa¦休憩中です¦你正在休息
+Du bist eingestempelt¦You are clocked in¦Tu as pointé¦Estás fichado¦勤務中です¦你已打卡上班
+seit {0} Uhr¦since {0}¦depuis {0}¦desde las {0}¦{0}から¦自 {0} 起
+Jetzt¦Now¦Maintenant¦Ahora¦今¦现在
+Ab {0}¦From {0}¦Dès {0}¦A partir de {0}¦{0}から¦{0} 起
+Ab¦From¦Dès¦A partir de¦開始¦起
+letzte Stunde heute¦last lesson today¦dernier cours aujourd'hui¦última clase de hoy¦今日の最後の授業¦今天最后一节
+Berichtsheft KW {0} ausfüllen¦Fill in the training log, week {0}¦Remplir le carnet, semaine {0}¦Rellena el cuaderno, semana {0}¦第{0}週の研修日誌を記入¦填写第 {0} 周实习记录
+diese Woche noch nicht vollständig¦this week not complete yet¦cette semaine encore incomplète¦esta semana aún incompleta¦今週はまだ未完了¦本周尚未完成
+{0} ältere Berichtsheft-Woche{1} offen¦{0} older training log week{1} open¦{0} semaine{1} de carnet en retard¦{0} semana{1} anteriores pendientes¦過去の未記入週{0}件{1}¦有 {0} 个往周记录未完成{1}
+seit Ausbildungsbeginn¦since the start of training¦depuis le début de la formation¦desde el inicio de la formación¦研修開始以降¦自培训开始以来
+Gewohnheiten offen¦Habits open¦Habitudes à faire¦Hábitos pendientes¦未完了の習慣¦待完成习惯
+{0} Karteikarten fällig¦{0} flashcards due¦{0} cartes à réviser¦{0} tarjetas pendientes¦復習カード{0}枚¦{0} 张卡片待复习
+C# für Java-Entwickler¦C# for Java developers¦C# pour développeurs Java¦C# para programadores Java¦Java開発者向けC#¦面向 Java 开发者的 C#
+Frist: {0}¦Deadline: {0}¦Délai : {0}¦Plazo: {0}¦期限：{0}¦期限：{0}
+kündigen oder behalten?¦cancel or keep?¦résilier ou garder ?¦¿cancelar o mantener?¦解約しますか？継続しますか？¦退订还是保留？
+Mehr ausgegeben als eingenommen¦Spent more than earned¦Plus dépensé que gagné¦Gastos mayores que ingresos¦支出が収入を超過¦支出超过收入
+diesen Monat {0} im Minus¦{0} in the red this month¦{0} de déficit ce mois-ci¦{0} en negativo este mes¦今月は{0}の赤字¦本月亏空 {0}
+Sparziel erreicht: {0}¦Savings goal reached: {0}¦Objectif atteint : {0}¦Meta alcanzada: {0}¦貯金目標を達成：{0}¦储蓄目标达成：{0}
+Reise nach {0}¦Trip to {0}¦Voyage à {0}¦Viaje a {0}¦{0}への旅行¦前往{0}的旅行
+Packliste {0}/{1}¦Packing list {0}/{1}¦Bagages {0}/{1}¦Equipaje {0}/{1}¦持ち物 {0}/{1}¦行李 {0}/{1}
+{0} offene Extras¦{0} open extras¦{0} extras à acheter¦{0} extras pendientes¦追加品{0}件¦{0} 项额外待买
+Noch keine Fokusrunde heute¦No focus round yet today¦Pas encore de session aujourd'hui¦Aún sin sesión de concentración hoy¦今日まだ集中していません¦今天还没有专注时段
+25 Minuten reichen¦25 minutes are enough¦25 minutes suffisent¦Bastan 25 minutos¦25分で十分です¦25 分钟就够了
+offene Checklistenpunkte¦open checklist items¦cases à cocher restantes¦casillas pendientes¦未完了のチェック項目¦未完成的清单项
+Neue Nachricht von {0}¦New message from {0}¦Nouveau message de {0}¦Mensaje nuevo de {0}¦{0}さんから新着メッセージ¦来自 {0} 的新消息
+{0} ungelesene Chats¦{0} unread chats¦{0} discussions non lues¦{0} chats sin leer¦未読チャット{0}件¦{0} 个未读对话
+Neuer Wochenbericht¦New weekly report¦Nouveau bilan hebdomadaire¦Nuevo resumen semanal¦新しい週間レポート¦新的每周报告
+Das Wichtigste der letzten Tage¦The highlights of the last few days¦L'essentiel des derniers jours¦Lo más importante de los últimos días¦ここ数日の主な出来事¦最近几天的要点
+Neue Outfits der Woche¦New outfits of the week¦Nouvelles tenues de la semaine¦Nuevos conjuntos de la semana¦今週の新コーデ¦本周新穿搭
+6 Looks in Schwarz-Weiß und Schwarz-Rot¦6 looks in black-white and black-red¦6 looks en noir-blanc et noir-rouge¦6 looks en blanco y negro y negro y rojo¦白黒と黒赤のコーデ6点¦6 套黑白与黑红造型
+nicht erreichbar¦not reachable¦injoignable¦sin conexión¦接続不可¦无法连接
+Eine Anmeldesperre aktiv¦One sign-in lockout active¦Un blocage de connexion actif¦Un bloqueo de acceso activo¦ログインロック1件¦1 个登录锁定生效中
+{0} Anmeldesperren aktiv¦{0} sign-in lockouts active¦{0} blocages de connexion actifs¦{0} bloqueos de acceso activos¦ログインロック{0}件¦{0} 个登录锁定生效中
+Viele fehlgeschlagene Anmeldungen¦Many failed sign-ins¦Nombreuses connexions échouées¦Muchos accesos fallidos¦ログイン失敗が多数¦大量登录失败
+von {0} Adresse(n) in 24 h¦from {0} address(es) in 24 h¦depuis {0} adresse(s) en 24 h¦desde {0} dirección(es) en 24 h¦24時間で{0}件のアドレスから¦24 小时内来自 {0} 个地址
+Docker-Übersicht ohne aktuelle Daten¦Docker overview without current data¦Vue Docker sans données récentes¦Vista de Docker sin datos actuales¦Dockerの最新データがありません¦Docker 概览无最新数据
+Sammler auf dem Server prüfen¦Check the collector on the server¦Vérifier le collecteur sur le serveur¦Revisa el recolector en el servidor¦サーバーの収集スクリプトを確認してください¦请检查服务器上的采集程序
+Container {0}¦Container {0}¦Conteneur {0}¦Contenedor {0}¦コンテナ {0}¦容器 {0}
+Unbekanntes Gerät im Netz¦Unknown device on the network¦Appareil inconnu sur le réseau¦Dispositivo desconocido en la red¦不明な機器が接続中¦网络中有未知设备
+{0} unbekannte Geräte im Netz¦{0} unknown devices on the network¦{0} appareils inconnus sur le réseau¦{0} dispositivos desconocidos en la red¦不明な機器{0}台が接続中¦网络中有 {0} 个未知设备
+Zugestellt: {0}¦Delivered: {0}¦Livré : {0}¦Entregado: {0}¦配達済み：{0}¦已送达：{0}
+Problem: {0}¦Problem: {0}¦Problème : {0}¦Problema: {0}¦問題：{0}¦问题：{0}
+Kommt heute: {0}¦Arriving today: {0}¦Arrive aujourd'hui : {0}¦Llega hoy: {0}¦本日到着：{0}¦今天送达：{0}
+in Zustellung¦out for delivery¦en livraison¦en reparto¦配達中¦派送中
+Abholen: {0}¦Pick up: {0}¦À retirer : {0}¦Recoger: {0}¦受取：{0}¦待取：{0}
+liegt bereit¦ready for pickup¦disponible au retrait¦listo para recoger¦受取可能¦可取件
+Hinweise von {0} ausschalten¦Turn off notifications from {0}¦Désactiver les alertes de {0}¦Desactivar avisos de {0}¦{0}の通知をオフ¦关闭{0}的提醒
+Weniger anzeigen¦Show less¦Afficher moins¦Mostrar menos¦閉じる¦收起
++ {0} weitere¦+ {0} more¦+ {0} de plus¦+ {0} más¦他{0}件¦还有 {0} 项
+Alles erledigt.¦All done.¦Tout est fait.¦Todo listo.¦すべて完了です。¦全部完成。
+Nichts Fälliges, keine Warnungen. Welche Kacheln hier melden dürfen, stellst du mit der Glocke ein. Fahr über ein Symbol, um die Hinweise einer Kachel direkt hier auszuschalten.¦Nothing due, no warnings. Use the bell to choose which tiles may report here. Hover over an icon to switch off a tile's notifications right here.¦Rien à faire, aucune alerte. La cloche permet de choisir quelles tuiles peuvent signaler ici. Survole une icône pour désactiver ici les alertes d'une tuile.¦Nada pendiente, sin avisos. Con la campana eliges qué fichas avisan aquí. Pasa el ratón por un icono para desactivar aquí los avisos de una ficha.¦期限の項目も警告もありません。ここに通知するタイルはベルで設定できます。アイコンにカーソルを合わせると、そのタイルの通知をここでオフにできます。¦没有到期事项，也没有警告。点击铃铛可选择哪些卡片在此提醒。将鼠标移到图标上可直接关闭该卡片的提醒。
+Verwaltung¦Administration¦Administration¦Administración¦管理画面¦管理
+App suchen und mit Enter öffnen …¦Search apps and open with Enter …¦Chercher une appli et l'ouvrir avec Entrée …¦Busca una app y ábrela con Intro …¦アプリを検索してEnterで開く …¦搜索应用，按回车打开 …
+Cockpit einstellen¦Set up cockpit¦Configurer le cockpit¦Configurar cabina¦コックピットを設定¦设置仪表栏
+Überall abmelden¦Sign out everywhere¦Se déconnecter partout¦Cerrar sesión en todas partes¦すべてログアウト¦全部退出登录
+Cockpit links¦Cockpit left¦Cockpit gauche¦Cabina izquierda¦コックピット（左）¦左侧仪表栏
+Einstellen, welche Kacheln hier melden¦Choose which tiles report here¦Choisir les tuiles qui signalent ici¦Elige qué fichas avisan aquí¦ここに通知するタイルを設定¦设置在此提醒的卡片
+Hinweise einstellen¦Set up notifications¦Régler les alertes¦Configurar avisos¦通知を設定¦设置提醒
+Lädt …¦Loading …¦Chargement …¦Cargando …¦読み込み中 …¦加载中 …
+<0></0>Angeheftet¦<0></0>Pinned¦<0></0>Épinglés¦<0></0>Anclados¦<0></0>固定中¦<0></0>已固定
+Deine schnellsten Wege¦Your quickest routes¦Tes raccourcis¦Tus accesos más rápidos¦よく使うショートカット¦你的快捷入口
+<0></0>Zuletzt benutzt¦<0></0>Recently used¦<0></0>Récemment utilisés¦<0></0>Usados recientemente¦<0></0>最近使ったもの¦<0></0>最近使用
+Da warst du zuletzt¦Where you were last¦Là où tu étais dernièrement¦Donde estuviste por última vez¦直近に開いたページ¦你最近访问过的页面
+Werkbank · läuft in Docker auf deinem Server¦Werkbank · runs in Docker on your server¦Werkbank · tourne dans Docker sur ton serveur¦Werkbank · funciona en Docker en tu servidor¦Werkbank · サーバーのDockerで稼働¦Werkbank · 运行在你服务器的 Docker 中
+<0>/</0> suchen · <1>Esc</1> in jeder App führt zurück · Stecknadel heftet an¦<0>/</0> search · <1>Esc</1> goes back in every app · the pin keeps things on top¦<0>/</0> chercher · <1>Échap</1> revient en arrière dans chaque appli · l'épingle fixe en haut¦<0>/</0> buscar · <1>Esc</1> vuelve atrás en cada app · la chincheta fija arriba¦<0>/</0>で検索・<1>Esc</1>で戻る・ピンで固定¦<0>/</0> 搜索 · 在任意应用按 <1>Esc</1> 返回 · 图钉可固定
+Cockpit rechts¦Cockpit right¦Cockpit droit¦Cabina derecha¦コックピット（右）¦右侧仪表栏
+Leg fest, welche Anzeige wo steht. Auf schmalen Bildschirmen erscheinen sie unter der Übersicht.¦Choose which gauge goes where. On narrow screens they appear below the overview.¦Choisis où placer chaque indicateur. Sur les écrans étroits, ils apparaissent sous l'aperçu.¦Decide dónde va cada indicador. En pantallas estrechas aparecen bajo el resumen.¦各メーターの配置を選びます。狭い画面では概要の下に表示されます。¦设置每个仪表的位置。在窄屏上它们显示在概览下方。
+Hinweise auf der Startseite¦Notifications on the start page¦Alertes sur la page d'accueil¦Avisos en la página de inicio¦スタートページの通知¦首页提醒
+Leg für jede Kachel fest, ob sie im Bereich „Heute“ melden darf, wenn etwas fehlt oder ansteht. Das geht auch direkt über die Glocke an jeder Kachel.¦Choose for each tile whether it may report in the “Today” area when something is missing or due. You can also do this with the bell on each tile.¦Choisis pour chaque tuile si elle peut signaler dans la zone « Aujourd'hui » quand quelque chose manque ou arrive à échéance. La cloche de chaque tuile le permet aussi.¦Decide para cada ficha si puede avisar en «Hoy» cuando algo falta o vence. También se puede con la campana de cada ficha.¦各タイルが未完了や期限を「今日」欄に通知するかを設定します。タイルのベルからも変更できます。¦为每张卡片设置当有缺漏或到期事项时是否在“今天”区域提醒。也可以点击卡片上的铃铛设置。
+Wie möchtest du heißen?¦What would you like to be called?¦Comment veux-tu t'appeler ?¦¿Cómo quieres llamarte?¦何とお呼びしますか？¦你想怎么称呼？
+Dieser Name steht auf deiner Startseite und im Messenger. Anmelden tust du dich weiter mit <0></0>. Du kannst ihn jederzeit unter „Mein Konto“ ändern.¦This name appears on your start page and in the messenger. You still sign in with <0></0>. You can change it any time under “My account”.¦Ce nom apparaît sur ta page d'accueil et dans la messagerie. Tu continues à te connecter avec <0></0>. Tu peux le changer à tout moment dans « Mon compte ».¦Este nombre aparece en tu página de inicio y en la mensajería. Sigues iniciando sesión con <0></0>. Puedes cambiarlo cuando quieras en «Mi cuenta».¦この名前はスタートページとメッセンジャーに表示されます。ログインには引き続き<0></0>を使います。「アカウント」でいつでも変更できます。¦该名称显示在首页和聊天中。登录时仍使用 <0></0>。可随时在“我的账户”中修改。
+Dein Name¦Your name¦Ton nom¦Tu nombre¦お名前¦你的名字
+Später¦Later¦Plus tard¦Más tarde¦後で¦稍后
+Ort für das Wetter¦Location for the weather¦Lieu pour la météo¦Localidad para el tiempo¦天気の場所¦天气所在地

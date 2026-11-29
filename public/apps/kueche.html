@@ -79,7 +79,7 @@
       <div class="panel">
         <div class="panel-h"><span class="label">Rezepte aus dem Netz</span><span class="faint" style="font-size:12px" id="netInfo"></span></div>
         <form id="netForm" class="row" style="flex-wrap:nowrap"><input id="netIn" placeholder="Gericht oder Zutat, z. B. Kürbis, Curry, pasta – leer = Zufallsideen"><button class="primary">Suchen</button></form>
-        <p class="faint" style="font-size:12px;margin:8px 0 0">Quelle: TheMealDB. Die Anleitungen dort sind auf Englisch. Mit „Übernehmen“ landet ein Rezept bei deinen eigenen und kann bearbeitet werden. Dein Ernährungs-Filter gilt auch hier.</p>
+        <p class="faint" style="font-size:12px;margin:8px 0 0">Quelle: TheMealDB. Die Anleitungen dort sind auf Englisch; die Werkbank übersetzt sie beim Öffnen in deine Sprache. Mit „Übernehmen“ landet ein Rezept bei deinen eigenen und kann bearbeitet werden. Dein Ernährungs-Filter gilt auch hier.</p>
         <div class="net" id="net" style="margin-top:12px"></div>
       </div>
     </div>
@@ -363,7 +363,9 @@ let D = { inv: [], plan: Array(7).fill(null), custom: [], checked: [], extra: []
 let tagF = '';
 const save = () => Store.set('kueche', D);
 const all = () => R.concat(D.custom);
-const norm = s => s.trim().toLowerCase();
+// In anderen Sprachen eingetippte Zutaten („eggs“) auf den Namen im Rezept zurückführen, damit sie gefunden werden
+const BACK = new Map(window.WBI18N ? R.flatMap(r => r.ing).map(i => [WBI18N.t(i).toLowerCase(), i]) : []);
+const norm = s => { const n = s.trim().toLowerCase(); return BACK.get(n) ?? n; };
 const has = i => BASE.includes(i) || D.inv.some(x => x === i || i.startsWith(x + ' ') || x.startsWith(i + ' '));
 const DAYS = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 
@@ -414,11 +416,13 @@ document.addEventListener('click', e => {
   if (d.rm) { D.inv = D.inv.filter(x => x !== d.rm); save(); render(); }
   if (d.rmx) { D.extra = D.extra.filter(x => x !== d.rmx); save(); render(); }
   if (d.edrec) { const r = D.custom.find(x => x.id === d.edrec); WB.editForm('Rezept bearbeiten', [{ k: 'name', l: 'Name', v: r.name, req: true }, { k: 'ing', l: 'Zutaten (mit Komma getrennt)', type: 'textarea', v: r.ing.join(', ') }, { k: 'amt', l: 'Mengen (eine pro Zeile)', type: 'textarea', v: (r.amt || []).join('\n') }, { k: 'steps', l: 'Anleitung (ein Schritt pro Zeile, „(10 Min)“ = Timer)', type: 'textarea', v: (r.steps || []).map(stepOut).join('\n') }, { k: 'min', l: 'Minuten', type: 'number', v: r.min }, { k: 'diet', l: 'Ernährung', type: 'select', v: r.diet || (isVegan(r) ? 'vegan' : isVeg(r) ? 'veg' : 'fleisch'), opts: [['vegan', 'vegan'], ['veg', 'vegetarisch'], ['fleisch', 'mit Fleisch oder Fisch']] }])
-    .then(v => { if (v && v !== 'delete') { Object.assign(r, { name: v.name, ing: v.ing.split(',').map(norm).filter(Boolean), min: v.min || 30, diet: v.diet, veg: v.diet !== 'fleisch', amt: lines(v.amt), steps: lines(v.steps) }); save(); render(); } }); }
+    .then(v => { if (v && v !== 'delete') { delete r.netz; Object.assign(r, { name: v.name, ing: v.ing.split(',').map(norm).filter(Boolean), min: v.min || 30, diet: v.diet, veg: v.diet !== 'fleisch', amt: lines(v.amt), steps: lines(v.steps) }); save(); render(); } }); }
   if (d.delrec) { D.custom = D.custom.filter(r => r.id !== d.delrec); D.plan = D.plan.map(p => p === d.delrec ? null : p); save(); render(); }
-  if (d.cook) { const r = all().find(x => x.id === d.cook) || netCache[d.cook]; if (r) openCook(r); }
+  if (d.cook) { const r = all().find(x => x.id === d.cook) || netCache[d.cook]; if (r) { openCook(r); if (r.mid && !r.custom) translateOpen(r); } }
   if (d.take) { const m = netCache[d.take]; if (!m) return; if (D.custom.some(c => c.src === 'mealdb:' + m.mid)) return toast('Schon übernommen');
-    D.custom.push({ ...m, id: 'c' + uid(), custom: true }); save(); render(); toast('Bei deinen Rezepten gespeichert'); }
+    // Ist die Übersetzung noch nicht fertig, wird sie nachgetragen, sobald sie da ist
+    const { orig, state, titel, netz, ...rec } = m;
+    D.custom.push({ ...rec, ing: m.ing.map(norm), id: 'c' + uid(), custom: true, ...(m.state === 'fertig' ? {} : { netz: m.mid }) }); save(); render(); toast('Bei deinen Rezepten gespeichert'); finishTaken(); }
   if (d.plan) { const i = D.plan.indexOf(null); if (i < 0) return toast('Woche ist voll'); D.plan[i] = d.plan; save(); render(); toast(DAYS[i] + ': eingeplant'); }
 });
 $('#autoPlan').onclick = () => {
@@ -437,7 +441,7 @@ $('#recDlg').addEventListener('close', () => {
 const lines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
 const stepParse = s => { let m = s.match(/\|(\d+)\s*$/); if (m) return { t: s.slice(0, m.index).trim(), min: +m[1] };
   m = s.match(/\((\d+)\s*min(?:uten)?\.?\)\s*\.?$/i); if (m) return { t: s.slice(0, m.index).trim(), min: +m[1] };
-  m = s.match(/(\d+)\s*(?:–|-|bis)?\s*(\d+)?\s*(?:minuten|minutes|mins?)\b/i); return { t: s, min: m ? +(m[2] || m[1]) : 0, guess: !!m }; };
+  m = s.match(/(\d+)\s*(?:–|-|bis|à|a)?\s*(\d+)?\s*(?:(?:minuten|minutes|minutos|mins?)\b|分钟|分間|分)/i); return { t: s, min: m ? +(m[2] || m[1]) : 0, guess: !!m }; };
 const stepOut = s => { const p = stepParse(s); return p.min && !p.guess ? `${p.t} (${p.min} Min)` : p.t; };
 const scaleAmt = (a, f) => f === 1 || /prise|optional|nach geschmack/i.test(a) ? a : /\bEier?\b/.test(a) ? a.replace(/^\d+/, n => Math.max(1, Math.round(n * f))) : a.replace(/^(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?|^½/, (x, n1, n2) => {
   const sc = v => { const r = Math.round(parseFloat(String(v).replace(',', '.')) * f * 4) / 4; return String(r).replace('.', ','); };
@@ -455,7 +459,7 @@ function fmt(s) { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:$
 function drawCook() {
   const { r, steps, i } = C, base = r.por || 2, f = C.por / base, st = steps[i];
   const amt = r.amt && r.amt.length ? r.amt : r.ing;
-  $('#cookIn').innerHTML = `<div class="ch">${r.img ? `<img src="${esc(r.img)}" alt="">` : ''}<div class="grow"><div class="label">${r.min ? r.min + ' Min · ' : ''}${isVegan(r) ? 'vegan' : isVeg(r) ? 'vegetarisch' : 'mit Fleisch/Fisch'}${r.lang === 'en' ? ' · Anleitung auf Englisch' : ''}</div><h2 style="margin:2px 0 0">${esc(r.name)}</h2></div>
+  $('#cookIn').innerHTML = `<div class="ch">${r.img ? `<img src="${esc(r.img)}" alt="">` : ''}<div class="grow"><div class="label">${r.min ? r.min + ' Min · ' : ''}${isVegan(r) ? 'vegan' : isVeg(r) ? 'vegetarisch' : 'mit Fleisch/Fisch'}</div>${r.mid ? langNote(r) : ''}<h2 style="margin:2px 0 0">${esc(r.name)}</h2></div>
       ${steps.length ? `<button class="ghost sm" data-k="view">${C.all ? 'Schritt für Schritt' : 'Alle Schritte'}</button>` : ''}<button class="ghost sm" data-k="close" aria-label="Schließen">✕</button></div>
     <div class="cb"><div class="ci"><div class="row between"><span class="label">Zutaten</span>${r.amt && r.amt.length ? `<span class="portions"><button class="ghost sm" data-k="pm">−</button><b>${C.por}</b> Port.<button class="ghost sm" data-k="pp">+</button></span>` : ''}</div>
       ${amt.map((a, n) => `<label class="${C.got.has(n) ? 'got' : ''}"><input type="checkbox" data-got="${n}" ${C.got.has(n) ? 'checked' : ''}><span>${esc(r.amt && r.amt.length ? scaleAmt(a, f) : a)}</span></label>`).join('')}
@@ -485,7 +489,7 @@ $('#cook').addEventListener('click', e => {
     else { C.left = C.left || C.steps[C.i].min * 60; C.end = Date.now() + C.left * 1000; C.run = true;
       try { Notification && Notification.permission === 'default' && Notification.requestPermission(); } catch {}
       tick = setInterval(() => { C.left = (C.end - Date.now()) / 1000; const el = document.getElementById('tL'); if (el) el.textContent = fmt(C.left);
-        if (C.left <= 0) { clearInterval(tick); C.run = false; C.ring = true; C.left = 0; beep(); try { if (document.hidden && Notification.permission === 'granted') new Notification('Küche: Zeit ist um', { body: C.steps[C.i].t.slice(0, 90) }); } catch {} drawCook(); } }, 250); }
+        if (C.left <= 0) { clearInterval(tick); C.run = false; C.ring = true; C.left = 0; beep(); try { if (document.hidden && Notification.permission === 'granted') new Notification(window.WBI18N?.t('Küche: Zeit ist um') ?? 'Küche: Zeit ist um', { body: C.steps[C.i].t.slice(0, 90) }); } catch {} drawCook(); } }, 250); }
   }
   drawCook();
 });
@@ -495,26 +499,77 @@ document.addEventListener('keydown', e => { if (!$('#cook').open || C.all || /IN
   if (e.key === 'ArrowRight' && C.i < C.steps.length - 1) { stopTimer(); C.i++; drawCook(); } if (e.key === 'ArrowLeft' && C.i > 0) { stopTimer(); C.i--; drawCook(); } });
 
 // ---------- Rezepte aus dem Netz ----------
+// Die Rezepte sind englisch. Der Server übersetzt sie nach und nach; bis dahin steht das Original da
+const sleep = ms => new Promise(ok => setTimeout(ok, ms));
+function langNote(r) {
+  if (!r.state || r.state === 'englisch') return '';
+  const text = r.state === 'fertig' ? 'Automatisch übersetzt – kleine Fehler sind möglich.' : r.state === 'fehler' ? 'Übersetzung gerade nicht möglich. Hier steht das englische Original.' : 'Wird übersetzt … bis dahin steht hier das englische Original. Das dauert ein paar Minuten.';
+  return `<div class="faint" style="font-size:12px" role="status">${r.state === 'läuft' ? '⏳ ' : ''}${text}</div>`;
+}
+function apply(r, t) { Object.assign(r, { name: t.name, amt: t.amt, steps: t.steps, ing: t.ing.map(i => i.toLowerCase()) }); }
+const polling = new Set();
+async function translateOpen(r) {
+  if (r.state === 'fertig' || r.state === 'englisch' || polling.has(r.mid)) return;
+  polling.add(r.mid); r.state = 'läuft';
+  try {
+    for (let i = 0; i < 400; i++) {
+      const t = await WB.api(`/api/rezepte/${r.mid}/sprache`);
+      apply(r, t); r.state = t.lang === 'en' ? 'englisch' : t.offen ? 'läuft' : t.fehler ? 'fehler' : 'fertig';
+      if (C && C.r === r && $('#cook').open) { C.steps = r.steps.map(stepParse); C.i = Math.min(C.i, Math.max(0, C.steps.length - 1)); drawCook(); }
+      const head = document.querySelector(`[data-name="${CSS.escape(r.id)}"]`); if (head) head.textContent = r.name;
+      // Weiter nachfragen, solange die Seite offen ist und das Rezept angesehen wird
+      if (r.state !== 'läuft' || !(C && C.r === r && $('#cook').open)) break;
+      await sleep(5000);
+    }
+  } catch { r.state = 'fehler'; if (C && C.r === r && $('#cook').open) drawCook(); }
+  polling.delete(r.mid); if (r.state === 'läuft') r.state = '';
+}
+let finishing = false;
+async function finishTaken() {
+  if (finishing) return; finishing = true;
+  try {
+    for (let i = 0; i < 400; i++) {
+      const open = D.custom.filter(c => c.netz); if (!open.length) break;
+      let waiting = false;
+      for (const c of open) {
+        const t = await WB.api(`/api/rezepte/${c.netz}/sprache`).catch(() => null); if (!t || !D.custom.includes(c) || !c.netz) continue;
+        if (t.offen) waiting = true; else if (!t.fehler) { apply(c, t); c.ing = c.ing.map(norm); delete c.netz; save(); render(); }
+      }
+      if (!waiting) break;
+      await sleep(8000);
+    }
+  } finally { finishing = false; }
+}
+async function translateNames(list) {
+  for (let i = 0; i < 40; i++) {
+    await sleep(4000);
+    if (!list.every(r => netCache[r.id] === r) || !list.some(r => document.querySelector(`[data-name="${CSS.escape(r.id)}"]`))) return;
+    const t = await WB.api('/api/rezepte/namen?ids=' + list.map(r => r.mid).join(',')).catch(() => null); if (!t) return;
+    list.forEach(r => { if (t.namen[r.mid] && !r.state) { r.name = t.namen[r.mid]; const el = document.querySelector(`[data-name="${CSS.escape(r.id)}"]`); if (el) el.textContent = r.name; } });
+    if (!t.offen) return;
+  }
+}
 const netCache = {};
 const ANIMAL_EN = /\b(egg|eggs|milk|cheese|butter|cream|yogh?urt|honey|parmesan|feta|mozzarella|cheddar|ricotta|mayonnaise)\b/i;
 async function searchNet(q) {
   $('#net').innerHTML = '<div class="empty" style="grid-column:1/-1">Suche Rezepte …</div>'; $('#netInfo').textContent = '';
   try {
     const j = await WB.api('/api/rezepte?' + new URLSearchParams({ q, diet: D.diet || 'alle' }));
-    const ms = j.meals.map(m => { const r = { mid: m.id, id: 'n' + m.id, name: m.name, min: 0, lang: 'en', img: m.img, srcUrl: m.src, yt: m.yt, src: 'mealdb:' + m.id,
+    const ms = j.meals.map(m => { const r = { mid: m.id, id: 'n' + m.id, name: m.titel || m.name, min: 0, state: j.lang === 'en' ? 'englisch' : '', img: m.img, srcUrl: m.src, yt: m.yt, src: 'mealdb:' + m.id,
       diet: m.cat === 'Vegan' ? 'vegan' : m.cat === 'Vegetarian' ? 'veg' : 'fleisch', ing: m.ing.map(x => x.i.toLowerCase()), amt: m.ing.map(x => (x.m ? x.m + ' ' : '') + x.i), steps: m.steps, por: 0, cat: m.cat, area: m.area };
       if (r.diet === 'veg' && !r.ing.some(i => ANIMAL_EN.test(i))) r.diet = 'vegan'; r.veg = r.diet !== 'fleisch';
       const tm = m.steps.join(' ').match(/(\d+)\s*(?:minutes|mins)/gi); r.min = tm ? Math.min(180, tm.reduce((a, x) => a + parseInt(x), 0)) : 0;
       netCache[r.id] = r; return r; });
     $('#netInfo').textContent = ms.length ? `${ms.length} Treffer${D.diet !== 'alle' ? ' · nur ' + DIET_NAME[D.diet] : ''}` : '';
     $('#net').innerHTML = ms.length ? ms.map(r => `<div class="rec">${r.img ? `<img src="${esc(r.img)}/medium" alt="" loading="lazy" onerror="this.src='${esc(r.img)}'">` : ''}
-      <b>${esc(r.name)}</b><div class="row" style="gap:6px">${r.diet === 'vegan' ? '<span class="chip" style="color:var(--good);border-color:var(--good)">vegan</span>' : r.diet === 'veg' ? '<span class="chip">vegetarisch</span>' : ''}${r.area && r.area !== 'Unknown' ? `<span class="chip">${esc(r.area)}</span>` : ''}<span class="chip">${r.steps.length} Schritte</span></div>
+      <b data-name="${r.id}" translate="no">${esc(r.name)}</b><div class="row" style="gap:6px">${r.diet === 'vegan' ? '<span class="chip" style="color:var(--good);border-color:var(--good)">vegan</span>' : r.diet === 'veg' ? '<span class="chip">vegetarisch</span>' : ''}${r.area && r.area !== 'Unknown' ? `<span class="chip">${esc(r.area)}</span>` : ''}<span class="chip">${r.steps.length} Schritte</span></div>
       <div class="acts"><button class="sm primary" data-cook="${r.id}">▶ Anleitung</button><button class="sm" data-take="${r.id}">Übernehmen</button></div></div>`).join('')
       : `<div class="empty" style="grid-column:1/-1">Nichts gefunden${q ? ' für „' + esc(q) + '“' : ''}. Englische Begriffe finden oft mehr (z. B. „pumpkin“ statt „Kürbis“).</div>`;
+    if (j.offen) translateNames(ms);
   } catch (e) { $('#net').innerHTML = `<div class="empty" style="grid-column:1/-1">Rezept-Suche gerade nicht erreichbar (${esc(e.message || 'Fehler')})</div>`; }
 }
 $('#netForm').onsubmit = e => { e.preventDefault(); searchNet($('#netIn').value.trim()); };
 
-(async () => { D = Object.assign(D, await Store.get('kueche', D)); render(); })();
+(async () => { D = Object.assign(D, await Store.get('kueche', D)); render(); finishTaken(); })();
 </script>
 </body></html>

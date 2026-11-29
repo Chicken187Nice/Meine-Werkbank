@@ -53,14 +53,17 @@ function renderCfg() {
   $('#presets').innerHTML = PRE.filter(([,u]) => !C.feeds.some(f => f.url === u)).map(([n,u]) => `<button class="chip" data-pre="${esc(u)}" data-n="${esc(n)}">+ ${esc(n)}</button>`).join('');
 }
 const day = d => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
-const span = (a, b) => !a ? '' : day(a) === day(b || a) ? day(a) : `${day(a)} bis ${day(b)}`;
+const span = (a, b) => !a ? '' : day(a) === day(b || a) ? day(a) : `${day(a)} – ${day(b)}`;
 const web = u => /^https?:\/\//i.test(u) ? u : '#';
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function renderRep() {
-  if (!rep) return; const ev = rep.events || [];
+  if (!rep) return; const ev = rep.events || []; follow();
   // Quellen liefern anfangs nur die letzten Tage: das offen sagen
   const short = rep.since && new Date(rep.created) - new Date(rep.since) < 4 * 864e5;
   $('#report').innerHTML = `<div class="row between"><div><div class="label">Woche ${esc(rep.week)}</div><h2 style="margin-top:6px">Das war wichtig</h2></div><span class="mute" style="font-size:12px">erstellt ${new Date(rep.created).toLocaleString('de-DE')}</span></div>
+    ${rep.uebersetzung?.offen ? `<div class="sunk" style="margin-top:10px;font-size:13px" role="status"><span aria-hidden="true">⏳ </span><span>Wird in deine Sprache übersetzt … bis dahin steht hier das Original. Noch offen: ${rep.uebersetzung.offen}</span></div>`
+      : rep.uebersetzung?.fehler ? '<div class="sunk warn" style="margin-top:10px;font-size:13px">Übersetzung gerade nicht möglich. Teile stehen in der Originalsprache.</div>'
+      : rep.uebersetzung ? '<div class="faint" style="margin-top:10px;font-size:12px">Automatisch übersetzt – kleine Fehler sind möglich. „Nachlesen“ führt zum Original.</div>' : ''}
     ${rep.errors?.length ? `<div class="sunk warn" style="margin-top:10px;font-size:13px">Nicht erreichbar: ${rep.errors.map(esc).join(', ')}</div>` : ''}
     ${short ? `<div class="sunk" style="margin-top:10px;font-size:13px">Dieser Bericht reicht erst bis zum ${esc(day(rep.since))} zurück, weil die Quellen nicht mehr liefern. Mit „Automatisch“ sammelt die Werkbank laufend, dann deckt der nächste Bericht die ganze Woche ab.</div>` : ''}
     ${ev.length ? `<div class="lead">Die Themen vom ${esc(span(rep.since, rep.until))}, ausgewertet aus ${plural(rep.total, 'Meldung', 'Meldungen')} von ${esc(rep.sources.join(', '))}:<ol>${ev.map((e, i) => `<li><a href="#e${i}">${esc(e.title)}</a></li>`).join('')}</ol></div>
@@ -68,6 +71,17 @@ function renderRep() {
         <div class="meta"><span>${esc(span(e.from, e.to))}</span><span>${plural(e.count, 'Meldung', 'Meldungen')}</span><span>${esc(e.sources.join(', '))}</span>${(e.matched || []).map(m => `<span class="chip on">${esc(m)}</span>`).join('')}</div>
         ${e.links.length ? `<details><summary>Nachlesen</summary><ul>${e.links.map(l => `<li><a href="${esc(web(l.link))}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a> <small>${esc(l.source)}</small></li>`).join('')}</ul></details>` : ''}</div></article>`).join('')}</div>`
       : `<div class="empty" style="margin-top:14px">${rep.only ? 'Diese Woche passte nichts zu deinen Stichwörtern.' : 'Die Quellen haben diese Woche nichts geliefert.'}</div>`}`;
+}
+// Solange noch übersetzt wird, den Bericht nachladen (offene „Nachlesen“-Listen bleiben offen)
+let later = null;
+function follow() {
+  clearTimeout(later); if (!rep?.uebersetzung?.offen) return;
+  const week = rep.week;
+  later = setTimeout(async () => {
+    const fresh = await api('/api/news/reports/' + week).catch(() => null); if (!rep || rep.week !== week) return;
+    if (fresh) { const open = [...document.querySelectorAll('#report article')].filter(a => a.querySelector('details[open]')).map(a => a.id); rep = fresh; renderRep(); open.forEach(id => { const d = document.querySelector(`#${id} details`); if (d) d.open = true; }); }
+    else follow();
+  }, 8000);
 }
 async function loadArch() { const l = await api('/api/news/reports').catch(() => []);
   $('#arch').innerHTML = l.length ? l.map(w => `<div class="it"><button class="ghost sm" data-wk="${w}" style="width:100%;justify-content:flex-start">Woche ${w}</button></div>`).join('') : '<div class="faint" style="font-size:13px">leer</div>';

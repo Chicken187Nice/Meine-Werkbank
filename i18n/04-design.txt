@@ -1,0 +1,476 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+z. B. Berlin¦e.g. Berlin¦p. ex. Berlin¦p. ej., Berlín¦例：Berlin¦例如：Berlin
+Suchen¦Search¦Chercher¦Buscar¦検索¦搜索
+Prozessor¦Processor¦Processeur¦Procesador¦CPU¦处理器
+Last {0}¦Load {0}¦Charge {0}¦Carga {0}¦負荷 {0}¦负载 {0}
+Last {0} · {1} Kerne¦Load {0} · {1} cores¦Charge {0} · {1} cœurs¦Carga {0} · {1} núcleos¦負荷 {0}・{1}コア¦负载 {0} · {1} 核
+Arbeitsspeicher¦Memory¦Mémoire¦Memoria¦メモリ¦内存
+{0} von {1} belegt¦{0} of {1} used¦{0} sur {1} utilisés¦{0} de {1} en uso¦{1}中{0}を使用¦已用 {0} / {1}
+Temperatur¦Temperature¦Température¦Temperatura¦温度¦温度
+Kein Sensor¦No sensor¦Aucun capteur¦Sin sensor¦センサーなし¦无传感器
+Speicherplatz¦Disk space¦Espace disque¦Espacio en disco¦ディスク容量¦磁盘空间
+Speicher¦Storage¦Stockage¦Almacenamiento¦ストレージ¦存储
+FAST LEER¦ALMOST EMPTY¦PRESQUE PLEIN¦CASI LLENO¦残りわずか¦即将用尽
+% frei¦% free¦% libre¦% libre¦％空き¦% 可用
+{0} von {1} frei¦{0} of {1} free¦{0} sur {1} libres¦{0} de {1} libres¦{1}中{0}が空き¦可用 {0} / {1}
+Netzwerk¦Network¦Réseau¦Red¦ネットワーク¦网络
+Download¦Download¦Réception¦Descarga¦受信¦下载
+Upload¦Upload¦Envoi¦Subida¦送信¦上传
+Noch keine Messung¦No measurement yet¦Pas encore de mesure¦Aún sin mediciones¦まだ測定値がありません¦尚无测量数据
+Mittel der letzten Minute¦Average of the last minute¦Moyenne de la dernière minute¦Media del último minuto¦直近1分の平均¦最近一分钟平均值
+Noch keine Messung vom Server¦No measurement from the server yet¦Pas encore de mesure du serveur¦Aún sin mediciones del servidor¦サーバーの測定値がまだありません¦尚未收到服务器测量数据
+Laufzeit¦Uptime¦Durée de fonctionnement¦Tiempo activo¦稼働時間¦运行时间
+Std¦h¦h¦h¦時間¦小时
+Min¦min¦min¦min¦分¦分钟
+Server läuft seit {0}¦Server running since {0}¦Serveur actif depuis {0}¦Servidor en marcha desde {0}¦サーバー稼働開始：{0}¦服务器自 {0} 起运行
+Kontrollleuchten¦Warning lights¦Voyants¦Testigos¦警告ランプ¦指示灯
+ALLES OK¦ALL OK¦TOUT VA BIEN¦TODO BIEN¦すべて正常¦一切正常
+Verlauf CPU/RAM¦CPU/RAM history¦Historique CPU/mémoire¦Historial de CPU/RAM¦CPU・メモリの推移¦CPU/内存走势
+Verlauf¦History¦Historique¦Historial¦推移¦走势
+Sammelt noch Daten …¦Still collecting data …¦Collecte de données en cours …¦Aún recogiendo datos …¦データ収集中 …¦正在收集数据 …
+Cockpit auf der Startseite anzeigen¦Show cockpit on the start page¦Afficher le cockpit sur la page d'accueil¦Mostrar la cabina en la página de inicio¦スタートページにコックピットを表示¦在首页显示仪表栏
+Standard wiederherstellen¦Restore default¦Rétablir par défaut¦Restaurar predeterminado¦標準に戻す¦恢复默认
+nach oben¦move up¦monter¦subir¦上へ¦上移
+nach unten¦move down¦descendre¦bajar¦下へ¦下移
+Platz für {0}¦Position for {0}¦Place de {0}¦Posición de {0}¦{0}の位置¦{0}的位置
+Links¦Left¦Gauche¦Izquierda¦左¦左
+Rechts¦Right¦Droite¦Derecha¦右¦右
+Aus¦Off¦Désactivé¦Desactivado¦オフ¦关闭
+Vorlagen¦Presets¦Modèles¦Plantillas¦テンプレート¦预设
+Design¦Theme¦Thème¦Tema¦テーマ¦主题
+Farben¦Colours¦Couleurs¦Colores¦配色¦颜色
+Hintergrund¦Background¦Arrière-plan¦Fondo¦背景¦背景
+Schrift¦Font¦Police¦Letra¦フォント¦字体
+Form¦Shape¦Forme¦Forma¦形状¦外形
+Startseite¦Start page¦Accueil¦Inicio¦スタート画面¦首页
+Kacheln¦Tiles¦Tuiles¦Fichas¦タイル¦卡片
+Bedienung¦Controls¦Utilisation¦Manejo¦操作¦操作
+Daten¦Data¦Données¦Datos¦データ¦数据
+Auto¦Auto¦Auto¦Auto¦自動¦自动
+Tage¦Days¦Jours¦Días¦日¦天
+{0} nach oben¦Move {0} up¦Monter {0}¦Subir {0}¦{0}を上へ¦将{0}上移
+{0} nach unten¦Move {0} down¦Descendre {0}¦Bajar {0}¦{0}を下へ¦将{0}下移
+{0}: auf der <0>Startseite</0> einstellen.¦{0}: set it on the <0>start page</0>.¦{0} : à régler sur la <0>page d'accueil</0>.¦{0}: configúralo en la <0>página de inicio</0>.¦{0}は<0>スタートページ</0>で設定します。¦{0}：请在<0>首页</0>设置。
+Die Vorlagen konnten nicht geladen werden. Lade die Seite neu.¦The presets could not be loaded. Reload the page.¦Impossible de charger les modèles. Recharge la page.¦No se pudieron cargar las plantillas. Recarga la página.¦テンプレートを読み込めませんでした。ページを再読み込みしてください。¦无法加载预设，请刷新页面。
+Eine Vorlage stellt Farben, Hintergrund, Schrift, Form, Kachelansicht und Cockpit-Aussehen auf einmal um. Deine Kacheln, Links, Anordnung und Bedienung bleiben. „Rückgängig“ holt den vorigen Stand zurück.¦A preset changes colours, background, font, shape, tile view and cockpit look all at once. Your tiles, links, arrangement and controls stay. “Undo” brings back the previous state.¦Un modèle change d'un coup couleurs, arrière-plan, police, formes, affichage des tuiles et aspect du cockpit. Tuiles, liens, disposition et commandes restent. « Annuler » rétablit l'état précédent.¦Una plantilla cambia a la vez colores, fondo, letra, formas, vista de fichas y aspecto de la cabina. Tus fichas, enlaces, orden y manejo se mantienen. «Deshacer» recupera el estado anterior.¦テンプレートは配色・背景・フォント・形状・タイル表示・コックピットの外観をまとめて変更します。タイル・リンク・配置・操作は変わりません。「元に戻す」で直前の状態に戻せます。¦预设会一次性更改颜色、背景、字体、外形、卡片视图和仪表栏外观。卡片、链接、排列和操作方式保持不变。点击“撤销”可恢复之前的状态。
+Zufällige Vorlage¦Random preset¦Modèle au hasard¦Plantilla al azar¦ランダム適用¦随机预设
+Alle Bilder und die Pixelschrift sind selbst gezeichnet und an die Spiele nur angelehnt. Keine Verbindung zu deren Herstellern.¦All pictures and the pixel font are drawn by hand and only inspired by the games. No connection to their makers.¦Toutes les images et la police pixel sont dessinées maison et seulement inspirées des jeux. Aucun lien avec leurs éditeurs.¦Todas las imágenes y la letra pixelada son dibujos propios y solo se inspiran en los juegos. Sin relación con sus fabricantes.¦画像とピクセルフォントはすべて自作で、ゲームを参考にしたものです。各社とは関係ありません。¦所有图片和像素字体均为自行绘制，仅借鉴游戏风格，与其发行商无关。
+Zusammenstellen¦Build your own¦Composer¦Componer¦自分で組み合わせる¦自行搭配
+Fertige Vorlagen ansehen¦View ready-made presets¦Voir les modèles prêts¦Ver plantillas listas¦テンプレートを見る¦查看现成预设
+Überrasch mich¦Surprise me¦Surprends-moi¦Sorpréndeme¦おまかせ¦给我惊喜
+Akzentfarbe¦Accent colour¦Couleur d'accent¦Color de acento¦アクセント色¦强调色
+Passend zum Design¦Matching the theme¦Selon le thème¦Según el tema¦テーマに合わせる¦随主题
+Eigene Farbe wählen¦Choose your own colour¦Choisir ma couleur¦Elegir color propio¦色を自分で選ぶ¦选择自定义颜色
+Eigene Akzentfarbe¦Custom accent colour¦Couleur d'accent personnalisée¦Color de acento propio¦カスタムアクセント色¦自定义强调色
+Meine Ansichten¦My views¦Mes vues¦Mis vistas¦マイビュー¦我的视图
+Speichere den kompletten Stand (Aussehen und Aufbau) unter einem Namen, z. B. „Arbeit“ und „Abend“, und wechsle mit einem Klick.¦Save the complete state (look and layout) under a name, e.g. “Work” and “Evening”, and switch with one click.¦Enregistre l'état complet (aspect et disposition) sous un nom, p. ex. « Travail » et « Soir », et change en un clic.¦Guarda el estado completo (aspecto y disposición) con un nombre, p. ej. «Trabajo» y «Tarde», y cambia con un clic.¦見た目と配置をまとめて名前を付けて保存し（例：「仕事」「夜」）、ワンクリックで切り替えられます。¦将完整状态（外观和布局）以名称保存，例如“工作”和“晚间”，一键切换。
+Tageszeit¦Time of day¦Heure du jour¦Hora del día¦時間帯¦时段
+Wie Gerät¦Like device¦Comme l'appareil¦Como el dispositivo¦端末に合わせる¦跟随设备
+Eigene Hintergrundfarbe¦Custom background colour¦Couleur de fond personnalisée¦Color de fondo propio¦背景色を指定¦自定义背景色
+Flächen, Linien und Schrift passen sich automatisch an¦Surfaces, lines and text adapt automatically¦Surfaces, lignes et texte s'adaptent automatiquement¦Superficies, líneas y texto se adaptan solos¦面・線・文字は自動で調整されます¦面板、线条和文字自动适配
+Design je Tageszeit¦Theme by time of day¦Thème selon l'heure¦Tema según la hora¦時間帯ごとのテーマ¦按时段切换主题
+Morgens (5–10 Uhr)¦Mornings (5–10 am)¦Matin (5–10 h)¦Mañanas (5–10 h)¦朝（5～10時）¦早晨（5–10 点）
+Tagsüber (10–17 Uhr)¦Daytime (10 am–5 pm)¦Journée (10–17 h)¦De día (10–17 h)¦昼（10～17時）¦白天（10–17 点）
+Abends (17–22 Uhr)¦Evenings (5–10 pm)¦Soir (17–22 h)¦Tardes (17–22 h)¦夕方（17～22時）¦傍晚（17–22 点）
+Nachts (22–5 Uhr)¦Nights (10 pm–5 am)¦Nuit (22–5 h)¦Noches (22–5 h)¦夜（22～5時）¦夜间（22–5 点）
+Passend zum Gerät¦Matching the device¦Selon l'appareil¦Según el dispositivo¦端末に合わせる¦随设备
+Wenn das Gerät hell ist¦When the device is light¦Quand l'appareil est en clair¦Cuando el dispositivo está en claro¦端末がライトのとき¦设备为浅色时
+Wenn das Gerät dunkel ist¦When the device is dark¦Quand l'appareil est en sombre¦Cuando el dispositivo está en oscuro¦端末がダークのとき¦设备为深色时
+Akzent {0}¦Accent {0}¦Accent {0}¦Acento {0}¦アクセント {0}¦强调色 {0}
+Anwenden¦Apply¦Appliquer¦Aplicar¦適用¦应用
+Mit dem aktuellen Stand überschreiben¦Overwrite with the current state¦Remplacer par l'état actuel¦Sobrescribir con el estado actual¦現在の状態で上書き¦用当前状态覆盖
+Ersetzen¦Replace¦Remplacer¦Reemplazar¦置き換え¦替换
+{0} löschen¦Delete {0}¦Supprimer {0}¦Eliminar {0}¦{0}を削除¦删除{0}
+Neue Ansicht¦New view¦Nouvelle vue¦Vista nueva¦新しいビュー¦新视图
+Name der Ansicht¦Name of the view¦Nom de la vue¦Nombre de la vista¦ビュー名¦视图名称
+Gedämpfte Schrift¦Muted text¦Texte discret¦Texto atenuado¦薄い文字¦次要文字
+Farben der Kacheln und Apps¦Colours of tiles and apps¦Couleurs des tuiles et applis¦Colores de fichas y apps¦タイルとアプリの色¦卡片和应用颜色
+Farben im Detail¦Colours in detail¦Couleurs en détail¦Colores en detalle¦色の詳細設定¦颜色细节
+Jede Farbe überschreibt die des Designs.¦Each colour overrides the theme's.¦Chaque couleur remplace celle du thème.¦Cada color sustituye al del tema.¦各色はテーマの色より優先されます。¦每种颜色都会覆盖主题颜色。
+Bildwirkung¦Image effect¦Rendu de l'image¦Efecto de imagen¦画面効果¦画面效果
+Schema¦Scheme¦Palette¦Esquema¦配色方式¦配色方案
+Je Bereich¦By area¦Par rubrique¦Por sección¦分野ごと¦按分区
+Meine Akzentfarbe¦My accent colour¦Ma couleur d'accent¦Mi color de acento¦アクセント色¦我的强调色
+Grau¦Grey¦Gris¦Gris¦グレー¦灰色
+Bei „Je Bereich“ behält jede App ihre Bereichsfarbe¦With “By area” each app keeps its area colour¦Avec « Par rubrique », chaque appli garde la couleur de sa rubrique¦Con «Por sección» cada app conserva el color de su sección¦「分野ごと」では各アプリが分野の色になります¦选择“按分区”时每个应用保留分区颜色
+Farbe für {0}¦Colour for {0}¦Couleur pour {0}¦Color para {0}¦{0}の色¦{0}的颜色
+Achtung: {0} ist mit diesen Farben schwer lesbar.¦Caution: {0} is hard to read with these colours.¦Attention : {0} est difficile à lire avec ces couleurs.¦Atención: {0} se lee mal con estos colores.¦注意：この配色では{0}が読みにくくなります。¦注意：使用这些颜色时{0}难以辨认。
+Flächen und Schrift passen sich an, solange du sie nicht selbst wählst¦Surfaces and text adapt as long as you don't choose them yourself¦Surfaces et texte s'adaptent tant que tu ne les choisis pas¦Superficies y texto se adaptan mientras no los elijas tú¦自分で指定しない限り、面と文字は自動調整されます¦只要未手动选择，面板和文字会自动适配
+Karten und Kacheln¦Cards and tiles¦Cartes et tuiles¦Tarjetas y fichas¦カードとタイル¦卡片与磁贴
+Knöpfe¦Buttons¦Boutons¦Botones¦ボタン¦按钮
+Linien und Rahmen¦Lines and borders¦Lignes et bordures¦Líneas y bordes¦線と枠¦线条与边框
+In Ordnung¦All right¦En ordre¦Correcto¦正常¦正常
+Hinweis¦Notice¦Remarque¦Aviso¦注意¦提示
+Problem¦Problem¦Problème¦Problema¦問題¦问题
+Helligkeit¦Brightness¦Luminosité¦Brillo¦明るさ¦亮度
+Farbsättigung¦Colour saturation¦Saturation¦Saturación¦彩度¦饱和度
+0 % ist Schwarz-Weiß¦0 % is black and white¦0 % = noir et blanc¦0 % es blanco y negro¦0％で白黒¦0% 为黑白
+Warmes Licht¦Warm light¦Lumière chaude¦Luz cálida¦暖色光¦暖光
+Weniger Blau am Abend¦Less blue in the evening¦Moins de bleu le soir¦Menos azul por la noche¦夜はブルーライトを軽減¦晚间减少蓝光
+Höherer Kontrast¦Higher contrast¦Contraste élevé¦Más contraste¦高コントラスト¦高对比度
+Kräftigere Schrift und Linien¦Stronger text and lines¦Texte et lignes renforcés¦Texto y líneas más marcados¦文字と線を強調¦文字和线条更清晰
+Muster¦Pattern¦Motif¦Trama¦パターン¦图案
+Farbverlauf¦Gradient¦Dégradé¦Degradado¦グラデーション¦渐变
+Eigenes Bild¦Own picture¦Mon image¦Imagen propia¦自分の画像¦自定义图片
+Bild wählen¦Choose picture¦Choisir une image¦Elegir imagen¦画像を選択¦选择图片
+Schimmer¦Glow¦Halo¦Resplandor¦光彩¦光晕
+Transparenz¦Transparency¦Transparence¦Transparencia¦透明度¦透明度
+Vorlage „{0}“¦Preset “{0}”¦Modèle « {0} »¦Plantilla «{0}»¦テンプレート「{0}」¦预设“{0}”
+Hintergrund der Vorlage¦Preset background¦Arrière-plan du modèle¦Fondo de la plantilla¦テンプレートの背景¦预设背景
+Aus: Muster, Farbverlauf und Schimmer von hier unten gelten¦Off: pattern, gradient and glow from below apply¦Désactivé : motif, dégradé et halo ci-dessous s'appliquent¦Desactivado: se aplican la trama, el degradado y el resplandor de abajo¦オフ：下のパターン・グラデーション・光彩を使用¦关闭：使用下方的图案、渐变和光晕
+Verzierungen der Vorlage¦Preset decorations¦Décorations du modèle¦Adornos de la plantilla¦テンプレートの装飾¦预设装饰
+Rahmen, Schatten und Kopfzeile im Stil der Vorlage¦Borders, shadows and header in the preset's style¦Bordures, ombres et en-tête dans le style du modèle¦Bordes, sombras y cabecera al estilo de la plantilla¦枠・影・ヘッダーをテンプレート風に¦边框、阴影和页眉采用预设风格
+Punkte¦Dots¦Points¦Puntos¦ドット¦圆点
+Raster¦Grid¦Grille¦Cuadrícula¦グリッド¦网格
+Linien¦Lines¦Lignes¦Líneas¦線¦线条
+Streifen¦Stripes¦Rayures¦Rayas¦ストライプ¦条纹
+Karo¦Checks¦Carreaux¦Cuadros¦チェック¦格子
+Ringe¦Rings¦Anneaux¦Anillos¦リング¦圆环
+Ohne¦None¦Aucun¦Ninguno¦なし¦无
+Größe des Musters¦Pattern size¦Taille du motif¦Tamaño de la trama¦パターンの大きさ¦图案大小
+Stärke des Musters¦Pattern strength¦Intensité du motif¦Intensidad de la trama¦パターンの濃さ¦图案强度
+Farbverlauf verwenden¦Use gradient¦Utiliser un dégradé¦Usar degradado¦グラデーションを使う¦使用渐变
+Erste Farbe¦First colour¦Première couleur¦Primer color¦1色目¦第一种颜色
+Zweite Farbe¦Second colour¦Deuxième couleur¦Segundo color¦2色目¦第二种颜色
+Richtung¦Direction¦Direction¦Dirección¦方向¦方向
+Dein Hintergrundbild¦Your background picture¦Ton image de fond¦Tu imagen de fondo¦背景画像¦你的背景图片
+Bild ersetzen¦Replace picture¦Remplacer l'image¦Cambiar imagen¦画像を差し替える¦更换图片
+Bild hochladen¦Upload picture¦Importer une image¦Subir imagen¦画像をアップロード¦上传图片
+Wird verkleinert und nur in deinem Konto gespeichert¦Resized and saved only in your account¦Réduite et enregistrée uniquement dans ton compte¦Se reduce y se guarda solo en tu cuenta¦縮小してあなたのアカウントにのみ保存します¦将被压缩并仅保存在你的账户中
+Entfernen¦Remove¦Retirer¦Quitar¦削除¦移除
+Bild anzeigen¦Show picture¦Afficher l'image¦Mostrar imagen¦画像を表示¦显示图片
+Abdunkeln bzw. aufhellen¦Darken or lighten¦Assombrir ou éclaircir¦Oscurecer o aclarar¦暗く／明るく¦调暗或调亮
+Je höher, desto besser lesbar¦The higher, the easier to read¦Plus c'est élevé, plus c'est lisible¦Cuanto más alto, más legible¦大きいほど読みやすい¦数值越高越易读
+Weichzeichnen¦Blur¦Flou¦Desenfoque¦ぼかし¦模糊
+Anpassung¦Fit¦Ajustement¦Ajuste¦表示方法¦适应方式
+Füllen¦Fill¦Remplir¦Rellenar¦全面に表示¦填充
+Einpassen¦Contain¦Ajuster¦Encajar¦全体を表示¦适应
+Wiederholen¦Repeat¦Répéter¦Repetir¦繰り返し¦重复
+Ausschnitt¦Crop position¦Cadrage¦Encuadre¦表示位置¦裁剪位置
+Oben¦Top¦Haut¦Arriba¦上¦顶部
+Mitte¦Centre¦Milieu¦Centro¦中央¦居中
+Unten¦Bottom¦Bas¦Abajo¦下¦底部
+Farbschimmer am oberen Rand¦Colour glow at the top edge¦Halo coloré en haut¦Resplandor de color arriba¦上端のカラー光彩¦顶部彩色光晕
+Größe¦Size¦Taille¦Tamaño¦サイズ¦大小
+Farbe des Schimmers¦Glow colour¦Couleur du halo¦Color del resplandor¦光彩の色¦光晕颜色
+Deckkraft von Karten und Kacheln¦Opacity of cards and tiles¦Opacité des cartes et tuiles¦Opacidad de tarjetas y fichas¦カードとタイルの不透明度¦卡片不透明度
+Niedrig: der Hintergrund scheint durch¦Low: the background shows through¦Faible : le fond transparaît¦Baja: se ve el fondo¦低いと背景が透けます¦较低时背景会透出
+Deckkraft der Kopfzeile¦Header opacity¦Opacité de l'en-tête¦Opacidad de la cabecera¦ヘッダーの不透明度¦页眉不透明度
+Milchglas-Unschärfe¦Frosted glass blur¦Flou verre dépoli¦Desenfoque de cristal¦すりガラスのぼかし¦毛玻璃模糊
+Schriftarten¦Fonts¦Polices¦Tipos de letra¦フォント¦字体
+Genutzt werden Schriften deines Geräts. Fehlt eine, sieht sie wie eine ähnliche aus.¦Fonts from your device are used. If one is missing, a similar one is shown.¦Les polices de ton appareil sont utilisées. S'il en manque une, une police proche la remplace.¦Se usan las letras de tu dispositivo. Si falta una, se muestra una parecida.¦端末のフォントを使います。ない場合は似たフォントで表示されます。¦使用设备上的字体。缺少时以相近字体显示。
+Satz¦Body¦Texte courant¦Texto¦本文¦正文
+Überschriften¦Headings¦Titres¦Títulos¦見出し¦标题
+Wie Text¦Like text¦Comme le texte¦Como el texto¦本文と同じ¦与正文相同
+Zahlen und Uhr¦Numbers and clock¦Chiffres et horloge¦Números y reloj¦数字と時計¦数字和时钟
+Alles¦Everything¦Tout¦Todo¦すべて¦全部
+Auf schmalen Bildschirmen wird höchstens so weit vergrößert, wie alles Platz hat¦On narrow screens it only grows as far as everything still fits¦Sur écran étroit, l'agrandissement s'arrête tant que tout tient¦En pantallas estrechas solo se amplía mientras todo quepa¦狭い画面では収まる範囲でのみ拡大します¦在窄屏上只放大到内容仍能放下的程度
+Uhr auf der Startseite¦Clock on the start page¦Horloge de l'accueil¦Reloj de la página de inicio¦スタートページの時計¦首页时钟
+Strichstärke¦Weight¦Graisse¦Grosor¦太さ¦字重
+Normal¦Normal¦Normale¦Normal¦標準¦常规
+Mittel¦Medium¦Moyenne¦Media¦中¦中等
+Kräftig¦Bold¦Forte¦Gruesa¦太字¦加粗
+Zeilenabstand¦Line spacing¦Interligne¦Interlineado¦行間¦行距
+Buchstabenabstand¦Letter spacing¦Espacement des lettres¦Espacio entre letras¦字間¦字距
+Überschriften in Großbuchstaben¦Headings in capitals¦Titres en majuscules¦Títulos en mayúsculas¦見出しを大文字にする¦标题使用大写
+Symbole¦Icons¦Icônes¦Iconos¦アイコン¦图标
+Abstände und Breite¦Spacing and width¦Espacement et largeur¦Espaciado y ancho¦間隔と幅¦间距与宽度
+Verhalten¦Behaviour¦Comportement¦Comportamiento¦動作¦交互
+Stil¦Style¦Style¦Estilo¦スタイル¦样式
+Rahmen¦Border¦Bordure¦Borde¦枠¦边框
+Flach¦Flat¦Plat¦Plano¦フラット¦扁平
+Schatten¦Shadow¦Ombre¦Sombra¦影¦阴影
+Glas¦Glass¦Verre¦Cristal¦ガラス¦玻璃
+Rundung der Ecken¦Corner rounding¦Arrondi des coins¦Redondeo de esquinas¦角の丸み¦圆角
+Rahmenstärke¦Border width¦Épaisseur de la bordure¦Grosor del borde¦枠の太さ¦边框粗细
+Kacheln farbig tönen¦Tint tiles with colour¦Teinter les tuiles¦Teñir las fichas¦タイルに色を付ける¦卡片着色
+Eckig¦Square¦Carré¦Cuadrado¦角型¦方形
+Ausgefüllt¦Filled¦Rempli¦Relleno¦塗りつぶし¦填充
+Ohne Fläche¦No background¦Sans fond¦Sin fondo¦背景なし¦无底色
+Abstände¦Spacing¦Espacement¦Espaciado¦間隔¦间距
+Kompakt¦Compact¦Compact¦Compacto¦コンパクト¦紧凑
+Luftig¦Airy¦Aéré¦Amplio¦ゆったり¦宽松
+Breite des Inhalts¦Content width¦Largeur du contenu¦Ancho del contenido¦コンテンツの幅¦内容宽度
+Breit¦Wide¦Large¦Ancho¦広い¦宽
+Voll¦Full¦Pleine¦Completo¦全幅¦全宽
+Wirkt auf großen Bildschirmen¦Takes effect on large screens¦Agit sur les grands écrans¦Se nota en pantallas grandes¦大きな画面で有効です¦仅在大屏幕上生效
+Beim Überfahren einer Kachel¦When hovering over a tile¦Au survol d'une tuile¦Al pasar por una ficha¦タイルにカーソルを合わせたとき¦鼠标悬停在卡片上时
+Anheben¦Lift¦Soulever¦Elevar¦浮き上がる¦浮起
+Leuchten¦Glow¦Briller¦Brillar¦光る¦发光
+Vergrößern¦Enlarge¦Agrandir¦Ampliar¦拡大¦放大
+Nichts¦Nothing¦Rien¦Nada¦なし¦无效果
+Animationen¦Animations¦Animations¦Animaciones¦アニメーション¦动画
+Aus: nichts bewegt oder blendet sich ein¦Off: nothing moves or fades in¦Désactivé : rien ne bouge ni n'apparaît en fondu¦Desactivado: nada se mueve ni aparece gradualmente¦オフ：動きやフェードはありません¦关闭：没有任何移动或淡入
+Scrollleisten¦Scrollbars¦Barres de défilement¦Barras de desplazamiento¦スクロールバー¦滚动条
+Unsichtbar¦Invisible¦Invisibles¦Invisibles¦非表示¦隐藏
+Übersicht (Uhr, Heute, Wetter)¦Overview (clock, today, weather)¦Aperçu (horloge, aujourd'hui, météo)¦Resumen (reloj, hoy, tiempo)¦概要（時計・今日・天気）¦概览（时钟、今天、天气）
+Cockpit (auf schmalen Bildschirmen)¦Cockpit (on narrow screens)¦Cockpit (écrans étroits)¦Cabina (pantallas estrechas)¦コックピット（狭い画面）¦仪表栏（窄屏）
+Angeheftet¦Pinned¦Épinglés¦Anclados¦固定中¦已固定
+Zuletzt benutzt¦Recently used¦Récemment utilisés¦Usados recientemente¦最近使ったもの¦最近使用
+Begrüßung und Uhr¦Greeting and clock¦Salutation et horloge¦Saludo y reloj¦あいさつと時計¦问候语和时钟
+Was angezeigt wird¦What is shown¦Ce qui est affiché¦Qué se muestra¦表示する内容¦显示内容
+Reihenfolge der Abschnitte¦Order of sections¦Ordre des sections¦Orden de las secciones¦セクションの順番¦分区顺序
+Reihenfolge in der Übersicht¦Order in the overview¦Ordre dans l'aperçu¦Orden en el resumen¦概要内の順番¦概览内的顺序
+Begrüßung¦Greeting¦Salutation¦Saludo¦あいさつ¦问候语
+Uhr und Datum¦Clock and date¦Horloge et date¦Reloj y fecha¦時計と日付¦时钟和日期
+Kopfzeile¦Header¦En-tête¦Cabecera¦ヘッダー¦页眉
+„Heute“ mit Hinweisen¦“Today” with notifications¦« Aujourd'hui » avec alertes¦«Hoy» con avisos¦「今日」と通知¦“今天”及提醒
+Angeheftete Kacheln¦Pinned tiles¦Tuiles épinglées¦Fichas ancladas¦固定したタイル¦固定的卡片
+Fußzeile mit Tastenhilfe¦Footer with keyboard help¦Pied de page avec raccourcis¦Pie con ayuda de teclado¦フッター（キー操作の説明）¦页脚快捷键提示
+Hinweise¦Notifications¦Alertes¦Avisos¦通知¦提醒
+Wetterort¦Weather location¦Lieu de la météo¦Localidad del tiempo¦天気の地域¦天气地点
+Hinweise und Wetterort¦Notifications and weather location¦Alertes et lieu météo¦Avisos y localidad del tiempo¦通知と天気の地域¦提醒与天气地点
+Anordnung¦Arrangement¦Disposition¦Disposición¦配置¦布局
+Nebeneinander¦Side by side¦Côte à côte¦En paralelo¦横並び¦并排
+Untereinander¦Stacked¦L'un sous l'autre¦Apilado¦縦並び¦上下排列
+Nach Tageszeit¦By time of day¦Selon l'heure¦Según la hora¦時間帯に応じて¦按时段
+Eigener Text¦Own text¦Texte libre¦Texto propio¦自由入力¦自定义文字
+Keine¦None¦Aucune¦Ninguno¦なし¦无
+Dein Text¦Your text¦Ton texte¦Tu texto¦テキスト¦你的文字
+Moin {name}!¦Hi {name}!¦Salut {name} !¦¡Hola, {name}!¦やあ、{name}！¦嗨，{name}！
+{name} wird durch deinen Namen ersetzt¦{name} is replaced by your name¦{name} est remplacé par ton nom¦{name} se sustituye por tu nombre¦{name}は名前に置き換わります¦{name} 会替换为你的名字
+Ausrichtung¦Alignment¦Alignement¦Alineación¦揃え¦对齐
+Mittig¦Centred¦Centré¦Centrado¦中央揃え¦居中
+Digital¦Digital¦Numérique¦Digital¦デジタル¦数字式
+Analog¦Analogue¦Analogique¦Analógico¦アナログ¦指针式
+Beides¦Both¦Les deux¦Ambos¦両方¦两者
+Sekunden anzeigen¦Show seconds¦Afficher les secondes¦Mostrar segundos¦秒を表示¦显示秒数
+12-Stunden-Format¦12-hour format¦Format 12 heures¦Formato de 12 horas¦12時間表示¦12 小时制
+Datumsformat¦Date format¦Format de date¦Formato de fecha¦日付の形式¦日期格式
+Freitag, 27. November¦Friday, 27 November¦Vendredi 27 novembre¦Viernes, 27 de noviembre¦11月27日（金曜日）¦11月27日星期五
+Fr., 27. Nov.¦Fri, 27 Nov¦Ven. 27 nov.¦Vie, 27 nov¦11月27日（金）¦11月27日周五
+Kalenderwoche¦Calendar week¦Numéro de semaine¦Semana del año¦週番号¦周数
+Tageslauf mit Sonnenzeiten¦Course of the day with sun times¦Journée avec lever et coucher du soleil¦El día con horas de sol¦日の出・日の入りと一日の流れ¦日出日落时间轴
+Einträge bis „weitere“¦Entries before “more”¦Entrées avant « plus »¦Entradas antes de «más»¦「他」より前に表示する件数¦“更多”之前显示的条数
+Kompakte Zeilen¦Compact rows¦Lignes compactes¦Filas compactas¦行を詰める¦紧凑行距
+Symbole anzeigen¦Show icons¦Afficher les icônes¦Mostrar iconos¦アイコンを表示¦显示图标
+Nur Dringendes zeigen¦Show only urgent items¦N'afficher que l'urgent¦Mostrar solo lo urgente¦急ぎの項目のみ表示¦仅显示紧急事项
+Wind¦Wind¦Vent¦Viento¦風¦风
+Vorhersage¦Forecast¦Prévisions¦Previsión¦予報¦预报
+Gefühlt, Wind und Regen¦Feels like, wind and rain¦Ressenti, vent et pluie¦Sensación, viento y lluvia¦体感温度・風・雨¦体感、风和降雨
+Beim Scrollen oben stehen bleiben¦Stay at the top while scrolling¦Rester en haut au défilement¦Fijar arriba al desplazar¦スクロール時も上部に固定¦滚动时固定在顶部
+Logo und Name¦Logo and name¦Logo et nom¦Logotipo y nombre¦ロゴと名前¦徽标和名称
+Eigener Name¦Own name¦Nom personnalisé¦Nombre propio¦独自の名前¦自定义名称
+Suchfeld¦Search field¦Champ de recherche¦Campo de búsqueda¦検索欄¦搜索框
+Aus: die Taste „/“ hat dann kein Ziel¦Off: the “/” key then has no target¦Désactivé : la touche « / » n'a plus de cible¦Desactivado: la tecla «/» no tendrá destino¦オフ：「/」キーは使えません¦关闭后“/”键将没有目标
+Design-Anzeige¦Theme indicator¦Indicateur de thème¦Indicador de tema¦テーマ表示¦主题指示
+Knopf für Hell/Dunkel¦Light/dark button¦Bouton clair/sombre¦Botón claro/oscuro¦ライト／ダーク切替ボタン¦浅色/深色按钮
+Knopf für das Cockpit¦Cockpit button¦Bouton du cockpit¦Botón de la cabina¦コックピットボタン¦仪表栏按钮
+Beschriftung bei Verwaltung und Konto¦Labels on administration and account¦Libellés pour administration et compte¦Texto en administración y cuenta¦管理とアカウントのラベル¦管理和账户按钮显示文字
+Darstellung¦Display¦Affichage¦Presentación¦表示¦显示方式
+Bereiche¦Areas¦Rubriques¦Secciones¦分野¦分区
+Einzelne Kacheln¦Individual tiles¦Tuiles une par une¦Fichas individuales¦タイルごとの設定¦单个卡片
+Name, Symbol, Farbe, Größe, Bereich und Sichtbarkeit. Freigaben ändert das nicht.¦Name, icon, colour, size, area and visibility. This doesn't change access rights.¦Nom, icône, couleur, taille, rubrique et visibilité. Les accès ne changent pas.¦Nombre, icono, color, tamaño, sección y visibilidad. No cambia los permisos.¦名前・アイコン・色・サイズ・分野・表示の有無。権限は変わりません。¦名称、图标、颜色、大小、分区和可见性。不会改变访问权限。
+Eigene Links¦Own links¦Liens personnels¦Enlaces propios¦自分のリンク¦自定义链接
+Kacheln zu beliebigen Webseiten, z. B. Router, Mails oder dein NAS. Sie öffnen in einem neuen Tab.¦Tiles for any website, e.g. router, email or your NAS. They open in a new tab.¦Des tuiles vers n'importe quel site, p. ex. routeur, e-mails ou NAS. Elles s'ouvrent dans un nouvel onglet.¦Fichas a cualquier web, p. ej. el router, el correo o tu NAS. Se abren en una pestaña nueva.¦ルーター・メール・NASなど任意のWebページへのタイルです。新しいタブで開きます。¦指向任意网页的卡片，例如路由器、邮箱或 NAS。在新标签页打开。
+Jetzt anordnen¦Arrange now¦Organiser maintenant¦Ordenar ahora¦今すぐ並べ替え¦立即排列
+Kacheln mit der Maus ziehen oder mit Pfeilen verschieben¦Drag tiles with the mouse or move them with arrows¦Glisse les tuiles à la souris ou déplace-les avec les flèches¦Arrastra las fichas con el ratón o muévelas con flechas¦タイルはドラッグか矢印で移動します¦用鼠标拖动或用箭头移动卡片
+Gliederung¦Grouping¦Regroupement¦Agrupación¦まとめ方¦分组方式
+Nach Bereichen¦By area¦Par rubriques¦Por secciones¦分野別¦按分区
+Alles in einem Raster¦Everything in one grid¦Tout dans une grille¦Todo en una cuadrícula¦1つのグリッドにまとめる¦全部放在一个网格中
+Sortierung¦Sort order¦Tri¦Orden¦並び順¦排序
+Meistgenutzt¦Most used¦Les plus utilisées¦Más usadas¦よく使う順¦最常用
+Eigene¦Custom¦Personnel¦Propio¦自分の順¦自定义
+Bereiche einklappbar¦Collapsible areas¦Rubriques repliables¦Secciones plegables¦分野を折りたためる¦分区可折叠
+Klick auf die Überschrift¦Click on the heading¦Clic sur le titre¦Clic en el título¦見出しをクリック¦点击标题
+Abschnitt „Zuletzt benutzt“¦“Recently used” section¦Section « Récemment utilisés »¦Sección «Usados recientemente»¦「最近使ったもの」欄¦“最近使用”分区
+Karten¦Cards¦Cartes¦Tarjetas¦カード¦卡片
+Liste¦List¦Liste¦Lista¦リスト¦列表
+Höchstens so viele Spalten¦Maximum number of columns¦Nombre maximal de colonnes¦Máximo de columnas¦最大列数¦最多列数
+Auf schmalen Bildschirmen werden es weniger¦There will be fewer on narrow screens¦Il y en a moins sur écran étroit¦En pantallas estrechas habrá menos¦狭い画面では少なくなります¦窄屏上会更少
+Mindestbreite¦Minimum width¦Largeur minimale¦Ancho mínimo¦最小の幅¦最小宽度
+Wirkt, wenn Spalten auf „Auto“ steht¦Applies when columns is set to “Auto”¦Agit quand les colonnes sont sur « Auto »¦Se aplica con columnas en «Auto»¦列数が「自動」のときに有効¦列数设为“自动”时生效
+Mindesthöhe¦Minimum height¦Hauteur minimale¦Altura mínima¦最小の高さ¦最小高度
+Abstand zwischen Kacheln¦Space between tiles¦Espace entre les tuiles¦Espacio entre fichas¦タイルの間隔¦卡片间距
+Abstand zwischen Abschnitten¦Space between sections¦Espace entre les sections¦Espacio entre secciones¦セクションの間隔¦分区间距
+Farbstreifen¦Colour stripe¦Bande de couleur¦Franja de color¦カラーライン¦色条
+Keiner¦None¦Aucune¦Ninguna¦なし¦无
+Beschreibungen¦Descriptions¦Descriptions¦Descripciones¦説明文¦说明文字
+Live-Zeilen¦Live lines¦Lignes en direct¦Líneas en vivo¦ライブ表示¦实时信息行
+Glocke und Stecknadel¦Bell and pin¦Cloche et épingle¦Campana y chincheta¦ベルとピン¦铃铛和图钉
+Überschriften der Bereiche¦Area headings¦Titres des rubriques¦Títulos de sección¦分野の見出し¦分区标题
+Untertitel der Bereiche¦Area subtitles¦Sous-titres des rubriques¦Subtítulos de sección¦分野の副題¦分区副标题
+eigener Bereich¦own area¦rubrique perso¦sección propia¦独自の分野¦自定义分区
+deine Links¦your links¦tes liens¦tus enlaces¦自分のリンク¦你的链接
+Name des Bereichs¦Name of the area¦Nom de la rubrique¦Nombre de la sección¦分野名¦分区名称
+Farbe¦Colour¦Couleur¦Color¦色¦颜色
+Position¦Position¦Position¦Posición¦位置¦位置
+Bereich löschen¦Delete area¦Supprimer la rubrique¦Eliminar sección¦分野を削除¦删除分区
+Löschen¦Delete¦Supprimer¦Eliminar¦削除¦删除
+Kacheln wandern an ihren alten Platz zurück¦Tiles move back to their old place¦Les tuiles retournent à leur place d'origine¦Las fichas vuelven a su sitio anterior¦タイルは元の場所に戻ります¦卡片回到原来的位置
+Eigener Bereich¦Own area¦Rubrique personnelle¦Sección propia¦独自の分野¦自定义分区
+Name des neuen Bereichs¦Name of the new area¦Nom de la nouvelle rubrique¦Nombre de la nueva sección¦新しい分野の名前¦新分区名称
+Anlegen¦Create¦Créer¦Crear¦作成¦创建
+Danach unten bei einer Kachel auswählen¦Then choose it below on a tile¦Puis choisis-la ci-dessous sur une tuile¦Luego elígela abajo en una ficha¦作成後、下のタイルで選びます¦然后在下方卡片中选择
+Auf der Startseite zeigen¦Show on the start page¦Afficher sur l'accueil¦Mostrar en la página de inicio¦スタートページに表示¦在首页显示
+Über die Suche findest du sie immer¦You can always find it via search¦La recherche la trouve toujours¦Siempre la encuentras con la búsqueda¦検索からはいつでも見つかります¦始终可通过搜索找到
+Symbol (Emoji)¦Icon (emoji)¦Icône (émoji)¦Icono (emoji)¦アイコン（絵文字）¦图标（表情符号）
+Symbol¦Icon¦Icône¦Icono¦アイコン¦图标
+Groß¦Large¦Grande¦Grande¦大¦大
+Bereich¦Area¦Rubrique¦Sección¦分野¦分区
+Adresse¦Address¦Adresse¦Dirección¦アドレス¦网址
+Link löschen¦Delete link¦Supprimer le lien¦Eliminar enlace¦リンクを削除¦删除链接
+Name des Links¦Name of the link¦Nom du lien¦Nombre del enlace¦リンク名¦链接名称
+Adresse des Links¦Address of the link¦Adresse du lien¦Dirección del enlace¦リンクのアドレス¦链接网址
+Hinzufügen¦Add¦Ajouter¦Añadir¦追加¦添加
+Neuer Link¦New link¦Nouveau lien¦Enlace nuevo¦新しいリンク¦新链接
+Das Cockpit ist für dein Konto nicht freigegeben. Frag den Admin, falls du es nutzen möchtest.¦The cockpit is not enabled for your account. Ask the admin if you want to use it.¦Le cockpit n'est pas activé pour ton compte. Demande à l'admin si tu veux l'utiliser.¦La cabina no está habilitada en tu cuenta. Pídesela al administrador si quieres usarla.¦コックピットはこのアカウントで許可されていません。使いたい場合は管理者に依頼してください。¦你的账户未开通仪表栏。如需使用请联系管理员。
+Aussehen¦Appearance¦Apparence¦Aspecto¦外観¦外观
+Anzeigen und Plätze¦Gauges and positions¦Indicateurs et emplacements¦Indicadores y posiciones¦メーターと配置¦仪表与位置
+Größe der Anzeigen¦Size of the gauges¦Taille des indicateurs¦Tamaño de los indicadores¦メーターの大きさ¦仪表大小
+Deckkraft¦Opacity¦Opacité¦Opacidad¦不透明度¦不透明度
+Farbe der Zeiger und Balken¦Colour of needles and bars¦Couleur des aiguilles et barres¦Color de agujas y barras¦針とバーの色¦指针和条形颜色
+Trennlinien¦Divider lines¦Séparateurs¦Líneas divisorias¦区切り線¦分隔线
+Aktualisieren¦Refresh¦Actualiser¦Actualizar¦更新¦刷新
+alle 2 s¦every 2 s¦toutes les 2 s¦cada 2 s¦2秒ごと¦每 2 秒
+alle 5 s¦every 5 s¦toutes les 5 s¦cada 5 s¦5秒ごと¦每 5 秒
+alle 10 s¦every 10 s¦toutes les 10 s¦cada 10 s¦10秒ごと¦每 10 秒
+alle 30 s¦every 30 s¦toutes les 30 s¦cada 30 s¦30秒ごと¦每 30 秒
+Cockpit-Knopf in der Kopfzeile¦Cockpit button in the header¦Bouton cockpit dans l'en-tête¦Botón de cabina en la cabecera¦ヘッダーのコックピットボタン¦页眉中的仪表栏按钮
+Sicherheit¦Security¦Sécurité¦Seguridad¦セキュリティ¦安全
+Eigenes CSS (für Fortgeschrittene)¦Own CSS (for advanced users)¦CSS personnalisé (avancé)¦CSS propio (avanzado)¦独自CSS（上級者向け）¦自定义 CSS（高级）
+Eigenes CSS¦Own CSS¦CSS personnalisé¦CSS propio¦独自CSS¦自定义 CSS
+Nach dem Anmelden öffnen¦Open after signing in¦Ouvrir après connexion¦Abrir tras iniciar sesión¦ログイン後に開くページ¦登录后打开
+Apps in neuem Tab öffnen¦Open apps in a new tab¦Ouvrir les applis dans un nouvel onglet¦Abrir apps en pestaña nueva¦アプリを新しいタブで開く¦在新标签页打开应用
+Gilt für Kacheln und die Suche auf der Startseite¦Applies to tiles and the search on the start page¦Vaut pour les tuiles et la recherche de l'accueil¦Se aplica a las fichas y a la búsqueda de inicio¦スタートページのタイルと検索に適用¦适用于首页的卡片和搜索
+Suche beim Öffnen aktivieren¦Focus search on opening¦Activer la recherche à l'ouverture¦Activar la búsqueda al abrir¦開いたら検索欄を選択¦打开时聚焦搜索框
+Du kannst auf der Startseite sofort lostippen¦You can start typing right away on the start page¦Tu peux taper aussitôt sur l'accueil¦Puedes escribir nada más abrir la página de inicio¦スタートページですぐ入力できます¦在首页可直接开始输入
+Tastenkürzel¦Keyboard shortcuts¦Raccourcis clavier¦Atajos de teclado¦キーボードショートカット¦键盘快捷键
+„/“ springt zur Suche, „Esc“ führt aus einer App zurück¦“/” jumps to search, “Esc” leads back out of an app¦« / » va à la recherche, « Échap » quitte une appli¦«/» va a la búsqueda, «Esc» sale de una app¦「/」で検索へ、「Esc」でアプリから戻る¦“/”跳到搜索，“Esc”从应用返回
+Zifferntasten¦Number keys¦Touches chiffres¦Teclas numéricas¦数字キー¦数字键
+1–9 öffnen die angehefteten Kacheln¦1–9 open the pinned tiles¦1–9 ouvrent les tuiles épinglées¦1–9 abren las fichas ancladas¦1～9で固定タイルを開く¦按 1–9 打开固定的卡片
+Vor dem Abmelden nachfragen¦Ask before signing out¦Confirmer la déconnexion¦Preguntar antes de cerrar sesión¦ログアウト前に確認¦退出前确认
+Bei Untätigkeit abmelden¦Sign out when inactive¦Déconnecter en cas d'inactivité¦Cerrar sesión por inactividad¦操作がないとログアウト¦闲置时自动退出
+Nie¦Never¦Jamais¦Nunca¦しない¦从不
+15 Min¦15 min¦15 min¦15 min¦15分¦15 分钟
+30 Min¦30 min¦30 min¦30 min¦30分¦30 分钟
+1 Std¦1 h¦1 h¦1 h¦1時間¦1 小时
+4 Std¦4 h¦4 h¦4 h¦4時間¦4 小时
+Gilt in Browsern, in denen die Werkbank offen ist. Meldet dich überall ab.¦Applies in browsers where Werkbank is open. Signs you out everywhere.¦Vaut dans les navigateurs où Werkbank est ouverte. Te déconnecte partout.¦Se aplica en navegadores con Werkbank abierta. Cierra tu sesión en todas partes.¦Werkbankを開いているブラウザで有効です。すべての場所からログアウトします。¦在打开 Werkbank 的浏览器中生效，会在所有位置退出登录。
+Eigene Stilregeln¦Custom style rules¦Règles de style personnelles¦Reglas de estilo propias¦独自のスタイル指定¦自定义样式规则
+Nachgeladene Inhalte (url, @import) sind gesperrt. Falls danach nichts mehr bedienbar ist: Adresse mit ?sicher öffnen.¦External content (url, @import) is blocked. If nothing works afterwards: open the address with ?sicher.¦Le contenu externe (url, @import) est bloqué. Si plus rien ne fonctionne : ouvre l'adresse avec ?sicher.¦El contenido externo (url, @import) está bloqueado. Si algo deja de funcionar: abre la dirección con ?sicher.¦外部読み込み（url、@import）は無効です。操作できなくなった場合はアドレスに ?sicher を付けて開いてください。¦外部加载内容（url、@import）被禁止。若无法操作，请在网址后加 ?sicher 打开。
+Konto¦Account¦Compte¦Cuenta¦アカウント¦账户
+{0}<0>Mein Konto</0>¦{0}<0>My account</0>¦{0}<0>Mon compte</0>¦{0}<0>Mi cuenta</0>¦{0}<0>アカウント</0>¦{0}<0>我的账户</0>
+Meine Einstellungen¦My settings¦Mes réglages¦Mis ajustes¦自分の設定¦我的设置
+Herunterladen¦Download¦Télécharger¦Descargar¦ダウンロード¦下载
+Datei wählen¦Choose file¦Choisir un fichier¦Elegir archivo¦ファイルを選択¦选择文件
+{0}<0>Öffnen</0>¦{0}<0>Open</0>¦{0}<0>Ouvrir</0>¦{0}<0>Abrir</0>¦{0}<0>開く</0>¦{0}<0>打开</0>
+Zurücksetzen¦Reset¦Réinitialiser¦Restablecer¦リセット¦重置
+Name, Passwort, Zwei-Faktor, Geräte¦Name, password, two-factor, devices¦Nom, mot de passe, double authentification, appareils¦Nombre, contraseña, dos factores, dispositivos¦名前・パスワード・二要素認証・端末¦名称、密码、双重验证、设备
+Als Datei sichern¦Save as file¦Enregistrer en fichier¦Guardar como archivo¦ファイルに保存¦保存为文件
+Mit Hintergrundbild, zum Aufheben oder Weitergeben¦With background picture, for keeping or sharing¦Avec image de fond, à conserver ou partager¦Con imagen de fondo, para guardar o compartir¦背景画像を含む。保管や共有に¦含背景图片，可留存或分享
+Aus Datei laden¦Load from file¦Charger depuis un fichier¦Cargar desde archivo¦ファイルから読み込む¦从文件加载
+Sicherer Anzeigemodus¦Safe display mode¦Mode d'affichage sans échec¦Modo de visualización seguro¦セーフ表示モード¦安全显示模式
+Zeigt alles im Standard, ohne etwas zu löschen¦Shows everything in default without deleting anything¦Affiche tout par défaut sans rien supprimer¦Muestra todo por defecto sin borrar nada¦何も削除せず標準表示にします¦以默认样式显示，不删除任何内容
+Alles auf Standard¦Reset everything to default¦Tout réinitialiser¦Restablecer todo¦すべて標準に戻す¦全部恢复默认
+Aussehen, Startseite, Kacheln und Bedienung. Deine Ansichten und Daten bleiben.¦Appearance, start page, tiles and controls. Your views and data stay.¦Apparence, accueil, tuiles et utilisation. Tes vues et données restent.¦Aspecto, inicio, fichas y manejo. Tus vistas y datos se conservan.¦外観・スタートページ・タイル・操作。ビューとデータは残ります。¦外观、首页、卡片和操作。视图和数据保留。
+Diesen Bereich zurücksetzen¦Reset this section¦Réinitialiser cette section¦Restablecer esta sección¦この項目をリセット¦重置此部分
+Sicherer Anzeigemodus: Du siehst gerade den Standard. Eine Änderung hier zeigt wieder deine Einstellungen.¦Safe display mode: you are seeing the default right now. A change here shows your settings again.¦Mode sans échec : tu vois l'affichage par défaut. Une modification ici réaffiche tes réglages.¦Modo seguro: estás viendo el aspecto predeterminado. Un cambio aquí vuelve a mostrar tus ajustes.¦セーフ表示モード：現在は標準表示です。ここで変更すると自分の設定が再び表示されます。¦安全显示模式：当前显示默认样式。在此做任何更改即可恢复你的设置。
+Keine Einstellung gefunden.¦No setting found.¦Aucun réglage trouvé.¦No se encontró ningún ajuste.¦該当する設定はありません。¦未找到设置。
+Diesen Bereich gibt es schon¦This area already exists¦Cette rubrique existe déjà¦Esta sección ya existe¦この分野はすでにあります¦该分区已存在
+Bitte ein Bild bis 30 MB wählen¦Please choose a picture up to 30 MB¦Choisis une image de 30 Mo maximum¦Elige una imagen de hasta 30 MB¦30MB以下の画像を選んでください¦请选择不超过 30 MB 的图片
+Das Bild ist zu groß¦The picture is too large¦L'image est trop grande¦La imagen es demasiado grande¦画像が大きすぎます¦图片过大
+Wirklich?¦Really?¦Vraiment ?¦¿Seguro?¦本当に？¦确定吗？
+Gib der Ansicht einen Namen¦Give the view a name¦Donne un nom à la vue¦Ponle nombre a la vista¦ビューに名前を付けてください¦请为视图命名
+Ansicht „{0}“ gespeichert¦View “{0}” saved¦Vue « {0} » enregistrée¦Vista «{0}» guardada¦ビュー「{0}」を保存しました¦视图“{0}”已保存
+Gib dem Bereich einen Namen¦Give the area a name¦Donne un nom à la rubrique¦Ponle nombre a la sección¦分野に名前を付けてください¦请为分区命名
+Gib dem Link einen Namen¦Give the link a name¦Donne un nom au lien¦Ponle nombre al enlace¦リンクに名前を付けてください¦请为链接命名
+Link hinzugefügt¦Link added¦Lien ajouté¦Enlace añadido¦リンクを追加しました¦链接已添加
+CSS angewendet¦CSS applied¦CSS appliqué¦CSS aplicado¦CSSを適用しました¦CSS 已应用
+Bereich zurückgesetzt¦Section reset¦Section réinitialisée¦Sección restablecida¦項目をリセットしました¦该部分已重置
+Einstellungen zurückgesetzt¦Settings reset¦Réglages réinitialisés¦Ajustes restablecidos¦設定をリセットしました¦设置已重置
+Ansicht „{0}“¦View “{0}”¦Vue « {0} »¦Vista «{0}»¦ビュー「{0}」¦视图“{0}”
+„{0}“ ersetzt¦“{0}” replaced¦« {0} » remplacé¦«{0}» reemplazado¦「{0}」を置き換えました¦“{0}”已替换
+Datei ist zu groß¦File is too large¦Fichier trop volumineux¦El archivo es demasiado grande¦ファイルが大きすぎます¦文件过大
+Die Datei enthält eigenes CSS. Soll es mit übernommen werden?¦The file contains custom CSS. Import it too?¦Le fichier contient du CSS personnalisé. L'importer aussi ?¦El archivo contiene CSS propio. ¿Importarlo también?¦ファイルに独自CSSが含まれています。一緒に取り込みますか？¦文件包含自定义 CSS。是否一并导入？
+Einstellungen geladen¦Settings loaded¦Réglages chargés¦Ajustes cargados¦設定を読み込みました¦设置已加载
+Das ist keine Einstellungs-Datei der Werkbank¦This is not a Werkbank settings file¦Ce n'est pas un fichier de réglages Werkbank¦No es un archivo de ajustes de Werkbank¦Werkbankの設定ファイルではありません¦这不是 Werkbank 设置文件
+Das Bild konnte nicht übernommen werden¦The picture could not be applied¦L'image n'a pas pu être reprise¦No se pudo aplicar la imagen¦画像を適用できませんでした¦无法应用该图片
+Das Bild konnte nicht gelesen werden¦The picture could not be read¦Impossible de lire l'image¦No se pudo leer la imagen¦画像を読み込めませんでした¦无法读取该图片
+Diese Adresse geht nicht¦This address doesn't work¦Cette adresse n'est pas valide¦Esa dirección no sirve¦このアドレスは使えません¦该网址无效
+Einstellung suchen …¦Search settings …¦Chercher un réglage …¦Buscar ajuste …¦設定を検索 …¦搜索设置 …
+Einstellung suchen¦Search settings¦Chercher un réglage¦Buscar ajuste¦設定を検索¦搜索设置
+auch als Sprache der Website festlegen¦also set as the website language¦définir aussi comme langue du site¦usar también como idioma de la web¦サイトの言語としても設定する¦同时设为网站语言
+Sprache der Website gespeichert¦Website language saved¦Langue du site enregistrée¦Idioma de la web guardado¦サイトの言語を保存しました¦网站语言已保存
+Richte zuerst dein Konto fertig ein, dann geht es hier weiter¦Finish setting up your account first, then it continues here¦Termine d'abord la configuration de ton compte¦Primero termina de configurar tu cuenta¦先にアカウントの設定を完了してください¦请先完成账户设置，然后继续
+Gilt nur für dein Konto ({0})¦Applies only to your account ({0})¦Vaut uniquement pour ton compte ({0})¦Solo se aplica a tu cuenta ({0})¦あなたのアカウント（{0}）のみに適用¦仅对你的账户（{0}）生效
+Cockpit-Einstellungen nicht ladbar¦Cockpit settings can't be loaded¦Réglages du cockpit indisponibles¦No se pueden cargar los ajustes de la cabina¦コックピット設定を読み込めません¦无法加载仪表栏设置
+Standard und Aufbau¦Default and layout¦Standard et disposition¦Estándar y disposición¦標準とレイアウト¦默认与布局
+Spiele¦Games¦Jeux¦Juegos¦ゲーム¦游戏
+Welten¦Worlds¦Mondes¦Mundos¦世界観¦世界
+Jahreszeiten und Feste¦Seasons and holidays¦Saisons et fêtes¦Estaciones y fiestas¦季節と行事¦季节与节日
+Retro und Kreatives¦Retro and creative¦Rétro et créatif¦Retro y creativo¦レトロとクリエイティブ¦复古与创意
+Schlicht und schön¦Plain and beautiful¦Sobre et beau¦Sencillo y bonito¦シンプルで美しい¦简约美观
+Der Auslieferungszustand¦Factory settings¦État d'origine¦Estado de fábrica¦初期状態¦出厂默认
+Symbolwand¦Icon wall¦Mur d'icônes¦Muro de iconos¦アイコン一覧¦图标墙
+Große Symbole, alles mittig¦Large icons, everything centred¦Grandes icônes, tout centré¦Iconos grandes, todo centrado¦大きなアイコンを中央に¦大图标，全部居中
+Schmal und dicht¦Narrow and dense¦Étroit et dense¦Estrecho y denso¦狭く高密度¦窄而密
+Alles auf einen Blick¦Everything at a glance¦Tout d'un coup d'œil¦Todo de un vistazo¦ひと目で全部¦一目了然
+Kleine Kacheln, volle Breite¦Small tiles, full width¦Petites tuiles, pleine largeur¦Fichas pequeñas, todo el ancho¦小さなタイル、全幅¦小卡片，全宽
+Großbild¦Big screen¦Grand écran¦Pantalla grande¦大画面¦大屏
+Für Fernseher und Abstand¦For TVs and viewing from a distance¦Pour téléviseur et vue à distance¦Para televisores y vista a distancia¦テレビや離れて見るときに¦适合电视和远距离观看
+Minimal¦Minimal¦Minimal¦Minimalista¦ミニマル¦极简
+Nur das Nötige¦Only the essentials¦Juste l'essentiel¦Solo lo necesario¦必要なものだけ¦只保留必要内容
+Erde, Gras und Stein¦Earth, grass and stone¦Terre, herbe et pierre¦Tierra, hierba y piedra¦土・草・石¦泥土、草和石头
+Netherrack über Lava¦Netherrack above lava¦Netherrack au-dessus de la lave¦Netherrack sobre lava¦溶岩の上のネザーラック¦熔岩上的下界岩
+Endstein unter violettem Himmel¦End stone under a violet sky¦Pierre de l'End sous un ciel violet¦Piedra del End bajo cielo violeta¦紫の空とエンドストーン¦紫色天空下的末地石
+Wolken, Hügel, Ziegel¦Clouds, hills, bricks¦Nuages, collines, briques¦Nubes, colinas, ladrillos¦雲・丘・レンガ¦云朵、山丘、砖块
+Wald und Gold¦Forest and gold¦Forêt et or¦Bosque y oro¦森と金色¦森林与金色
+Bälle, Rot und Weiß¦Balls, red and white¦Balles, rouge et blanc¦Bolas, rojo y blanco¦赤白のボール¦红白球
+Fallende Steine¦Falling blocks¦Blocs qui tombent¦Piezas que caen¦落ちるブロック¦下落方块
+Labyrinth in Neonblau¦Maze in neon blue¦Labyrinthe bleu néon¦Laberinto en azul neón¦ネオンブルーの迷路¦霓虹蓝迷宫
+Vier Grüntöne¦Four shades of green¦Quatre nuances de vert¦Cuatro tonos de verde¦4階調の緑¦四种绿色
+Grünes Terminal mit Röhrenbild¦Green terminal with CRT screen¦Terminal vert à tube cathodique¦Terminal verde con pantalla de tubo¦ブラウン管の緑ターミナル¦显像管绿色终端
+Gelb, Cyan, schräge Kanten¦Yellow, cyan, slanted edges¦Jaune, cyan, bords biseautés¦Amarillo, cian, bordes inclinados¦黄色とシアン、斜めの角¦黄色、青色、斜角
+Palmen im Sonnenuntergang¦Palm trees at sunset¦Palmiers au couchant¦Palmeras al atardecer¦夕焼けのヤシの木¦夕阳棕榈
+Testkammer mit zwei Portalen¦Test chamber with two portals¦Chambre de test à deux portails¦Cámara de pruebas con dos portales¦2つのポータルがある実験室¦带两个传送门的测试室
+Rot, kantig, taktisch¦Red, angular, tactical¦Rouge, anguleux, tactique¦Rojo, anguloso, táctico¦赤く角張った戦術風¦红色、硬朗、战术风
+Nachtblau mit Goldrahmen¦Night blue with gold frame¦Bleu nuit et cadre doré¦Azul noche con marco dorado¦金枠の紺色¦深蓝金边
+Goldene Ringe und Funken¦Golden rings and sparks¦Anneaux dorés et étincelles¦Anillos dorados y chispas¦金の輪と火花¦金色圆环与火花
+Bauernhof mit Holzrahmen¦Farm with wooden frames¦Ferme à cadres de bois¦Granja con marcos de madera¦木枠の牧場風¦木框农场
+Crew im All¦Crew in space¦Équipage dans l'espace¦Tripulación en el espacio¦宇宙のクルー¦太空船员
+Bunt, schräg, laut¦Colourful, slanted, loud¦Coloré, penché, bruyant¦Colorido, inclinado, estridente¦カラフルで派手な斜めデザイン¦多彩、倾斜、张扬
+Oliv und Orange¦Olive and orange¦Olive et orange¦Oliva y naranja¦オリーブとオレンジ¦橄榄绿与橙色
+Dschungel und Hologramme¦Jungle and holograms¦Jungle et hologrammes¦Selva y hologramas¦ジャングルとホログラム¦丛林与全息影像
+Sterne und Nebel¦Stars and nebulae¦Étoiles et nébuleuses¦Estrellas y nebulosas¦星と星雲¦星辰与星云
+Zeichenregen¦Character rain¦Pluie de caractères¦Lluvia de caracteres¦文字の雨¦字符雨
+Gitter bis zur Sonne¦Grid up to the sun¦Quadrillage jusqu'au soleil¦Cuadrícula hasta el sol¦太陽へ続くグリッド¦延伸至太阳的网格
+Blasen und Lichtstrahlen¦Bubbles and light rays¦Bulles et rayons de lumière¦Burbujas y rayos de luz¦泡と光の筋¦气泡与光束
+Fallende Blüten¦Falling blossoms¦Pétales qui tombent¦Flores que caen¦舞い散る花びら¦飘落的花瓣
+Bunte Blätter¦Colourful leaves¦Feuilles colorées¦Hojas de colores¦色づいた葉¦缤纷落叶
+Schneeflocken und Wehen¦Snowflakes and drifts¦Flocons et congères¦Copos y ventisqueros¦雪の結晶と雪だまり¦雪花与积雪
+Kürbisse und Fledermäuse¦Pumpkins and bats¦Citrouilles et chauves-souris¦Calabazas y murciélagos¦かぼちゃとコウモリ¦南瓜与蝙蝠
+Lichterkette und Schnee¦Fairy lights and snow¦Guirlande et neige¦Luces navideñas y nieve¦イルミネーションと雪¦彩灯与雪
+Grauer Rahmen, blaue Leiste¦Grey frame, blue bar¦Cadre gris, barre bleue¦Marco gris, barra azul¦グレーの枠と青いバー¦灰色边框、蓝色标题栏
+Technische Zeichnung¦Technical drawing¦Dessin technique¦Dibujo técnico¦設計図¦工程图纸
+Tafel mit Kreideschrift¦Blackboard with chalk writing¦Tableau noir à la craie¦Pizarra con letra de tiza¦チョーク文字の黒板¦黑板粉笔字
+Raster, dicke Linien, Knall¦Grid, thick lines, punch¦Grille, traits épais, impact¦Cuadrícula, líneas gruesas, impacto¦グリッドと太線の力強さ¦网格、粗线、醒目
+Ruhig¦Calm¦Calme¦Tranquilo¦落ち着き¦宁静
+Grau und still¦Grey and quiet¦Gris et discret¦Gris y silencioso¦グレーで静かな印象¦灰色低调
+Neon¦Neon¦Néon¦Neón¦ネオン¦霓虹
+Leuchtkanten auf Schwarz¦Glowing edges on black¦Bords lumineux sur noir¦Bordes luminosos sobre negro¦黒地に光る縁¦黑底发光边缘
+Papier¦Paper¦Papier¦Papel¦紙¦纸张
+Warm wie ein Notizbuch¦Warm like a notebook¦Chaud comme un carnet¦Cálido como una libreta¦ノートのような温かみ¦像笔记本一样温暖
+Konsole¦Console¦Console¦Consola¦コンソール¦控制台
+Nur Text und Grün¦Just text and green¦Du texte et du vert¦Solo texto y verde¦文字と緑だけ¦仅文字与绿色
+Gut lesbar¦Easy to read¦Très lisible¦Fácil de leer¦読みやすい¦清晰易读
+Groß mit viel Kontrast¦Large with high contrast¦Grand et très contrasté¦Grande y con mucho contraste¦大きく高コントラスト¦大字高对比
+Aurora¦Aurora¦Aurore¦Aurora¦オーロラ¦极光
+Verlauf und Milchglas¦Gradient and frosted glass¦Dégradé et verre dépoli¦Degradado y cristal esmerilado¦グラデーションとすりガラス¦渐变与毛玻璃
+Sonnenuntergang¦Sunset¦Coucher de soleil¦Atardecer¦夕暮れ¦日落
+Weinrot bis Nacht¦Wine red to night¦Du bordeaux à la nuit¦Del rojo vino a la noche¦ワインレッドから夜へ¦从酒红到夜色
+Minze frisch¦Fresh mint¦Menthe fraîche¦Menta fresca¦フレッシュミント¦清新薄荷
+Hell und rund¦Light and round¦Clair et arrondi¦Claro y redondeado¦明るく丸み¦明亮圆润
+Werkstatt¦Workshop¦Atelier¦Taller¦工房¦工坊
+Karo, Kanten, Kaffee¦Checks, edges, coffee¦Carreaux, arêtes, café¦Cuadros, aristas, café¦格子と角とコーヒー¦格纹、棱角、咖啡
+Magazin¦Magazine¦Magazine¦Revista¦雑誌¦杂志
+Wie eine Zeitschrift¦Like a magazine¦Comme un magazine¦Como una revista¦雑誌風¦杂志风格
+Nachtschicht¦Night shift¦Équipe de nuit¦Turno de noche¦夜勤¦夜班
+Gedimmt für spät¦Dimmed for late hours¦Tamisé pour le soir¦Atenuado para la noche¦夜更け向けの暗め表示¦夜间调暗
+Die neuen Passwörter stimmen nicht überein.¦The new passwords don't match.¦Les nouveaux mots de passe ne correspondent pas.¦Las contraseñas nuevas no coinciden.¦新しいパスワードが一致しません。¦两次输入的新密码不一致。
+Gib bei „Neues Passwort“ und „Wiederholen“ genau dasselbe ein.¦Enter exactly the same in “New password” and “Repeat”.¦Saisis exactement la même chose dans « Nouveau mot de passe » et « Répéter ».¦Escribe exactamente lo mismo en «Contraseña nueva» y «Repetir».¦「新しいパスワード」と「確認」に同じものを入力してください。¦“新密码”和“重复”必须完全一致。
+Speichere …¦Saving …¦Enregistrement …¦Guardando …¦保存中 …¦正在保存 …
+Aktuelles Passwort falsch¦Current password is wrong¦Mot de passe actuel incorrect¦La contraseña actual no es correcta¦現在のパスワードが違います¦当前密码错误
+Damit konnte dein Messenger-Tresor nicht geöffnet werden. Es wurde nichts geändert.¦Your messenger vault could not be opened with it. Nothing was changed.¦Impossible d'ouvrir ton coffre de messagerie avec ce mot de passe. Rien n'a été modifié.¦No se pudo abrir tu bóveda de mensajería. No se cambió nada.¦メッセンジャーの保管庫を開けませんでした。何も変更していません。¦无法用它打开你的聊天保险库。未做任何更改。
+Ab jetzt gilt nur noch das neue Passwort. Deine anderen Geräte wurden abgemeldet. Fragt der Browser, ob er es speichern soll, sag Ja.¦From now on only the new password works. Your other devices were signed out. If the browser asks to save it, say yes.¦Désormais seul le nouveau mot de passe est valable. Tes autres appareils ont été déconnectés. Si le navigateur propose de l'enregistrer, accepte.¦Desde ahora solo vale la contraseña nueva. Se cerró la sesión en tus otros dispositivos. Si el navegador pregunta si debe guardarla, di que sí.¦今後は新しいパスワードのみ有効です。他の端末はログアウトされました。ブラウザが保存を尋ねたら「はい」を選んでください。¦从现在起只有新密码有效。其他设备已退出登录。浏览器询问是否保存时请选择“是”。
+Weiter mit Zwei-Faktor …¦Continue to two-factor …¦Vers la double authentification …¦Continuar con los dos factores …¦二要素認証へ進む …¦继续设置双重验证 …

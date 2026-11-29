@@ -1,0 +1,113 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Zeitpunkt nicht aufgezeichnet¦Time not recorded¦Date non enregistrée¦Fecha no registrada¦日時の記録なし¦未记录时间
+Zwei-Faktor¦Two-factor¦Double authentification¦Dos factores¦二要素認証¦双重验证
+Pflicht, noch nicht eingerichtet¦Required, not set up yet¦Obligatoire, pas encore configurée¦Obligatorio, aún sin configurar¦必須・未設定¦必须启用，尚未设置
+nicht eingerichtet, freiwillig¦not set up, optional¦non configurée, facultative¦sin configurar, opcional¦未設定（任意）¦未设置，可选
+Nächste Anmeldung¦Next sign-in¦Prochaine connexion¦Próximo acceso¦次回ログイン¦下次登录
+<0>Gesperrt bis {0}</0> wegen zu vieler Fehlversuche. Auch das richtige Passwort wird abgelehnt.¦<0>Locked until {0}</0> because of too many failed attempts. Even the correct password is rejected.¦<0>Bloqué jusqu'à {0}</0> après trop d'échecs. Même le bon mot de passe est refusé.¦<0>Bloqueado hasta {0}</0> por demasiados intentos fallidos. Incluso la contraseña correcta se rechaza.¦失敗が多すぎるため<0>{0}までロック中</0>です。正しいパスワードも拒否されます。¦因失败次数过多，<0>锁定至 {0}</0>。即使密码正确也会被拒绝。
+Sperre aufheben¦Lift lockout¦Lever le blocage¦Quitar bloqueo¦ロックを解除¦解除锁定
+Sperre¦Lockout¦Blocage¦Bloqueo¦ロック¦锁定
+Sperre aufgehoben. {0} kann sich sofort wieder anmelden.¦Lockout lifted. {0} can sign in again right away.¦Blocage levé. {0} peut se reconnecter tout de suite.¦Bloqueo quitado. {0} ya puede volver a entrar.¦ロックを解除しました。{0}はすぐにログインできます。¦已解除锁定。{0} 现在即可重新登录。
+Sperre aufgehoben.¦Lockout lifted.¦Blocage levé.¦Bloqueo quitado.¦ロックを解除しました。¦已解除锁定。
+kann sich sofort wieder anmelden.¦can sign in again right away.¦peut se reconnecter tout de suite.¦ya puede volver a entrar.¦はすぐにログインできます。¦现在即可重新登录。
+wurde überall abgemeldet.¦was signed out everywhere.¦a été déconnecté partout.¦ha quedado sin sesión en todas partes.¦はすべての端末でログアウトされました。¦已在所有位置退出登录。
+Name entfernt.¦Name removed.¦Nom supprimé.¦Nombre quitado.¦名前を削除しました。¦名称已移除。
+2FA für {0} zurücksetzen?¦Reset 2FA for {0}?¦Réinitialiser la 2FA de {0} ?¦¿Restablecer 2FA de {0}?¦{0}の2FAをリセットしますか？¦重置 {0} 的 2FA？
+2FA für¦2FA for¦2FA pour¦2FA de¦2FA：¦2FA：
+zurücksetzen?¦reset?¦réinitialiser ?¦¿restablecer?¦をリセットしますか？¦重置？
+2FA wurde zurückgesetzt. Bei Pflicht richtet {0} sie beim nächsten Anmelden neu ein.¦2FA was reset. If required, {0} sets it up again at the next sign-in.¦2FA réinitialisée. Si elle est obligatoire, {0} la reconfigurera à la prochaine connexion.¦2FA restablecida. Si es obligatoria, {0} la configura de nuevo en el próximo acceso.¦2FAをリセットしました。必須の場合、{0}は次回ログイン時に再設定します。¦2FA 已重置。如为必须启用，{0} 将在下次登录时重新设置。
+2FA wurde zurückgesetzt. Bei Pflicht richtet¦2FA was reset. If required, it will be set up again by¦2FA réinitialisée. Si elle est obligatoire, à reconfigurer par¦2FA restablecida. Si es obligatoria, la vuelve a configurar¦2FAをリセットしました。必須の場合、再設定するのは¦2FA 已重置。如为必须启用，需重新设置的用户：
+sie beim nächsten Anmelden neu ein.¦at the next sign-in.¦à la prochaine connexion.¦en el próximo acceso.¦次回ログイン時に再設定します。¦下次登录时重新设置。
+{0} und alle Daten (inkl. Nachrichten) endgültig löschen? Das kann nicht rückgängig gemacht werden.¦Permanently delete {0} and all data (including messages)? This can't be undone.¦Supprimer définitivement {0} et toutes ses données (messages compris) ? Action irréversible.¦¿Eliminar para siempre {0} y todos sus datos (incluidos mensajes)? No se puede deshacer.¦{0}とすべてのデータ（メッセージを含む）を完全に削除しますか？元に戻せません。¦永久删除 {0} 及其全部数据（含消息）？此操作无法撤销。
+und alle zugehörigen Daten wurden gelöscht.¦and all related data were deleted.¦et toutes les données associées ont été supprimés.¦y todos sus datos se han eliminado.¦と関連データをすべて削除しました。¦及其所有相关数据已删除。
+Passwort zurücksetzen und speichern¦Reset password and save¦Réinitialiser le mot de passe et enregistrer¦Restablecer contraseña y guardar¦パスワードを再設定して保存¦重置密码并保存
+Noch nicht gespeichert. Beim Zurücksetzen wird der Messenger-Tresor dieses Nutzers gelöscht, alte Nachrichten sind dann nicht mehr lesbar. Zum Bestätigen noch einmal auf den Knopf unten klicken.¦Not saved yet. Resetting deletes this user's messenger vault; old messages can then no longer be read. To confirm, click the button below once more.¦Pas encore enregistré. La réinitialisation supprime le coffre de messagerie de cet utilisateur ; les anciens messages seront illisibles. Clique encore sur le bouton ci-dessous pour confirmer.¦Aún sin guardar. Al restablecer se borra la bóveda de mensajería de este usuario y los mensajes antiguos ya no se podrán leer. Pulsa otra vez el botón de abajo para confirmar.¦まだ保存していません。再設定するとこのユーザーのメッセンジャー保管庫が削除され、過去のメッセージは読めなくなります。確定するには下のボタンをもう一度押してください。¦尚未保存。重置会删除该用户的聊天保险库，旧消息将无法再读取。请再次点击下方按钮确认。
+Gespeichert. Die Änderungen an {0} gelten ab sofort.¦Saved. The changes to {0} take effect immediately.¦Enregistré. Les changements sur {0} s'appliquent dès maintenant.¦Guardado. Los cambios en {0} se aplican ya.¦保存しました。{0}の変更はすぐに反映されます。¦已保存。对 {0} 的更改立即生效。
+{0} wurde angelegt.¦{0} was created.¦{0} a été créé.¦Se creó {0}.¦{0}を作成しました。¦已创建 {0}。
+Nicht gespeichert: {0}{1}¦Not saved: {0}{1}¦Non enregistré : {0}{1}¦No guardado: {0}{1}¦保存できません：{0}{1}¦未保存：{0}{1}
+Nicht gespeichert:¦Not saved:¦Non enregistré :¦No guardado:¦保存できません：¦未保存：
+{0} öffnet {1} und meldet sich mit dem Namen „{2}“ und diesem Passwort an.¦{0} opens {1} and signs in with the name “{2}” and this password.¦{0} ouvre {1} et se connecte avec le nom « {2} » et ce mot de passe.¦{0} abre {1} e inicia sesión con el nombre «{2}» y esta contraseña.¦{0}は{1}を開き、名前「{2}」とこのパスワードでログインします。¦{0} 打开 {1}，用名称“{2}”和此密码登录。
+Danach den Code aus der Authenticator-App eingeben. Ist das Handy weg, setz hier die 2FA zurück.¦Then enter the code from the authenticator app. If the phone is lost, reset 2FA here.¦Puis saisir le code de l'appli d'authentification. Téléphone perdu ? Réinitialise la 2FA ici.¦Después, escribir el código de la app de autenticación. Si se pierde el móvil, restablece aquí 2FA.¦続いて認証アプリのコードを入力します。スマホを紛失した場合は、ここで2FAをリセットします。¦然后输入验证器应用中的代码。如手机丢失，请在此重置 2FA。
+Eigenes Passwort festlegen. Bei „Aktuelles Passwort“ gehört das von oben hinein.¦Set own password. “Current password” takes the one from above.¦Définir son mot de passe. Dans « Mot de passe actuel », mettre celui ci-dessus.¦Elegir contraseña propia. En «Contraseña actual» va la de arriba.¦自分のパスワードを設定します。「現在のパスワード」には上のものを入力します。¦设置自己的密码。“当前密码”处填写上面的密码。
+Zwei-Faktor einrichten. Zur Bestätigung gilt dann das neue, eigene Passwort.¦Set up two-factor. For confirmation the new, own password then applies.¦Configurer la double authentification. La confirmation se fait alors avec le nouveau mot de passe.¦Configurar dos factores. Para confirmar vale entonces la contraseña nueva y propia.¦二要素認証を設定します。確認には新しく設定した自分のパスワードを使います。¦设置双重验证。确认时使用新设置的个人密码。
+Ist in der Zwischenablage.¦It's on the clipboard.¦Copié dans le presse-papiers.¦Está en el portapapeles.¦クリップボードにコピーしました。¦已复制到剪贴板。
+Kopieren ging nicht automatisch: markiere das Passwort und kopiere es von Hand.¦Automatic copying failed: select the password and copy it by hand.¦Copie automatique impossible : sélectionne le mot de passe et copie-le à la main.¦No se pudo copiar solo: selecciona la contraseña y cópiala a mano.¦自動コピーできませんでした。パスワードを選択して手動でコピーしてください。¦自动复制失败：请选中密码后手动复制。
+Beim nächsten Anmelden muss ein eigenes Passwort festgelegt werden.¦An own password must be set at the next sign-in.¦Un mot de passe personnel devra être défini à la prochaine connexion.¦En el próximo acceso habrá que poner una contraseña propia.¦次回ログイン時に自分のパスワードの設定が必要です。¦下次登录时必须设置个人密码。
+Sperren wegen Fehlversuchen sind aufgehoben.¦Lockouts from failed attempts are lifted.¦Les blocages dus aux échecs sont levés.¦Se quitaron los bloqueos por intentos fallidos.¦失敗によるロックは解除されました。¦因失败尝试导致的锁定已解除。
+Angemeldet¦Signed in¦Connecté¦Sesión iniciada¦ログイン¦已登录
+Anmeldung fehlgeschlagen: Name oder Passwort falsch¦Sign-in failed: wrong name or password¦Échec : nom ou mot de passe incorrect¦Acceso fallido: nombre o contraseña incorrectos¦ログイン失敗：名前かパスワードが違います¦登录失败：名称或密码错误
+Anmeldung fehlgeschlagen: 2FA-Code falsch¦Sign-in failed: wrong 2FA code¦Échec : code 2FA incorrect¦Acceso fallido: código 2FA incorrecto¦ログイン失敗：2FAコードが違います¦登录失败：2FA 代码错误
+Abgelehnt, weil gerade gesperrt¦Rejected because currently locked¦Refusé : blocage en cours¦Rechazado por estar bloqueado¦ロック中のため拒否¦因处于锁定状态被拒绝
+Abgelehnt: Zugang deaktiviert¦Rejected: access deactivated¦Refusé : compte désactivé¦Rechazado: acceso desactivado¦拒否：アカウント無効¦拒绝：账户已停用
+Abgelehnt: Zugang abgelaufen¦Rejected: access expired¦Refusé : accès expiré¦Rechazado: acceso caducado¦拒否：利用期限切れ¦拒绝：访问已过期
+Anmeldung von neuem Gerät¦Sign-in from a new device¦Connexion depuis un nouvel appareil¦Acceso desde un dispositivo nuevo¦新しい端末からのログイン¦从新设备登录
+Abgemeldet¦Signed out¦Déconnecté¦Sesión cerrada¦ログアウト¦已退出
+Auf allen Geräten abgemeldet¦Signed out on all devices¦Déconnecté de tous les appareils¦Sesión cerrada en todos los dispositivos¦すべての端末でログアウト¦已在所有设备退出
+Von Admin abgemeldet¦Signed out by admin¦Déconnecté par un admin¦Sesión cerrada por un administrador¦管理者によるログアウト¦被管理员退出登录
+Gesperrt: zu viele Fehlversuche von dieser Adresse¦Locked: too many failed attempts from this address¦Bloqué : trop d'échecs depuis cette adresse¦Bloqueado: demasiados fallos desde esta dirección¦ロック：このアドレスからの失敗が多すぎます¦已锁定：该地址失败次数过多
+Konto gesperrt: Fehlversuche von mehreren Stellen¦Account locked: failed attempts from several places¦Compte bloqué : échecs depuis plusieurs endroits¦Cuenta bloqueada: fallos desde varios lugares¦アカウントロック：複数の場所からの失敗¦账户锁定：多处尝试失败
+Adresse gesperrt: zu viele Fehlversuche¦Address locked: too many failed attempts¦Adresse bloquée : trop d'échecs¦Dirección bloqueada: demasiados fallos¦アドレスロック：失敗が多すぎます¦地址已锁定：失败次数过多
+Zurücksetzen gesperrt: zu viele Versuche¦Reset locked: too many attempts¦Réinitialisation bloquée : trop de tentatives¦Restablecimiento bloqueado: demasiados intentos¦再設定ロック：試行が多すぎます¦重置已锁定：尝试次数过多
+Jellyfin-Verbinden gesperrt¦Jellyfin connection locked¦Connexion Jellyfin bloquée¦Conexión con Jellyfin bloqueada¦Jellyfin接続をロック¦Jellyfin 连接已锁定
+Sperre aufgehoben¦Lockout lifted¦Blocage levé¦Bloqueo quitado¦ロック解除¦已解除锁定
+Nutzer angelegt¦User created¦Utilisateur créé¦Usuario creado¦ユーザー作成¦已创建用户
+Nutzer geändert¦User changed¦Utilisateur modifié¦Usuario modificado¦ユーザー変更¦已修改用户
+Nutzer gelöscht¦User deleted¦Utilisateur supprimé¦Usuario eliminado¦ユーザー削除¦已删除用户
+Eigenes Passwort geändert¦Own password changed¦Mot de passe personnel modifié¦Contraseña propia cambiada¦パスワードを変更¦已修改个人密码
+Passwort vom Admin neu gesetzt¦Password reset by admin¦Mot de passe réinitialisé par un admin¦Contraseña restablecida por un administrador¦管理者がパスワードを再設定¦管理员已重置密码
+Passwort mit 2FA selbst zurückgesetzt¦Password reset by the user with 2FA¦Mot de passe réinitialisé via la 2FA¦Contraseña restablecida con 2FA¦2FAで本人がパスワードを再設定¦用户通过 2FA 自行重置密码
+Zurücksetzen fehlgeschlagen¦Reset failed¦Échec de la réinitialisation¦Restablecimiento fallido¦再設定に失敗¦重置失败
+2FA eingerichtet¦2FA set up¦2FA configurée¦2FA configurada¦2FAを設定¦已设置 2FA
+2FA ausgeschaltet¦2FA switched off¦2FA désactivée¦2FA desactivada¦2FAを無効化¦已关闭 2FA
+2FA vom Admin zurückgesetzt¦2FA reset by admin¦2FA réinitialisée par un admin¦2FA restablecida por un administrador¦管理者が2FAをリセット¦管理员已重置 2FA
+Neue Wiederherstellungscodes erzeugt¦New recovery codes generated¦Nouveaux codes de récupération générés¦Nuevos códigos de recuperación creados¦リカバリーコードを再発行¦已生成新的恢复代码
+Ersteinrichtung von außen blockiert¦First-time setup from outside blocked¦Première configuration depuis l'extérieur bloquée¦Configuración inicial desde fuera bloqueada¦外部からの初期設定をブロック¦已阻止外部发起的初始设置
+Jellyfin-Verbinden fehlgeschlagen¦Jellyfin connection failed¦Échec de la connexion à Jellyfin¦Fallo al conectar con Jellyfin¦Jellyfin接続に失敗¦Jellyfin 连接失败
+Jellyfin verbunden¦Jellyfin connected¦Jellyfin connecté¦Jellyfin conectado¦Jellyfinに接続¦已连接 Jellyfin
+Jellyfin getrennt¦Jellyfin disconnected¦Jellyfin déconnecté¦Jellyfin desconectado¦Jellyfinの接続を解除¦已断开 Jellyfin
+Pi-hole-Blocker geschaltet¦Pi-hole blocking toggled¦Blocage Pi-hole commuté¦Bloqueo de Pi-hole cambiado¦Pi-holeのブロックを切替¦已切换 Pi-hole 拦截
+Pi-hole-Einstellung geändert¦Pi-hole setting changed¦Réglage Pi-hole modifié¦Ajuste de Pi-hole cambiado¦Pi-holeの設定を変更¦已修改 Pi-hole 设置
+Outfits neu geladen¦Outfits reloaded¦Tenues rechargées¦Conjuntos recargados¦コーデを再読み込み¦已重新载入穿搭
+Anzeigename geändert¦Display name changed¦Nom affiché modifié¦Nombre visible cambiado¦表示名を変更¦已修改显示名称
+Messenger-Schlüssel angelegt¦Messenger key created¦Clé de messagerie créée¦Clave de mensajería creada¦メッセンジャーの鍵を作成¦已创建聊天密钥
+Dienste-Monitor geändert¦Service monitor changed¦Surveillance des services modifiée¦Monitor de servicios cambiado¦サービス監視を変更¦已修改服务监控
+Neues Gerät im Heimnetz¦New device on the home network¦Nouvel appareil sur le réseau¦Nuevo dispositivo en la red¦ホームネットワークに新しい機器¦家庭网络出现新设备
+DHL-Schlüssel geändert¦DHL key changed¦Clé DHL modifiée¦Clave de DHL cambiada¦DHLキーを変更¦已修改 DHL 密钥
+Sprache der Website geändert¦Website language changed¦Langue du site modifiée¦Idioma de la web cambiado¦サイトの言語を変更¦已更改网站语言
+Nutzer anlegen und festlegen, welche Seiten sie sehen. Jede Seite prüft das serverseitig, auch Direktlinks und API-Aufrufe.¦Create users and decide which pages they see. Every page checks this on the server, including direct links and API calls.¦Crée des utilisateurs et choisis les pages visibles. Chaque page le vérifie côté serveur, y compris les liens directs et les appels API.¦Crea usuarios y decide qué páginas ven. Cada página lo comprueba en el servidor, también en enlaces directos y llamadas a la API.¦ユーザーを作成し、表示するページを設定します。直接リンクやAPI呼び出しも含め、全ページがサーバー側で確認します。¦创建用户并设置他们可见的页面。每个页面都在服务器端校验，包括直接链接和 API 调用。
++ Nutzer¦+ User¦+ Utilisateur¦+ Usuario¦+ ユーザー¦+ 用户
+Letzte Ereignisse¦Recent events¦Derniers événements¦Últimos eventos¦最近のイベント¦最近事件
+Alle¦All¦Tous¦Todos¦すべて¦全部
+Fehlversuche¦Failed attempts¦Échecs¦Intentos fallidos¦失敗¦失败尝试
+Sicheres Passwort erzeugen¦Generate secure password¦Générer un mot de passe sûr¦Generar contraseña segura¦安全なパスワードを生成¦生成安全密码
+Mindestens 10 Zeichen, unter 16 drei Zeichenarten. ⟳ erzeugt ein passendes.¦At least 10 characters, below 16 three character types. ⟳ generates a suitable one.¦Au moins 10 caractères, sous 16 trois types. ⟳ en génère un conforme.¦Al menos 10 caracteres; con menos de 16, tres tipos. ⟳ genera una válida.¦10文字以上、16文字未満は3種類。⟳で条件を満たすものを生成します。¦至少 10 个字符，少于 16 个时需三类字符。⟳ 可生成合格密码。
+Zugriff auf Seiten¦Page access¦Accès aux pages¦Acceso a páginas¦ページの権限¦页面访问权限
+Lernen¦Learning¦Apprentissage¦Aprendizaje¦学習¦学习
+Nur Messenger¦Messenger only¦Messagerie seule¦Solo mensajería¦メッセンジャーのみ¦仅聊天
+Alles freigeben¦Grant everything¦Tout autoriser¦Habilitar todo¦すべて許可¦全部开放
+Cockpit auf der Startseite <0>(Server-Anzeigen links und rechts)</0>¦Cockpit on the start page <0>(server gauges left and right)</0>¦Cockpit sur l'accueil <0>(indicateurs du serveur à gauche et à droite)</0>¦Cabina en la página de inicio <0>(indicadores del servidor a los lados)</0>¦スタートページのコックピット<0>（左右のサーバー情報）</0>¦首页仪表栏<0>（左右两侧的服务器仪表）</0>
+Zugang gültig bis (leer = unbegrenzt)¦Access valid until (empty = unlimited)¦Accès valable jusqu'au (vide = illimité)¦Acceso válido hasta (vacío = sin límite)¦利用期限（空欄＝無期限）¦访问有效期至（留空表示不限）
+Automatisch abmelden nach Inaktivität¦Sign out automatically after inactivity¦Déconnexion automatique après inactivité¦Cerrar sesión tras inactividad¦無操作で自動ログアウト¦闲置后自动退出登录
+Nie (angemeldet bleiben)¦Never (stay signed in)¦Jamais (rester connecté)¦Nunca (mantener sesión)¦しない（ログインを維持）¦从不（保持登录）
+1 Stunde¦1 hour¦1 heure¦1 hora¦1時間¦1 小时
+4 Stunden¦4 hours¦4 heures¦4 horas¦4時間¦4 小时
+12 Stunden¦12 hours¦12 heures¦12 horas¦12時間¦12 小时
+1 Tag¦1 day¦1 jour¦1 día¦1日¦1 天
+7 Tage¦7 days¦7 jours¦7 días¦7日¦7 天
+30 Tage¦30 days¦30 jours¦30 días¦30日¦30 天
+Aktiv (kann sich anmelden)¦Active (can sign in)¦Actif (peut se connecter)¦Activo (puede entrar)¦有効（ログイン可）¦启用（可以登录）
+Muss beim nächsten Login ein eigenes Passwort setzen¦Must set an own password at the next sign-in¦Doit définir son mot de passe à la prochaine connexion¦Debe poner contraseña propia en el próximo acceso¦次回ログイン時に自分のパスワードを設定する¦下次登录时必须设置个人密码
+Muss Zwei-Faktor benutzen <0></0>¦Must use two-factor <0></0>¦Double authentification obligatoire <0></0>¦Debe usar dos factores <0></0>¦二要素認証を必須にする <0></0>¦必须使用双重验证 <0></0>
+Admin: darf Nutzer verwalten (nur Owner kann das vergeben)¦Admin: may manage users (only the owner can grant this)¦Admin : peut gérer les utilisateurs (seul le propriétaire l'attribue)¦Administrador: puede gestionar usuarios (solo el propietario lo concede)¦管理者：ユーザーを管理できる（付与はオーナーのみ）¦管理员：可管理用户（仅所有者可授予）
+Selbst gewählter Name: <0></0>¦Self-chosen name: <0></0>¦Nom choisi : <0></0>¦Nombre elegido: <0></0>¦本人が設定した名前：<0></0>¦用户自选名称：<0></0>
+Notiz (nur für Admins sichtbar)¦Note (visible to admins only)¦Note (visible par les admins)¦Nota (solo visible para administradores)¦メモ（管理者のみ表示）¦备注（仅管理员可见）
+z. B. Bruder, Laptop im Wohnzimmer¦e.g. brother, living-room laptop¦p. ex. frère, portable du salon¦p. ej., hermano, portátil del salón¦例：兄弟、リビングのノートPC¦例如：弟弟、客厅笔记本
+Neues Passwort gespeichert¦New password saved¦Nouveau mot de passe enregistré¦Nueva contraseña guardada¦新しいパスワードを保存しました¦新密码已保存
+Für <0></0>. Es wird nur jetzt angezeigt. Gib es sicher weiter. Groß- und Kleinschreibung zählt; ein mit ⟳ erzeugtes darf auch ohne Bindestriche eingegeben werden.¦For <0></0>. It is shown only now. Pass it on securely. Upper and lower case matter; one generated with ⟳ may also be typed without hyphens.¦Pour <0></0>. Affiché uniquement maintenant. Transmets-le de façon sûre. La casse compte ; un mot de passe généré avec ⟳ peut aussi être saisi sans tirets.¦Para <0></0>. Solo se muestra ahora. Entrégala de forma segura. Importan mayúsculas y minúsculas; una generada con ⟳ también se puede escribir sin guiones.¦<0></0>用です。表示は今だけです。安全な方法で伝えてください。大文字と小文字は区別されます。⟳で生成したものはハイフンなしでも入力できます。¦供 <0></0> 使用。仅此时显示，请安全地转交。区分大小写；用 ⟳ 生成的密码输入时可省略连字符。
+So geht es weiter¦Next steps¦La suite¦Siguientes pasos¦次の手順¦后续步骤
+Passwort darf deinen Namen nicht enthalten¦The password must not contain your name¦Le mot de passe ne doit pas contenir ton nom¦La contraseña no puede contener tu nombre¦パスワードに自分の名前は使えません¦密码不能包含你的名称
+Passwort enthält ein sehr häufiges Wort. Nimm etwas Eigenes oder eine längere Passphrase¦The password contains a very common word. Use something of your own or a longer passphrase¦Le mot de passe contient un mot très courant. Choisis quelque chose de personnel ou une phrase plus longue¦La contraseña contiene una palabra muy común. Usa algo propio o una frase más larga¦よく使われる単語が含まれています。独自のものか、より長いパスフレーズにしてください¦密码包含非常常见的单词。请使用独特内容或更长的短语
+Unter 16 Zeichen brauchst du mindestens drei Arten: Klein-, Großbuchstaben, Ziffern, Sonderzeichen¦Below 16 characters you need at least three types: lower case, upper case, digits, special characters¦En dessous de 16 caractères, il faut au moins trois types : minuscules, majuscules, chiffres, caractères spéciaux¦Con menos de 16 caracteres se necesitan al menos tres tipos: minúsculas, mayúsculas, cifras y símbolos¦16文字未満の場合は小文字・大文字・数字・記号のうち3種類以上が必要です¦少于 16 个字符时至少需要三类：小写字母、大写字母、数字、特殊字符
+Passwort zu einfach¦Password too simple¦Mot de passe trop simple¦Contraseña demasiado simple¦パスワードが単純すぎます¦密码过于简单
+{0}, danach ist die Anmeldung {1} Min. gesperrt.¦{0}, after that sign-in is locked for {1} min.¦{0}, ensuite la connexion est bloquée {1} min.¦{0}; después el acceso se bloquea {1} min.¦{0}、その後は{1}分間ログインできなくなります。¦{0}，之后登录将锁定 {1} 分钟。
+Noch 1 Versuch¦1 attempt left¦Encore 1 essai¦Queda 1 intento¦残り1回¦还剩 1 次尝试

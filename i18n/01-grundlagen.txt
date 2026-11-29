@@ -1,0 +1,203 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Alltag¦Everyday¦Quotidien¦Día a día¦日常¦日常
+Geld, Essen, Routinen¦Money, food, routines¦Argent, repas, routines¦Dinero, comida, rutinas¦お金・食事・習慣¦金钱、饮食、习惯
+Organisation¦Organisation¦Organisation¦Organización¦整理¦事务管理
+Aufgaben, Notizen, Termine¦Tasks, notes, appointments¦Tâches, notes, rendez-vous¦Tareas, notas, citas¦タスク・メモ・予定¦任务、笔记、日程
+Ausbildung¦Apprenticeship¦Formation¦Formación¦職業訓練¦职业培训
+Berichtsheft, Schule, C#¦Training log, school, C#¦Carnet de formation, école, C#¦Cuaderno de prácticas, estudios, C#¦研修日誌・学校・C#¦实习记录、学校、C#
+Style & Social¦Style & Social¦Style et social¦Estilo y social¦ファッションと交流¦穿搭与社交
+Outfits und Messenger¦Outfits and messenger¦Tenues et messagerie¦Conjuntos y mensajería¦コーデとメッセンジャー¦穿搭与聊天
+Freizeit¦Leisure¦Loisirs¦Ocio¦余暇¦休闲
+Spiele und Entscheidungen¦Games and decisions¦Jeux et décisions¦Juegos y decisiones¦ゲームと意思決定¦游戏与决策
+Werkzeuge¦Tools¦Outils¦Herramientas¦ツール¦工具
+Rechner, Passwörter, Reisen¦Calculators, passwords, trips¦Calculs, mots de passe, voyages¦Calculadoras, contraseñas, viajes¦計算・パスワード・旅行¦计算器、密码、旅行
+Technik¦Tech¦Technique¦Técnica¦システム管理¦技术
+Pi-hole, Dienste, System¦Pi-hole, services, system¦Pi-hole, services, système¦Pi-hole, servicios, sistema¦Pi-hole・サービス・システム¦Pi-hole、服务、系统
+Finanzen¦Finances¦Finances¦Finanzas¦家計¦财务
+Einnahmen, Ausgaben, Sparziele¦Income, expenses, savings goals¦Revenus, dépenses, objectifs d'épargne¦Ingresos, gastos, metas de ahorro¦収入・支出・貯金目標¦收入、支出、储蓄目标
+Abo-Killer¦Subscription killer¦Chasse aux abonnements¦Control de suscripciones¦サブスク管理¦订阅管家
+Abos und Kündigungsfristen¦Subscriptions and cancellation deadlines¦Abonnements et délais de résiliation¦Suscripciones y plazos de cancelación¦サブスクと解約期限¦订阅与退订期限
+Küche¦Kitchen¦Cuisine¦Cocina¦キッチン¦厨房
+Vorrat, Wochenplan, Einkaufsliste¦Pantry, weekly plan, shopping list¦Réserves, menu de la semaine, liste de courses¦Despensa, plan semanal, lista de la compra¦在庫・週間献立・買い物リスト¦库存、周计划、购物清单
+Gewohnheiten¦Habits¦Habitudes¦Hábitos¦習慣¦习惯
+Streaks, Heatmap, Level¦Streaks, heatmap, levels¦Séries, carte d'activité, niveaux¦Rachas, mapa de calor, niveles¦連続記録・ヒートマップ・レベル¦连续打卡、热力图、等级
+Aufgaben¦Tasks¦Tâches¦Tareas¦タスク¦任务
+Kanban mit Fälligkeiten¦Kanban with due dates¦Kanban avec échéances¦Kanban con fechas límite¦期限付きカンバン¦带截止日期的看板
+Notizen¦Notes¦Notes¦Notas¦メモ¦笔记
+Markdown und Checklisten¦Markdown and checklists¦Markdown et listes à cocher¦Markdown y listas de verificación¦Markdownとチェックリスト¦Markdown 与清单
+Countdowns¦Countdowns¦Comptes à rebours¦Cuentas atrás¦カウントダウン¦倒计时
+Urlaub, Geburtstage, Deadlines¦Holidays, birthdays, deadlines¦Vacances, anniversaires, échéances¦Vacaciones, cumpleaños, plazos¦休暇・誕生日・締め切り¦假期、生日、截止日
+Fokus-Timer¦Focus timer¦Minuteur de concentration¦Temporizador de concentración¦集中タイマー¦专注计时器
+Pomodoro mit Statistik¦Pomodoro with statistics¦Pomodoro avec statistiques¦Pomodoro con estadísticas¦統計付きポモドーロ¦番茄钟与统计
+Lesezeichen¦Bookmarks¦Favoris¦Marcadores¦ブックマーク¦书签
+Deine wichtigsten Links¦Your most important links¦Tes liens les plus importants¦Tus enlaces más importantes¦よく使うリンク¦你最重要的链接
+Wochenbericht¦Weekly report¦Bilan de la semaine¦Resumen semanal¦週間レポート¦每周报告
+Die Ereignisse der Woche¦The events of the week¦Les événements de la semaine¦Los acontecimientos de la semana¦今週の出来事¦本周大事
+Berichtsheft¦Training log¦Carnet de formation¦Cuaderno de prácticas¦研修日誌¦实习记录
+Ausbildungsnachweis pro Woche¦Weekly apprenticeship record¦Compte rendu hebdomadaire de formation¦Registro semanal de formación¦週ごとの研修記録¦每周培训记录
+Schule¦School¦École¦Estudios¦学校¦学校
+Stundenplan und Notenschnitt¦Timetable and grade average¦Emploi du temps et moyenne¦Horario y nota media¦時間割と成績平均¦课程表与平均分
+C#-Trainer¦C# trainer¦Entraîneur C#¦Entrenador de C#¦C#トレーナー¦C# 训练
+Karteikarten, Quiz, Java → C#¦Flashcards, quiz, Java → C#¦Cartes mémo, quiz, Java → C#¦Tarjetas, cuestionario, Java → C#¦単語カード・クイズ・Java→C#¦闪卡、测验、Java → C#
+Tipp-Trainer¦Typing trainer¦Entraînement à la frappe¦Mecanografía¦タイピング練習¦打字练习
+Tempo und Genauigkeit, mit Code¦Speed and accuracy, with code¦Vitesse et précision, avec du code¦Velocidad y precisión, con código¦速度と正確さ（コードあり）¦速度与准确率，含代码
+Erklärt¦Explained¦Expliqué¦Explicado¦しくみ解説¦原理讲解
+Netz, Krypto, Motor interaktiv¦Networks, crypto, engines, interactive¦Réseau, cryptographie, moteur, en interactif¦Redes, criptografía y motor, interactivo¦ネットワーク・暗号・エンジンを体験¦网络、加密、发动机互动演示
+Bewerbungs-Kit¦Job application kit¦Kit de candidature¦Kit de candidatura¦応募書類キット¦求职工具包
+Lebenslauf, Anschreiben, Interview¦CV, cover letter, interview¦CV, lettre de motivation, entretien¦Currículum, carta, entrevista¦履歴書・志望動機・面接¦简历、求职信、面试
+Outfits¦Outfits¦Tenues¦Conjuntos¦コーデ¦穿搭
+6 neue Looks jeden Montag¦6 new looks every Monday¦6 nouveaux looks chaque lundi¦6 looks nuevos cada lunes¦毎週月曜に新コーデ6点¦每周一更新 6 套造型
+Messenger¦Messenger¦Messagerie¦Mensajería¦メッセンジャー¦聊天
+Ende-zu-Ende-verschlüsselt¦End-to-end encrypted¦Chiffrée de bout en bout¦Cifrado de extremo a extremo¦エンドツーエンド暗号化¦端到端加密
+Spielhalle¦Arcade¦Salle de jeux¦Sala de juegos¦ゲームセンター¦游戏厅
+Snake mit Twist, Reaktionstest¦Snake with a twist, reaction test¦Snake revisité, test de réflexes¦Snake con sorpresa, prueba de reflejos¦ひとひねりスネーク・反応テスト¦新玩法贪吃蛇、反应测试
+Entscheider¦Decider¦Aide à la décision¦Decisor¦決定ツール¦决策器
+Matrix oder Glücksrad¦Matrix or wheel of fortune¦Matrice ou roue de la chance¦Matriz o ruleta¦マトリクスかルーレット¦矩阵或幸运转盘
+Rechner¦Calculators¦Calculatrices¦Calculadoras¦計算ツール¦计算器
+Kredit, Strom, Sparplan, Miete¦Loan, electricity, savings plan, rent¦Crédit, électricité, épargne, loyer¦Préstamo, luz, ahorro, alquiler¦ローン・電気代・積立・家賃¦贷款、电费、储蓄计划、房租
+Reiseplaner¦Trip planner¦Planificateur de voyage¦Planificador de viajes¦旅行プランナー¦旅行计划
+Route, Packliste, Budget¦Route, packing list, budget¦Itinéraire, bagages, budget¦Ruta, equipaje, presupuesto¦ルート・持ち物・予算¦路线、行李清单、预算
+Passwort-Schmiede¦Password forge¦Forge de mots de passe¦Forja de contraseñas¦パスワード工房¦密码工坊
+Starke Passwörter, lokal¦Strong passwords, locally¦Mots de passe robustes, en local¦Contraseñas seguras, en local¦強力なパスワードを端末内で¦本地生成强密码
+Warnungen, Blockrate, Schalter¦Warnings, block rate, switch¦Alertes, taux de blocage, interrupteur¦Avisos, tasa de bloqueo, interruptor¦警告・ブロック率・切替¦警告、拦截率、开关
+Dienste-Monitor¦Service monitor¦Surveillance des services¦Monitor de servicios¦サービス監視¦服务监控
+Erreichbarkeit und Zertifikate¦Availability and certificates¦Disponibilité et certificats¦Disponibilidad y certificados¦稼働状況と証明書¦可用性与证书
+System¦System¦Système¦Sistema¦システム¦系统
+CPU, RAM, Speicher, Laufzeit¦CPU, RAM, storage, uptime¦CPU, mémoire, stockage, durée de fonctionnement¦CPU, RAM, almacenamiento, tiempo activo¦CPU・メモリ・容量・稼働時間¦CPU、内存、存储、运行时间
+Protokoll¦Log¦Journal¦Registro¦ログ¦日志
+Zugriffe, Anmeldungen, Sperren¦Requests, sign-ins, lockouts¦Accès, connexions, blocages¦Accesos, inicios de sesión, bloqueos¦アクセス・ログイン・ロック¦访问、登录、锁定
+Container, Auslastung, Neustarts¦Containers, load, restarts¦Conteneurs, charge, redémarrages¦Contenedores, carga, reinicios¦コンテナ・負荷・再起動¦容器、负载、重启
+Updates & Backups¦Updates & backups¦Mises à jour et sauvegardes¦Actualizaciones y copias¦更新とバックアップ¦更新与备份
+Updates, Sicherung, Speicherplatz¦Updates, backup, disk space¦Mises à jour, sauvegarde, espace disque¦Actualizaciones, copia, espacio en disco¦更新・バックアップ・空き容量¦更新、备份、磁盘空间
+Heimnetz-Geräte¦Home network devices¦Appareils du réseau¦Dispositivos de la red¦ホームネットワーク機器¦家庭网络设备
+Wer ist im Netz, was ist neu¦Who is on the network, what is new¦Qui est connecté, quoi de neuf¦Quién está en la red y qué es nuevo¦接続中の機器と新規機器¦谁在网络中、有什么新设备
+Pakete¦Parcels¦Colis¦Paquetes¦荷物¦包裹
+Sendungen verfolgen¦Track shipments¦Suivre les envois¦Seguir envíos¦配送を追跡¦追踪快递
+Filme und Serien vom Server¦Films and series from the server¦Films et séries du serveur¦Películas y series del servidor¦サーバーの映画とドラマ¦服务器上的电影和剧集
+Kalender¦Calendar¦Calendrier¦Calendario¦カレンダー¦日历
+Termine, Feiertage, Fristen¦Appointments, public holidays, deadlines¦Rendez-vous, jours fériés, échéances¦Citas, festivos, plazos¦予定・祝日・期限¦日程、节假日、期限
+Arbeitszeit¦Working hours¦Temps de travail¦Jornada laboral¦勤務時間¦工时
+Stempeluhr und Stundenkonto¦Time clock and time account¦Pointeuse et compte d'heures¦Fichaje y saldo de horas¦打刻と残業管理¦打卡与工时账户
+Merkliste¦Watchlist¦Liste à voir¦Lista de pendientes¦気になるリスト¦想看清单
+Filme, Serien, Bücher, Spiele¦Films, series, books, games¦Films, séries, livres, jeux¦Películas, series, libros, juegos¦映画・ドラマ・本・ゲーム¦电影、剧集、书籍、游戏
+Ablage¦Drop box¦Presse-papiers partagé¦Portapapeles¦テキスト置き場¦暂存区
+Texte zwischen Handy und PC¦Text between phone and PC¦Des textes entre téléphone et PC¦Textos entre el móvil y el PC¦スマホとPCでテキスト共有¦在手机和电脑间传文本
+Dev-Werkzeuge¦Dev tools¦Outils de développement¦Herramientas de desarrollo¦開発ツール¦开发工具
+KI-Assistent¦AI assistant¦Assistant IA¦Asistente de IA¦AIアシスタント¦AI 助手
+Lokale KI auf deinem Server¦Local AI on your server¦IA locale sur ton serveur¦IA local en tu servidor¦自分のサーバーで動くAI¦运行在你服务器上的本地 AI
+Einstellungen konnten nicht geladen werden¦Settings could not be loaded¦Impossible de charger les réglages¦No se pudieron cargar los ajustes¦設定を読み込めませんでした¦无法加载设置
+Server nicht erreichbar¦Server not reachable¦Serveur injoignable¦No se puede acceder al servidor¦サーバーに接続できません¦无法连接服务器
+Prüfe deine Verbindung und versuch es gleich noch einmal. Es wurde vermutlich nichts gespeichert.¦Check your connection and try again. Probably nothing was saved.¦Vérifie ta connexion et réessaie. Rien n'a probablement été enregistré.¦Comprueba la conexión e inténtalo de nuevo. Probablemente no se guardó nada.¦接続を確認してもう一度お試しください。おそらく何も保存されていません。¦请检查网络连接后重试。可能没有保存任何内容。
+Nicht angemeldet¦Not signed in¦Non connecté¦Sesión no iniciada¦ログインしていません¦未登录
+Fehler {0}¦Error {0}¦Erreur {0}¦Error {0}¦エラー {0}¦错误 {0}
+Fehler¦Error¦Erreur¦Error¦エラー¦错误
+Laden fehlgeschlagen: {0}¦Loading failed: {0}¦Échec du chargement : {0}¦Error al cargar: {0}¦読み込みに失敗しました：{0}¦加载失败：{0}
+Laden fehlgeschlagen:¦Loading failed:¦Échec du chargement :¦Error al cargar:¦読み込みに失敗しました：¦加载失败：
+Inzwischen kam ein neuer Eintrag dazu. Die Seite lädt neu, deine letzte Änderung bitte wiederholen.¦A new entry was added in the meantime. The page is reloading; please repeat your last change.¦Une nouvelle entrée a été ajoutée entre-temps. La page se recharge, refais ta dernière modification.¦Mientras tanto se añadió una entrada nueva. La página se recarga; repite tu último cambio.¦その間に新しい項目が追加されました。ページを再読み込みするので、直前の変更をもう一度行ってください。¦期间新增了一条记录。页面即将刷新，请重新执行最后一次修改。
+Speichern fehlgeschlagen¦Saving failed¦Échec de l'enregistrement¦Error al guardar¦保存に失敗しました¦保存失败
+Server nicht erreichbar, nicht gespeichert¦Server not reachable, not saved¦Serveur injoignable, non enregistré¦Servidor inaccesible, no se guardó¦サーバーに接続できず、保存されていません¦无法连接服务器，未保存
+Abbrechen¦Cancel¦Annuler¦Cancelar¦キャンセル¦取消
+Speichern¦Save¦Enregistrer¦Guardar¦保存¦保存
+Der KI-Chat ließ sich nicht laden¦The AI chat could not be loaded¦Impossible de charger le chat IA¦No se pudo cargar el chat de IA¦AIチャットを読み込めませんでした¦无法加载 AI 聊天
+Zur Werkbank (Esc)¦To Werkbank (Esc)¦Vers Werkbank (Échap)¦Ir a Werkbank (Esc)¦Werkbankへ戻る（Esc）¦返回 Werkbank（Esc）
+KI fragen¦Ask AI¦Demander à l'IA¦Preguntar a la IA¦AIに質問¦问 AI
+Design umschalten¦Switch theme¦Changer de thème¦Cambiar tema¦テーマを切り替え¦切换主题
+Einstellungen¦Settings¦Réglages¦Ajustes¦設定¦设置
+Mein Konto¦My account¦Mon compte¦Mi cuenta¦アカウント¦我的账户
+Abmelden (überall in der Werkbank)¦Sign out (everywhere in Werkbank)¦Se déconnecter (de toute la Werkbank)¦Cerrar sesión (en toda Werkbank)¦ログアウト（Werkbank全体）¦退出登录（整个 Werkbank）
+Wirklich überall abmelden?¦Really sign out everywhere?¦Vraiment se déconnecter partout ?¦¿Seguro que quieres cerrar sesión en todas partes?¦すべての場所からログアウトしますか？¦确定要在所有位置退出登录吗？
+Morgen¦Morning¦Matin¦Mañana¦朝¦早晨
+Mittag¦Midday¦Midi¦Mediodía¦昼¦中午
+Abend¦Evening¦Soir¦Tarde¦夕方¦傍晚
+Nacht¦Night¦Nuit¦Noche¦夜¦夜间
+Tiefschwarz¦Pitch black¦Noir profond¦Negro puro¦漆黒¦纯黑
+Graphit¦Graphite¦Graphite¦Grafito¦グラファイト¦石墨
+Wald¦Forest¦Forêt¦Bosque¦森¦森林
+Ozean¦Ocean¦Océan¦Océano¦海¦海洋
+Beere¦Berry¦Baies¦Frutos rojos¦ベリー¦莓果
+Mitternacht¦Midnight¦Minuit¦Medianoche¦真夜中¦午夜
+Kaffee¦Coffee¦Café¦Café¦コーヒー¦咖啡
+Rubin¦Ruby¦Rubis¦Rubí¦ルビー¦红宝石
+Schnee¦Snow¦Neige¦Nieve¦雪¦雪白
+Sand¦Sand¦Sable¦Arena¦砂¦沙色
+Lavendel¦Lavender¦Lavande¦Lavanda¦ラベンダー¦薰衣草
+Minze¦Mint¦Menthe¦Menta¦ミント¦薄荷
+Rosé¦Rosé¦Rosé¦Rosado¦ロゼ¦玫瑰粉
+Das Ende¦The End¦L'End¦El End¦ジ・エンド¦末地
+Weltraum¦Space¦Espace¦Espacio¦宇宙¦太空
+Tiefsee¦Deep sea¦Abysses¦Mar profundo¦深海¦深海
+Kirschblüte¦Cherry blossom¦Fleurs de cerisier¦Flor de cerezo¦桜¦樱花
+Herbst¦Autumn¦Automne¦Otoño¦秋¦秋天
+Winter¦Winter¦Hiver¦Invierno¦冬¦冬天
+Halloween¦Halloween¦Halloween¦Halloween¦ハロウィン¦万圣节
+Weihnachten¦Christmas¦Noël¦Navidad¦クリスマス¦圣诞节
+Blaupause¦Blueprint¦Plan technique¦Plano¦青写真¦蓝图
+Kreidetafel¦Chalkboard¦Tableau noir¦Pizarra¦黒板¦黑板
+Comic¦Comic¦BD¦Cómic¦コミック¦漫画
+Eigenes¦Custom¦Personnalisé¦Propio¦カスタム¦自定义
+Standard¦Default¦Standard¦Estándar¦標準¦默认
+Klar¦Clear¦Net¦Clara¦くっきり¦清晰
+Technisch¦Technical¦Technique¦Técnica¦テクニカル¦科技
+Schmal¦Narrow¦Étroite¦Estrecha¦細身¦窄体
+Rund¦Rounded¦Arrondie¦Redondeada¦丸ゴシック¦圆体
+Serifen¦Serif¦Empattements¦Con serifa¦セリフ¦衬线
+Klassisch¦Classic¦Classique¦Clásica¦クラシック¦经典
+Mono¦Mono¦Chasse fixe¦Monoespaciada¦等幅¦等宽
+Handschrift¦Handwriting¦Manuscrite¦Manuscrita¦手書き風¦手写
+Meine Links¦My links¦Mes liens¦Mis enlaces¦マイリンク¦我的链接
+Design folgt der Tageszeit¦Theme follows the time of day¦Le thème suit l'heure¦El tema sigue la hora del día¦テーマは時間帯に連動¦主题随时间变化
+Immer hell¦Always light¦Toujours clair¦Siempre claro¦常にライト¦始终浅色
+Immer dunkel¦Always dark¦Toujours sombre¦Siempre oscuro¦常にダーク¦始终深色
+Design folgt dem Gerät¦Theme follows the device¦Le thème suit l'appareil¦El tema sigue al dispositivo¦テーマは端末の設定に連動¦主题跟随设备
+Design: {0}¦Theme: {0}¦Thème : {0}¦Tema: {0}¦テーマ：{0}¦主题：{0}
+Design:¦Theme:¦Thème :¦Tema:¦テーマ：¦主题：
+Sicherer Anzeigemodus: alles im Standard. Ändere die Einstellung und lade die Seite ohne „?sicher“ neu.¦Safe display mode: everything at default. Change the setting and reload the page without “?sicher”.¦Mode d'affichage sans échec : tout est par défaut. Modifie le réglage puis recharge la page sans « ?sicher ».¦Modo de visualización seguro: todo por defecto. Cambia el ajuste y vuelve a cargar la página sin «?sicher».¦セーフ表示モード：すべて標準です。設定を変更して「?sicher」を外して再読み込みしてください。¦安全显示模式：全部使用默认值。请修改设置，然后去掉“?sicher”重新加载页面。
+Du wurdest überall abgemeldet.¦You have been signed out everywhere.¦Tu as été déconnecté partout.¦Se ha cerrado tu sesión en todas partes.¦すべての場所からログアウトしました。¦你已在所有位置退出登录。
+Melde dich mit Name und Passwort neu an.¦Sign in again with your name and password.¦Reconnecte-toi avec ton nom et ton mot de passe.¦Vuelve a iniciar sesión con tu nombre y contraseña.¦名前とパスワードでもう一度ログインしてください。¦请用用户名和密码重新登录。
+Du bist nicht mehr angemeldet.¦You are no longer signed in.¦Tu n'es plus connecté.¦Tu sesión ya no está iniciada.¦ログインが切れました。¦你的登录已失效。
+Das passiert, wenn die Sitzung abgelaufen ist oder ein Admin dein Passwort neu gesetzt hat. Melde dich neu an.¦This happens when the session has expired or an admin has reset your password. Please sign in again.¦Cela arrive quand la session a expiré ou qu'un admin a redéfini ton mot de passe. Reconnecte-toi.¦Pasa cuando la sesión caduca o un administrador restablece tu contraseña. Vuelve a iniciar sesión.¦セッションの期限切れや、管理者によるパスワード再設定で起こります。もう一度ログインしてください。¦会话过期或管理员重置了你的密码时会出现这种情况。请重新登录。
+Ersteinrichtung¦Initial setup¦Première configuration¦Configuración inicial¦初期設定¦首次设置
+Hallo {0}!¦Hello {0}!¦Bonjour {0} !¦¡Hola, {0}!¦こんにちは、{0}さん！¦你好，{0}！
+Hallo¦Hello¦Bonjour¦Hola¦こんにちは¦你好
+Owner-Konto anlegen¦Create owner account¦Créer le compte propriétaire¦Crear cuenta de propietario¦オーナーアカウントを作成¦创建所有者账户
+Du wirst Owner und Admin. Nur du kannst weitere Nutzer anlegen. Mindestens 10 Zeichen, gern eine Passphrase.¦You become owner and admin. Only you can create more users. At least 10 characters, a passphrase is a good idea.¦Tu deviens propriétaire et admin. Toi seul peux créer d'autres utilisateurs. Au moins 10 caractères, une phrase de passe est une bonne idée.¦Serás propietario y administrador. Solo tú puedes crear más usuarios. Mínimo 10 caracteres; mejor una frase de contraseña.¦あなたがオーナー兼管理者になります。他のユーザーを作成できるのはあなただけです。10文字以上で、パスフレーズがおすすめです。¦你将成为所有者和管理员。只有你能创建其他用户。至少 10 个字符，建议使用密码短语。
+Prüfe deine Verbindung und versuch es gleich noch einmal.¦Check your connection and try again.¦Vérifie ta connexion et réessaie.¦Comprueba la conexión e inténtalo de nuevo.¦接続を確認してもう一度お試しください。¦请检查网络连接后重试。
+Passwort zurücksetzen¦Reset password¦Réinitialiser le mot de passe¦Restablecer contraseña¦パスワードを再設定¦重置密码
+Willkommen zurück¦Welcome back¦Content de te revoir¦Hola de nuevo¦おかえりなさい¦欢迎回来
+Mit Zwei-Faktor-Code¦With two-factor code¦Avec le code à deux facteurs¦Con código de dos factores¦二要素コードで¦使用双重验证码
+Anmelden¦Sign in¦Se connecter¦Iniciar sesión¦ログイン¦登录
+Neues Passwort¦New password¦Nouveau mot de passe¦Nueva contraseña¦新しいパスワード¦新密码
+Passwort¦Password¦Mot de passe¦Contraseña¦パスワード¦密码
+Neues Passwort setzen¦Set new password¦Définir le nouveau mot de passe¦Guardar nueva contraseña¦新しいパスワードを設定¦设置新密码
+← Zurück zur Anmeldung¦← Back to sign-in¦← Retour à la connexion¦← Volver al inicio de sesión¦← ログインに戻る¦← 返回登录
+Passwort vergessen?¦Forgot your password?¦Mot de passe oublié ?¦¿Olvidaste la contraseña?¦パスワードをお忘れですか？¦忘记密码？
+Geht nur, wenn du Zwei-Faktor eingerichtet hast. Sonst setzt dir der Admin ein neues Passwort. Achtung: Alte Messenger-Nachrichten sind danach nicht mehr lesbar.¦Only works if you have set up two-factor sign-in. Otherwise the admin sets a new password for you. Note: old messenger messages can no longer be read afterwards.¦Ne fonctionne que si tu as activé la double authentification. Sinon, l'admin te donne un nouveau mot de passe. Attention : les anciens messages ne seront plus lisibles.¦Solo funciona si tienes la verificación en dos pasos. Si no, el administrador te pone una contraseña nueva. Atención: los mensajes antiguos dejarán de poder leerse.¦二要素認証を設定している場合のみ利用できます。それ以外は管理者が新しいパスワードを設定します。注意：以前のメッセージは読めなくなります。¦仅在已设置双重验证时可用，否则由管理员为你设置新密码。注意：之后将无法再读取旧的聊天消息。
+Ein Login für alle Seiten. Du bleibst angemeldet, bis du dich abmeldest. An fremden Geräten bitte abmelden.¦One sign-in for all pages. You stay signed in until you sign out. Please sign out on devices that aren't yours.¦Une seule connexion pour toutes les pages. Tu restes connecté jusqu'à ta déconnexion. Déconnecte-toi sur les appareils qui ne sont pas à toi.¦Un solo inicio de sesión para todo. La sesión sigue abierta hasta que la cierres. Ciérrala en dispositivos ajenos.¦1回のログインで全ページを利用できます。ログアウトするまで継続します。他人の端末ではログアウトしてください。¦一次登录即可访问所有页面。登录状态会一直保持到你退出。在他人设备上请记得退出。
+Prüfe …¦Checking …¦Vérification …¦Comprobando …¦確認中 …¦正在验证 …
+Die Passwörter stimmen nicht überein¦The passwords don't match¦Les mots de passe ne correspondent pas¦Las contraseñas no coinciden¦パスワードが一致しません¦两次密码不一致
+Gib in beiden Feldern genau dasselbe ein.¦Enter exactly the same thing in both fields.¦Saisis exactement la même chose dans les deux champs.¦Escribe exactamente lo mismo en los dos campos.¦2つの欄にまったく同じ内容を入力してください。¦请在两个输入框中输入完全相同的内容。
+Passwort geändert.¦Password changed.¦Mot de passe modifié.¦Contraseña cambiada.¦パスワードを変更しました。¦密码已修改。
+Melde dich jetzt mit dem neuen Passwort und einem Code an. Alle Geräte wurden abgemeldet.{0}¦Now sign in with the new password and a code. All devices have been signed out.{0}¦Connecte-toi avec le nouveau mot de passe et un code. Tous les appareils ont été déconnectés.{0}¦Inicia sesión con la nueva contraseña y un código. Se cerró la sesión en todos los dispositivos.{0}¦新しいパスワードとコードでログインしてください。すべての端末がログアウトされました。{0}¦现在请用新密码和验证码登录。所有设备均已退出。{0}
+Melde dich jetzt mit dem neuen Passwort und einem Code an. Alle Geräte wurden abgemeldet.¦Now sign in with the new password and a code. All devices have been signed out.¦Connecte-toi avec le nouveau mot de passe et un code. Tous les appareils ont été déconnectés.¦Inicia sesión con la nueva contraseña y un código. Se cerró la sesión en todos los dispositivos.¦新しいパスワードとコードでログインしてください。すべての端末がログアウトされました。¦现在请用新密码和验证码登录。所有设备均已退出。
+Nur noch {0} Wiederherstellungscodes übrig, erzeug unter Konto neue.¦Only {0} recovery codes left, create new ones under your account.¦Plus que {0} codes de secours, crées-en de nouveaux dans ton compte.¦Solo quedan {0} códigos de recuperación; crea nuevos en tu cuenta.¦復旧コードは残り{0}個です。アカウントで新しく作成してください。¦只剩 {0} 个恢复码，请在账户页面生成新的。
+Zweiter Faktor¦Second factor¦Second facteur¦Segundo factor¦第二の認証要素¦第二重验证
+Bestätigen¦Confirm¦Confirmer¦Confirmar¦確認¦确认
+Passwort stimmt.¦Password correct.¦Mot de passe correct.¦Contraseña correcta.¦パスワードは正しいです。¦密码正确。
+Gib jetzt den 6-stelligen Code aus deiner Authenticator-App ein.¦Now enter the 6-digit code from your authenticator app.¦Saisis maintenant le code à 6 chiffres de ton application d'authentification.¦Ahora introduce el código de 6 cifras de tu aplicación de autenticación.¦認証アプリの6桁のコードを入力してください。¦现在请输入身份验证器应用中的 6 位验证码。
+Angemeldet.¦Signed in.¦Connecté.¦Sesión iniciada.¦ログインしました。¦登录成功。
+Als Nächstes legst du ein eigenes Passwort fest …¦Next you set your own password …¦Tu vas maintenant choisir ton propre mot de passe …¦A continuación eliges tu propia contraseña …¦次に自分のパスワードを設定します …¦接下来请设置你自己的密码 …
+Als Nächstes richtest du Zwei-Faktor ein …¦Next you set up two-factor …¦Tu vas maintenant activer la double authentification …¦A continuación configuras los dos factores …¦次に二要素認証を設定します …¦接下来请设置双重验证 …
+Einen Moment …¦One moment …¦Un instant …¦Un momento …¦少々お待ちください …¦请稍候 …
+Anmelden · Werkbank¦Sign in · Werkbank¦Connexion · Werkbank¦Iniciar sesión · Werkbank¦ログイン · Werkbank¦登录 · Werkbank
+Die Sprache der Website. Jedes Konto kann in den Einstellungen eine eigene wählen.¦The language of the website. Each account can choose its own in the settings.¦La langue du site. Chaque compte peut choisir la sienne dans les réglages.¦El idioma del sitio. Cada cuenta puede elegir el suyo en los ajustes.¦サイトの言語です。各アカウントは設定で自分の言語を選べます。¦网站语言。每个账户都可以在设置中选择自己的语言。
+Nutzername¦Username¦Nom d'utilisateur¦Nombre de usuario¦ユーザー名¦用户名
+Passwort wiederholen¦Repeat password¦Répéter le mot de passe¦Repetir contraseña¦パスワード（確認）¦再次输入密码
+Code aus der Authenticator-App¦Code from the authenticator app¦Code de l'application d'authentification¦Código de la aplicación de autenticación¦認証アプリのコード¦身份验证器应用中的验证码
+Handy weg? Einen deiner Wiederherstellungscodes eingeben (XXXX-XXXX).¦Phone gone? Enter one of your recovery codes (XXXX-XXXX).¦Plus de téléphone ? Saisis l'un de tes codes de secours (XXXX-XXXX).¦¿Sin móvil? Introduce uno de tus códigos de recuperación (XXXX-XXXX).¦スマホがない場合は、復旧コード（XXXX-XXXX）を入力してください。¦手机不在身边？请输入一个恢复码（XXXX-XXXX）。
+Höchstens 200 Zeichen¦200 characters at most¦200 caractères au maximum¦Máximo 200 caracteres¦200文字まで¦最多 200 个字符
+Mindestens 10 Zeichen ({0} eingegeben)¦At least 10 characters ({0} entered)¦Au moins 10 caractères ({0} saisis)¦Mínimo 10 caracteres ({0} escritos)¦10文字以上（現在{0}文字）¦至少 10 个字符（已输入 {0} 个）
+Ab 16 Zeichen reicht jede Mischung¦From 16 characters any mix is fine¦À partir de 16 caractères, tout mélange convient¦Desde 16 caracteres vale cualquier combinación¦16文字以上なら組み合わせは自由¦16 个字符及以上时任意组合均可
+Drei Zeichenarten oder 16 Zeichen: Klein, Groß, Ziffer, Sonderzeichen ({0} von 3)¦Three character types or 16 characters: lowercase, uppercase, digit, symbol ({0} of 3)¦Trois types de caractères ou 16 caractères : minuscule, majuscule, chiffre, symbole ({0} sur 3)¦Tres tipos de caracteres o 16 caracteres: minúscula, mayúscula, cifra, símbolo ({0} de 3)¦3種類の文字か16文字以上：小文字・大文字・数字・記号（{0}/3）¦三类字符或 16 个字符：小写、大写、数字、符号（{0}/3）
+Kein sehr häufiges Wort wie „passwort“ oder „sommer“ (außer ab 16 Zeichen)¦No very common word such as “passwort” or “sommer” (except from 16 characters)¦Pas de mot très courant comme « passwort » ou « sommer » (sauf à partir de 16 caractères)¦Sin palabras muy comunes como «passwort» o «sommer» (salvo desde 16 caracteres)¦「passwort」「sommer」などのありふれた単語は不可（16文字以上は除く）¦不能包含“passwort”“sommer”等常见词（16 个字符及以上除外）
+Dein Name „{0}“ kommt nicht darin vor¦Your name “{0}” doesn't appear in it¦Ton nom « {0} » n'y figure pas¦Tu nombre «{0}» no aparece¦名前「{0}」が含まれていない¦不包含你的名字“{0}”
+Anzeigen¦Show¦Afficher¦Mostrar¦表示¦显示

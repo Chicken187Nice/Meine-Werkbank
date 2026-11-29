@@ -52,7 +52,7 @@ WB.header('kalender');
 const { $, esc, uid, ymd, api, Store, toast, icon } = WB, K = WBKalender;
 const FARBEN = [['blau', 'Blau', '#5aa9ff'], ['gruen', 'Grün', '#3ddc97'], ['gelb', 'Gelb', '#ffbd4a'], ['rot', 'Rot', '#ff5a6e'], ['lila', 'Lila', '#a78bfa'], ['tuerkis', 'Türkis', '#3cc8d8']];
 const farbe = k => (FARBEN.find(f => f[0] === k) || FARBEN[0])[2];
-const APPF = { aufgaben: ['Aufgabe', '#a78bfa'], countdown: ['Countdown', '#3cc8d8'], reisen: ['Reise', '#3ddc97'], abos: ['Abo-Frist', '#ff5a6e'] };
+const APPF = { aufgaben: ['Aufgabe', '#a78bfa'], countdown: ['Countdown', '#3cc8d8'], reisen: ['Reise', '#3ddc97'], abos: ['Abo-Frist', '#ff5a6e'], haushalt: ['Haushalt', '#ffbd4a'], fahrzeug: ['Fahrzeug', '#5aa9ff'] };
 let D = { events: [], land: 'BY' }, fremd = {}, mon = new Date(), sel = ymd(new Date());
 mon = new Date(mon.getFullYear(), mon.getMonth(), 1, 12);
 const save = () => Store.set('kalender', D);
@@ -68,6 +68,8 @@ const kw = d => { const x = new Date(d); x.setDate(x.getDate() + 3 - (x.getDay()
 const lang = s => K.day(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
 const item = (x, datum) => `<div class="it" style="--ec:${x.c}"><span class="mark"></span><div class="grow" style="min-width:0"><div style="font-size:14px;overflow-wrap:anywhere">${esc(x.t)}</div><div class="faint" style="font-size:12px">${[datum, x.time ? x.time + ' Uhr' : '', x.app ? APPF[x.app][0] : '', x.ev?.rep ? { weekly: 'wöchentlich', monthly: 'monatlich', yearly: 'jährlich' }[x.ev.rep] : ''].filter(Boolean).join(' · ')}${x.ev?.note ? `<br>${esc(x.ev.note)}` : ''}</div></div>
   ${x.ev ? `<button class="ghost sm" data-ed="${x.ev.id}" aria-label="Termin bearbeiten">✎</button>` : x.app ? `<a class="btn ghost sm" href="/apps/${x.app}">öffnen</a>` : ''}</div>`;
+// Zusammengesetzte Beschriftungen Teil für Teil übersetzen
+const tr = x => window.WBI18N?.t(x) ?? x;
 function render() {
   const start = K.plus(mon, -((mon.getDay() + 6) % 7)), end = new Date(mon.getFullYear(), mon.getMonth() + 1, 0, 12);
   const weeks = Math.ceil((Math.round((end - start) / 864e5) + 1) / 7), all = entries(ymd(start), ymd(K.plus(start, weeks * 7 - 1))), today = ymd(new Date());
@@ -75,7 +77,7 @@ function render() {
   let h = '<div class="h">KW</div>' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="h">${d}</div>`).join('');
   for (let w = 0; w < weeks; w++) { h += `<div class="wk">${kw(K.plus(start, w * 7))}</div>`;
     for (let i = 0; i < 7; i++) { const d = K.plus(start, w * 7 + i), s = ymd(d), l = all[s] || [], f = K.feiertag(s, D.land);
-      h += `<button type="button" class="d ${d.getMonth() !== mon.getMonth() ? 'aus' : ''} ${i > 4 ? 'we' : ''} ${f ? 'frei' : ''} ${s === today ? 'heute' : ''} ${s === sel ? 'sel' : ''}" data-d="${s}" aria-label="${esc(lang(s))}${f ? ', ' + esc(f) : ''}, ${l.length} Einträge">
+      h += `<button type="button" class="d ${d.getMonth() !== mon.getMonth() ? 'aus' : ''} ${i > 4 ? 'we' : ''} ${f ? 'frei' : ''} ${s === today ? 'heute' : ''} ${s === sel ? 'sel' : ''}" data-d="${s}" aria-label="${esc([lang(s), f && tr(f), tr(`${l.length} Einträge`)].filter(Boolean).join(', '))}">
         <span class="n">${d.getDate()}</span>${f ? `<span class="fn" title="${esc(f)}">${esc(f)}</span>` : ''}<span class="dots">${l.slice(0, 3).map(x => `<span class="ev" style="--ec:${x.c};margin:0">${esc((x.time ? x.time + ' ' : '') + x.t)}</span>`).join('')}</span>${l.length > 3 ? `<span class="mehr">+${l.length - 3} weitere</span>` : ''}</button>`; } }
   $('#cal').innerHTML = h;
   const one = entries(sel, sel)[sel] || [], f = K.feiertag(sel, D.land);

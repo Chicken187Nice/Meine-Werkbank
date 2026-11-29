@@ -1,0 +1,126 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Stunde¦Lesson¦Cours¦Clase¦時限¦课时
+Fach (leer = frei)¦Subject (empty = free)¦Matière (vide = libre)¦Asignatura (vacío = libre)¦科目（空欄＝空き時間）¦科目（留空表示空课）
+Raum¦Room¦Salle¦Aula¦教室¦教室
+Lehrkraft¦Teacher¦Enseignant¦Profesor¦担当教員¦老师
+Fachinformatiker für Anwendungsentwicklung¦IT specialist for application development¦Informaticien spécialisé en développement d'applications¦Técnico informático en desarrollo de aplicaciones¦アプリケーション開発の情報技術者¦应用开发方向 IT 专员
+Montag¦Monday¦Lundi¦Lunes¦月曜日¦星期一
+Dienstag¦Tuesday¦Mardi¦Martes¦火曜日¦星期二
+Mittwoch¦Wednesday¦Mercredi¦Miércoles¦水曜日¦星期三
+Donnerstag¦Thursday¦Jeudi¦Jueves¦木曜日¦星期四
+Freitag¦Friday¦Vendredi¦Viernes¦金曜日¦星期五
+Java-Entwicklung an Feature¦Java development on feature¦Développement Java sur la fonctionnalité¦Desarrollo Java en la funcionalidad¦機能のJava開発¦功能的 Java 开发
+Bugfixing¦Bug fixing¦Correction de bogues¦Corrección de errores¦バグ修正¦修复缺陷
+Code-Review¦Code review¦Revue de code¦Revisión de código¦コードレビュー¦代码评审
+Daily Scrum¦Daily Scrum¦Daily Scrum¦Daily Scrum¦デイリースクラム¦每日站会
+Unit-Tests geschrieben (JUnit)¦Wrote unit tests (JUnit)¦Tests unitaires écrits (JUnit)¦Pruebas unitarias escritas (JUnit)¦単体テスト作成（JUnit）¦编写单元测试（JUnit）
+Git: Branch, Merge Request¦Git: branch, merge request¦Git : branche, merge request¦Git: rama, merge request¦Git：ブランチ、マージリクエスト¦Git：分支、合并请求
+Datenbankabfragen (SQL)¦Database queries (SQL)¦Requêtes de base de données (SQL)¦Consultas a bases de datos (SQL)¦データベースクエリ（SQL）¦数据库查询（SQL）
+Dokumentation geschrieben¦Wrote documentation¦Documentation rédigée¦Documentación redactada¦ドキュメント作成¦编写文档
+Einarbeitung in neues Projekt¦Onboarding to a new project¦Prise en main d'un nouveau projet¦Incorporación a un proyecto nuevo¦新規プロジェクトの習熟¦熟悉新项目
+Pair Programming¦Pair programming¦Programmation en binôme¦Programación en pareja¦ペアプログラミング¦结对编程
+Anwendungsentwicklung¦Application development¦Développement d'applications¦Desarrollo de aplicaciones¦アプリケーション開発¦应用开发
+Datenbanken¦Databases¦Bases de données¦Bases de datos¦データベース¦数据库
+IT-Systeme¦IT systems¦Systèmes informatiques¦Sistemas informáticos¦ITシステム¦IT 系统
+Netzwerktechnik¦Network technology¦Technique des réseaux¦Redes¦ネットワーク技術¦网络技术
+Wirtschaft und Soziales¦Economics and social studies¦Économie et société¦Economía y sociedad¦経済・社会¦经济与社会
+Englisch¦English¦Anglais¦Inglés¦英語¦英语
+Projektarbeit¦Project work¦Travail de projet¦Trabajo de proyecto¦プロジェクト作業¦项目工作
+{0}. Ausbildungsjahr · seit {1}¦Training year {0} · since {1}¦{0}e année de formation · depuis {1}¦{0}.º año de formación · desde {1}¦研修{0}年目・{1}から¦培训第 {0} 年 · 自 {1}
+Ausbildung beginnt am {0}¦Training starts on {0}¦La formation commence le {0}¦La formación empieza el {0}¦研修開始日：{0}¦培训开始日期：{0}
+Trag unter „Angaben“ deinen Ausbildungsbeginn ein¦Enter your training start under “Details”¦Indique le début de formation dans « Informations »¦Indica el inicio de la formación en «Datos»¦「基本情報」で研修開始日を入力してください¦请在“基本信息”中填写培训开始日期
+KW {0} <0>{1}–{2}</0>¦Week {0} <0>{1}–{2}</0>¦Semaine {0} <0>{1}–{2}</0>¦Semana {0} <0>{1}–{2}</0>¦第{0}週 <0>{1}–{2}</0>¦第 {0} 周 <0>{1}–{2}</0>
+Kalenderwoche {0}¦Calendar week {0}¦Semaine {0}¦Semana {0}¦第{0}週¦第 {0} 周
+vom Ausbilder abgezeichnet¦signed off by the instructor¦signé par le formateur¦firmado por el instructor¦指導担当者の承認済み¦指导老师已签字
+Summe: <0>{0} Std.</0>¦Total: <0>{0} h</0>¦Total : <0>{0} h</0>¦Total: <0>{0} h</0>¦合計：<0>{0}時間</0>¦合计：<0>{0} 小时</0>
+Wird automatisch gespeichert¦Saved automatically¦Enregistrement automatique¦Se guarda automáticamente¦自動保存されます¦自动保存
+Std.¦h¦h¦h¦時間¦小时
+Was hast du gemacht und gelernt?¦What did you do and learn?¦Qu'as-tu fait et appris ?¦¿Qué hiciste y aprendiste?¦何をして、何を学びましたか？¦你做了什么、学到了什么？
+Ausbildungsnachweis · KW {0} / {1}¦Training record · week {0} / {1}¦Carnet de formation · semaine {0} / {1}¦Registro de formación · semana {0} / {1}¦研修記録・第{0}週／{1}¦培训记录 · 第 {0} 周 / {1}
+Name: <0>{0}</0> · Ausbildungsberuf: <1>{1}</1>¦Name: <0>{0}</0> · Training occupation: <1>{1}</1>¦Nom : <0>{0}</0> · Métier préparé : <1>{1}</1>¦Nombre: <0>{0}</0> · Profesión: <1>{1}</1>¦氏名：<0>{0}</0>・研修職種：<1>{1}</1>¦姓名：<0>{0}</0> · 培训职业：<1>{1}</1>
+Betrieb: {0} · Abteilung: {1} · Zeitraum: {2} – {3}¦Company: {0} · Department: {1} · Period: {2} – {3}¦Entreprise : {0} · Service : {1} · Période : {2} – {3}¦Empresa: {0} · Departamento: {1} · Periodo: {2} – {3}¦会社：{0}・部署：{1}・期間：{2}～{3}¦公司：{0} · 部门：{1} · 期间：{2} – {3}
+Tätigkeiten / Unterrichtsthemen¦Activities / lesson topics¦Activités / sujets des cours¦Actividades / temas de clase¦作業内容・授業テーマ¦工作内容 / 课程主题
+Datum, Unterschrift Auszubildende/r¦Date, trainee's signature¦Date, signature de l'apprenti¦Fecha y firma del aprendiz¦日付・研修生署名¦日期、学员签字
+Datum, Unterschrift Ausbilder/in¦Date, instructor's signature¦Date, signature du formateur¦Fecha y firma del instructor¦日付・指導担当者署名¦日期、指导老师签字
+Dein Ausbildungsnachweis Woche für Woche. Ein Klick auf einen Baustein fügt typische Tätigkeiten ein. Ausdrucken oder als PDF speichern mit Unterschriftsfeldern für dich und deinen Ausbilder.¦Your training record week by week. A click on a building block inserts typical activities. Print or save as PDF with signature fields for you and your instructor.¦Ton carnet de formation semaine par semaine. Un clic sur un bloc insère des activités types. Imprime ou enregistre en PDF avec les champs de signature pour toi et ton formateur.¦Tu registro de formación semana a semana. Un clic en un bloque inserta actividades típicas. Imprime o guarda en PDF con campos de firma para ti y tu instructor.¦週ごとの研修記録。ブロックをクリックすると典型的な作業内容が入ります。自分と指導担当者の署名欄付きで印刷またはPDF保存できます。¦按周记录培训内容。点击模块可插入常见工作内容。可打印或保存为带本人和指导老师签字栏的 PDF。
+Angaben¦Details¦Informations¦Datos¦基本情報¦基本信息
+Drucken / PDF¦Print / PDF¦Imprimer / PDF¦Imprimir / PDF¦印刷・PDF¦打印 / PDF
+Fehlen¦Missing¦Manquantes¦Pendientes¦未記入¦缺失
+Angaben für den Nachweis¦Details for the record¦Informations pour le carnet¦Datos para el registro¦記録用の基本情報¦记录所需信息
+Ausbildungsberuf¦Training occupation¦Métier préparé¦Profesión¦研修職種¦培训职业
+Ausbildungsbeginn¦Training start¦Début de la formation¦Inicio de la formación¦研修開始日¦培训开始日期
+Abteilung¦Department¦Service¦Departamento¦部署¦部门
+Ausbildungsbetrieb¦Training company¦Entreprise formatrice¦Empresa formadora¦研修先企業¦培训企业
+Ausweis / Reisepass¦ID card / passport¦Carte d'identité / passeport¦DNI / pasaporte¦身分証・パスポート¦身份证 / 护照
+Krankenversicherungskarte¦Health insurance card¦Carte d'assurance maladie¦Tarjeta sanitaria¦健康保険証¦医保卡
+Ladekabel¦Charging cable¦Câble de recharge¦Cable de carga¦充電ケーブル¦充电线
+Powerbank¦Power bank¦Batterie externe¦Batería externa¦モバイルバッテリー¦充电宝
+Kopfhörer¦Headphones¦Écouteurs¦Auriculares¦イヤホン¦耳机
+Zahnbürste & Zahnpasta¦Toothbrush & toothpaste¦Brosse à dents et dentifrice¦Cepillo y pasta de dientes¦歯ブラシと歯磨き粉¦牙刷和牙膏
+Deo¦Deodorant¦Déodorant¦Desodorante¦制汗剤¦除臭剂
+Medikamente¦Medication¦Médicaments¦Medicamentos¦薬¦药品
+Unterwäsche¦Underwear¦Sous-vêtements¦Ropa interior¦下着¦内衣裤
+Socken¦Socks¦Chaussettes¦Calcetines¦靴下¦袜子
+Schlafsachen¦Sleepwear¦Pyjama¦Pijama¦寝間着¦睡衣
+Bargeld / Karte¦Cash / card¦Espèces / carte¦Efectivo / tarjeta¦現金・カード¦现金 / 银行卡
+Tickets / Buchungen offline speichern¦Save tickets / bookings offline¦Billets / réservations hors ligne¦Guardar billetes / reservas sin conexión¦チケット・予約をオフライン保存¦离线保存票据 / 预订
+Bequeme Sneaker¦Comfortable sneakers¦Baskets confortables¦Zapatillas cómodas¦歩きやすいスニーカー¦舒适的运动鞋
+Leichte Jacke¦Light jacket¦Veste légère¦Chaqueta ligera¦薄手の上着¦薄外套
+Kleiner Rucksack¦Small backpack¦Petit sac à dos¦Mochila pequeña¦小型リュック¦小背包
+Regenschirm¦Umbrella¦Parapluie¦Paraguas¦傘¦雨伞
+Adapter (falls nötig)¦Adapter (if needed)¦Adaptateur (si besoin)¦Adaptador (si hace falta)¦変換プラグ（必要なら）¦转换插头（如需）
+Badehose / Bikini¦Swimwear¦Maillot de bain¦Bañador / bikini¦水着¦泳衣
+Sonnencreme LSF 50¦Sunscreen SPF 50¦Crème solaire SPF 50¦Protector solar FPS 50¦日焼け止め SPF50¦防晒霜 SPF 50
+Sonnenbrille¦Sunglasses¦Lunettes de soleil¦Gafas de sol¦サングラス¦太阳镜
+Handtuch¦Towel¦Serviette¦Toalla¦タオル¦毛巾
+Flip-Flops¦Flip-flops¦Tongs¦Chanclas¦ビーチサンダル¦人字拖
+After-Sun¦After-sun¦Après-soleil¦Aftersun¦アフターサンローション¦晒后修复霜
+Cap¦Cap¦Casquette¦Gorra¦キャップ¦帽子
+Wanderschuhe¦Hiking boots¦Chaussures de randonnée¦Botas de senderismo¦登山靴¦登山鞋
+Regenjacke¦Rain jacket¦Veste de pluie¦Chubasquero¦レインジャケット¦雨衣
+Funktionsshirts¦Technical shirts¦T-shirts techniques¦Camisetas técnicas¦機能性シャツ¦速干衣
+Trinkflasche¦Water bottle¦Gourde¦Cantimplora¦水筒¦水壶
+Blasenpflaster¦Blister plasters¦Pansements anti-ampoules¦Tiritas para ampollas¦靴ずれ用ばんそうこう¦水泡贴
+Stirnlampe¦Headlamp¦Lampe frontale¦Linterna frontal¦ヘッドランプ¦头灯
+Offline-Karten¦Offline maps¦Cartes hors ligne¦Mapas sin conexión¦オフライン地図¦离线地图
+Skijacke & -hose¦Ski jacket & trousers¦Veste et pantalon de ski¦Chaqueta y pantalón de esquí¦スキーウェア上下¦滑雪服套装
+Thermo-Unterwäsche¦Thermal underwear¦Sous-vêtements thermiques¦Ropa térmica¦保温インナー¦保暖内衣
+Handschuhe¦Gloves¦Gants¦Guantes¦手袋¦手套
+Mütze¦Beanie¦Bonnet¦Gorro¦ニット帽¦毛线帽
+Skibrille¦Ski goggles¦Masque de ski¦Gafas de esquí¦ゴーグル¦滑雪镜
+Lippenpflege¦Lip balm¦Baume à lèvres¦Protector labial¦リップクリーム¦润唇膏
+Wärmepads¦Heat pads¦Chaufferettes¦Calentadores¦カイロ¦暖宝宝
+Zelt¦Tent¦Tente¦Tienda de campaña¦テント¦帐篷
+Isomatte¦Sleeping mat¦Matelas isolant¦Esterilla aislante¦スリーピングマット¦防潮垫
+Schlafsack¦Sleeping bag¦Sac de couchage¦Saco de dormir¦寝袋¦睡袋
+Gummistiefel¦Wellington boots¦Bottes en caoutchouc¦Botas de agua¦長靴¦雨靴
+Gehörschutz¦Ear protection¦Protections auditives¦Protectores auditivos¦耳栓¦护耳用品
+Panzertape¦Duct tape¦Ruban adhésif toilé¦Cinta americana¦ダクトテープ¦布基胶带
+Müllbeutel¦Bin bags¦Sacs poubelle¦Bolsas de basura¦ごみ袋¦垃圾袋
+Bauchtasche¦Waist bag¦Sac banane¦Riñonera¦ウエストポーチ¦腰包
+Hemd / Bluse¦Shirt / blouse¦Chemise / chemisier¦Camisa / blusa¦シャツ・ブラウス¦衬衫
+Laptop & Netzteil¦Laptop & power adapter¦Ordinateur portable et chargeur¦Portátil y cargador¦ノートPCと電源¦笔记本电脑和电源
+Visitenkarten¦Business cards¦Cartes de visite¦Tarjetas de visita¦名刺¦名片
+Notizblock¦Notepad¦Bloc-notes¦Libreta¦メモ帳¦记事本
+Schuhe (formell)¦Shoes (formal)¦Chaussures (habillées)¦Zapatos (formales)¦革靴¦正装鞋
+Städtetrip¦City trip¦Escapade en ville¦Escapada urbana¦街歩き旅行¦城市游
+Strand¦Beach¦Plage¦Playa¦ビーチ¦海滩
+Berge¦Mountains¦Montagne¦Montaña¦山¦山地
+Festival¦Festival¦Festival¦Festival¦フェス¦音乐节
+Geschäftlich¦Business¦Affaires¦Negocios¦出張¦商务
+läuft gerade¦happening now¦en cours¦en curso¦開催中¦进行中
+Noch keine Reise geplant¦No trip planned yet¦Aucun voyage prévu¦Aún no hay viajes planeados¦旅行の予定はまだありません¦还没有旅行计划
+Wähl links eine Reise oder leg eine neue an.¦Choose a trip on the left or create a new one.¦Choisis un voyage à gauche ou crées-en un.¦Elige un viaje a la izquierda o crea uno nuevo.¦左から旅行を選ぶか、新しく作成してください。¦在左侧选择一个旅行或新建一个。
+{0} – {1} · {2} Tage¦{0} – {1} · {2} days¦{0} – {1} · {2} jours¦{0} – {1} · {2} días¦{0}～{1}・{2}日間¦{0} – {1} · {2} 天
+Budget¦Budget¦Budget¦Presupuesto¦予算¦预算
+Ausgegeben¦Spent¦Dépensé¦Gastado¦使用額¦已花费
+Pro Tag übrig¦Left per day¦Reste par jour¦Queda por día¦1日あたりの残り¦每日剩余
+Tagesplan¦Daily plan¦Programme par jour¦Plan diario¦日程表¦每日行程
+Packliste · {0}/{1}¦Packing list · {0}/{1}¦Bagages · {0}/{1}¦Equipaje · {0}/{1}¦持ち物 · {0}/{1}¦行李清单 · {0}/{1}
+alle zurücksetzen¦reset all¦tout réinitialiser¦restablecer todo¦すべてリセット¦全部重置
+Weiteres …¦Add more …¦Ajouter …¦Añadir más …¦その他を追加 …¦更多……
+Hotel, Essen …¦Hotel, food …¦Hôtel, repas …¦Hotel, comida …¦ホテル、食事 …¦酒店、餐饮……
+Reise bearbeiten¦Edit trip¦Modifier le voyage¦Editar viaje¦旅行を編集¦编辑旅行
+Reise löschen¦Delete trip¦Supprimer le voyage¦Eliminar viaje¦旅行を削除¦删除旅行
+Tage bis zur Abreise¦days until departure¦jours avant le départ¦días para la salida¦日後に出発¦天后出发
+unterwegs oder vorbei¦travelling or over¦en route ou terminé¦en curso o terminado¦旅行中または終了¦旅途中或已结束

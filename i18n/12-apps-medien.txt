@@ -1,0 +1,112 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+📎 Anhang¦📎 Attachment¦📎 Pièce jointe¦📎 Adjunto¦📎 添付ファイル¦📎 附件
+Der Schlüssel dieser Person hat sich geändert. Trotzdem senden?¦This person's key has changed. Send anyway?¦La clé de cette personne a changé. Envoyer quand même ?¦La clave de esta persona ha cambiado. ¿Enviar de todos modos?¦相手の鍵が変更されました。それでも送信しますか？¦对方的密钥已变更。仍要发送吗？
+Leer geht nicht. Zum Entfernen die Nachricht löschen.¦Can't be empty. To remove it, delete the message.¦Le message ne peut pas être vide. Pour l'enlever, supprime-le.¦No puede quedar vacío. Para quitarlo, elimina el mensaje.¦空にはできません。削除する場合はメッセージを削除してください。¦内容不能为空。如需移除请删除消息。
+Verschlüssle und lade hoch …¦Encrypting and uploading …¦Chiffrement et envoi …¦Cifrando y subiendo …¦暗号化してアップロード中 …¦正在加密并上传 …
+Senden fehlgeschlagen: {0}¦Sending failed: {0}¦Échec de l'envoi : {0}¦Error al enviar: {0}¦送信に失敗しました：{0}¦发送失败：{0}
+Senden fehlgeschlagen:¦Sending failed:¦Échec de l'envoi :¦Error al enviar:¦送信に失敗しました：¦发送失败：
+Dieser Browser kann nicht aufnehmen¦This browser can't record¦Ce navigateur ne peut pas enregistrer¦Este navegador no puede grabar¦このブラウザは録音できません¦此浏览器无法录音
+Kein Zugriff auf das Mikrofon¦No access to the microphone¦Pas d'accès au micro¦Sin acceso al micrófono¦マイクにアクセスできません¦无法使用麦克风
+Sprachnachricht-{0}s.{1}¦Voice-message-{0}s.{1}¦Message-vocal-{0}s.{1}¦Mensaje-de-voz-{0}s.{1}¦ボイスメッセージ-{0}秒.{1}¦语音消息-{0}秒.{1}
+Aufnahme läuft¦Recording¦Enregistrement en cours¦Grabando¦録音中¦正在录音
+Als geprüft gespeichert¦Saved as verified¦Enregistré comme vérifié¦Guardado como verificado¦確認済みとして保存しました¦已标记为验证通过
+Neue Nachricht¦New message¦Nouveau message¦Mensaje nuevo¦新着メッセージ¦新消息
+Von {0} (Inhalt verschlüsselt)¦From {0} (content encrypted)¦De {0} (contenu chiffré)¦De {0} (contenido cifrado)¦{0}から（内容は暗号化）¦来自 {0}（内容已加密）
+(Inhalt verschlüsselt)¦(content encrypted)¦(contenu chiffré)¦(contenido cifrado)¦（内容は暗号化）¦（内容已加密）
+Die Nachricht gibt es nicht mehr¦The message no longer exists¦Le message n'existe plus¦El mensaje ya no existe¦このメッセージはもうありません¦该消息已不存在
+Anhang nicht lesbar¦Attachment unreadable¦Pièce jointe illisible¦Adjunto ilegible¦添付ファイルを読めません¦附件无法读取
+Kopieren nicht erlaubt¦Copying not allowed¦Copie non autorisée¦No se permite copiar¦コピーは許可されていません¦不允许复制
+Nachricht für beide löschen?¦Delete message for both?¦Supprimer le message pour les deux ?¦¿Eliminar el mensaje para ambos?¦双方からメッセージを削除しますか？¦为双方删除该消息？
+Files¦Files¦Fichiers¦Archivos¦ファイル¦文件
+Tresor automatisch gesperrt¦Vault locked automatically¦Coffre verrouillé automatiquement¦Bóveda bloqueada automáticamente¦保管庫を自動ロックしました¦保险库已自动锁定
+im Browser blockiert oder nicht möglich¦blocked in the browser or not possible¦bloqué par le navigateur ou impossible¦bloqueado en el navegador o no disponible¦ブラウザでブロックされているか利用できません¦浏览器已阻止或不支持
+19 · Kommunikation¦19 · Communication¦19 · Communication¦19 · Comunicación¦19 · コミュニケーション¦19 · 通讯
+Ende-zu-Ende-verschlüsselt: Nachrichten und Dateien werden in deinem Browser verschlüsselt und signiert. Der Server sieht und speichert nur Geheimtext.¦End-to-end encrypted: messages and files are encrypted and signed in your browser. The server only sees and stores ciphertext.¦Chiffré de bout en bout : messages et fichiers sont chiffrés et signés dans ton navigateur. Le serveur ne voit et ne stocke que du texte chiffré.¦Cifrado de extremo a extremo: los mensajes y archivos se cifran y firman en tu navegador. El servidor solo ve y guarda texto cifrado.¦エンドツーエンド暗号化：メッセージとファイルはブラウザ内で暗号化・署名されます。サーバーが扱うのは暗号文のみです。¦端到端加密：消息和文件在你的浏览器中加密并签名。服务器只能看到和保存密文。
+gesperrt¦locked¦verrouillé¦bloqueada¦ロック中¦已锁定
+Vergleich diese Nummer mit der Person, z. B. persönlich oder am Telefon. Stimmt sie überein, liest niemand mit, auch nicht der Server.¦Compare this number with the person, e.g. face to face or on the phone. If it matches, nobody is listening in, not even the server.¦Compare ce numéro avec la personne, de vive voix ou au téléphone. S'il concorde, personne n'écoute, pas même le serveur.¦Compara este número con la persona, p. ej., en persona o por teléfono. Si coincide, nadie está leyendo, ni siquiera el servidor.¦この番号を対面や電話で相手と照合してください。一致すれば、サーバーを含め誰にも盗み見られていません。¦请当面或通过电话与对方核对此号码。若一致，则无人能窃读，包括服务器。
+Deine Nummer¦Your number¦Ton numéro¦Tu número¦あなたの番号¦你的号码
+Als geprüft markieren¦Mark as verified¦Marquer comme vérifié¦Marcar como verificado¦確認済みにする¦标记为已验证
+Messenger-Einstellungen¦Messenger settings¦Réglages de la messagerie¦Ajustes de mensajería¦メッセンジャー設定¦聊天设置
+Lesebestätigungen senden¦Send read receipts¦Envoyer les accusés de lecture¦Enviar confirmaciones de lectura¦既読を送信する¦发送已读回执
+Zeigen, wenn ich tippe¦Show when I'm typing¦Montrer quand j'écris¦Mostrar cuando escribo¦入力中であることを表示する¦显示我正在输入
+Zeigen, wenn ich online bin¦Show when I'm online¦Montrer quand je suis en ligne¦Mostrar cuando estoy en línea¦オンラインであることを表示する¦显示我在线
+Tresor automatisch sperren, wenn ich nichts tue¦Lock vault automatically when I'm idle¦Verrouiller le coffre en cas d'inactivité¦Bloquear la bóveda cuando no hago nada¦操作がないとき保管庫を自動ロック¦闲置时自动锁定保险库
+nach 5 Minuten¦after 5 minutes¦après 5 minutes¦tras 5 minutos¦5分後¦5 分钟后
+nach 15 Minuten¦after 15 minutes¦après 15 minutes¦tras 15 minutos¦15分後¦15 分钟后
+nach 1 Stunde¦after 1 hour¦après 1 heure¦tras 1 hora¦1時間後¦1 小时后
+Benachrichtigungen erlauben¦Allow notifications¦Autoriser les notifications¦Permitir notificaciones¦通知を許可する¦允许通知
+Anhang¦Attachment¦Pièce jointe¦Adjunto¦添付ファイル¦附件
+Alle ansehen¦View all¦Tout voir¦Ver todo¦すべて表示¦查看全部
+<0>Start</0>{0}¦<0>Home</0>{0}¦<0>Accueil</0>{0}¦<0>Inicio</0>{0}¦<0>ホーム</0>{0}¦<0>主页</0>{0}
+Weiterschauen¦Continue watching¦Reprendre¦Seguir viendo¦続きを見る¦继续观看
+Als Nächstes¦Next up¦À suivre¦A continuación¦次に見る¦接下来观看
+Favoriten¦Favourites¦Favoris¦Favoritos¦お気に入り¦收藏
+Bibliotheken¦Libraries¦Médiathèques¦Bibliotecas¦ライブラリ¦媒体库
+Neu in {0}¦New in {0}¦Nouveautés dans {0}¦Novedades en {0}¦{0}の新着¦{0} 最新内容
+Neu in¦New in¦Nouveautés dans¦Novedades en¦新着：¦最新内容：
+Dein Jellyfin-Konto sieht noch keine Inhalte.¦Your Jellyfin account can't see any content yet.¦Ton compte Jellyfin ne voit encore aucun contenu.¦Tu cuenta de Jellyfin aún no ve ningún contenido.¦このJellyfinアカウントで見られるコンテンツはまだありません。¦你的 Jellyfin 账户暂时看不到任何内容。
+Bibliothek¦Library¦Médiathèque¦Biblioteca¦ライブラリ¦媒体库
+Zuletzt hinzugefügt¦Recently added¦Ajoutés récemment¦Añadidos recientemente¦最近追加¦最近添加
+Jahr¦Year¦Année¦Año¦年¦年份
+Hier ist noch nichts.¦Nothing here yet.¦Rien ici pour l'instant.¦Aquí aún no hay nada.¦まだ何もありません。¦这里还没有内容。
+Mehr laden¦Load more¦Charger plus¦Cargar más¦さらに読み込む¦加载更多
+Treffer für „{0}“ <0>{1}</0>¦Results for “{0}” <0>{1}</0>¦Résultats pour « {0} » <0>{1}</0>¦Resultados de «{0}» <0>{1}</0>¦「{0}」の検索結果 <0>{1}</0>¦“{0}”的搜索结果 <0>{1}</0>
+Nichts gefunden.¦Nothing found.¦Aucun résultat.¦No se encontró nada.¦見つかりません。¦未找到结果。
+▶ Weiter ab {0}¦▶ Resume from {0}¦▶ Reprendre à {0}¦▶ Seguir desde {0}¦▶ {0}から再開¦▶ 从 {0} 继续
+Von vorn¦From the beginning¦Depuis le début¦Desde el principio¦最初から¦从头播放
+▶ Abspielen¦▶ Play¦▶ Lire¦▶ Reproducir¦▶ 再生¦▶ 播放
+♥ Favorit¦♥ Favourite¦♥ Favori¦♥ Favorito¦♥ お気に入り¦♥ 已收藏
+♡ Favorit¦♡ Favourite¦♡ Favori¦♡ Favorito¦♡ お気に入り¦♡ 收藏
+✓ Gesehen¦✓ Watched¦✓ Vu¦✓ Visto¦✓ 視聴済み¦✓ 已看过
+Als gesehen markieren¦Mark as watched¦Marquer comme vu¦Marcar como visto¦視聴済みにする¦标记为已看
+Staffel {0}¦Season {0}¦Saison {0}¦Temporada {0}¦シーズン{0}¦第 {0} 季
+Staffeln¦Seasons¦Saisons¦Temporadas¦シーズン¦季
+Folgen¦Episodes¦Épisodes¦Episodios¦エピソード¦剧集
+· ✓ gesehen¦· ✓ watched¦· ✓ vu¦· ✓ visto¦・✓ 視聴済み¦· ✓ 已看
+Weiter¦Next¦Suivant¦Siguiente¦次へ¦下一步
+Abspielen¦Play¦Lire¦Reproducir¦再生¦播放
+Keine Folgen.¦No episodes.¦Aucun épisode.¦Sin episodios.¦エピソードはありません。¦没有剧集。
+Mitwirkende¦Cast and crew¦Distribution¦Reparto y equipo¦出演者・スタッフ¦演职人员
+Wird vorbereitet …¦Preparing …¦Préparation …¦Preparando …¦準備中 …¦准备中 …
+Ohne Untertitel¦No subtitles¦Sans sous-titres¦Sin subtítulos¦字幕なし¦无字幕
+Auf „Abspielen“ tippen¦Tap “Play”¦Touche « Lire »¦Toca «Reproducir»¦「再生」をタップしてください¦请点击“播放”
+Diese Datei lässt sich im Browser nicht abspielen.¦This file can't be played in the browser.¦Ce fichier ne peut pas être lu dans le navigateur.¦Este archivo no se puede reproducir en el navegador.¦このファイルはブラウザで再生できません。¦该文件无法在浏览器中播放。
+Dieser Browser erlaubt hier kein Vollbild¦This browser doesn't allow full screen here¦Ce navigateur n'autorise pas le plein écran ici¦Este navegador no permite pantalla completa aquí¦このブラウザではここで全画面にできません¦此浏览器不允许在这里全屏
+Vollbild beenden¦Exit full screen¦Quitter le plein écran¦Salir de pantalla completa¦全画面を終了¦退出全屏
+Vollbild¦Full screen¦Plein écran¦Pantalla completa¦全画面¦全屏
+Jellyfin nicht erreichbar¦Jellyfin not reachable¦Jellyfin injoignable¦No se puede acceder a Jellyfin¦Jellyfinに接続できません¦无法连接 Jellyfin
+Erneut versuchen¦Try again¦Réessayer¦Reintentar¦再試行¦重试
+Der Jellyfin-Server antwortet gerade nicht. Läuft der Container?¦The Jellyfin server isn't answering right now. Is the container running?¦Le serveur Jellyfin ne répond pas. Le conteneur tourne-t-il ?¦El servidor Jellyfin no responde. ¿Está en marcha el contenedor?¦Jellyfinサーバーが応答しません。コンテナは起動していますか？¦Jellyfin 服务器暂无响应。容器在运行吗？
+In der Werkbank ist keine Jellyfin-Adresse eingetragen.¦No Jellyfin address is set in Werkbank.¦Aucune adresse Jellyfin n'est définie dans Werkbank.¦En Werkbank no hay ninguna dirección de Jellyfin.¦WerkbankにJellyfinのアドレスが設定されていません。¦Werkbank 中未填写 Jellyfin 地址。
+Mit Jellyfin verbinden¦Connect to Jellyfin¦Se connecter à Jellyfin¦Conectar con Jellyfin¦Jellyfinに接続¦连接 Jellyfin
+Melde dich einmal mit deinem <0>Jellyfin-Konto</0> bei „{0}“ an. Das Passwort wird nicht gespeichert. Das Zugangs-Token bleibt auf dem Server und kommt nie in deinen Browser.¦Sign in once with your <0>Jellyfin account</0> at “{0}”. The password is not stored. The access token stays on the server and never reaches your browser.¦Connecte-toi une fois avec ton <0>compte Jellyfin</0> sur « {0} ». Le mot de passe n'est pas enregistré. Le jeton d'accès reste sur le serveur et n'arrive jamais dans ton navigateur.¦Inicia sesión una vez con tu <0>cuenta de Jellyfin</0> en «{0}». La contraseña no se guarda. El token de acceso se queda en el servidor y nunca llega a tu navegador.¦「{0}」に<0>Jellyfinアカウント</0>で一度ログインしてください。パスワードは保存されません。アクセストークンはサーバーに残り、ブラウザには送られません。¦请用你的 <0>Jellyfin 账户</0>在“{0}”登录一次。密码不会保存。访问令牌留在服务器上，绝不会发送到浏览器。
+Jellyfin-Benutzername¦Jellyfin user name¦Nom d'utilisateur Jellyfin¦Usuario de Jellyfin¦Jellyfinのユーザー名¦Jellyfin 用户名
+Jellyfin-Passwort¦Jellyfin password¦Mot de passe Jellyfin¦Contraseña de Jellyfin¦Jellyfinのパスワード¦Jellyfin 密码
+Verbinden¦Connect¦Connecter¦Conectar¦接続¦连接
+Verbindung zu Jellyfin trennen?¦Disconnect from Jellyfin?¦Rompre la connexion à Jellyfin ?¦¿Desconectar de Jellyfin?¦Jellyfinとの接続を解除しますか？¦断开与 Jellyfin 的连接？
+Mediathek¦Media library¦Médiathèque¦Mediateca¦メディアライブラリ¦媒体库
+Deine Filme und Serien, direkt in der Werkbank.¦Your films and series, right inside Werkbank.¦Tes films et séries, directement dans Werkbank.¦Tus películas y series, directamente en Werkbank.¦映画やドラマをWerkbank内で楽しめます。¦直接在 Werkbank 中观看你的电影和剧集。
+Verbindung trennen¦Disconnect¦Déconnecter¦Desconectar¦接続を解除¦断开连接
+Tonspur¦Audio track¦Piste audio¦Pista de audio¦音声トラック¦音轨
+Qualität¦Quality¦Qualité¦Calidad¦画質¦画质
+Original¦Original¦Originale¦Original¦オリジナル¦原画
+Hoch · 10 Mbit¦High · 10 Mbit¦Haute · 10 Mbit¦Alta · 10 Mbit¦高・10 Mbit¦高 · 10 Mbit
+Mittel · 4 Mbit¦Medium · 4 Mbit¦Moyenne · 4 Mbit¦Media · 4 Mbit¦中・4 Mbit¦中 · 4 Mbit
+Niedrig · 1,5 Mbit¦Low · 1.5 Mbit¦Basse · 1,5 Mbit¦Baja · 1,5 Mbit¦低・1.5 Mbit¦低 · 1.5 Mbit
+10 Sekunden zurück¦Back 10 seconds¦Reculer de 10 secondes¦Retroceder 10 segundos¦10秒戻る¦后退 10 秒
+30 Sekunden vor¦Forward 30 seconds¦Avancer de 30 secondes¦Avanzar 30 segundos¦30秒進む¦前进 30 秒
+Lautstärke¦Volume¦Volume¦Volumen¦音量¦音量
+Nächste Folge ▶¦Next episode ▶¦Épisode suivant ▶¦Siguiente episodio ▶¦次のエピソード ▶¦下一集 ▶
+Vollbild (Taste F oder Doppelklick)¦Full screen (key F or double-click)¦Plein écran (touche F ou double-clic)¦Pantalla completa (tecla F o doble clic)¦全画面（Fキーまたはダブルクリック）¦全屏（按 F 键或双击）
+Tunnel¦Tunnel¦Tunnel¦Túnel¦トンネル¦隧道
+Internet¦Internet¦Internet¦Internet¦インターネット¦互联网
+Tailscale¦Tailscale¦Tailscale¦Tailscale¦Tailscale¦Tailscale
+Passwort zurückgesetzt¦Password reset¦Mot de passe réinitialisé¦Contraseña restablecida¦パスワード再設定¦密码已重置
+Passwort richtig, Code angefragt¦Password correct, code requested¦Mot de passe correct, code demandé¦Contraseña correcta, código pedido¦パスワード正しい・コード要求¦密码正确，要求输入代码
+2FA-Code falsch¦Wrong 2FA code¦Code 2FA incorrect¦Código 2FA incorrecto¦2FAコード誤り¦2FA 代码错误
+Gesperrt (zu viele Fehler)¦Locked (too many errors)¦Bloqué (trop d'erreurs)¦Bloqueado (demasiados errores)¦ロック（失敗過多）¦已锁定（错误过多）
+Konto deaktiviert¦Account deactivated¦Compte désactivé¦Cuenta desactivada¦アカウント無効¦账户已停用
+Zugang abgelaufen¦Access expired¦Accès expiré¦Acceso caducado¦利用期限切れ¦访问已过期
+Tempolimit erreicht¦Rate limit reached¦Limite de débit atteinte¦Límite de ritmo alcanzado¦回数制限に到達¦达到频率限制
+Ersteinrichtung blockiert¦First-time setup blocked¦Première configuration bloquée¦Configuración inicial bloqueada¦初期設定をブロック¦初始设置被阻止
+Anfragen¦requests¦requêtes¦peticiones¦リクエスト¦请求

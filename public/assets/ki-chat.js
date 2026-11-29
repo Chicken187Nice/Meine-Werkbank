@@ -26,9 +26,10 @@
     root.classList.add('wb-chat');
     root.innerHTML = `<div class="log" aria-live="polite"></div>
       <div class="notice warn hide" data-s></div>
-      <form class="send"><textarea rows="2" maxlength="4000" placeholder="Frag etwas …" aria-label="Deine Frage"></textarea><button class="primary" data-go>Fragen</button><button type="button" class="danger hide" data-stop>Abbrechen</button></form>
+      <div class="rec hide" data-rec role="status"><span class="dot"></span><span data-rectext></span><span class="grow"></span><button type="button" class="ghost sm" data-recx>Verwerfen</button></div>
+      <form class="send"><textarea rows="2" maxlength="4000" placeholder="Frag etwas …" aria-label="Deine Frage"></textarea><button type="button" class="icon mic hide" data-mic></button><button class="primary" data-go>Fragen</button><button type="button" class="danger hide" data-stop>Abbrechen</button></form>
       <div class="row opts"><label title="Aus: Die KI bekommt keine deiner Daten und antwortet schneller."><input type="checkbox" data-daten checked> Meine Daten nutzen</label><select data-model aria-label="Modell" class="hide"></select><span class="grow"></span><button type="button" class="ghost sm" data-new>Neuer Chat</button></div>
-      <p class="faint">Läuft auf deinem Server. Die KI liest nur deine eigenen Kacheln und trägt erst nach deinem Klick etwas ein. Sie kann sich irren.</p>`;
+      <p class="faint">Läuft auf deinem Server. Die KI liest nur deine eigenen Kacheln und trägt erst nach deinem Klick etwas ein. Gesprochenes wandelt dein Server in Text um, die Aufnahme wird nicht gespeichert. Sie kann sich irren.</p>`;
     const q = s => root.querySelector(s), log = q('.log'), input = q('textarea');
     let D = { msgs: [], daten: true, modell: '' }, running = null, ready = false;
     const save = () => { Store.set('ki', D); };
@@ -50,7 +51,7 @@
         ${p.err ? `<div class="notice warn">${esc(p.err)}</div>` : ''}<div class="row"><button type="button" class="primary sm" data-add>Eintragen</button><button type="button" class="ghost sm" data-drop>Verwerfen</button></div></div>`;
     };
     const cards = (m, i) => !m.p?.length ? '' : m.p.map((p, j) => card(p, i, j)).join('') + (m.p.length > 1 ? `<button type="button" class="sm" data-all="${i}">Alle eintragen</button>` : '');
-    const bubble = (m, i) => `<div class="msg ${m.role === 'user' ? 'me' : 'ai'}"><div class="b">${m.role === 'user' ? esc(m.content) : render(m.content)}</div>${cards(m, i)}${m.role === 'assistant' ? `<div class="m">${esc(meta(m))}${m.content ? ' <button type="button" class="ghost sm" data-copy>Kopieren</button>' : ''}</div>` : ''}</div>`;
+    const bubble = (m, i) => `<div class="msg ${m.role === 'user' ? 'me' : 'ai'}"><div class="b" translate="no">${m.role === 'user' ? esc(m.content) : render(m.content)}</div>${cards(m, i)}${m.role === 'assistant' ? `<div class="m">${esc(meta(m))}${m.content ? ' <button type="button" class="ghost sm" data-copy>Kopieren</button>' : ''}</div>` : ''}</div>`;
     const redraw = (i, j) => { const el = log.querySelector(`.vor[data-m="${i}"][data-p="${j}"]`); if (el) el.outerHTML = card(D.msgs[i].p[j], i, j); };
     // Zeigt diese Seite die geänderte Kachel, wird sie neu geladen, sonst stünde der Eintrag nicht darauf
     let stale = false;
@@ -71,12 +72,70 @@
       bottom();
     }
     function state() { q('[data-go]').classList.toggle('hide', !!running); q('[data-stop]').classList.toggle('hide', !running); q('[data-go]').disabled = !ready; q('[data-new]').disabled = !!running; }
+    // ---------- Spracheingabe: aufnehmen, auf dem Server in Text wandeln, prüfen, abschicken ----------
+    const MAX_REC = 60; let rec = null;
+    const clockText = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    function micShow() {
+      const b = q('[data-mic]'), bar = q('[data-rec]'), s = rec?.state;
+      const label = s === 'an' ? 'Aufnahme beenden' : 'Sprechen';
+      if (b.dataset.s !== (s || '')) { b.innerHTML = icon(s === 'an' ? 'stop' : 'mic', 18); b.dataset.s = s || ''; }
+      b.title = label; b.setAttribute('aria-label', label); b.classList.toggle('an', s === 'an'); b.disabled = s === 'start' || s === 'text';
+      bar.classList.toggle('hide', !rec); bar.classList.toggle('an', s === 'an');
+      if (rec) q('[data-rectext]').textContent = s === 'start' ? 'Mikrofon wird geöffnet …' : s === 'an' ? `Ich höre zu ${clockText(Math.floor((Date.now() - rec.t0) / 1000))} / ${clockText(MAX_REC)}. Zum Beenden auf das Quadrat klicken.` : `Wird in Text umgewandelt … ${Math.floor((Date.now() - rec.t1) / 1000)} s`;
+    }
+    function micEnd(r) { clearInterval(r.timer); r.stream?.getTracks().forEach(t => t.stop()); if (rec === r) rec = null; micShow(); }
+    function micDrop() { const r = rec; if (!r) return; r.ctrl.abort(); rec = null; if (r.mr?.state === 'recording') r.mr.stop(); micEnd(r); }
+    // 16 kHz, mono, 16 Bit: das erwartet die Spracherkennung
+    async function toWav(blob) {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      try {
+        const sound = await ac.decodeAudioData(await blob.arrayBuffer()), off = new OfflineAudioContext(1, Math.max(1, Math.min(Math.ceil(sound.duration * 16000), MAX_REC * 16000)), 16000), src = off.createBufferSource();
+        src.buffer = sound; src.connect(off.destination); src.start();
+        const s = (await off.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + s.length * 2)), text = (at, t) => [...t].forEach((ch, i) => v.setUint8(at + i, ch.charCodeAt(0)));
+        text(0, 'RIFF'); v.setUint32(4, 36 + s.length * 2, true); text(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); text(36, 'data'); v.setUint32(40, s.length * 2, true);
+        for (let i = 0; i < s.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s[i])) * 32767, true);
+        return new Blob([v], { type: 'audio/wav' });
+      } finally { ac.close(); }
+    }
+    async function micSend(r, blob) {
+      r.state = 'text'; r.t1 = Date.now(); micShow(); r.timer = setInterval(micShow, 500);
+      try {
+        const wav = await toWav(blob); if (rec !== r) return;
+        const res = await fetch('/api/ki/sprache?sprache=' + encodeURIComponent(document.documentElement.lang.slice(0, 2) || 'de'), { method: 'POST', signal: r.ctrl.signal, headers: { 'Content-Type': 'audio/wav', 'X-WB': '1' }, body: wav });
+        if (res.status === 401) { location.href = '/login?grund=abgemeldet&next=' + encodeURIComponent(location.pathname); return; }
+        const j = await res.json().catch(() => ({})); if (!res.ok) throw new Error([j.error || 'Fehler ' + res.status, j.hint].filter(Boolean).join('. '));
+        if (rec !== r) return;
+        if (!j.text) toast('Ich habe nichts verstanden. Sprich etwas lauter oder näher am Mikrofon.');
+        else { input.value = (input.value.trim() ? input.value.trimEnd() + ' ' : '') + j.text; input.value = input.value.slice(0, 4000); input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+      } catch (e) { if (rec === r) toast(e.name === 'EncodingError' ? 'Die Aufnahme ließ sich nicht lesen' : e.name === 'TypeError' ? 'Keine Verbindung zum Server' : e.message); }
+      micEnd(r);
+    }
+    async function mic() {
+      if (rec?.state === 'an') return rec.mr.stop();
+      if (rec) return;
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('Hier kann der Browser nicht aufnehmen. Das Mikrofon braucht eine verschlüsselte Verbindung (https).');
+      const r = rec = { state: 'start', ctrl: new AbortController() }; micShow();
+      try {
+        r.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        if (rec !== r) return micEnd(r);
+        const parts = []; r.mr = new MediaRecorder(r.stream);
+        r.mr.ondataavailable = e => parts.push(e.data);
+        r.mr.onstop = () => { clearInterval(r.timer); r.stream.getTracks().forEach(t => t.stop()); if (rec === r) micSend(r, new Blob(parts, { type: r.mr.mimeType })); };
+        r.mr.start(); r.state = 'an'; r.t0 = Date.now(); micShow();
+        // Wird die Seitenleiste geschlossen, endet die Aufnahme und wird verworfen
+        r.timer = setInterval(() => { if (!root.isConnected || root.closest('.wb-ki:not(.offen)')) return micDrop(); if (Date.now() - r.t0 >= MAX_REC * 1000) r.mr.stop(); else micShow(); }, 300);
+      } catch (e) {
+        const msg = e.name === 'NotAllowedError' ? 'Das Mikrofon ist nicht erlaubt. Erlaube es im Browser (Symbol links neben der Adresse).' : e.name === 'NotFoundError' ? 'Kein Mikrofon gefunden' : 'Das Mikrofon lässt sich nicht öffnen';
+        if (rec === r) toast(msg); micEnd(r);
+      }
+    }
     async function status() {
       const warn = q('[data-s]');
       try {
         const s = await api('/api/ki/status'); ready = s.bereit; warn.textContent = s.grund; warn.classList.toggle('hide', s.bereit);
         const sel = q('[data-model]'); sel.innerHTML = s.modelle.map(m => `<option value="${esc(m)}">${esc(/:(0\.8|1|2)b/.test(m) ? 'Schnell' : /:(4|8|9)b/.test(m) ? 'Genauer' : 'Modell')} (${esc(m)})</option>`).join('');
         sel.value = s.modelle.includes(D.modell) ? D.modell : s.standard; sel.classList.toggle('hide', s.modelle.length < 2);
+        q('[data-mic]').classList.toggle('hide', !s.sprache); micShow();
       } catch (e) { ready = false; warn.textContent = e.message; warn.classList.remove('hide'); }
       state(); if (!ready && root.isConnected) setTimeout(() => root.isConnected && status(), 15000);
     }
@@ -84,7 +143,7 @@
       text = text.trim(); if (!text || running) return; if (!ready) return toast('Die KI ist noch nicht bereit');
       const ctrl = running = new AbortController(), a = { role: 'assistant', content: '' };
       D.msgs.push({ role: 'user', content: text }); input.value = ''; draw(); state();
-      const el = document.createElement('div'); el.className = 'msg ai'; el.innerHTML = '<div class="b"></div><div class="m">Frage wird vorbereitet …</div>'; log.appendChild(el); bottom();
+      const el = document.createElement('div'); el.className = 'msg ai'; el.innerHTML = '<div class="b" translate="no"></div><div class="m">Frage wird vorbereitet …</div>'; log.appendChild(el); bottom();
       const t0 = Date.now(); let wait = 'Die KI liest', painted = 0, ticker = setInterval(() => { if (!a.content) el.querySelector('.m').textContent = `${wait} … ${Math.round((Date.now() - t0) / 1000)} s`; }, 500);
       const paint = force => { if (!force && Date.now() - painted < 120) return; painted = Date.now(); const stick = log.scrollHeight - log.scrollTop - log.clientHeight < 60; el.querySelector('.b').innerHTML = render(a.content); if (a.content) el.querySelector('.m').textContent = meta(a) || 'schreibt …'; if (stick) bottom(); };
       let failed = '';
@@ -116,6 +175,7 @@
       save(); state(); reload();
     }
     q('form').onsubmit = e => { e.preventDefault(); ask(input.value); };
+    q('[data-mic]').onclick = mic; q('[data-recx]').onclick = micDrop;
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); } });
     q('[data-stop]').onclick = () => running?.abort();
     q('[data-new]').onclick = () => { if (D.msgs.length && !confirm('Den bisherigen Verlauf löschen?')) return; D.msgs = []; save(); draw(); input.focus(); };

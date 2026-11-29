@@ -1,0 +1,219 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+Noch {0} Versuche¦{0} attempts left¦Encore {0} essais¦Quedan {0} intentos¦残り{0}回¦还剩 {0} 次尝试
+Auch das richtige Passwort wird bis dahin abgelehnt. Ein Admin kann die Sperre sofort aufheben.¦Until then even the correct password is rejected. An admin can lift the lockout right away.¦D'ici là, même le bon mot de passe est refusé. Un admin peut lever le blocage immédiatement.¦Hasta entonces se rechaza incluso la contraseña correcta. Un administrador puede quitar el bloqueo al momento.¦それまでは正しいパスワードも拒否されます。管理者はすぐにロックを解除できます。¦在此之前即使密码正确也会被拒绝。管理员可以立即解除锁定。
+Zu viele Fehlversuche. Bitte in {0} Min. erneut versuchen.¦Too many failed attempts. Please try again in {0} min.¦Trop d'échecs. Réessaie dans {0} min.¦Demasiados intentos fallidos. Prueba de nuevo en {0} min.¦失敗が多すぎます。{0}分後にもう一度お試しください。¦失败次数过多，请 {0} 分钟后再试。
+Anfrage zu groß¦Request too large¦Requête trop volumineuse¦Petición demasiado grande¦リクエストが大きすぎます¦请求过大
+Ungültiges JSON¦Invalid JSON¦JSON non valide¦JSON no válido¦JSONが不正です¦JSON 无效
+Zur Werkbank¦To Werkbank¦Vers Werkbank¦Ir a Werkbank¦Werkbankへ¦返回 Werkbank
+Interne Adressen sind für Feeds gesperrt¦Internal addresses are blocked for feeds¦Les adresses internes sont bloquées pour les flux¦Las direcciones internas están bloqueadas para los feeds¦フィードには内部アドレスを使えません¦订阅源不允许使用内网地址
+nur http/https¦only http/https¦http/https uniquement¦solo http/https¦http/httpsのみ¦仅支持 http/https
+Oberteil (slim)¦Top (slim)¦Haut (ajusté)¦Parte de arriba (slim)¦トップス（スリム）¦上衣（修身）
+Oberteil¦Top¦Haut¦Parte de arriba¦トップス¦上衣
+Jacke¦Jacket¦Veste¦Chaqueta¦ジャケット¦外套
+Hose (baggy)¦Trousers (baggy)¦Pantalon (ample)¦Pantalón (ancho)¦パンツ（ワイド）¦裤子（宽松）
+Schuhe¦Shoes¦Chaussures¦Zapatos¦靴¦鞋子
+Accessoire¦Accessory¦Accessoire¦Accesorio¦アクセサリー¦配饰
+Keine passenden Produkte gefunden (Internet im Container?)¦No suitable products found (internet in the container?)¦Aucun produit adapté trouvé (Internet dans le conteneur ?)¦No se encontraron productos adecuados (¿hay internet en el contenedor?)¦該当する商品が見つかりません（コンテナのネット接続は？）¦未找到合适的商品（容器能联网吗？）
+Ungültige Adresse¦Invalid address¦Adresse non valide¦Dirección no válida¦アドレスが無効です¦地址无效
+Zeitüberschreitung¦Timed out¦Délai dépassé¦Tiempo agotado¦タイムアウト¦超时
+Pi-hole antwortet mit {0}¦Pi-hole answers with {0}¦Pi-hole répond {0}¦Pi-hole responde {0}¦Pi-holeの応答：{0}¦Pi-hole 返回 {0}
+Pi-hole antwortet mit¦Pi-hole answers with¦Pi-hole répond¦Pi-hole responde¦Pi-holeの応答¦Pi-hole 返回
+Pi-hole nicht erkannt (Adresse oder API-Token prüfen)¦Pi-hole not recognised (check address or API token)¦Pi-hole non reconnu (vérifie l'adresse ou le jeton API)¦No se reconoce Pi-hole (revisa la dirección o el token de la API)¦Pi-holeを認識できません（アドレスかAPIトークンを確認）¦无法识别 Pi-hole（请检查地址或 API 令牌）
+Werbeblocker ist ausgeschaltet¦Ad blocker is switched off¦Le bloqueur de pub est désactivé¦El bloqueador de anuncios está apagado¦広告ブロッカーはオフです¦广告拦截已关闭
+Blocklisten seit {0} Tagen nicht aktualisiert¦Block lists not updated for {0} days¦Listes de blocage non mises à jour depuis {0} jours¦Listas de bloqueo sin actualizar desde hace {0} días¦ブロックリストは{0}日間更新されていません¦拦截列表已 {0} 天未更新
+Pi-hole nicht erreichbar: {0}¦Pi-hole not reachable: {0}¦Pi-hole injoignable : {0}¦Pi-hole no accesible: {0}¦Pi-holeに接続できません：{0}¦无法连接 Pi-hole：{0}
+Pi-hole nicht erreichbar:¦Pi-hole not reachable:¦Pi-hole injoignable :¦Pi-hole no accesible:¦Pi-holeに接続できません：¦无法连接 Pi-hole：
+Umschalten nicht möglich (nur Pi-hole v6)¦Switching not possible (Pi-hole v6 only)¦Commutation impossible (Pi-hole v6 uniquement)¦No se puede cambiar (solo Pi-hole v6)¦切り替えできません（Pi-hole v6のみ）¦无法切换（仅支持 Pi-hole v6）
+Zertifikat läuft in {0} Tagen ab¦Certificate expires in {0} days¦Le certificat expire dans {0} jours¦El certificado caduca en {0} días¦証明書は{0}日後に期限切れ¦证书将在 {0} 天后过期
+Unbekannter Typ¦Unknown type¦Type inconnu¦Tipo desconocido¦不明な種類¦未知类型
+Speicherplatz fast voll¦Disk space almost full¦Espace disque presque plein¦Disco casi lleno¦ディスクがほぼ満杯です¦磁盘空间即将用尽
+Arbeitsspeicher fast voll¦Memory almost full¦Mémoire presque pleine¦Memoria casi llena¦メモリがほぼ満杯です¦内存即将用尽
+Bereits eingerichtet¦Already set up¦Déjà configuré¦Ya está configurado¦設定済みです¦已完成设置
+Die Ersteinrichtung geht nur aus dem eigenen Netz¦First-time setup only works from your own network¦La première configuration n'est possible que depuis ton réseau¦La configuración inicial solo se puede hacer desde tu red¦初期設定は自分のネットワークからのみ可能です¦初始设置只能在本地网络中进行
+Nimm den aktuellen 6-stelligen Code aus der App. Jeder Code gilt nur einmal, warte notfalls auf den nächsten. Stimmt die Uhrzeit am Handy? Ein Wiederherstellungscode geht auch.¦Use the current 6-digit code from the app. Each code works only once, wait for the next one if needed. Is the time on the phone correct? A recovery code works too.¦Utilise le code à 6 chiffres actuel de l'appli. Chaque code ne sert qu'une fois, attends le suivant si besoin. L'heure du téléphone est-elle juste ? Un code de récupération convient aussi.¦Usa el código actual de 6 cifras de la app. Cada código vale una sola vez; espera al siguiente si hace falta. ¿Está bien la hora del móvil? También sirve un código de recuperación.¦アプリに表示されている現在の6桁コードを使ってください。各コードは1回限りです。必要なら次のコードを待ってください。スマホの時刻は正しいですか？リカバリーコードも使えます。¦请使用应用中当前的 6 位代码。每个代码只能用一次，必要时等下一个。手机时间正确吗？也可以使用恢复代码。
+Achte auf Groß- und Kleinschreibung. Beim erzeugten Einmalpasswort sind die Bindestriche egal. Wurde dein Passwort gerade neu gesetzt, lösche ein vom Browser vorausgefülltes altes.¦Mind upper and lower case. In a generated one-time password the hyphens don't matter. If your password was just reset, delete any old one the browser filled in.¦Respecte la casse. Dans un mot de passe à usage unique généré, les tirets ne comptent pas. S'il vient d'être réinitialisé, efface l'ancien prérempli par le navigateur.¦Respeta mayúsculas y minúsculas. En una contraseña de un solo uso generada los guiones dan igual. Si acaban de restablecerla, borra la antigua que haya rellenado el navegador.¦大文字と小文字は区別されます。生成されたワンタイムパスワードのハイフンは省略できます。再設定直後の場合は、ブラウザが自動入力した古いパスワードを削除してください。¦请注意大小写。生成的一次性密码中连字符可以忽略。如果密码刚被重置，请删除浏览器自动填入的旧密码。
+Das war ein Versuch zu viel: Die Anmeldung ist jetzt {0} Min. gesperrt. {1}¦That was one attempt too many: sign-in is now locked for {0} min. {1}¦C'était l'essai de trop : connexion bloquée pendant {0} min. {1}¦Fue un intento de más: el acceso queda bloqueado {0} min. {1}¦試行回数を超えました。{0}分間ログインできません。{1}¦尝试次数超限：登录现已锁定 {0} 分钟。{1}
+Name oder Passwort falsch¦Wrong name or password¦Nom ou mot de passe incorrect¦Nombre o contraseña incorrectos¦名前かパスワードが違います¦名称或密码错误
+Dieser Zugang ist deaktiviert¦This access is deactivated¦Ce compte est désactivé¦Este acceso está desactivado¦このアカウントは無効です¦该账户已停用
+Name und Passwort stimmen. Bitte einen Admin, den Zugang wieder zu aktivieren.¦Name and password are correct. Ask an admin to activate the access again.¦Nom et mot de passe sont corrects. Demande à un admin de réactiver le compte.¦El nombre y la contraseña son correctos. Pide a un administrador que reactive el acceso.¦名前とパスワードは正しいです。管理者に再有効化を依頼してください。¦名称和密码正确。请让管理员重新启用账户。
+Dieser Zugang ist abgelaufen¦This access has expired¦Cet accès a expiré¦Este acceso ha caducado¦このアカウントは期限切れです¦该账户已过期
+Name und Passwort stimmen. Bitte einen Admin, das Ablaufdatum zu verlängern.¦Name and password are correct. Ask an admin to extend the expiry date.¦Nom et mot de passe sont corrects. Demande à un admin de prolonger la date d'expiration.¦El nombre y la contraseña son correctos. Pide a un administrador que amplíe la fecha de caducidad.¦名前とパスワードは正しいです。管理者に期限の延長を依頼してください。¦名称和密码正确。请让管理员延长有效期。
+Code falsch¦Wrong code¦Code incorrect¦Código incorrecto¦コードが違います¦代码错误
+Zu viele Versuche. Bitte in {0} Min. erneut versuchen.¦Too many attempts. Please try again in {0} min.¦Trop de tentatives. Réessaie dans {0} min.¦Demasiados intentos. Prueba de nuevo en {0} min.¦試行が多すぎます。{0}分後にもう一度お試しください。¦尝试次数过多，请 {0} 分钟后再试。
+Ein Admin kann die Sperre aufheben oder dir ein neues Passwort setzen.¦An admin can lift the lockout or set you a new password.¦Un admin peut lever le blocage ou te définir un nouveau mot de passe.¦Un administrador puede quitar el bloqueo o ponerte una contraseña nueva.¦管理者はロックの解除や新しいパスワードの設定ができます。¦管理员可以解除锁定或为你设置新密码。
+Das hat nicht geklappt. Zurücksetzen geht nur mit eingerichteter Zwei-Faktor-Anmeldung, sonst frag den Admin.¦That didn't work. Resetting only works with two-factor set up, otherwise ask the admin.¦Échec. La réinitialisation exige la double authentification, sinon demande à l'admin.¦No ha funcionado. Solo se puede restablecer con los dos factores configurados; si no, pregunta al administrador.¦失敗しました。再設定には二要素認証が必要です。未設定の場合は管理者に依頼してください。¦操作未成功。只有已设置双重验证才能重置，否则请联系管理员。
+Passwort falsch¦Wrong password¦Mot de passe incorrect¦Contraseña incorrecta¦パスワードが違います¦密码错误
+Das war ein Versuch zu viel: {0} Min. Sperre. {1}¦That was one attempt too many: locked for {0} min. {1}¦C'était l'essai de trop : blocage de {0} min. {1}¦Fue un intento de más: bloqueo de {0} min. {1}¦試行回数を超えました。{0}分間ロックします。{1}¦尝试次数超限：锁定 {0} 分钟。{1}
+Gemeint ist das Passwort, mit dem du dich zuletzt angemeldet hast. Füllt dein Browser es automatisch aus, tipp es lieber selbst ein. {0}¦This means the password you last signed in with. If your browser fills it in automatically, better type it yourself. {0}¦Il s'agit du mot de passe de ta dernière connexion. Si le navigateur le préremplit, saisis-le plutôt toi-même. {0}¦Es la contraseña con la que entraste la última vez. Si el navegador la rellena solo, mejor escríbela tú. {0}¦直近のログインに使ったパスワードのことです。ブラウザの自動入力ではなく、手入力をおすすめします。{0}¦指你最近一次登录使用的密码。如果浏览器自动填写，最好自己手动输入。{0}
+Gemeint ist das Passwort, mit dem du dich zuletzt angemeldet hast. Füllt dein Browser es automatisch aus, tipp es lieber selbst ein.¦This means the password you last signed in with. If your browser fills it in automatically, better type it yourself.¦Il s'agit du mot de passe de ta dernière connexion. Si le navigateur le préremplit, saisis-le plutôt toi-même.¦Es la contraseña con la que entraste la última vez. Si el navegador la rellena solo, mejor escríbela tú.¦直近のログインに使ったパスワードのことです。ブラウザの自動入力ではなく、手入力をおすすめします。¦指你最近一次登录使用的密码。如果浏览器自动填写，最好自己手动输入。
+Unbekannte Sprache¦Unknown language¦Langue inconnue¦Idioma desconocido¦不明な言語です¦未知语言
+Nur der Owner legt die Sprache der Website fest¦Only the owner sets the website language¦Seul le propriétaire définit la langue du site¦Solo el propietario fija el idioma de la web¦サイトの言語を設定できるのはオーナーのみです¦只有所有者可以设置网站语言
+Dieser Name ist schon vergeben¦This name is already taken¦Ce nom est déjà pris¦Ese nombre ya está en uso¦この名前はすでに使われています¦该名称已被使用
+Neues Passwort muss anders sein¦The new password must be different¦Le nouveau mot de passe doit être différent¦La contraseña nueva debe ser distinta¦新しいパスワードは別のものにしてください¦新密码必须与原密码不同
+Wähle eines, das du noch nicht benutzt, nicht das bisherige.¦Choose one you don't use yet, not the current one.¦Choisis-en un que tu n'utilises pas encore, pas l'actuel.¦Elige una que aún no uses, no la actual.¦現在のものではなく、まだ使っていないものを選んでください。¦请选择一个尚未使用过的密码，不要用当前密码。
+2FA ist schon aktiv¦2FA is already active¦La 2FA est déjà activée¦2FA ya está activa¦2FAはすでに有効です¦2FA 已启用
+Code passt nicht, Uhrzeit am Handy prüfen¦Code doesn't match, check the time on your phone¦Code incorrect, vérifie l'heure du téléphone¦El código no coincide, revisa la hora del móvil¦コードが一致しません。スマホの時刻を確認してください¦代码不匹配，请检查手机时间
+Nimm den aktuellen 6-stelligen Code zum Eintrag „Werkbank“. Hast du mehrere solche Einträge, gilt nur der mit dem Schlüssel, der gerade angezeigt wird.¦Use the current 6-digit code for the “Werkbank” entry. If you have several such entries, only the one with the key shown right now counts.¦Utilise le code à 6 chiffres actuel de l'entrée « Werkbank ». S'il y en a plusieurs, seule compte celle avec la clé affichée.¦Usa el código actual de 6 cifras de la entrada «Werkbank». Si tienes varias, solo vale la de la clave que se muestra ahora.¦「Werkbank」の現在の6桁コードを使ってください。複数ある場合は、今表示されているキーのものだけが有効です。¦请使用“Werkbank”条目当前的 6 位代码。若有多个同名条目，只有当前所示密钥对应的那个有效。
+Zwei-Faktor ist für dein Konto Pflicht¦Two-factor is required for your account¦La double authentification est obligatoire pour ton compte¦Los dos factores son obligatorios en tu cuenta¦このアカウントでは二要素認証が必須です¦你的账户必须启用双重验证
+2FA ist nicht aktiv¦2FA is not active¦La 2FA n'est pas activée¦2FA no está activa¦2FAは有効ではありません¦2FA 未启用
+Nur der Owner vergibt Admin-Rechte¦Only the owner grants admin rights¦Seul le propriétaire accorde les droits admin¦Solo el propietario concede permisos de administrador¦管理者権限を付与できるのはオーナーのみです¦只有所有者可以授予管理员权限
+Nicht gefunden¦Not found¦Introuvable¦No encontrado¦見つかりません¦未找到
+Nur der Owner bearbeitet Admins¦Only the owner edits admins¦Seul le propriétaire modifie les admins¦Solo el propietario edita a los administradores¦管理者を編集できるのはオーナーのみです¦只有所有者可以编辑管理员
+Für diesen Namen läuft keine Sperre¦There is no lockout for this name¦Aucun blocage en cours pour ce nom¦No hay ningún bloqueo para ese nombre¦この名前のロックはありません¦该名称没有生效的锁定
+Verwaltung · {0}¦Administration · {0}¦Administration · {0}¦Administración · {0}¦管理・{0}¦管理 · {0}
+Verwaltung ·¦Administration ·¦Administration ·¦Administración ·¦管理・¦管理 ·
+Name: 2–32 Zeichen, nur a–z, 0–9, Punkt, Bindestrich, Unterstrich¦Name: 2–32 characters, only a–z, 0–9, dot, hyphen, underscore¦Nom : 2–32 caractères, uniquement a–z, 0–9, point, tiret, tiret bas¦Nombre: de 2 a 32 caracteres, solo a–z, 0–9, punto, guion y guion bajo¦名前：2～32文字、a～z・0～9・ドット・ハイフン・アンダースコアのみ¦名称：2–32 个字符，仅限 a–z、0–9、点、连字符、下划线
+Name ist schon vergeben¦Name is already taken¦Nom déjà pris¦El nombre ya está en uso¦名前はすでに使われています¦名称已被使用
+Der Owner kann nicht gelöscht werden¦The owner can't be deleted¦Le propriétaire ne peut pas être supprimé¦No se puede eliminar al propietario¦オーナーは削除できません¦无法删除所有者
+Du kannst dich nicht selbst löschen¦You can't delete yourself¦Tu ne peux pas te supprimer toi-même¦No puedes eliminarte a ti¦自分自身は削除できません¦不能删除自己
+Nur der Owner löscht Admins¦Only the owner deletes admins¦Seul le propriétaire supprime des admins¦Solo el propietario elimina administradores¦管理者を削除できるのはオーナーのみです¦只有所有者可以删除管理员
+Nur der Owner setzt 2FA von Admins zurück¦Only the owner resets admins' 2FA¦Seul le propriétaire réinitialise la 2FA des admins¦Solo el propietario restablece 2FA de administradores¦管理者の2FAをリセットできるのはオーナーのみです¦只有所有者可以重置管理员的 2FA
+Kein Zugriff¦No access¦Accès refusé¦Sin acceso¦アクセス権がありません¦无访问权限
+Diese Seite war nicht mehr aktuell¦This page was out of date¦Cette page n'était plus à jour¦Esta página estaba desactualizada¦このページは古くなっていました¦此页面已过期
+Inzwischen wurde über den KI-Assistenten etwas eingetragen.¦Something was added by the AI assistant in the meantime.¦Entre-temps, l'assistant IA a ajouté une entrée.¦Mientras tanto, el asistente de IA añadió una entrada.¦その間にAIアシスタントが項目を追加しました。¦在此期间 AI 助手添加了内容。
+Feed nicht erreichbar, bitte die Adresse prüfen¦Feed not reachable, please check the address¦Flux injoignable, vérifie l'adresse¦No se puede acceder al feed, revisa la dirección¦フィードに接続できません。アドレスを確認してください¦无法访问订阅源，请检查地址
+nicht gefunden¦not found¦introuvable¦no encontrado¦見つかりません¦未找到
+Vegan¦Vegan¦Végane¦Vegano¦ヴィーガン¦纯素
+Vegetarian¦Vegetarian¦Végétarien¦Vegetariano¦ベジタリアン¦素食
+Rezept-Dienst gerade nicht erreichbar¦Recipe service not reachable right now¦Service de recettes injoignable pour le moment¦El servicio de recetas no responde ahora¦レシピサービスに接続できません¦食谱服务暂时无法连接
+Ungültige Schlüssel¦Invalid keys¦Clés non valides¦Claves no válidas¦鍵が無効です¦密钥无效
+Empfänger nicht erreichbar¦Recipient not reachable¦Destinataire injoignable¦No se puede contactar con el destinatario¦相手に届きません¦无法发送给接收方
+Datei zu groß (höchstens 8 MB)¦File too large (8 MB at most)¦Fichier trop volumineux (8 Mo max.)¦Archivo demasiado grande (máx. 8 MB)¦ファイルが大きすぎます（最大8MB）¦文件过大（最大 8 MB）
+Zu viele Uploads, bitte kurz warten¦Too many uploads, please wait a moment¦Trop d'envois, patiente un instant¦Demasiadas subidas, espera un momento¦アップロードが多すぎます。少し待ってください¦上传过于频繁，请稍候
+Leere Datei¦Empty file¦Fichier vide¦Archivo vacío¦空のファイルです¦空文件
+Dein Speicher für Anhänge ist voll. Lösch alte Nachrichten mit Dateien.¦Your attachment storage is full. Delete old messages with files.¦Ton espace pour les pièces jointes est plein. Supprime d'anciens messages avec fichiers.¦Tu espacio para adjuntos está lleno. Borra mensajes antiguos con archivos.¦添付ファイルの容量がいっぱいです。ファイル付きの古いメッセージを削除してください。¦附件存储已满。请删除带文件的旧消息。
+Datei nicht gefunden¦File not found¦Fichier introuvable¦Archivo no encontrado¦ファイルが見つかりません¦未找到文件
+Ungültige Nachricht¦Invalid message¦Message non valide¦Mensaje no válido¦メッセージが無効です¦消息无效
+Anhang ungültig¦Invalid attachment¦Pièce jointe non valide¦Adjunto no válido¦添付ファイルが無効です¦附件无效
+Zu viele Nachrichten, bitte kurz warten¦Too many messages, please wait a moment¦Trop de messages, patiente un instant¦Demasiados mensajes, espera un momento¦送信が多すぎます。少し待ってください¦消息发送过于频繁，请稍候
+Nur eigene Nachrichten¦Only your own messages¦Uniquement tes propres messages¦Solo tus mensajes¦自分のメッセージのみ可能です¦仅限自己的消息
+Zu viele offene Verbindungen¦Too many open connections¦Trop de connexions ouvertes¦Demasiadas conexiones abiertas¦接続数が多すぎます¦打开的连接过多
+Der Server liefert keine aktuellen Daten. Läuft der Sammler (crontab)?¦The server delivers no current data. Is the collector (crontab) running?¦Le serveur ne fournit pas de données récentes. Le collecteur (crontab) tourne-t-il ?¦El servidor no envía datos actuales. ¿Funciona el recolector (crontab)?¦サーバーから最新データが届きません。収集スクリプト（crontab）は動いていますか？¦服务器没有提供最新数据。采集程序（crontab）在运行吗？
+startet ständig neu¦keeps restarting¦redémarre sans cesse¦se reinicia continuamente¦再起動を繰り返しています¦不断重启
+Speicher ging aus¦ran out of memory¦mémoire épuisée¦se quedó sin memoria¦メモリ不足になりました¦内存耗尽
+abgestürzt (Code {0})¦crashed (code {0})¦planté (code {0})¦se cayó (código {0})¦異常終了（コード{0}）¦已崩溃（代码 {0}）
+{0}× neu gestartet in 24 h¦restarted {0}× in 24 h¦redémarré {0}× en 24 h¦reiniciado {0}× en 24 h¦24時間で{0}回再起動¦24 小时内重启 {0} 次
+Keine aktuellen Serverdaten¦No current server data¦Aucune donnée serveur récente¦Sin datos actuales del servidor¦サーバーの最新データがありません¦无最新服务器数据
+Noch keine Werkbank-Sicherung¦No Werkbank backup yet¦Aucune sauvegarde de Werkbank¦Aún no hay copia de Werkbank¦Werkbankのバックアップがまだありません¦尚无 Werkbank 备份
+auf dem Server: bash sichern.sh¦on the server: bash sichern.sh¦sur le serveur : bash sichern.sh¦en el servidor: bash sichern.sh¦サーバーで実行：bash sichern.sh¦在服务器上运行：bash sichern.sh
+Sicherung ist veraltet¦Backup is outdated¦Sauvegarde obsolète¦La copia está anticuada¦バックアップが古くなっています¦备份已过时
+älter als {0} Tage¦older than {0} days¦plus de {0} jours¦de hace más de {0} días¦{0}日以上前¦超过 {0} 天
+Platte {0} läuft voll¦Disk {0} is filling up¦Le disque {0} se remplit¦El disco {0} se está llenando¦ディスク{0}の空きが少なくなっています¦磁盘 {0} 即将占满
+Updates nicht prüfbar¦Updates can't be checked¦Mises à jour invérifiables¦No se pueden comprobar las actualizaciones¦更新を確認できません¦无法检查更新
+Sicherheitsupdates stehen an¦Security updates pending¦Mises à jour de sécurité en attente¦Hay actualizaciones de seguridad pendientes¦セキュリティ更新があります¦有待安装的安全更新
+Updates stehen an¦Updates pending¦Mises à jour en attente¦Hay actualizaciones pendientes¦更新があります¦有待安装的更新
+Neustart des Servers nötig¦Server restart required¦Redémarrage du serveur requis¦Hay que reiniciar el servidor¦サーバーの再起動が必要です¦需要重启服务器
+nach Updates¦after updates¦après les mises à jour¦tras las actualizaciones¦更新後のため¦更新后
+Gerät nicht gefunden¦Device not found¦Appareil introuvable¦Dispositivo no encontrado¦端末が見つかりません¦未找到设备
+Diese Sperre gibt es nicht mehr¦This lockout no longer exists¦Ce blocage n'existe plus¦Ese bloqueo ya no existe¦このロックはもうありません¦该锁定已不存在
+DHL kennt die Nummer (noch) nicht¦DHL doesn't know the number (yet)¦DHL ne connaît pas (encore) ce numéro¦DHL (aún) no conoce el número¦DHLはこの番号をまだ認識していません¦DHL（暂时）查不到该单号
+DHL lehnt den API-Schlüssel ab¦DHL rejects the API key¦DHL refuse la clé API¦DHL rechaza la clave de API¦DHLがAPIキーを拒否しました¦DHL 拒绝该 API 密钥
+DHL antwortet mit Fehler {0}¦DHL answers with error {0}¦DHL renvoie l'erreur {0}¦DHL devuelve el error {0}¦DHLのエラー応答：{0}¦DHL 返回错误 {0}
+DHL antwortet mit Fehler¦DHL answers with error¦DHL renvoie une erreur¦DHL devuelve un error¦DHLのエラー応答¦DHL 返回错误
+Noch keine Daten bei DHL¦No data at DHL yet¦Pas encore de données chez DHL¦DHL aún no tiene datos¦DHLにまだデータがありません¦DHL 暂无数据
+DHL nicht erreichbar¦DHL not reachable¦DHL injoignable¦No se puede contactar con DHL¦DHLに接続できません¦无法连接 DHL
+Das sieht nicht wie ein DHL-API-Schlüssel aus¦That doesn't look like a DHL API key¦Cela ne ressemble pas à une clé API DHL¦Eso no parece una clave de API de DHL¦DHLのAPIキーではないようです¦这看起来不是 DHL API 密钥
+Das Cockpit ist für dein Konto abgeschaltet¦The cockpit is switched off for your account¦Le cockpit est désactivé pour ton compte¦La cabina está desactivada en tu cuenta¦このアカウントではコックピットが無効です¦你的账户已关闭仪表栏
+Platte¦Disk¦Disque¦Disco¦ディスク¦磁盘
+kein Sensor¦no sensor¦aucun capteur¦sin sensor¦センサーなし¦无传感器
+Sammler¦Collector¦Collecteur¦Recolector¦収集スクリプト¦采集程序
+keine aktuellen Daten¦no current data¦pas de données récentes¦sin datos actuales¦最新データなし¦无最新数据
+Updates¦Updates¦Mises à jour¦Actualizaciones¦更新¦更新
+nicht prüfbar¦can't be checked¦invérifiable¦no comprobable¦確認不可¦无法检查
+Neustart¦Restart¦Redémarrage¦Reinicio¦再起動¦重启
+nötig¦required¦requis¦necesario¦必要¦需要
+nicht nötig¦not required¦non requis¦no necesario¦不要¦不需要
+Sicherung¦Backup¦Sauvegarde¦Copia¦バックアップ¦备份
+vor {0} T¦{0} d ago¦il y a {0} j¦hace {0} d¦{0}日前¦{0} 天前
+Container¦Containers¦Conteneurs¦Contenedores¦コンテナ¦容器
+keine Daten¦no data¦aucune donnée¦sin datos¦データなし¦无数据
+{0} auffällig¦{0} need attention¦{0} à surveiller¦{0} con problemas¦要確認{0}件¦{0} 个异常
+Dienste¦Services¦Services¦Servicios¦サービス¦服务
+alle online¦all online¦tous en ligne¦todos en línea¦すべて稼働中¦全部在线
+Sperren¦Lockouts¦Blocages¦Bloqueos¦ロック¦锁定
+Heimnetz¦Home network¦Réseau local¦Red doméstica¦ホームネットワーク¦家庭网络
+Diese Seite gibt es nicht.¦This page doesn't exist.¦Cette page n'existe pas.¦Esta página no existe.¦このページは存在しません。¦该页面不存在。
+Ungültiger Pfad¦Invalid path¦Chemin non valide¦Ruta no válida¦パスが不正です¦路径无效
+Fremde Herkunft¦Foreign origin¦Origine étrangère¦Origen externo¦不正な送信元です¦来源不受信任
+Unbekannte API¦Unknown API¦API inconnue¦API desconocida¦不明なAPIです¦未知接口
+Zu viele Anfragen, bitte kurz warten¦Too many requests, please wait a moment¦Trop de requêtes, patiente un instant¦Demasiadas peticiones, espera un momento¦リクエストが多すぎます。少し待ってください¦请求过多，请稍候
+Bitte zuerst das Passwort ändern¦Please change the password first¦Change d'abord le mot de passe¦Primero cambia la contraseña¦先にパスワードを変更してください¦请先修改密码
+Bitte zuerst Zwei-Faktor einrichten¦Please set up two-factor first¦Configure d'abord la double authentification¦Primero configura los dos factores¦先に二要素認証を設定してください¦请先设置双重验证
+Nur für Admins¦Admins only¦Réservé aux admins¦Solo para administradores¦管理者専用¦仅限管理员
+Kein Zugriff auf diese App¦No access to this app¦Pas d'accès à cette appli¦Sin acceso a esta app¦このアプリの権限がありません¦无权访问此应用
+Die Verwaltung ist nur für Admins.¦The administration is for admins only.¦L'administration est réservée aux admins.¦La administración es solo para administradores.¦管理画面は管理者専用です。¦管理页面仅限管理员。
+Für diese Seite hast du keine Berechtigung. Frag den Admin, falls du sie brauchst.¦You don't have permission for this page. Ask the admin if you need it.¦Tu n'as pas l'autorisation pour cette page. Demande à l'admin si besoin.¦No tienes permiso para esta página. Pídeselo al administrador si lo necesitas.¦このページの権限がありません。必要な場合は管理者に依頼してください。¦你没有此页面的权限。如有需要请联系管理员。
+Jellyfin ist nicht eingerichtet (WB_JELLYFIN_URL fehlt)¦Jellyfin is not set up (WB_JELLYFIN_URL is missing)¦Jellyfin n'est pas configuré (WB_JELLYFIN_URL manque)¦Jellyfin no está configurado (falta WB_JELLYFIN_URL)¦Jellyfinが未設定です（WB_JELLYFIN_URLがありません）¦尚未配置 Jellyfin（缺少 WB_JELLYFIN_URL）
+Jellyfin ist gerade nicht erreichbar¦Jellyfin is not reachable right now¦Jellyfin est injoignable pour le moment¦Jellyfin no responde ahora¦Jellyfinに接続できません¦暂时无法连接 Jellyfin
+Noch nicht mit Jellyfin verbunden¦Not connected to Jellyfin yet¦Pas encore connecté à Jellyfin¦Aún sin conectar con Jellyfin¦Jellyfinに未接続です¦尚未连接 Jellyfin
+Jellyfin-Anmeldung abgelaufen, bitte neu verbinden¦Jellyfin sign-in expired, please connect again¦Session Jellyfin expirée, reconnecte-toi¦La sesión de Jellyfin caducó, vuelve a conectar¦Jellyfinのログインが切れました。再接続してください¦Jellyfin 登录已过期，请重新连接
+Dein Jellyfin-Konto darf das nicht¦Your Jellyfin account isn't allowed to do that¦Ton compte Jellyfin n'en a pas le droit¦Tu cuenta de Jellyfin no puede hacer eso¦Jellyfinアカウントにその権限がありません¦你的 Jellyfin 账户无权执行此操作
+In Jellyfin nicht gefunden¦Not found in Jellyfin¦Introuvable dans Jellyfin¦No encontrado en Jellyfin¦Jellyfinに見つかりません¦在 Jellyfin 中未找到
+Jellyfin antwortet mit Fehler {0}¦Jellyfin answers with error {0}¦Jellyfin renvoie l'erreur {0}¦Jellyfin devuelve el error {0}¦Jellyfinのエラー応答：{0}¦Jellyfin 返回错误 {0}
+Jellyfin antwortet mit Fehler¦Jellyfin answers with error¦Jellyfin renvoie une erreur¦Jellyfin devuelve un error¦Jellyfinのエラー応答¦Jellyfin 返回错误
+Unverständliche Antwort von Jellyfin¦Unreadable answer from Jellyfin¦Réponse illisible de Jellyfin¦Respuesta ilegible de Jellyfin¦Jellyfinから解読できない応答¦Jellyfin 返回了无法识别的响应
+Ungültige Kennung¦Invalid identifier¦Identifiant non valide¦Identificador no válido¦IDが不正です¦标识无效
+Abspiel-Link ungültig oder abgelaufen¦Play link invalid or expired¦Lien de lecture non valide ou expiré¦Enlace de reproducción no válido o caducado¦再生リンクが無効か期限切れです¦播放链接无效或已过期
+Bitte Jellyfin-Name und Passwort eingeben¦Please enter Jellyfin name and password¦Saisis le nom et le mot de passe Jellyfin¦Escribe nombre y contraseña de Jellyfin¦Jellyfinの名前とパスワードを入力してください¦请输入 Jellyfin 用户名和密码
+Jellyfin lehnt Name oder Passwort ab¦Jellyfin rejects name or password¦Jellyfin refuse le nom ou le mot de passe¦Jellyfin rechaza el nombre o la contraseña¦Jellyfinが名前かパスワードを拒否しました¦Jellyfin 拒绝该用户名或密码
+Bibliothek fehlt¦Library is missing¦Bibliothèque manquante¦Falta la biblioteca¦ライブラリがありません¦缺少媒体库
+Jellyfin liefert die Datei nicht¦Jellyfin doesn't deliver the file¦Jellyfin ne fournit pas le fichier¦Jellyfin no entrega el archivo¦Jellyfinがファイルを配信しません¦Jellyfin 未返回该文件
+Unerwarteter Dateityp von Jellyfin¦Unexpected file type from Jellyfin¦Type de fichier inattendu de Jellyfin¦Tipo de archivo inesperado de Jellyfin¦Jellyfinから想定外のファイル形式¦Jellyfin 返回了意外的文件类型
+Keine abspielbare Datei gefunden¦No playable file found¦Aucun fichier lisible trouvé¦No hay ningún archivo reproducible¦再生できるファイルがありません¦未找到可播放的文件
+Jellyfin kann diese Datei für den Browser nicht umwandeln (Rechte im Jellyfin-Konto prüfen)¦Jellyfin can't convert this file for the browser (check rights in the Jellyfin account)¦Jellyfin ne peut pas convertir ce fichier pour le navigateur (vérifie les droits du compte Jellyfin)¦Jellyfin no puede convertir este archivo para el navegador (revisa los permisos de la cuenta)¦Jellyfinがブラウザ向けに変換できません（アカウントの権限を確認してください）¦Jellyfin 无法为浏览器转换此文件（请检查账户权限）
+Untertitel¦Subtitles¦Sous-titres¦Subtítulos¦字幕¦字幕
+Ton¦Audio¦Audio¦Audio¦音声¦音轨
+Untertitel nicht gefunden¦Subtitles not found¦Sous-titres introuvables¦Subtítulos no encontrados¦字幕が見つかりません¦未找到字幕
+Untertitel nicht verfügbar¦Subtitles not available¦Sous-titres indisponibles¦Subtítulos no disponibles¦字幕を利用できません¦字幕不可用
+Baden-Württemberg¦Baden-Württemberg¦Bade-Wurtemberg¦Baden-Wurtemberg¦バーデン＝ヴュルテンベルク州¦巴登-符腾堡州
+Bayern¦Bavaria¦Bavière¦Baviera¦バイエルン州¦巴伐利亚州
+Berlin¦Berlin¦Berlin¦Berlín¦ベルリン¦柏林
+Brandenburg¦Brandenburg¦Brandebourg¦Brandeburgo¦ブランデンブルク州¦勃兰登堡州
+Bremen¦Bremen¦Brême¦Bremen¦ブレーメン¦不来梅
+Hamburg¦Hamburg¦Hambourg¦Hamburgo¦ハンブルク¦汉堡
+Hessen¦Hesse¦Hesse¦Hesse¦ヘッセン州¦黑森州
+Mecklenburg-Vorpommern¦Mecklenburg-Western Pomerania¦Mecklembourg-Poméranie-Occidentale¦Mecklemburgo-Pomerania Occidental¦メクレンブルク＝フォアポンメルン州¦梅克伦堡-前波美拉尼亚州
+Niedersachsen¦Lower Saxony¦Basse-Saxe¦Baja Sajonia¦ニーダーザクセン州¦下萨克森州
+Nordrhein-Westfalen¦North Rhine-Westphalia¦Rhénanie-du-Nord-Westphalie¦Renania del Norte-Westfalia¦ノルトライン＝ヴェストファーレン州¦北莱茵-威斯特法伦州
+Rheinland-Pfalz¦Rhineland-Palatinate¦Rhénanie-Palatinat¦Renania-Palatinado¦ラインラント＝プファルツ州¦莱茵兰-普法尔茨州
+Saarland¦Saarland¦Sarre¦Sarre¦ザールラント州¦萨尔州
+Sachsen¦Saxony¦Saxe¦Sajonia¦ザクセン州¦萨克森州
+Sachsen-Anhalt¦Saxony-Anhalt¦Saxe-Anhalt¦Sajonia-Anhalt¦ザクセン＝アンハルト州¦萨克森-安哈尔特州
+Schleswig-Holstein¦Schleswig-Holstein¦Schleswig-Holstein¦Schleswig-Holstein¦シュレースヴィヒ＝ホルシュタイン州¦石勒苏益格-荷尔斯泰因州
+Thüringen¦Thuringia¦Thuringe¦Turingia¦テューリンゲン州¦图林根州
+Neujahr¦New Year's Day¦Jour de l'an¦Año Nuevo¦元日¦元旦
+Karfreitag¦Good Friday¦Vendredi saint¦Viernes Santo¦聖金曜日¦耶稣受难日
+Ostermontag¦Easter Monday¦Lundi de Pâques¦Lunes de Pascua¦復活祭月曜日¦复活节星期一
+Tag der Arbeit¦Labour Day¦Fête du travail¦Día del Trabajo¦メーデー¦劳动节
+Christi Himmelfahrt¦Ascension Day¦Ascension¦Ascensión¦昇天祭¦耶稣升天节
+Pfingstmontag¦Whit Monday¦Lundi de Pentecôte¦Lunes de Pentecostés¦聖霊降臨祭の月曜日¦圣灵降临节星期一
+Tag der Deutschen Einheit¦German Unity Day¦Fête de l'Unité allemande¦Día de la Unidad Alemana¦ドイツ統一の日¦德国统一日
+1. Weihnachtstag¦Christmas Day¦Noël¦Navidad¦クリスマス¦圣诞节
+2. Weihnachtstag¦Boxing Day¦26 décembre (2e jour de Noël)¦Segundo día de Navidad¦クリスマス2日目¦节礼日
+Heilige Drei Könige¦Epiphany¦Épiphanie¦Epifanía¦公現祭¦主显节
+Frauentag¦Women's Day¦Journée des femmes¦Día de la Mujer¦国際女性デー¦妇女节
+Fronleichnam¦Corpus Christi¦Fête-Dieu¦Corpus Christi¦聖体祭¦基督圣体节
+Mariä Himmelfahrt (nicht überall in Bayern)¦Assumption Day (not everywhere in Bavaria)¦Assomption (pas partout en Bavière)¦Asunción (no en toda Baviera)¦聖母被昇天祭（バイエルン州の一部を除く）¦圣母升天节（巴伐利亚州并非全境）
+Mariä Himmelfahrt¦Assumption Day¦Assomption¦Asunción¦聖母被昇天祭¦圣母升天节
+Weltkindertag¦World Children's Day¦Journée mondiale de l'enfance¦Día Mundial del Niño¦世界こどもの日¦世界儿童日
+Reformationstag¦Reformation Day¦Fête de la Réformation¦Día de la Reforma¦宗教改革記念日¦宗教改革日
+Allerheiligen¦All Saints' Day¦Toussaint¦Todos los Santos¦諸聖人の日¦万圣节
+Buß- und Bettag¦Repentance Day¦Jour de pénitence et de prière¦Día de Penitencia y Oración¦懺悔と祈りの日¦忏悔祈祷日
+Reise: {0}¦Trip: {0}¦Voyage : {0}¦Viaje: {0}¦旅行：{0}¦旅行：{0}
+Reise:¦Trip:¦Voyage :¦Viaje:¦旅行：¦旅行：
+Kündigungsfrist: {0}¦Cancellation deadline: {0}¦Délai de résiliation : {0}¦Plazo de cancelación: {0}¦解約期限：{0}¦退订期限：{0}
+Kündigungsfrist:¦Cancellation deadline:¦Délai de résiliation :¦Plazo de cancelación:¦解約期限：¦退订期限：
+Blau¦Blue¦Bleu¦Azul¦青¦蓝色
+Grün¦Green¦Vert¦Verde¦緑¦绿色
+Gelb¦Yellow¦Jaune¦Amarillo¦黄¦黄色
+Rot¦Red¦Rouge¦Rojo¦赤¦红色
+Die KI ist gerade ausgelastet¦The AI is busy right now¦L'IA est occupée pour le moment¦La IA está ocupada ahora mismo¦AIは現在混み合っています¦AI 当前繁忙
+Versuch es in ein paar Minuten noch einmal.¦Try again in a few minutes.¦Réessaie dans quelques minutes.¦Vuelve a intentarlo en unos minutos.¦数分後にもう一度お試しください。¦请几分钟后再试。
+Dafür hast du keine Freigabe: {0}. Ich habe nichts eingetragen.¦You don't have access to that: {0}. I haven't entered anything.¦Tu n'as pas accès à cela : {0}. Je n'ai rien saisi.¦No tienes acceso a eso: {0}. No he anotado nada.¦権限がありません：{0}。何も登録していません。¦你没有权限：{0}。我没有添加任何内容。
+Wohin soll ich das eintragen? Möglich sind: {0}. Schreib zum Beispiel „Trag morgen um 15 Uhr Zahnarzt in den Kalender ein“.¦Where should I enter that? Possible: {0}. For example, write “Add dentist tomorrow at 3 pm to the calendar”.¦Où dois-je saisir cela ? Possibles : {0}. Écris par exemple « Ajoute dentiste demain à 15 h au calendrier ».¦¿Dónde lo anoto? Opciones: {0}. Escribe, por ejemplo, «Añade dentista mañana a las 15:00 al calendario».¦どこに登録しますか？ 候補：{0}。例：「明日15時に歯医者をカレンダーに追加して」¦要添加到哪里？可选：{0}。例如可以写：“把明天15点看牙医添加到日历”。
+Du hast keine Kachel freigeschaltet, in die ich etwas eintragen könnte.¦You haven't been granted any tile I could enter something into.¦Aucune tuile où je pourrais saisir quelque chose ne t'est autorisée.¦No tienes habilitada ninguna ficha en la que yo pueda anotar algo.¦登録できるタイルが許可されていません。¦你没有任何可供添加内容的已授权卡片。
+Die KI läuft gerade nicht¦The AI isn't running right now¦L'IA ne fonctionne pas pour le moment¦La IA no está funcionando ahora¦AIは現在停止しています¦AI 当前未运行
+Es ist noch kein Sprachmodell geladen¦No language model is loaded yet¦Aucun modèle de langue n'est encore chargé¦Aún no hay ningún modelo de lenguaje cargado¦言語モデルがまだ読み込まれていません¦尚未加载语言模型
+Kein Zugriff mehr¦Access removed¦Accès retiré¦Ya no tienes acceso¦アクセス権がなくなりました¦访问权限已取消
+Keine Freigabe für: {0}.¦No access to: {0}.¦Pas d'accès à : {0}.¦Sin acceso a: {0}.¦権限がありません：{0}。¦无权限：{0}。
+Vorbereitet, noch nicht gespeichert. Prüf die Angaben und drück „Eintragen“. {0}{1}¦Prepared, not saved yet. Check the details and press “Add”. {0}{1}¦Préparé, pas encore enregistré. Vérifie les données et appuie sur « Ajouter ». {0}{1}¦Preparado, aún sin guardar. Revisa los datos y pulsa «Añadir». {0}{1}¦準備しましたが、未保存です。内容を確認して「登録」を押してください。{0}{1}¦已准备好，尚未保存。请核对内容并点击“添加”。{0}{1}

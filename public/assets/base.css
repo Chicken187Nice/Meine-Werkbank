@@ -415,6 +415,15 @@ dialog.wb-set[open] { display: flex; flex-direction: column; animation: setin .2
 dialog.wb-set::backdrop { background: rgba(0,0,0,.18); backdrop-filter: none; }
 .set-head { padding: 16px 18px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; }
 .set-head h2 { font-size: 20px; }
+.set-lang { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--line)); border-radius: var(--r-sm); background: var(--bg); }
+.set-lang label { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.set-lang label span { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.set-lang label svg { color: var(--acc); flex-shrink: 0; }
+.set-lang select { width: auto; max-width: 60%; font-weight: 600; }
+.set-lang button { align-self: flex-start; }
+.set-lang div:empty { display: none; }
+.set-stil { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 12px; }
+.set-stil > span { min-width: 0; } .set-stil small { display: block; font-size: 12px; color: var(--faint); }
 .set-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 .set-tabs button { background: transparent; border-color: transparent; color: var(--mute); padding: 6px 11px; }
 .set-tabs button.on { background: var(--bg3); border-color: var(--line2); color: var(--text); }
@@ -505,6 +514,15 @@ input.switch:checked { background: var(--acc); } input.switch:checked::after { t
 .wb-chat .msg .m button { padding: 0 6px; font-size: 11.5px; }
 .wb-chat .send { display: flex; gap: 8px; align-items: flex-end; }
 .wb-chat .send textarea { flex: 1; min-width: 0; resize: none; min-height: 52px; max-height: 160px; }
+.wb-chat .send .mic { flex-shrink: 0; width: 40px; height: 36px; display: grid; place-items: center; }
+.wb-chat .send .mic.hide { display: none; }
+.wb-chat .send .mic.an { background: color-mix(in srgb, var(--bad) 18%, var(--bg)); border-color: var(--bad); color: var(--bad); }
+.wb-chat .rec { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--mute); }
+.wb-chat .rec.hide { display: none; }
+.wb-chat .rec .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
+.wb-chat .rec.an .dot { background: var(--bad); animation: wb-rec 1.2s ease-in-out infinite; }
+@keyframes wb-rec { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .wb-chat .rec.an .dot { animation: none; } }
 .wb-chat .opts { gap: 10px; font-size: 13px; }
 .wb-chat .opts label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 .wb-chat .opts select { width: auto; max-width: 100%; padding: 5px 8px; font-size: 13px; }

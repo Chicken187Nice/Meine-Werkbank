@@ -21,7 +21,7 @@ for (const d of ['u', 'msg/keys', 'msg/conv', 'tls', 'outfits']) fs.mkdirSync(pa
 
 const APPS = ['finanzen', 'abos', 'kueche', 'gewohnheiten', 'aufgaben', 'notizen', 'countdown', 'fokus', 'lesezeichen', 'wochenbericht',
   'berichtsheft', 'schule', 'lernen', 'tippen', 'erklaert', 'bewerbung', 'outfits', 'messenger', 'spiele', 'entscheiden', 'rechner', 'reisen', 'passwort', 'pihole', 'monitor', 'system', 'protokoll', 'docker', 'wartung', 'geraete', 'pakete', 'jellyfin',
-  'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki'];
+  'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki', 'haushalt', 'fahrzeug', 'wetter'];
 const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete']; // Server- und Netzdaten, fremde IPs: nie für normale Nutzer
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -86,7 +86,8 @@ const shownName = u => u.display || u.name;
 const foldName = s => String(s || '').toLowerCase().replace(/[ ._'-]/g, '');
 const nameTaken = (n, self) => users.some(u => u !== self && [u.name, u.display].some(x => x && foldName(x) === foldName(n)));
 const pub = u => ({ id: u.id, name: u.name, display: u.display || '', shown: shownName(u), askName: !u.nameAsked, require2fa: needs2fa(u), setup2fa: setup2fa(u), admin: !!u.admin, owner: !!u.owner, apps: (u.owner ? APPS : u.apps.filter(a => APPS.includes(a))).filter(a => u.admin || !ADMIN_APPS.includes(a)), active: u.active,
-  mustChange: !!u.mustChange, cockpit: u.owner || u.cockpit !== false, expires: u.expires || null, sessionHours: u.sessionHours, totp: !!(u.totp && u.totp.enabled), created: u.created, lastLogin: u.lastLogin || null, note: u.note || '' });
+  mustChange: !!u.mustChange, cockpit: u.owner || u.cockpit !== false, expires: u.expires || null, sessionHours: u.sessionHours, totp: !!(u.totp && u.totp.enabled), created: u.created, lastLogin: u.lastLogin || null, note: u.note || '',
+  lang: L.valid(u.lang), siteLang: L.valid(settings().lang) || 'de' });
 const findUser = id => users.find(u => u.id === id);
 const canApp = (u, app) => u.owner || (u.admin || !ADMIN_APPS.includes(app)) && (app === 'messenger' || APPS.includes(app)) && u.apps.includes(app);
 const expired = u => u.expires && new Date().toISOString().slice(0, 10) > u.expires;
@@ -184,6 +185,11 @@ function recoveryUse(u, code) { const h = sha(String(code || '').toUpperCase().r
 function newRecovery(u) { const codes = Array.from({ length: 10 }, () => b32enc(crypto.randomBytes(5)).slice(0, 8)); u.recovery = codes.map(c => sha(c)); return codes.map(c => c.slice(0, 4) + '-' + c.slice(4)); }
 const secondFactor = (u, code) => totpUse(u, code) || recoveryUse(u, code);
 
+// ---------- Sprache ----------
+const L = require('./sprachen.js')(path.join(__dirname, 'i18n'));
+// Eigene Wahl des Kontos, vor der Anmeldung die zuletzt in diesem Browser benutzte, sonst die Sprache der Website
+const langOf = (req, u) => L.valid(u?.lang) || (!u && L.valid(parseCookies(req).wb_lang)) || L.valid(settings().lang) || 'de';
+
 // ---------- HTTP-Helfer ----------
 const SEC = {
   'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'X-Permitted-Cross-Domain-Policies': 'none',
@@ -196,11 +202,12 @@ function send(res, code, body, type = 'application/json; charset=utf-8') {
 }
 // error = kurze Meldung, hint = genauere Erklärung darunter
 const err = (res, code, msg, more) => send(res, code, { error: msg, ...more });
-const readBody = (req, limit = 4 * 1024 * 1024) => new Promise((ok, no) => { let size = 0; const ch = [];
+const readRaw = (req, limit = 4 * 1024 * 1024) => new Promise((ok, no) => { let size = 0; const ch = [];
   req.on('data', c => { size += c.length; if (size > limit) { no(new Error('Anfrage zu groß')); req.destroy(); } else ch.push(c); });
-  req.on('end', () => ok(Buffer.concat(ch).toString('utf8'))); req.on('error', no); });
+  req.on('end', () => ok(Buffer.concat(ch))); req.on('error', no); });
+const readBody = async (req, limit) => (await readRaw(req, limit)).toString('utf8');
 const json = async req => { const b = await readBody(req); try { return b ? JSON.parse(b) : {}; } catch { throw new Error('Ungültiges JSON'); } };
-const page = (res, code, title, text) => send(res, code, `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><title>${title}</title></head><body><main class="wrap" style="padding-top:12vh;max-width:560px"><div class="label">${code}</div><h1 style="margin:8px 0 12px">${title}</h1><p class="mute">${text}</p><p style="margin-top:22px"><a class="btn primary" href="/">Zur Werkbank</a></p></main></body></html>`, 'text/html; charset=utf-8');
+const page = (res, code, title, text) => send(res, code, L.inject(`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><title>${title}</title></head><body><main class="wrap" style="padding-top:12vh;max-width:560px"><div class="label">${code}</div><h1 style="margin:8px 0 12px">${title}</h1><p class="mute">${text}</p><p style="margin-top:22px"><a class="btn primary" href="/">Zur Werkbank</a></p></main></body></html>`, res.wbLang), 'text/html; charset=utf-8');
 const userDir = uid => path.join(DATA, 'u', uid);
 
 // ---------- Protokoll: Zugriffe auf die Werkbank und Anmeldeversuche ----------
@@ -304,6 +311,23 @@ async function buildReport(id, cfg) {
   const { pool, errors } = await collectNews(id, cfg), o = reportOpts(cfg);
   return { v: 2, week: isoWeek(new Date()), created: new Date().toISOString(), keywords: o.keywords, only: o.only, errors, ...bericht.summarize(pool, o) };
 }
+// Ein Bericht in der Sprache der Person: schon Übersetztes sofort, der Rest folgt im Hintergrund. Gespeichert bleibt das Original
+function reportIn(r, lang) {
+  if (!Array.isArray(r?.events)) return r;
+  const events = r.events.map(e => ({ ...e, links: (e.links || []).map(l => ({ ...l })) }));
+  const bySource = new Map();
+  for (const e of events) { for (const l of e.links) bySource.set(l.source, (bySource.get(l.source) || '') + ' ' + l.title);
+    if (e.sources?.length === 1) bySource.set(e.sources[0], (bySource.get(e.sources[0]) || '') + ' ' + e.title + ' ' + (e.text || '')); }
+  for (const [name, text] of bySource) bySource.set(name, translator.guess(text));
+  const todo = [], add = (obj, key, source) => { if (obj[key] && (bySource.get(source) || translator.guess(obj[key])) !== lang) todo.push([obj, key]); };
+  const sourceOf = e => e.links.find(l => l.title === e.title)?.source ?? e.sources?.[0];
+  for (const e of events) { add(e, 'title', sourceOf(e)); add(e, 'text', sourceOf(e)); }
+  for (const e of events) for (const l of e.links) add(l, 'title', l.source);
+  if (!todo.length) return r;
+  const t = translator.get(todo.map(([o, k]) => o[k]), lang, 'news');
+  todo.forEach(([o, k], i) => { o[k] = t.out[i]; });
+  return { ...r, events, uebersetzung: { offen: t.offen, fehler: t.fehler } };
+}
 let reporting = false;
 async function autoReports() {
   if (reporting) return; reporting = true;
@@ -311,7 +335,7 @@ async function autoReports() {
     for (const u of users) { if (!u.active || !canApp(u, 'wochenbericht')) continue;
       const cfg = readJSON(path.join(userDir(u.id), 'wochenbericht.json'), null); if (!cfg || !cfg.auto || !feedsOf(cfg).length) continue;
       const f = path.join(userDir(u.id), 'reports', isoWeek(now) + '.json');
-      try { if (early || fs.existsSync(f)) await collectNews(u.id, cfg, cache); else { writeJSON(f, await buildReport(u.id, cfg)); console.log('Wochenbericht', u.name, isoWeek(now)); } } catch (e) { console.error('Wochenbericht', e.message); } } }
+      try { if (early || fs.existsSync(f)) await collectNews(u.id, cfg, cache); else { const r = await buildReport(u.id, cfg); writeJSON(f, r); console.log('Wochenbericht', u.name, isoWeek(now)); reportIn(r, langOf(null, u)); } } catch (e) { console.error('Wochenbericht', e.message); } } }
   finally { reporting = false; }
 }
 setInterval(autoReports, 3600e3); setTimeout(autoReports, 20000);
@@ -551,13 +575,14 @@ const on = (method, re, fn, opt = {}) => routes.push({ method, re, fn, ...opt })
 
 on('GET', /^\/api\/health$/, (q, res) => { const ss = getSession(q.req, res);
   send(res, 200, ss && ss.u.admin && !locked(ss.u) ? { ok: true, outfits: { last: outfitStatus.last, error: outfitStatus.error, catalog: outfitStatus.catalog, bySlot: outfitStatus.bySlot, stores: outfitStatus.stores } } : { ok: true }); }, { open: true });
-on('GET', /^\/api\/auth\/state$/, (q, res) => send(res, 200, { setup: users.length === 0, owner: users.length ? undefined : OWNER }), { open: true });
+on('GET', /^\/api\/auth\/state$/, (q, res) => send(res, 200, { setup: users.length === 0, owner: users.length ? undefined : OWNER, lang: L.valid(settings().lang) || 'de' }), { open: true });
 
 on('POST', /^\/api\/auth\/setup$/, async (q, res) => {
   if (users.length) return err(res, 403, 'Bereits eingerichtet');
   // Ersteinrichtung nur aus dem eigenen Netz, nie aus dem Internet
   if (viaProxy(q.req) || (!isPrivateIp(ipOf(q.req)) && process.env.WB_ALLOW_REMOTE_SETUP !== '1')) { log('setup-blockiert', OWNER, ipOf(q.req)); loginLog(q.req, OWNER, 'setup-blockiert'); return err(res, 403, 'Die Ersteinrichtung geht nur aus dem eigenen Netz'); }
   const b = await json(q.req); const pe = pwPolicy(b.pass, OWNER); if (pe) return err(res, 400, pe);
+  if (L.valid(b.lang)) saveSettings({ ...settings(), lang: b.lang }); // bei der Einrichtung gewählte Sprache der Website
   const u = { id: crypto.randomBytes(8).toString('hex'), name: OWNER, pwAt: new Date().toISOString(), pwBy: OWNER, hash: await hashPw(b.pass), admin: true, owner: true, apps: [...APPS], active: true, mustChange: false, sessionHours: 0, created: new Date().toISOString() };
   users.push(u); rememberDevice(res, q.req, u); saveUsers(); log('setup', u.name, ipOf(q.req)); loginLog(q.req, u.name, 'setup'); newSession(res, q.req, u); send(res, 200, { ok: true });
 }, { open: true });
@@ -605,6 +630,12 @@ const reauth = async (q, res, pass) => { const k = q.u.name + '|' + ipOf(q.req);
   const lk = lockLeft(['ipacct:' + k, 'acct:' + q.u.name]); if (lk) { await slow(); errLocked(res, lk); return false; }
   if (!await matchPw(String(pass || ''), q.u.hash)) { recordFail('ipacct', k); recordFail('acct', q.u.name); const now = lockLeft(['ipacct:' + k, 'acct:' + q.u.name]); await slow();
     err(res, 403, 'Passwort falsch', now ? { retryMin: now, hint: `Das war ein Versuch zu viel: ${now} Min. Sperre. ${LOCK_HINT}` } : { hint: 'Gemeint ist das Passwort, mit dem du dich zuletzt angemeldet hast. Füllt dein Browser es automatisch aus, tipp es lieber selbst ein. ' + triesText(triesLeft([['ipacct', k], ['acct', q.u.name]])) }); return false; } return true; }; // nie 401: das hieße „nicht angemeldet“
+// Sprache: für das eigene Konto ('' = wie die Website); nur der Owner legt den Standard der Website fest
+on('POST', /^\/api\/auth\/lang$/, async (q, res) => { const b = await json(q.req);
+  if (b.lang !== '' && !L.valid(b.lang)) return err(res, 400, 'Unbekannte Sprache');
+  if (b.site) { if (!q.u.owner) return err(res, 403, 'Nur der Owner legt die Sprache der Website fest'); if (!b.lang) return err(res, 400, 'Unbekannte Sprache'); saveSettings({ ...settings(), lang: b.lang }); log('sprache-website', q.u.name, ipOf(q.req), b.lang); }
+  else { if (b.lang) q.u.lang = b.lang; else delete q.u.lang; saveUsers(); }
+  send(res, 200, { ok: true, lang: q.u.lang || '', siteLang: L.valid(settings().lang) || 'de' }); }, { anyState: true });
 on('POST', /^\/api\/auth\/name$/, async (q, res) => { const b = await json(q.req);
   if (b.skip) { q.u.nameAsked = true; saveUsers(); return send(res, 200, { ok: true }); }
   const n = String(b.display ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim();
@@ -721,12 +752,12 @@ on('GET', /^\/api\/feed$/, async (q, res) => { let items;
   catch (e) { return err(res, 400, /^(nur http|Interne)/.test(e.message) ? e.message : 'Feed nicht erreichbar, bitte die Adresse prüfen'); }
   send(res, 200, items); }, wb);
 on('POST', /^\/api\/news\/build$/, async (q, res) => { const cfg = readJSON(path.join(userDir(q.u.id), 'wochenbericht.json'), { feeds: [] }); const r = await buildReport(q.u.id, cfg);
-  writeJSON(path.join(userDir(q.u.id), 'reports', r.week + '.json'), r); send(res, 200, r); }, wb);
+  writeJSON(path.join(userDir(q.u.id), 'reports', r.week + '.json'), r); send(res, 200, reportIn(r, langOf(q.req, q.u))); }, wb);
 on('GET', /^\/api\/news\/reports$/, (q, res) => { const d = path.join(userDir(q.u.id), 'reports'); send(res, 200, fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort().reverse() : []); }, wb);
 on('GET', /^\/api\/news\/reports\/(\d{4}-W\d{2})$/, (q, res, m) => { const f = path.join(userDir(q.u.id), 'reports', m[1] + '.json'); let r = readJSON(f, null); if (!r) return err(res, 404, 'nicht gefunden');
   // Ältere Berichte (Meldungsliste) werden beim Ansehen zusammengefasst
   if (!r.events) { const cfg = readJSON(path.join(userDir(q.u.id), 'wochenbericht.json'), {}); const { items = [], ...head } = r; r = { ...head, v: 2, ...bericht.summarize(items, { ...reportOpts(cfg), only: false }) }; }
-  send(res, 200, r); }, wb);
+  send(res, 200, reportIn(r, langOf(q.req, q.u))); }, wb);
 
 
 
@@ -765,6 +796,58 @@ const DE_EN = { nudeln: 'pasta', spaghetti: 'spaghetti', reis: 'rice', kartoffel
   kichererbsen: 'chickpeas', bohnen: 'beans', kidneybohnen: 'kidney beans', mais: 'sweetcorn', spinat: 'spinach', brokkoli: 'broccoli', zucchini: 'courgettes', aubergine: 'aubergine', pilze: 'mushrooms',
   champignons: 'mushrooms', lauch: 'leek', kokosmilch: 'coconut milk', ingwer: 'ginger', zitrone: 'lemon', limette: 'lime', avocado: 'avocado', apfel: 'apple', äpfel: 'apple', banane: 'banana', bananen: 'banana',
   haferflocken: 'oats', couscous: 'couscous', feta: 'feta', mozzarella: 'mozzarella', parmesan: 'parmesan', joghurt: 'yogurt', erbsen: 'peas', gurke: 'cucumber', kürbis: 'pumpkin', süßkartoffel: 'sweet potatoes' };
+// Dasselbe für Suchbegriffe auf Französisch, Spanisch, Japanisch und Chinesisch
+const SEARCH = { fr: {}, es: {}, ja: {}, zh: {} };
+for (const row of `pasta|pâtes|pasta|パスタ|意面
+rice|riz|arroz|ご飯,米,ライス|米饭,大米,米
+potatoes|pommes de terre,pomme de terre|patatas,patata,papas|じゃがいも,ジャガイモ|土豆,马铃薯
+eggs|œufs,oeufs,œuf,oeuf|huevos,huevo|卵,たまご,玉子|鸡蛋
+tomatoes|tomates,tomate|tomates,tomate|トマト|番茄,西红柿
+onion|oignon,oignons|cebolla,cebollas|玉ねぎ,たまねぎ|洋葱
+garlic|ail|ajo|にんにく,ニンニク|大蒜,蒜
+red pepper|poivron,poivrons|pimiento,pimientos|パプリカ|甜椒,彩椒
+carrots|carotte,carottes|zanahoria,zanahorias|にんじん,人参|胡萝卜
+cheese|fromage|queso|チーズ|奶酪,芝士
+milk|lait|leche|牛乳,ミルク|牛奶
+butter|beurre|mantequilla|バター|黄油
+double cream|crème,creme|nata|生クリーム|奶油
+flour|farine|harina|小麦粉|面粉
+sugar|sucre|azúcar,azucar|砂糖|糖,白糖
+chicken|poulet|pollo|鶏肉,チキン|鸡肉
+minced beef|viande hachée,viande hachee|carne picada,carne molida|ひき肉,挽き肉|肉末,牛肉末
+beef|bœuf,boeuf|ternera,carne de res|牛肉|牛肉
+pork|porc|cerdo|豚肉|猪肉
+salmon|saumon|salmón,salmon|鮭,サーモン|三文鱼,鲑鱼
+tuna|thon|atún,atun|ツナ,まぐろ|金枪鱼
+prawns|crevettes,crevette|gambas,camarones,langostinos|えび,エビ,海老|虾,虾仁
+tofu|tofu|tofu|豆腐|豆腐
+lentils|lentilles|lentejas|レンズ豆|扁豆
+chickpeas|pois chiches|garbanzos|ひよこ豆|鹰嘴豆
+beans|haricots|alubias,frijoles,judías|豆|豆子
+sweetcorn|maïs,mais|maíz,maiz|コーン,とうもろこし|玉米
+spinach|épinards,epinards|espinacas|ほうれん草|菠菜
+broccoli|brocoli|brócoli,brocoli|ブロッコリー|西兰花
+courgettes|courgette,courgettes|calabacín,calabacin|ズッキーニ|西葫芦
+aubergine|aubergine|berenjena|なす,ナス,茄子|茄子
+mushrooms|champignons,champignon|champiñones,setas|きのこ,マッシュルーム|蘑菇
+leek|poireau,poireaux|puerro|ネギ,ねぎ|韭葱,大葱
+coconut milk|lait de coco|leche de coco|ココナッツミルク|椰奶
+ginger|gingembre|jengibre|しょうが,生姜|姜,生姜
+lemon|citron|limón,limon|レモン|柠檬
+avocado|avocat|aguacate|アボカド|牛油果
+apple|pomme,pommes|manzana,manzanas|りんご,リンゴ|苹果
+banana|banane,bananes|plátano,platano,banana|バナナ|香蕉
+oats|flocons d'avoine,avoine|avena|オートミール|燕麦
+yogurt|yaourt,yogourt|yogur|ヨーグルト|酸奶
+peas|petits pois|guisantes|グリーンピース|豌豆
+cucumber|concombre|pepino|きゅうり|黄瓜
+pumpkin|courge,potiron,citrouille|calabaza|かぼちゃ|南瓜
+sweet potatoes|patate douce,patates douces|boniato,batata|さつまいも|红薯
+soup|soupe|sopa|スープ|汤
+salad|salade|ensalada|サラダ|沙拉
+cake|gâteau,gateau|tarta,pastel,bizcocho|ケーキ|蛋糕
+curry|curry|curry|カレー|咖喱
+fish|poisson|pescado|魚|鱼`.split('\n')) { const [en, ...cols] = row.split('|'); ['fr', 'es', 'ja', 'zh'].forEach((l, i) => cols[i].split(',').forEach(w => { SEARCH[l][w] = en; })); }
 function mealOut(m) { const ing = [];
   for (let i = 1; i <= 20; i++) { const n = (m['strIngredient' + i] || '').trim(); if (n) ing.push({ i: n, m: (m['strMeasure' + i] || '').trim() }); }
   const raw = String(m.strInstructions || '').replace(/\r/g, '');
@@ -776,9 +859,12 @@ on('GET', /^\/api\/rezepte$/, async (q, res) => {
   const sp = q.url.searchParams, diet = ['veg', 'vegan'].includes(sp.get('diet')) ? sp.get('diet') : 'alle';
   const term = String(sp.get('q') || '').trim().toLowerCase().slice(0, 40).replace(/[^\p{L}\p{N} -]/gu, '');
   const cats = diet === 'vegan' ? ['Vegan'] : diet === 'veg' ? ['Vegetarian', 'Vegan'] : null;
+  const lang = langOf(q.req, q.u);
   try {
     let ids = [];
-    if (term) { const en = DE_EN[term] || term;
+    if (term) { let en = (lang === 'de' ? DE_EN[term] : SEARCH[lang]?.[term]) || DE_EN[term] || term;
+      // Unbekannte Wörter übersetzt das Sprachmodell (kurz warten, sonst mit dem Wort selbst suchen)
+      if (en === term && lang !== 'en') { const hit = await mealGet('search.php?s=' + encodeURIComponent(term)); if (!hit.meals) en = String((await translator.wait([term], 'en', 'rezept', 25000)).out[0]).toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').slice(0, 40) || term; }
       const [byName, byIng, byNameDe] = await Promise.all([mealGet('search.php?s=' + encodeURIComponent(en)), mealGet('filter.php?i=' + encodeURIComponent(en.replace(/ /g, '_'))), en !== term ? mealGet('search.php?s=' + encodeURIComponent(term)) : { meals: null }]);
       ids = [...(byName.meals || []), ...(byNameDe.meals || []), ...(byIng.meals || [])].map(m => m.idMeal);
       if (cats) { const allowed = new Set((await Promise.all(cats.map(c => mealGet('filter.php?c=' + c)))).flatMap(r => (r.meals || []).map(m => m.idMeal))); ids = ids.filter(id => allowed.has(id)); }
@@ -786,7 +872,33 @@ on('GET', /^\/api\/rezepte$/, async (q, res) => {
     else { ids = (await Promise.all(Array.from({ length: 8 }, () => getJSON(MEAL + 'random.php')))).map(r => r.meals && r.meals[0] && r.meals[0].idMeal); }
     ids = [...new Set(ids.filter(Boolean))].slice(0, 8);
     const meals = (await Promise.all(ids.map(id => mealGet('lookup.php?i=' + encodeURIComponent(id)).catch(() => ({ meals: null }))))).map(r => r.meals && r.meals[0]).filter(Boolean).map(mealOut);
-    send(res, 200, { diet, q: term, meals });
+    // Namen in der Sprache der Person (das Rezept selbst wird erst übersetzt, wenn man es öffnet)
+    let offen = 0;
+    if (lang !== 'en' && meals.length) { const t = translator.get(meals.map(m => m.name), lang, 'rezept', true); offen = t.offen; meals.forEach((m, i) => { m.titel = t.out[i]; }); }
+    send(res, 200, { diet, q: term, lang, offen, meals });
+  } catch (e) { err(res, 502, 'Rezept-Dienst gerade nicht erreichbar'); }
+}, { app: 'kueche' });
+
+// Nur die Namen nachreichen
+on('GET', /^\/api\/rezepte\/namen$/, async (q, res) => {
+  const ids = String(q.url.searchParams.get('ids') || '').split(',').filter(x => /^\d{1,9}$/.test(x)).slice(0, 8), lang = langOf(q.req, q.u);
+  try {
+    const meals = (await Promise.all(ids.map(id => mealGet('lookup.php?i=' + id).catch(() => null)))).map(r => r?.meals?.[0]).filter(Boolean).map(mealOut);
+    const t = lang === 'en' ? { out: meals.map(m => m.name), offen: 0 } : translator.get(meals.map(m => m.name), lang, 'rezept', true);
+    send(res, 200, { offen: t.offen, namen: Object.fromEntries(meals.map((m, i) => [m.id, t.out[i]])) });
+  } catch { err(res, 502, 'Rezept-Dienst gerade nicht erreichbar'); }
+}, { app: 'kueche' });
+
+// Ein Rezept in der Sprache der Person. Wird nach und nach fertig, die Seite fragt nach, solange etwas offen ist
+on('GET', /^\/api\/rezepte\/(\d{1,9})\/sprache$/, async (q, res, m) => {
+  const lang = langOf(q.req, q.u);
+  try {
+    const found = (await mealGet('lookup.php?i=' + m[1])).meals?.[0]; if (!found) return err(res, 404, 'nicht gefunden');
+    const o = mealOut(found), amounts = o.ing.map(x => (x.m ? x.m + ' ' : '') + x.i), names = o.ing.map(x => x.i.toLowerCase());
+    if (lang === 'en') return send(res, 200, { lang, offen: 0, fehler: 0, name: o.name, amt: amounts, steps: o.steps, ing: names });
+    const all = [o.name, ...amounts, ...o.steps, ...names], t = translator.get(all, lang, 'rezept', true);
+    const part = (from, n) => t.out.slice(from, from + n), a = 1 + amounts.length, b = a + o.steps.length;
+    send(res, 200, { lang, offen: t.offen, fehler: t.fehler, name: t.out[0], amt: part(1, amounts.length), steps: part(a, o.steps.length), ing: part(b, names.length) });
   } catch (e) { err(res, 502, 'Rezept-Dienst gerade nicht erreichbar'); }
 }, { app: 'kueche' });
 
@@ -1052,7 +1164,7 @@ jf = require('./jellyfin.js')({ on, send, err, json, SEC, DATA, log, ipOf, viaPr
 // ---------- KI-Assistent ----------
 // Was die KI über den Server erfahren darf. Wer davon etwas sieht, entscheidet ki.js nach den Freigaben des Kontos.
 // Zugangsdaten aus den Einstellungen sind hier bewusst nicht dabei.
-require('./ki.js')({ on, send, err, json, SEC, PUB, canApp, userDir, readJSON, writeJSON, mark, shared: {
+const KI = require('./ki.js')({ on, send, err, json, readRaw, L, langOf, SEC, PUB, canApp, userDir, readJSON, writeJSON, mark, shared: {
   system: () => systemInfo(),
   pihole: () => piholeStatus(),
   monitor: () => ({ targets: monTargets(), state: monState }),
@@ -1068,13 +1180,38 @@ require('./ki.js')({ on, send, err, json, SEC, PUB, canApp, userDir, readJSON, w
   andere: u => users.filter(x => x.id !== u.id).flatMap(x => [x.name, x.display]).filter(Boolean),
   outfits: () => readJSON(path.join(OUT_DIR, isoWeek(new Date()), 'week.json'), null)
 } });
+// Rezepte und Nachrichten aus dem Netz übersetzt das Sprachmodell auf diesem Server
+const translator = require('./uebersetzen.js')({ dir: path.join(DATA, 'uebersetzt'), llm: KI.translate });
+
+// ---------- Ausliefern ----------
+// Seiten und Programmdateien gehen komprimiert raus. Der Browser merkt sich jede mit einer Prüfmarke (ETag) und
+// fragt nur noch nach, ob sich etwas geändert hat; sonst kommt „304“ ohne Inhalt. Nichts davon enthält Nutzerdaten.
+const zlib = require('zlib');
+const served = new Map();
+const PACKABLE = /^(text\/|application\/(json|manifest\+json)|image\/svg)/;
+function deliver(req, res, key, file, headers, make = raw => raw) {
+  const st = fs.statSync(file), stamp = st.mtimeMs + ':' + st.size;
+  let e = served.get(key);
+  if (!e || e.stamp !== stamp) { const raw = make(fs.readFileSync(file)); e = { stamp, raw, tag: crypto.createHash('sha1').update(raw).digest('base64url') }; served.set(key, e); }
+  const accept = String(req.headers['accept-encoding'] || ''), packable = PACKABLE.test(headers['Content-Type']) && e.raw.length > 1000;
+  const enc = !packable ? '' : /\bbr\b/.test(accept) ? 'br' : /\bgzip\b/.test(accept) ? 'gzip' : '';
+  // Punkt vor der Endung: Ein „-gzip“ würde Caddy aus der Rückfrage des Browsers herausschneiden
+  const h = { ...headers, ETag: `"${e.tag}${enc && '.' + enc}"`, Vary: [headers.Vary, 'Accept-Encoding'].filter(Boolean).join(', ') };
+  if (String(req.headers['if-none-match'] || '').split(',').some(t => t.trim().replace(/^W\//, '') === h.ETag)) { res.writeHead(304, h); return res.end(); }
+  let body = e.raw;
+  if (enc) { body = e[enc] ||= enc === 'br' ? zlib.brotliCompressSync(e.raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: e.raw.length } }) : zlib.gzipSync(e.raw, { level: 9 }); h['Content-Encoding'] = enc; }
+  res.writeHead(200, { ...h, 'Content-Length': body.length }); res.end(body);
+}
 
 // ---------- Seiten ----------
 const MSG_HEADERS = { 'Permissions-Policy': 'camera=(), microphone=(self), geolocation=(self)',
   'Content-Security-Policy': SEC['Content-Security-Policy'].replace("img-src 'self' data:", "img-src 'self' data: blob:") + "; media-src 'self' blob:" };
-function servePage(q, res, file) {
+// Mikrofon nur dort, wo es gebraucht wird: im Messenger und auf allen Seiten eines Kontos mit KI-Assistent
+function servePage(q, res, file, user) {
+  const mic = user && canApp(user, 'ki') ? { 'Permissions-Policy': 'camera=(), microphone=(self), geolocation=(self)' } : {};
   const fp = path.join(PUB, file); if (!fs.existsSync(fp)) return page(res, 404, 'Nicht gefunden', 'Diese Seite gibt es nicht.');
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...SEC, ...(file === 'apps/messenger.html' ? MSG_HEADERS : {}) }); fs.createReadStream(fp).pipe(res);
+  const lang = langOf(q.req, user);
+  deliver(q.req, res, `seite:${file}:${lang}`, fp, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream', 'Cache-Control': 'no-cache', Vary: 'Cookie', ...SEC, ...mic, ...(file === 'apps/messenger.html' ? MSG_HEADERS : {}) }, raw => Buffer.from(L.inject(raw.toString('utf8'), lang)));
 }
 async function handle(req, res) {
   trackRequest(req, res);
@@ -1104,21 +1241,26 @@ async function handle(req, res) {
       }
       return await r.fn(q, res, p.match(r.re));
     }
+    const words = p.match(/^\/assets\/i18n\/([a-z]{2})\.js$/);
+    if (words) { const js = L.script(words[1]); if (!js) return send(res, 404, 'nicht gefunden', 'text/plain');
+      // Die Adresse trägt eine Versionsnummer (?v=…), deshalb darf der Browser die Wörterliste behalten
+      return deliver(req, res, 'woerter:' + words[1], __filename, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': url.searchParams.get('v') === L.version ? 'private, max-age=31536000, immutable' : 'no-cache', ...SEC }, () => Buffer.from(js)); }
     if (p.startsWith('/assets/') || p === '/favicon.ico' || p === '/manifest.webmanifest') {
       const fp = path.normalize(path.join(PUB, p)); if (!fp.startsWith(PUB + path.sep) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) return send(res, 404, 'nicht gefunden', 'text/plain');
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...SEC }); return fs.createReadStream(fp).pipe(res);
+      return deliver(req, res, fp, fp, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...SEC });
     }
     if (p === '/login' || p === '/login.html') { if (users.length && getSession(req, res) && !url.searchParams.has('bye')) { res.writeHead(302, { Location: '/' }); return res.end(); } return servePage(q, res, 'login.html'); }
     const s = getSession(req, res);
     if (!s) { res.writeHead(302, { Location: '/login?next=' + encodeURIComponent(p) }); return res.end(); }
-    if (p === '/' || p === '/index.html') { if (locked(s.u)) { res.writeHead(302, { Location: '/apps/konto' }); return res.end(); } return servePage(q, res, 'index.html'); }
+    res.wbLang = langOf(req, s.u);
+    if (p === '/' || p === '/index.html') { if (locked(s.u)) { res.writeHead(302, { Location: '/apps/konto' }); return res.end(); } return servePage(q, res, 'index.html', s.u); }
     const m = p.match(/^\/apps\/([a-z]+)(\.html)?$/);
     if (m) {
       const id = m[1];
       if (locked(s.u) && id !== 'konto') { res.writeHead(302, { Location: '/apps/konto' }); return res.end(); }
       if (id === 'admin' && !s.u.admin) return page(res, 403, 'Kein Zugriff', 'Die Verwaltung ist nur für Admins.');
       if (id !== 'konto' && id !== 'admin' && !canApp(s.u, id)) return page(res, 403, 'Kein Zugriff', 'Für diese Seite hast du keine Berechtigung. Frag den Admin, falls du sie brauchst.');
-      return servePage(q, res, `apps/${id}.html`);
+      return servePage(q, res, `apps/${id}.html`, s.u);
     }
     return page(res, 404, 'Nicht gefunden', 'Diese Seite gibt es nicht.');
   } catch (e) { console.error(e); if (!res.headersSent) err(res, 500, e.message); }
