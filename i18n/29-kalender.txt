@@ -1,0 +1,14 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Kalender: Ansichten, Filter, Seitenspalte (30.11.2026)
+Woche¦Week¦Semaine¦Semana¦週¦周
+Ansicht¦View¦Vue¦Vista¦表示¦视图
+ganztägig¦all day¦toute la journée¦todo el día¦終日¦全天
+Eigene Termine¦My appointments¦Mes rendez-vous¦Mis citas¦自分の予定¦我的日程
+bis {0}¦until {0}¦jusqu'au {0}¦hasta el {0}¦{0}まで¦至 {0}
+Nichts in diesem Monat.¦Nothing this month.¦Rien ce mois-ci.¦Nada este mes.¦今月の予定はありません。¦本月没有内容。
+Doppelklick auf einen Tag legt einen Termin an¦Double-click a day to add an appointment¦Double-clique sur un jour pour ajouter un rendez-vous¦Haz doble clic en un día para añadir una cita¦日付をダブルクリックで予定を追加¦双击某天即可添加日程
+Pfeiltasten wechseln den Tag¦Arrow keys change the day¦Les flèches changent de jour¦Las flechas cambian de día¦矢印キーで日付を移動¦方向键切换日期
+T springt zu heute¦T jumps to today¦T revient à aujourd'hui¦T salta a hoy¦Tで今日へ移動¦按 T 回到今天
+{0} Einträge¦{0} entries¦{0} entrées¦{0} entradas¦{0}件¦{0} 条
+Noch nichts erledigt¦Nothing done yet¦Rien de terminé pour l'instant¦Aún no hay nada hecho¦まだ完了したものはありません¦还没有已完成的任务
+Leer – Aufgaben hierher ziehen¦Empty – drag tasks here¦Vide – glisse des tâches ici¦Vacío: arrastra tareas aquí¦空です – ここにタスクをドラッグ¦空 – 将任务拖到这里

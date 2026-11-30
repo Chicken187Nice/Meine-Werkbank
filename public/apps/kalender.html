@@ -4,92 +4,295 @@
 <link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/kalender-lib.js"></script>
 <title>Kalender</title>
 <style>
-  .cal { display: grid; grid-template-columns: 30px repeat(7, minmax(0,1fr)); gap: 4px; }
-  .cal .h { text-align: center; font: 600 11px var(--f-mono); color: var(--mute); padding: 4px 0; }
-  .cal .wk { display: grid; place-items: center; font: 500 10px var(--f-mono); color: var(--faint); }
-  .cal button.d { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 3px; min-height: 92px; padding: 5px; background: var(--bg); border-color: var(--line); text-align: left; white-space: normal; overflow: hidden; min-width: 0; font-weight: 500; }
-  .cal button.d.aus { opacity: .4; }
-  .cal button.d.frei { background: color-mix(in srgb, var(--warn) 9%, var(--bg)); }
-  .cal button.d.we { background: color-mix(in srgb, var(--text) 3%, var(--bg)); }
-  .cal button.d.heute { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
-  .cal button.d.sel { background: color-mix(in srgb, var(--acc) 18%, var(--bg)); border-color: var(--acc); }
-  .cal .n { font: 700 13px var(--f-mono); }
-  .cal .fn { font-size: 10px; color: var(--warn); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cal .ev { font-size: 11px; line-height: 1.35; padding: 0 5px; border-radius: 4px; background: color-mix(in srgb, var(--ec) 22%, var(--bg2)); border-left: 3px solid var(--ec); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cal .dots { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .cal .mehr { font-size: 10px; color: var(--mute); }
-  .mark { width: 10px; height: 10px; border-radius: 3px; background: var(--ec); flex: none; }
-  .layout { display: grid; grid-template-columns: minmax(0,1fr) 320px; gap: 14px; align-items: start; }
+  /* Nur Farben aus dem Design (var(--…)), damit alle Designs, Vorlagen und „Klassisch“ passen.
+     Die Tage sind absichtlich keine <button>: Vorlagen gestalten Knöpfe kräftig, das Raster soll ruhig bleiben. */
+  .layout { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 14px; align-items: start; }
   .layout > * { min-width: 0; }
-  @media (max-width: 1000px) { .layout { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 1060px) { .layout { grid-template-columns: minmax(0,1fr); } }
+
+  /* ---------- Werkzeugleiste ---------- */
+  .calbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .calbar .nav { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .calbar h3 { margin: 0 0 0 6px; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .calbar h3 small { font: 500 13px var(--f-mono); color: var(--mute); margin-left: 8px; }
+  .calbar .nav button { width: 32px; height: 32px; padding: 0; display: inline-grid; place-items: center; font-size: 18px; line-height: 1; }
+  .calbar .seg button { min-width: 58px; }
+
+  /* ---------- Monat ---------- */
+  .mg { display: grid; grid-template-columns: 28px repeat(7, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
+  .mg > * { background: var(--bg2); min-width: 0; }
+  .mg .hd { text-align: center; font: 600 11px var(--f-mono); letter-spacing: .04em; color: var(--mute); padding: 7px 0; text-transform: uppercase; }
+  .mg .hd.we { color: var(--faint); }
+  .mg .kw { display: grid; place-items: start center; padding-top: 9px; font: 500 10px var(--f-mono); color: var(--faint); }
+  .mg .d { position: relative; display: flex; flex-direction: column; gap: 3px; min-height: 104px; padding: 6px; cursor: pointer; outline: none; container-type: inline-size;
+    background: color-mix(in srgb, var(--bg) 20%, var(--bg2)); transition: background .12s; }
+  .mg .d.we { background: color-mix(in srgb, var(--text) 2.5%, color-mix(in srgb, var(--bg) 20%, var(--bg2))); }
+  .mg .d.frei { background: color-mix(in srgb, var(--warn) 8%, color-mix(in srgb, var(--bg) 20%, var(--bg2))); }
+  .mg .d.aus { background: color-mix(in srgb, var(--bg) 50%, var(--bg2)); }
+  .mg .d.aus > :not(.plus) { opacity: .45; }
+  .mg .d:hover { background: color-mix(in srgb, var(--text) 5%, color-mix(in srgb, var(--bg) 20%, var(--bg2))); }
+    /* Nur heute ist in der Akzentfarbe; ein angeklickter Tag bekommt bloß einen Rahmen */
+  .mg .d.sel { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 60%, transparent); }
+  .mg .d:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 60%, transparent), inset 0 0 0 4px color-mix(in srgb, var(--text) 15%, transparent); }
+  .mg .dh { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 22px; }
+  .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 999px; font: 700 12.5px var(--f-mono); flex: none; }
+  .heute .n { background: var(--acc); color: var(--acc-ink); }
+  .mg .fn { font-size: 10.5px; font-weight: 600; color: var(--warn); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .mg .evs { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ev { display: flex; align-items: center; gap: 5px; min-width: 0; height: 19px; padding: 0 6px; border-radius: 5px; font-size: 11.5px; line-height: 19px; color: var(--text); white-space: nowrap; overflow: hidden; }
+  .ev > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .ev i { width: 7px; height: 7px; border-radius: 50%; background: var(--ec); flex: none; }
+  .ev b { font: 500 10.5px var(--f-mono); color: var(--mute); flex: none; }
+  /* Ganztägiges und Mehrtägiges als Balken, Termine mit Uhrzeit mit Punkt */
+  .ev.ganz { background: color-mix(in srgb, var(--ec) 20%, transparent); box-shadow: inset 3px 0 0 var(--ec); font-weight: 600; }
+  .ev.ganz i { display: none; }
+  .ev.ganz.l { margin-left: -6px; border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: none; }
+  .ev.ganz.r { margin-right: -6px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  @container (max-width: 135px) { .mg .ev b { display: none; } }
+  .mg .mehr { font-size: 10.5px; font-weight: 600; color: var(--mute); padding-left: 6px; }
+  .mg .plus { position: absolute; top: 5px; right: 5px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; font-size: 15px; line-height: 1; color: var(--mute); opacity: 0; transition: opacity .12s; }
+  .mg .plus:hover { color: var(--acc-ink); background: var(--acc); }
+  .mg .d:hover .plus { opacity: 1; }
+  .mg .d:hover .fn { padding-right: 22px; }
+
+  /* ---------- Woche ---------- */
+  .wk7 { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+  .wd { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 300px; padding: 6px; border: 1px solid var(--line); border-radius: var(--r-sm); background: color-mix(in srgb, var(--bg) 20%, var(--bg2)); cursor: pointer; outline: none; }
+  .wd.we { background: color-mix(in srgb, var(--text) 2.5%, color-mix(in srgb, var(--bg) 20%, var(--bg2))); }
+  .wd.frei { background: color-mix(in srgb, var(--warn) 8%, color-mix(in srgb, var(--bg) 20%, var(--bg2))); }
+  .wd.sel { border-color: color-mix(in srgb, var(--text) 60%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 60%, transparent); }
+  .wd:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 60%, transparent); }
+  .wd .wh { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--mute); text-transform: uppercase; letter-spacing: .03em; }
+  .wd .wh .n { font-size: 14px; color: var(--text); }
+  .wd.heute .wh .n { color: var(--acc-ink); }
+  .wd .fn { font-size: 11px; font-weight: 600; color: var(--warn); }
+  .we-it { display: block; padding: 4px 6px 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ec) 13%, transparent); box-shadow: inset 3px 0 0 var(--ec); font-size: 12px; line-height: 1.3; overflow-wrap: break-word; hyphens: auto; color: var(--text); text-decoration: none; cursor: pointer; }
+  .we-it b { display: block; font: 500 10.5px var(--f-mono); color: var(--mute); }
+  .we-it:hover { background: color-mix(in srgb, var(--ec) 22%, transparent); }
+  .wd .leer { font-size: 12px; color: var(--faint); }
+  @media (max-width: 900px) {
+    .wk7 { grid-template-columns: minmax(0,1fr); gap: 6px; }
+    .wd { min-height: 0; display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 0 10px; align-items: start; }
+    .wd > * + :not(.wh) { margin-top: 4px; }
+    .wd > .wh + * { margin-top: 0; }
+    .wd .wh { grid-row: span 9; border: 0; padding: 2px 0 0; }
+    .wd .leer { padding-top: 4px; }
+  }
+
+  /* ---------- Liste ---------- */
+  .ag { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .ag:last-child { border-bottom: 0; }
+  .ag .ad { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font-size: 11.5px; color: var(--mute); text-transform: uppercase; letter-spacing: .03em; }
+  .ag .ad .n { font-size: 17px; height: 30px; min-width: 30px; color: var(--text); }
+  .ag.heute .ad .n { color: var(--acc-ink); }
+  .ag .list > .it { padding: 7px 2px; }
+
+  /* ---------- Einträge (Tag, Liste, Als Nächstes) ---------- */
+  .it .tm { flex: none; width: 54px; font: 500 12px/1.3 var(--f-mono); color: var(--mute); }
+  .it .tm.ganz { font: 500 11px/1.3 var(--f-body); color: var(--faint); }
+  .it .st { flex: none; align-self: stretch; width: 3px; border-radius: 2px; background: var(--ec); }
+  .it .tt { font-size: 14px; overflow-wrap: anywhere; }
+  .it .meta { font-size: 12px; color: var(--faint); overflow-wrap: anywhere; }
+  .it .note { font-size: 12px; color: var(--mute); white-space: pre-line; overflow-wrap: anywhere; margin-top: 2px; }
+  .it.fei .tt { color: var(--warn); font-weight: 600; }
+
+  /* ---------- Seitenspalte ---------- */
+  .dhead { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .dhead .big { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--r-sm); font: 700 24px/1 var(--f-display); color: var(--text); background: var(--bg3); box-shadow: inset 0 0 0 1px var(--line2); }
+  .dhead .big.heute { color: var(--acc-ink); background: var(--acc); box-shadow: none; }
+  .dhead .dt { font-weight: 700; font-size: 15px; overflow-wrap: anywhere; }
+  .dhead .ds { font-size: 12.5px; color: var(--mute); }
+  .cap { display: inline-block; } .cap::first-letter { text-transform: uppercase; }
+  .leer-tag { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 0 4px; font-size: 13px; color: var(--faint); }
+  .sg + .sg { margin-top: 10px; }
+  .sgh { display: flex; align-items: baseline; gap: 8px; padding: 6px 0 2px; font-size: 12px; font-weight: 700; color: var(--text); border-bottom: 1px solid var(--line); }
+  .sgh .faint { font-weight: 500; }
+  .sgh.h0 { color: var(--acc); }
+
+  /* ---------- Fuß: Filter, Bundesland, Export ---------- */
+  .calfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-top: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; }
+  .legend .chip { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; }
+  .legend .chip i { width: 9px; height: 9px; border-radius: 3px; background: var(--ec); flex: none; }
+  .legend .chip[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+  .legend .chip[aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ec); }
+  .calfoot .tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .calfoot select { width: auto; max-width: 100%; padding: 5px 8px; font-size: 12px; }
+  .tipp { margin-top: 8px; font-size: 11.5px; color: var(--faint); }
+  @media (hover: none) { .tipp { display: none; } }
+
+  /* ---------- Handy ---------- */
   @media (max-width: 640px) {
-    .cal { grid-template-columns: repeat(7, minmax(0,1fr)); gap: 3px; } .cal .wk, .cal .h:first-child { display: none; }
-    .cal button.d { min-height: 52px; padding: 3px; align-items: center; }
-    .cal .fn, .cal .mehr { display: none; } .cal .dots { flex-direction: row; gap: 2px; flex-wrap: wrap; justify-content: center; }
-    .cal .ev { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: var(--ec); font-size: 0; flex: none; }
+    .calbar h3 { font-size: 17px; }
+    .calbar h3 small { display: none; }
+    .mg { grid-template-columns: repeat(7, minmax(0,1fr)); }
+    .mg .kw { display: none; }
+    .mg .d { min-height: 50px; padding: 4px 2px; align-items: center; gap: 4px; }
+    .mg .dh { justify-content: center; min-height: 0; }
+    .mg .fn, .mg .mehr, .mg .plus, .ev > span, .ev b { display: none; }
+    .mg .evs { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 3px; }
+    .mg .ev, .mg .ev.ganz, .mg .ev.ganz.l, .mg .ev.ganz.r { width: 6px; height: 6px; padding: 0; margin: 0; border-radius: 50%; background: var(--ec); box-shadow: none; flex: none; }
+    .mg .ev i { display: none; }
+    .mg .d.frei .n { color: var(--warn); }
+    .mg .d.heute.frei .n { color: var(--acc-ink); }
+    .ag { grid-template-columns: 54px minmax(0,1fr); gap: 8px; }
+    .it .tm { width: 46px; }
   }
 </style>
 </head><body>
 <main class="wrap">
   <div class="page-head">
     <div><div class="label">Organisation</div><h1>Kalender</h1><p>Deine Termine zusammen mit Feiertagen, fälligen Aufgaben, Countdowns, Reisen und Kündigungsfristen aus den anderen Kacheln.</p></div>
-    <div class="row"><select id="land" aria-label="Bundesland für Feiertage" style="width:auto"></select><button id="ics">Als .ics speichern</button><button class="primary" id="add">+ Termin</button></div>
+    <div class="row"><button class="primary" id="add">+ Termin</button></div>
   </div>
   <div class="layout">
-    <div class="panel">
-      <div class="row between" style="margin-bottom:12px"><h3 id="title"></h3><div class="row" style="gap:6px"><button class="sm" id="prev" aria-label="Voriger Monat">‹</button><button class="sm" id="now">Heute</button><button class="sm" id="next" aria-label="Nächster Monat">›</button></div></div>
-      <div class="cal" id="cal"></div>
-      <div class="row" id="legend" style="margin-top:12px;gap:14px;font-size:12px"></div>
-    </div>
-    <div class="stack">
-      <div class="panel"><div class="panel-h"><span class="label" id="dayT"></span><button class="sm" id="addDay">+ hier</button></div><div class="list" id="day"></div></div>
-      <div class="panel"><div class="label" style="margin-bottom:10px">Als Nächstes (30 Tage)</div><div class="list" id="soon"></div></div>
-    </div>
+    <section class="panel">
+      <div class="calbar">
+        <div class="nav"><button class="ghost" id="prev" aria-label="Voriger Monat">‹</button><button class="ghost" id="next" aria-label="Nächster Monat">›</button><h3 id="title" aria-live="polite"></h3></div>
+        <div class="row" style="gap:8px"><button class="sm" id="now">Heute</button><div class="seg" id="view" role="group" aria-label="Ansicht"><button type="button" data-v="monat">Monat</button><button type="button" data-v="woche">Woche</button><button type="button" data-v="liste">Liste</button></div></div>
+      </div>
+      <div id="cal"></div>
+      <div class="calfoot">
+        <div class="legend" id="legend" role="group" aria-label="Anzeigen"></div>
+        <div class="tools"><select id="land" aria-label="Bundesland für Feiertage"></select><button class="sm ghost" id="ics">Als .ics speichern</button></div>
+      </div>
+      <div class="tipp">Doppelklick auf einen Tag legt einen Termin an · Pfeiltasten wechseln den Tag · T springt zu heute</div>
+    </section>
+    <aside class="stack">
+      <div class="panel">
+        <div class="dhead"><div class="big" id="dNum"></div><div class="grow"><div class="dt" id="dayT"></div><div class="ds" id="dSub"></div></div><button class="sm" id="addDay">+ hier</button></div>
+        <div class="list" id="day"></div>
+      </div>
+      <div class="panel"><div class="label" style="margin-bottom:6px">Als Nächstes (30 Tage)</div><div id="soon"></div></div>
+    </aside>
   </div>
 </main>
 <script>
 WB.header('kalender');
-const { $, esc, uid, ymd, api, Store, toast, icon } = WB, K = WBKalender;
+const { $, esc, uid, ymd, api, Store, toast } = WB, K = WBKalender;
 const FARBEN = [['blau', 'Blau', '#5aa9ff'], ['gruen', 'Grün', '#3ddc97'], ['gelb', 'Gelb', '#ffbd4a'], ['rot', 'Rot', '#ff5a6e'], ['lila', 'Lila', '#a78bfa'], ['tuerkis', 'Türkis', '#3cc8d8']];
 const farbe = k => (FARBEN.find(f => f[0] === k) || FARBEN[0])[2];
 const APPF = { aufgaben: ['Aufgabe', '#a78bfa'], countdown: ['Countdown', '#3cc8d8'], reisen: ['Reise', '#3ddc97'], abos: ['Abo-Frist', '#ff5a6e'], haushalt: ['Haushalt', '#ffbd4a'], fahrzeug: ['Fahrzeug', '#5aa9ff'] };
-let D = { events: [], land: 'BY' }, fremd = {}, mon = new Date(), sel = ymd(new Date());
-mon = new Date(mon.getFullYear(), mon.getMonth(), 1, 12);
+const REP = { weekly: 'wöchentlich', monthly: 'monatlich', yearly: 'jährlich' };
+const VIEWS = ['monat', 'woche', 'liste'];
+let D = { events: [], land: 'BY', hide: [] }, fremd = {}, sel = ymd(new Date()), mon;
+let view = (() => { try { const v = localStorage.getItem('wb-kal-ansicht'); return VIEWS.includes(v) ? v : 'monat'; } catch { return 'monat'; } })();
+const setMon = s => { const d = K.day(s); mon = new Date(d.getFullYear(), d.getMonth(), 1, 12); };
+let wk = null; // Montag der gezeigten Woche
+setMon(sel);
 const save = () => Store.set('kalender', D);
+const hidden = k => (D.hide || []).includes(k);
+const tr = x => window.WBI18N?.t(x) ?? x; // zusammengesetzte Beschriftungen Teil für Teil übersetzen
+const feiertag = s => hidden('feiertag') ? '' : K.feiertag(s, D.land);
+const monday = d => K.plus(d, -((d.getDay() + 6) % 7));
+wk = monday(K.day(sel));
+
 // Alle Einträge zwischen zwei Tagen, nach Datum: eigene Termine und die aus anderen Kacheln
 function entries(von, bis) {
   const m = {}, add = (s, x) => (m[s] = m[s] || []).push(x);
-  for (const e of D.events) for (const s of K.tage(e, von, bis)) add(s, { t: e.t, time: e.time || '', c: farbe(e.c), ev: e });
-  for (const f of K.fremde(fremd, von, bis)) add(f.date, { t: f.t, time: '', c: APPF[f.app][1], app: f.app });
-  for (const l of Object.values(m)) l.sort((a, b) => (a.time || '99').localeCompare(b.time || '99') || a.t.localeCompare(b.t));
+  if (!hidden('eigen')) for (const e of D.events) for (const s of K.tage(e, von, bis)) add(s, { t: e.t, time: e.time || '', c: farbe(e.c), ev: e, key: 'e' + e.id, multi: !!(e.end && e.end > e.date) });
+  for (const f of K.fremde(fremd, von, bis)) if (!hidden(f.app)) add(f.date, { t: f.t, time: '', c: APPF[f.app][1], app: f.app, key: f.app + '|' + f.t });
+  // Ganztägiges zuerst (dann liegen mehrtägige Balken möglichst auf einer Höhe), danach nach Uhrzeit
+  for (const l of Object.values(m)) l.sort((a, b) => (b.multi - a.multi) || a.time.localeCompare(b.time) || a.t.localeCompare(b.t));
   return m;
 }
 const kw = d => { const x = new Date(d); x.setDate(x.getDate() + 3 - (x.getDay() + 6) % 7); const first = new Date(x.getFullYear(), 0, 4, 12); return 1 + Math.round(((x - first) / 864e5 - 3 + (first.getDay() + 6) % 7) / 7); };
 const lang = s => K.day(s).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-const item = (x, datum) => `<div class="it" style="--ec:${x.c}"><span class="mark"></span><div class="grow" style="min-width:0"><div style="font-size:14px;overflow-wrap:anywhere">${esc(x.t)}</div><div class="faint" style="font-size:12px">${[datum, x.time ? x.time + ' Uhr' : '', x.app ? APPF[x.app][0] : '', x.ev?.rep ? { weekly: 'wöchentlich', monthly: 'monatlich', yearly: 'jährlich' }[x.ev.rep] : ''].filter(Boolean).join(' · ')}${x.ev?.note ? `<br>${esc(x.ev.note)}` : ''}</div></div>
-  ${x.ev ? `<button class="ghost sm" data-ed="${x.ev.id}" aria-label="Termin bearbeiten">✎</button>` : x.app ? `<a class="btn ghost sm" href="/apps/${x.app}">öffnen</a>` : ''}</div>`;
-// Zusammengesetzte Beschriftungen Teil für Teil übersetzen
-const tr = x => window.WBI18N?.t(x) ?? x;
-function render() {
-  const start = K.plus(mon, -((mon.getDay() + 6) % 7)), end = new Date(mon.getFullYear(), mon.getMonth() + 1, 0, 12);
-  const weeks = Math.ceil((Math.round((end - start) / 864e5) + 1) / 7), all = entries(ymd(start), ymd(K.plus(start, weeks * 7 - 1))), today = ymd(new Date());
-  $('#title').textContent = mon.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
-  let h = '<div class="h">KW</div>' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="h">${d}</div>`).join('');
-  for (let w = 0; w < weeks; w++) { h += `<div class="wk">${kw(K.plus(start, w * 7))}</div>`;
-    for (let i = 0; i < 7; i++) { const d = K.plus(start, w * 7 + i), s = ymd(d), l = all[s] || [], f = K.feiertag(s, D.land);
-      h += `<button type="button" class="d ${d.getMonth() !== mon.getMonth() ? 'aus' : ''} ${i > 4 ? 'we' : ''} ${f ? 'frei' : ''} ${s === today ? 'heute' : ''} ${s === sel ? 'sel' : ''}" data-d="${s}" aria-label="${esc([lang(s), f && tr(f), tr(`${l.length} Einträge`)].filter(Boolean).join(', '))}">
-        <span class="n">${d.getDate()}</span>${f ? `<span class="fn" title="${esc(f)}">${esc(f)}</span>` : ''}<span class="dots">${l.slice(0, 3).map(x => `<span class="ev" style="--ec:${x.c};margin:0">${esc((x.time ? x.time + ' ' : '') + x.t)}</span>`).join('')}</span>${l.length > 3 ? `<span class="mehr">+${l.length - 3} weitere</span>` : ''}</button>`; } }
-  $('#cal').innerHTML = h;
-  const one = entries(sel, sel)[sel] || [], f = K.feiertag(sel, D.land);
-  $('#dayT').textContent = lang(sel);
-  $('#day').innerHTML = (f ? `<div class="it"><span class="chip warn">Feiertag</span><span class="grow">${esc(f)}</span></div>` : '') + (one.length ? one.map(x => item(x, '')).join('') : f ? '' : '<div class="faint" style="font-size:13px;padding:6px 0">Nichts eingetragen.</div>');
-  const bis = ymd(K.plus(K.day(today), 30)), next = entries(today, bis), rows = [];
-  for (let i = 0; i <= 30; i++) { const s = ymd(K.plus(K.day(today), i)), fei = K.feiertag(s, D.land), datum = i === 0 ? 'Heute' : i === 1 ? 'Morgen' : K.day(s).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' });
-    if (fei) rows.push(item({ t: fei, c: 'var(--warn)' }, datum));
-    for (const x of next[s] || []) rows.push(item(x, datum)); }
-  $('#soon').innerHTML = rows.length ? rows.slice(0, 12).join('') + (rows.length > 12 ? `<div class="faint" style="font-size:12px;padding-top:8px">und ${rows.length - 12} weitere</div>` : '') : '<div class="faint" style="font-size:13px">Die nächsten 30 Tage sind frei.</div>';
-  $('#legend').innerHTML = Object.entries(APPF).filter(([id]) => fremd[id]).map(([, [t, c]]) => `<span class="row" style="gap:6px;--ec:${c}"><span class="mark"></span>${t}</span>`).join('') + '<span class="row" style="gap:6px;--ec:var(--warn)"><span class="mark"></span>Feiertag</span>';
+const kurz = s => K.day(s).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+const diff = s => Math.round((K.day(s) - K.day(ymd(new Date()))) / 864e5);
+const rel = s => { const n = diff(s); return n === 0 ? 'heute' : n === 1 ? 'morgen' : n === -1 ? 'gestern' : n > 0 ? `in ${n} Tagen` : `vor ${-n} Tagen`; };
+const zeit = x => x.time ? `<span class="tm">${esc(x.time)}</span>` : `<span class="tm ganz">ganztägig</span>`;
+function item(x) {
+  const meta = [x.app ? APPF[x.app][0] : '', x.ev?.rep ? REP[x.ev.rep] : '', x.multi && !x.ev.rep ? `bis ${WB.fmtDate(x.ev.end, { day: 'numeric', month: 'numeric' })}` : ''].filter(Boolean).join(' · ');
+  return `<div class="it" style="--ec:${x.c}">${zeit(x)}<span class="st"></span><div class="grow"><div class="tt">${esc(x.t)}</div>${meta ? `<div class="meta">${meta}</div>` : ''}${x.ev?.note ? `<div class="note">${esc(x.ev.note)}</div>` : ''}</div>
+    ${x.ev ? `<button class="ghost sm" data-ed="${x.ev.id}" aria-label="Termin bearbeiten">✎</button>` : x.app ? `<a class="btn ghost sm" href="/apps/${x.app}">öffnen</a>` : ''}</div>`;
 }
+const feiItem = f => `<div class="it fei" style="--ec:var(--warn)"><span class="tm ganz">ganztägig</span><span class="st"></span><div class="grow"><div class="tt">${esc(f)}</div><div class="meta">Feiertag</div></div></div>`;
+const cls = (d, s, extra = '') => [extra, d.getDay() % 6 === 0 ? 'we' : '', feiertag(s) ? 'frei' : '', s === ymd(new Date()) ? 'heute' : '', s === sel ? 'sel' : ''].filter(Boolean).join(' ');
+const label = (s, l) => esc([lang(s), feiertag(s) && tr(feiertag(s)), tr(`${l.length} Einträge`)].filter(Boolean).join(', '));
+
+function renderMonth() {
+  const start = monday(mon), end = new Date(mon.getFullYear(), mon.getMonth() + 1, 0, 12);
+  const weeks = Math.ceil((Math.round((end - start) / 864e5) + 1) / 7), all = entries(ymd(K.plus(start, -1)), ymd(K.plus(start, weeks * 7)));
+  let h = '<div class="mg"><div class="hd kw">KW</div>' + ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((d, i) => `<div class="hd${i > 4 ? ' we' : ''}">${d}</div>`).join('');
+  for (let w = 0; w < weeks; w++) {
+    h += `<div class="kw" aria-hidden="true">${kw(K.plus(start, w * 7))}</div>`;
+    for (let i = 0; i < 7; i++) {
+      const d = K.plus(start, w * 7 + i), s = ymd(d), l = all[s] || [], f = feiertag(s), prev = all[ymd(K.plus(d, -1))] || [], next = all[ymd(K.plus(d, 1))] || [];
+      const ev = x => { const ganz = !x.time, lft = ganz && i > 0 && prev.some(y => y.key === x.key), rgt = ganz && i < 6 && next.some(y => y.key === x.key);
+        return `<div class="ev${ganz ? ' ganz' : ''}${lft ? ' l' : ''}${rgt ? ' r' : ''}" style="--ec:${x.c}" title="${esc((x.time ? x.time + ' ' : '') + x.t)}"><i></i>${x.time ? `<b>${esc(x.time)}</b>` : ''}<span>${lft ? '&nbsp;' : esc(x.t)}</span></div>`; };
+      h += `<div class="d ${cls(d, s, d.getMonth() !== mon.getMonth() ? 'aus' : '')}" data-d="${s}" role="button" tabindex="${s === sel ? 0 : -1}" aria-pressed="${s === sel}"${s === ymd(new Date()) ? ' aria-current="date"' : ''} aria-label="${label(s, l)}">
+        <div class="dh"><span class="n">${d.getDate()}</span>${f ? `<span class="fn" title="${esc(f)}">${esc(f)}</span>` : ''}</div>
+        <div class="evs">${l.slice(0, l.length > 4 ? 3 : 4).map(ev).join('')}</div>${l.length > 4 ? `<span class="mehr">+${l.length - 3} weitere</span>` : ''}<span class="plus" data-new="${s}" aria-hidden="true" title="${esc(tr('Neuer Termin'))}">+</span></div>`;
+    }
+  }
+  $('#cal').innerHTML = h + '</div>';
+}
+function renderWeek() {
+  const start = wk, all = entries(ymd(start), ymd(K.plus(start, 6)));
+  let h = '<div class="wk7">';
+  for (let i = 0; i < 7; i++) {
+    const d = K.plus(start, i), s = ymd(d), l = all[s] || [], f = feiertag(s);
+    h += `<div class="wd ${cls(d, s)}" data-d="${s}" role="button" tabindex="${s === sel ? 0 : -1}" aria-pressed="${s === sel}" aria-label="${label(s, l)}">
+      <div class="wh"><span class="n">${d.getDate()}</span><span>${d.toLocaleDateString('de-DE', { weekday: 'short' })}</span></div>
+      ${f ? `<div class="fn">${esc(f)}</div>` : ''}${l.map(x => x.ev ? `<div class="we-it" style="--ec:${x.c}" data-ed="${x.ev.id}">${x.time ? `<b>${esc(x.time)}</b>` : ''}${esc(x.t)}</div>`
+        : `<a class="we-it" style="--ec:${x.c}" href="/apps/${x.app}">${esc(x.t)}</a>`).join('')}${!l.length && !f ? '<div class="leer">–</div>' : ''}</div>`;
+  }
+  $('#cal').innerHTML = h + '</div>';
+}
+function renderList() {
+  const end = new Date(mon.getFullYear(), mon.getMonth() + 1, 0, 12), all = entries(ymd(mon), ymd(end));
+  let h = '';
+  for (let d = new Date(mon); d <= end; d = K.plus(d, 1)) {
+    const s = ymd(d), l = all[s] || [], f = feiertag(s); if (!l.length && !f) continue;
+    h += `<div class="ag ${cls(d, s)}" data-d="${s}"><div class="ad"><span class="n">${d.getDate()}</span><span>${d.toLocaleDateString('de-DE', { weekday: 'short' })}</span></div><div class="list">${f ? feiItem(f) : ''}${l.map(item).join('')}</div></div>`;
+  }
+  $('#cal').innerHTML = h || '<div class="faint" style="font-size:13px;padding:14px 2px">Nichts in diesem Monat.</div>';
+}
+function renderSide() {
+  const one = entries(sel, sel)[sel] || [], f = feiertag(sel), d = K.day(sel);
+  $('#dNum').textContent = d.getDate(); $('#dNum').classList.toggle('heute', sel === ymd(new Date()));
+  $('#dayT').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
+  $('#dSub').innerHTML = `<span class="cap">${rel(sel)}</span> · <span>KW ${kw(d)}</span>`;
+  $('#day').innerHTML = (f ? feiItem(f) : '') + one.map(item).join('') + (one.length || f ? '' : '<div class="leer-tag"><span>Nichts eingetragen.</span></div>');
+  const today = ymd(new Date()), next = entries(today, ymd(K.plus(K.day(today), 30))), groups = [];
+  let n = 0, rest = 0;
+  for (let i = 0; i <= 30; i++) {
+    const s = ymd(K.plus(K.day(today), i)), fei = feiertag(s), rows = [...(fei ? [feiItem(fei)] : []), ...(next[s] || []).map(item)];
+    if (!rows.length) continue;
+    const take = rows.slice(0, Math.max(0, 12 - n)); n += take.length; rest += rows.length - take.length;
+    if (take.length) groups.push(`<div class="sg"><div class="sgh${i === 0 ? ' h0' : ''}"><span class="cap">${rel(s)}</span><span class="faint">${kurz(s)}</span></div><div class="list">${take.join('')}</div></div>`);
+  }
+  $('#soon').innerHTML = groups.length ? groups.join('') + (rest ? `<div class="faint" style="font-size:12px;padding-top:8px">und ${rest} weitere</div>` : '') : '<div class="faint" style="font-size:13px">Die nächsten 30 Tage sind frei.</div>';
+}
+function renderLegend() {
+  const items = [['eigen', 'Eigene Termine', 'var(--acc)'], ...Object.entries(APPF).filter(([id]) => fremd[id]).map(([id, [t, c]]) => [id, t, c]), ['feiertag', 'Feiertag', 'var(--warn)']];
+  $('#legend').innerHTML = items.map(([k, t, c]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!hidden(k)}" style="--ec:${c}"><i></i>${t}</button>`).join('');
+}
+function render() {
+  const back = document.activeElement?.closest?.('#cal [data-d]');
+  const week = view === 'woche', start = wk;
+  if (week) $('#title').innerHTML = `${esc(start.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }))} – ${esc(K.plus(start, 6).toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' }))}<small>KW ${kw(start)}</small>`;
+  else $('#title').textContent = mon.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  $('#prev').setAttribute('aria-label', week ? 'Vorige Woche' : 'Voriger Monat'); $('#next').setAttribute('aria-label', week ? 'Nächste Woche' : 'Nächster Monat');
+  for (const b of $('#view').children) { b.classList.toggle('on', b.dataset.v === view); b.setAttribute('aria-pressed', b.dataset.v === view); }
+  ({ monat: renderMonth, woche: renderWeek, liste: renderList })[view]();
+  renderSide(); renderLegend();
+  // Liegt der gewählte Tag nicht im Bild, ist der erste Tag mit Tab erreichbar
+  if (!$('#cal [tabindex="0"]')) $('#cal [role=button]')?.setAttribute('tabindex', '0');
+  if (back) focusCal();
+}
+// Tag wählen; liegt er außerhalb des gezeigten Monats, wandert der Monat mit
+const focusCal = () => ($(`#cal [data-d="${sel}"]`) || $('#cal [tabindex="0"]'))?.focus();
+function pick(s) { sel = s; setMon(s); wk = monday(K.day(s)); render(); }
+function go(n) {
+  // Blättern wählt keinen Tag aus; der gewählte Tag bleibt, bis man einen anderen anklickt
+  if (view === 'woche') { wk = K.plus(wk, 7 * n); mon = new Date(wk.getFullYear(), wk.getMonth(), 1, 12); }
+  else { mon = new Date(mon.getFullYear(), mon.getMonth() + n, 1, 12); wk = monday(mon); }
+  render();
+}
+const heute = () => pick(ymd(new Date()));
+
 async function edit(ev, date) {
   const v = await WB.editForm(ev ? 'Termin bearbeiten' : 'Neuer Termin', [
     { k: 't', l: 'Was?', v: ev?.t || '', req: true }, { k: 'date', l: 'Datum', type: 'date', v: ev?.date || date, req: true }, { k: 'time', l: 'Uhrzeit (leer = ganztägig)', type: 'time', v: ev?.time || '' },
@@ -100,7 +303,8 @@ async function edit(ev, date) {
   if (!v.t || !v.date) return toast('Titel und Datum fehlen, nichts gespeichert');
   if (v.end && v.end < v.date) { v.end = ''; toast('Das Ende lag vor dem Anfang und wurde weggelassen'); }
   if (ev) Object.assign(ev, v); else D.events.push({ id: uid(), ...v });
-  sel = v.date; mon = new Date(K.day(v.date).getFullYear(), K.day(v.date).getMonth(), 1, 12); save(); render();
+  if (hidden('eigen')) D.hide = D.hide.filter(k => k !== 'eigen'); // sonst wäre der neue Termin unsichtbar
+  save(); pick(v.date);
 }
 // Kalenderdatei mit den eigenen Terminen, zum Einlesen am Handy oder in Outlook
 function ics() {
@@ -112,17 +316,40 @@ function ics() {
   WB.download('werkbank-termine.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Werkbank//Kalender//DE', ...body, 'END:VCALENDAR', ''].join('\r\n'), 'text/calendar');
   toast(D.events.length + ' Termine als Datei gespeichert');
 }
+
 $('#add').onclick = () => edit(null, sel); $('#addDay').onclick = () => edit(null, sel); $('#ics').onclick = ics;
-const go = n => { mon = new Date(mon.getFullYear(), mon.getMonth() + n, 1, 12); sel = ymd(mon); render(); };
-$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
-$('#now').onclick = () => { const n = new Date(); mon = new Date(n.getFullYear(), n.getMonth(), 1, 12); sel = ymd(n); render(); };
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1); $('#now').onclick = heute;
+$('#view').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; view = b.dataset.v; if (view === 'woche') wk = K.day(sel) >= mon && K.day(sel) < new Date(mon.getFullYear(), mon.getMonth() + 1, 1) ? monday(K.day(sel)) : monday(mon); else if (wk) { const d = K.day(sel) >= wk && K.day(sel) <= K.plus(wk, 6) ? K.day(sel) : K.plus(wk, 3); mon = new Date(d.getFullYear(), d.getMonth(), 1, 12); } try { localStorage.setItem('wb-kal-ansicht', view); } catch {} render(); };
 $('#land').innerHTML = K.LAENDER.map(([k, n]) => `<option value="${k}">Feiertage: ${n}</option>`).join('');
 $('#land').onchange = e => { D.land = e.target.value; save(); render(); };
-$('#cal').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { sel = b.dataset.d; render(); $(`#cal [data-d="${sel}"]`).focus(); } });
-$('#cal').addEventListener('dblclick', e => { const b = e.target.closest('[data-d]'); if (b) edit(null, b.dataset.d); });
+$('#legend').onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; const k = b.dataset.f; D.hide = hidden(k) ? D.hide.filter(x => x !== k) : [...(D.hide || []), k]; save(); render(); };
+$('#cal').addEventListener('click', e => {
+  if (e.target.closest('[data-ed], a')) return;
+  const p = e.target.closest('[data-new]'); if (p) return edit(null, p.dataset.new);
+  const b = e.target.closest('[data-d]'); if (b) { sel = b.dataset.d; render(); $(`#cal [data-d="${sel}"]`)?.focus({ preventScroll: true }); }
+});
+$('#cal').addEventListener('dblclick', e => { if (e.target.closest('[data-ed], a, [data-new]')) return; const b = e.target.closest('[data-d]'); if (b) edit(null, b.dataset.d); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-ed]'); if (b) edit(D.events.find(x => x.id === b.dataset.ed)); });
+// Tastatur: Pfeile wechseln den Tag, Bild auf/ab den Monat, Enter legt an
+$('#cal').addEventListener('keydown', e => {
+  if (!e.target.matches('[data-d][role=button]') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+  if (step) { e.preventDefault(); pick(ymd(K.plus(K.day(e.target.dataset.d), step))); }
+  else if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); go(e.key === 'PageUp' ? -1 : 1); focusCal(); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); edit(null, e.target.dataset.d); }
+});
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || document.querySelector('dialog[open]') || e.target.closest('input, select, textarea, [contenteditable], .wb-chat')) return;
+  if (e.key === 't' || e.key === 'T') heute();
+  else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); edit(null, sel); }
+});
+// Wischen am Handy blättert
+let touch = null;
+$('#cal').addEventListener('touchstart', e => { const t = e.touches[0]; touch = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
+$('#cal').addEventListener('touchend', e => { if (!touch) return; const t = e.changedTouches[0], dx = t.clientX - touch[0], dy = t.clientY - touch[1]; touch = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1); }, { passive: true });
+
 (async () => {
-  const [d, me] = await Promise.all([Store.get('kalender', D), WB.me()]); D = Object.assign(D, d); $('#land').value = D.land; render();
+  const [d, me] = await Promise.all([Store.get('kalender', D), WB.me()]); D = Object.assign(D, d); if (!Array.isArray(D.hide)) D.hide = []; $('#land').value = D.land; render();
   // Nur Kacheln abfragen, die dieses Konto auch sehen darf
   await Promise.all(Object.keys(APPF).filter(id => me.apps.includes(id)).map(async id => { try { const v = await api('/api/data/' + id); if (v) fremd[id] = v; } catch {} }));
   render();

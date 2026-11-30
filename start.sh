@@ -62,6 +62,11 @@ grep -q '^WB_KI=1' .env && PROFILE="$PROFILE --profile ki"
 mkdir -p status   # vor Docker anlegen, sonst gehört der Ordner root und der Sammler kann nicht schreiben
 $DOCKER compose $PROFILE up -d --build
 
+# --- Tägliche Datensicherung um 3:30 (host/auto-sichern.sh, Ziel WB_AUTO_DIR in .env, behält 14 Tage) ---
+if command -v crontab >/dev/null 2>&1 && ! crontab -l 2>/dev/null | grep -q 'host/auto-sichern.sh'; then
+  { crontab -l 2>/dev/null || true; echo "30 3 * * * /bin/bash '$PWD/host/auto-sichern.sh' >/dev/null 2>&1"; } | crontab -
+fi
+
 # --- Sammler für die Server-Kacheln (Docker, Updates, Geräte) per crontab -------
 if command -v crontab >/dev/null 2>&1 && ! crontab -l 2>/dev/null | grep -q 'host/sammeln.py'; then
   mkdir -p status

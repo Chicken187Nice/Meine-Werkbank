@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/cockpit.js"></script><script src="/assets/kalender-lib.js"></script><script src="/assets/suche.js"></script>
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/wetter-symbole.js"></script><script src="/assets/cockpit.js"></script><script src="/assets/kalender-lib.js"></script><script src="/assets/suche.js"></script>
 <title>Werkbank</title>
 <style>
   .topbar { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
@@ -57,6 +57,25 @@
   .ti .val { font: 600 13px var(--f-mono); color: var(--g); white-space: nowrap; }
   .ti .val.bad { color: var(--bad); }
   .wx .t { font: 700 54px/1 var(--f-mono); letter-spacing: -.04em; margin-top: 10px; }
+  /* Wetter-Kachel wie die Hauptkarte der Wetter-Seite */
+  .hero .wx { position: relative; overflow: hidden; }
+  .hero .wx::before { content: ''; position: absolute; inset: -45% -30% auto auto; width: 80%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--glowc, var(--acc)) 20%, transparent), transparent); }
+  .hero .wx > * { position: relative; }
+  .wxh { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .wxo { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 700; font-size: 14px; }
+  .wxo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wxm { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: inherit; text-decoration: none; flex-wrap: wrap; }
+  .wxm .ico { width: 64px; height: 64px; flex: none; }
+  .wxt { font: 700 52px/.9 var(--f-display); letter-spacing: -.04em; white-space: nowrap; }
+  .wxt sup { font-size: .42em; vertical-align: top; position: relative; top: .2em; margin-left: 1px; font-weight: 600; color: var(--mute); }
+  .wxd { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--line); font-size: 12.5px; color: var(--mute); }
+  .wxd > b { font-size: 15px; color: var(--text); }
+  .wxd b b, .wxd span b { color: var(--text); }
+  a.wxm:hover .wxd > b { color: var(--acc); }
+  .wxf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .wxf span { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 40%, transparent); font-size: 11.5px; color: var(--mute); }
+  .wxf b { color: var(--text); font-family: var(--f-mono); font-weight: 600; }
+  .fc .ico { display: block; width: 24px; height: 24px; margin: 3px auto 0; }
   .fc { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
   .fc div { text-align:center; padding: 8px 2px; border-radius: 10px; background: var(--bg); font-size: 11px; color: var(--mute); }
   .fc b { display:block; font: 600 14px var(--f-mono); color: var(--text); margin-top: 2px; }
@@ -248,11 +267,17 @@ const WMO = { 0: 'Klar', 1: 'Überwiegend klar', 2: 'Teils bewölkt', 3: 'Bedeck
 async function weather() {
   if (!hub.city) { $('#wx').innerHTML = `<div class="label">Wetter</div><p class="mute" style="margin:12px 0 16px;font-size:14px">Leg deinen Ort fest, dann siehst du Wetter, Vorhersage und den Sonnenstand.</p><button class="primary" id="setCity">Ort wählen</button>`; $('#setCity').onclick = openCity; return; }
   try { const c = hub.city, p = P(), wind = { kmh: 'km/h', ms: 'm/s', mph: 'mph' }[p.windUnit], deg = p.tempUnit === 'f' ? '°F' : '°';
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=${Math.max(1, p.fcDays)}&temperature_unit=${p.tempUnit === 'f' ? 'fahrenheit' : 'celsius'}&wind_speed_unit=${p.windUnit}`).then(r => r.json());
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=${Math.max(1, p.fcDays)}&temperature_unit=${p.tempUnit === 'f' ? 'fahrenheit' : 'celsius'}&wind_speed_unit=${p.windUnit}`).then(r => r.json());
     const toH = s => { const t = new Date(s); return t.getHours() + t.getMinutes() / 60; }; sun = { rise: toH(r.daily.sunrise[0]), set: toH(r.daily.sunset[0]) }; drawArc();
-    $('#wx').innerHTML = `<div class="row between"><span class="label">${esc(c.name)}</span><button class="ghost sm" id="setCity">ändern</button></div>
-      <div class="t">${Math.round(r.current.temperature_2m)}${deg}</div><div style="margin-top:6px">${WMO[r.current.weather_code] || '–'}${p.wxDetails ? ` <span class="faint" style="font-size:12px">· gefühlt ${Math.round(r.current.apparent_temperature)}° · ${Math.round(r.current.wind_speed_10m)} ${wind}</span>` : ''}</div>
-      ${p.fcDays ? `<div class="fc">${r.daily.time.slice(0, p.fcDays).map((t, i) => `<div>${i ? new Date(t).toLocaleDateString('de-DE', { weekday: 'short' }) : 'Heute'}<b>${Math.round(r.daily.temperature_2m_max[i])}°</b>${Math.round(r.daily.temperature_2m_min[i])}°${p.wxDetails ? ` · ${r.daily.precipitation_probability_max[i] ?? 0}%` : ''}</div>`).join('')}</div>` : ''}`;
+    // Aussehen wie die Hauptkarte der Wetter-Seite (Symbole aus /assets/wetter-symbole.js)
+    const W = window.WBWetter, n = r.current, d = r.daily, code = n.weather_code, h = new Date().getHours() + new Date().getMinutes() / 60;
+    const day = typeof n.is_day === 'number' ? !!n.is_day : h >= sun.rise && h < sun.set, r0 = v => Math.round(v) === 0 ? 0 : Math.round(v);
+    const sky = W ? W.sky(code) : WMO[code] || '–', link = me?.apps?.includes('wetter'), A = (cls, inner) => link ? `<a class="${cls}" href="/apps/wetter">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+    $('#wx').style.setProperty('--glowc', W ? W.glow(code, day) : 'var(--acc)');
+    $('#wx').innerHTML = `<div class="wxh"><span class="wxo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span translate="no">${esc(c.name)}</span></span><button class="ghost sm" id="setCity">ändern</button></div>
+      ${A('wxm', `${W ? W.lebt(code, day) : ''}<span class="wxt">${r0(n.temperature_2m)}<sup>${deg}</sup></span><span class="wxd"><b>${sky}</b><span>Heute <b>${r0(d.temperature_2m_min[0])}${deg}</b> bis <b>${r0(d.temperature_2m_max[0])}${deg}</b></span></span>`)}
+      ${p.wxDetails ? `<div class="wxf"><span>gefühlt <b>${r0(n.apparent_temperature)}${deg}</b></span><span>Wind <b>${Math.round(n.wind_speed_10m)} ${wind}</b></span><span>Regen <b>${d.precipitation_probability_max[0] ?? 0} %</b></span></div>` : ''}
+      ${p.fcDays ? `<div class="fc">${d.time.slice(0, p.fcDays).map((t, i) => `<div>${i ? new Date(t).toLocaleDateString('de-DE', { weekday: 'short' }) : 'Heute'}${W && d.weather_code ? W.icon(d.weather_code[i]) : ''}<b>${r0(d.temperature_2m_max[i])}°</b>${r0(d.temperature_2m_min[i])}°${p.wxDetails ? ` · ${d.precipitation_probability_max[i] ?? 0}%` : ''}</div>`).join('')}</div>` : ''}`;
     $('#setCity').onclick = openCity;
   } catch { $('#wx').innerHTML = `<div class="label">Wetter</div><p class="mute" style="margin-top:10px">Wetterdienst gerade nicht erreichbar.</p>`; } }
 function openCity() { $('#cityRes').innerHTML = ''; $('#cityDlg').showModal(); $('#cityQ').focus(); }

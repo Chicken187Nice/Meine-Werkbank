@@ -1,23 +1,94 @@
 <!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/wetter-symbole.js"></script>
 <title>Wetter</title>
 <style>
-  .now { display:flex; gap: 28px; flex-wrap:wrap; align-items:flex-end; }
-  .now .t { font: 700 72px/1 var(--f-display); letter-spacing:-.03em; }
-  .facts { display:flex; gap: 22px; flex-wrap:wrap; }
-  .facts .label { margin-bottom: 3px; } .facts b { font-size: 17px; }
-  .chartbox { overflow-x:auto; }
-  .chart { display:block; width:100%; min-width: 640px; }
+  /* Farben nur aus dem Design; dazu wenige feste Wetterfarben (Sonne, Regen), gemischt mit Designfarben */
+  .wx { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  .wx > * { min-width: 0; }
+  @media (max-width: 900px) { .wx { grid-template-columns: minmax(0,1fr); } }
+
+  /* ---------- Hauptkarte ---------- */
+  .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
+  .hero::before { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--glowc, var(--acc)) 22%, transparent), transparent); }
+  .hero > * { position: relative; }
+  .hero .htop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .hero .ort { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .hero .ort span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero .stand { font: 500 11.5px var(--f-mono); color: var(--faint); white-space: nowrap; }
+  .hero .main { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .hero .main .ico { width: 112px; height: 112px; flex: none; }
+  .hero .main { justify-content: flex-start; flex: 1; }
+  .hero .main > div:last-child { padding-left: 4px; border-left: 1px solid var(--line); padding-left: 16px; }
+  .hero .t { font: 700 clamp(64px, 9vw, 96px)/.9 var(--f-display); letter-spacing: -.04em; }
+  .hero .t sup { font-size: .42em; vertical-align: top; position: relative; top: .25em; margin-left: 2px; font-weight: 600; color: var(--mute); }
+  .hero .desc { font-size: 19px; font-weight: 600; }
+  .hero .sub { font-size: 13.5px; color: var(--mute); margin-top: 4px; }
+  .hero .sub b { color: var(--text); }
+  .summary { padding: 12px 14px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 4%, transparent); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+  .summary .warn::before { content: '⚠ '; }
+  .summary .warn { display: block; margin-top: 4px; font-weight: 700; color: var(--warn); }
+
+  /* ---------- Kacheln ---------- */
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .fact { padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 30%, var(--bg2)); min-width: 0; }
+  .fact .k { font: 600 10.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+  .fact .v { margin-top: 4px; font: 700 20px/1.1 var(--f-display); display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
+  .fact .v small { font: 500 12px var(--f-body); color: var(--mute); }
+  .fact .arrow { display: inline-block; width: 14px; height: 14px; color: var(--acc); align-self: center; }
+  .fact .lvl { color: var(--warn); }
+  .wside { display: flex; flex-direction: column; gap: 14px; }
+  .wside > .panel { flex: 1; display: grid; place-items: center; }
+  .wside .arcbox { width: 100%; max-width: 340px; }
+  @media (max-width: 520px) { .facts { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+  /* ---------- Sonnenbogen ---------- */
+  .arcbox svg { display: block; width: 100%; max-height: 190px; height: auto; }
+  .arcbox .track { fill: none; stroke: var(--line2); stroke-width: 2; stroke-dasharray: 3 5; }
+  .arcbox .done { fill: none; stroke: var(--sun); stroke-width: 3; stroke-linecap: round; }
+  .arcbox .hor { stroke: var(--line2); }
+  .arcbox text { fill: var(--mute); font: 12px var(--f-mono); }
+  .arcbox .big { fill: var(--text); font: 700 14px var(--f-mono); }
+
+  /* ---------- Stunden ---------- */
+  .ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chartbox { overflow-x: auto; overscroll-behavior-x: contain; }
+  .chart { display: block; width: 100%; min-width: 680px; }
   .chart text { fill: var(--mute); font: 11px var(--f-mono); }
-  .chart line { stroke: var(--line); stroke-width:1; }
-  .chart .temp { fill:none; stroke: var(--acc); stroke-width:2; stroke-linejoin:round; }
-  .chart .hit { fill: transparent; } .chart g:hover .hit { fill: var(--line); opacity:.45; }
-  .chart .rain { fill: var(--c-ausbildung, var(--acc)); }
-  .days .it { display:grid; grid-template-columns: 120px 1fr 110px 90px 90px; gap: 10px; align-items:center; }
-  .days .tt { text-align:right; white-space:nowrap; }
-  @media (max-width: 640px) { .days .it { grid-template-columns: 1fr auto; } .days .it > :nth-child(n+4) { font-size:12px; color: var(--mute); } }
+  .chart .tv { fill: var(--text); font: 700 12px var(--f-mono); }
+  .chart line { stroke: var(--line); stroke-width: 1; }
+  .chart .temp { fill: none; stroke: var(--acc); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .rain { fill: var(--rain); opacity: .5; }
+  .chart .now { stroke: var(--acc); stroke-dasharray: 2 4; }
+  .chart .nacht { fill: color-mix(in srgb, var(--text) 4%, transparent); }
+  .chart .hit { fill: transparent; } .chart g:hover .hit { fill: color-mix(in srgb, var(--text) 7%, transparent); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--mute); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  /* ---------- 7 Tage ---------- */
+  .days .it { display: grid; grid-template-columns: 96px 34px 58px 42px minmax(60px, 1fr) 42px; gap: 10px; align-items: center; padding: 8px 2px; }
+  .days .it .ico { width: 30px; height: 30px; }
+  .days .it .dn { font-weight: 700; }
+  .days .it .dn small { display: block; font-weight: 500; font-size: 11.5px; color: var(--faint); }
+  .days .it .pp { font: 600 12px var(--f-mono); letter-spacing: -.02em; color: var(--rain); white-space: nowrap; }
+  .days .it .pp.leer { color: var(--faint); opacity: .5; }
+  .days .it .lo { text-align: right; font: 500 13px var(--f-mono); color: var(--mute); }
+  .days .it .hi { font: 700 13px var(--f-mono); }
+  .range { position: relative; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+  .range b { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+  .range i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 2px var(--bg2); }
+  @media (max-width: 640px) {
+    .days .it { grid-template-columns: 70px 28px 40px 34px minmax(40px, 1fr) 34px; gap: 6px; }
+    .days .it .dn small { display: none; }
+  }
+
+  /* ---------- Sonne & Mond ---------- */
+  .sm { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .moon { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 30%, var(--bg2)); grid-column: 1 / -1; }
+  .moon svg { width: 40px; height: 40px; flex: none; }
+
 </style>
 </head><body>
 <main class="wrap">
@@ -25,49 +96,128 @@
     <div><div class="label">Alltag</div><h1>Wetter</h1><p>Die nächsten 48 Stunden und sieben Tage für deinen Ort. Quelle: Open-Meteo.</p></div>
     <form class="row" id="f" style="flex-wrap:nowrap"><input id="q" placeholder="Ort suchen, z. B. Berlin" autocomplete="off"><button>Suchen</button></form>
   </div>
-  <div class="list panel hide" id="res"></div>
+  <div class="list panel hide" id="res" style="margin-bottom:14px"></div>
   <div id="out" class="stack"><div class="empty">Wetter wird geladen …</div></div>
 </main>
 <script>
 WB.header('wetter');
 const { $, esc, Store } = WB;
-let hub = { city: null };
-const WMO = { 0: 'Klar', 1: 'Überwiegend klar', 2: 'Teils bewölkt', 3: 'Bedeckt', 45: 'Nebel', 48: 'Nebel', 51: 'Nieselregen', 53: 'Nieselregen', 55: 'Nieselregen', 61: 'Leichter Regen', 63: 'Regen', 65: 'Starker Regen', 71: 'Leichter Schnee', 73: 'Schnee', 75: 'Starker Schnee', 80: 'Schauer', 81: 'Schauer', 82: 'Heftige Schauer', 95: 'Gewitter', 96: 'Gewitter mit Hagel', 99: 'Gewitter mit Hagel' };
-const sky = c => WMO[c] || (c >= 56 && c <= 57 ? 'Gefrierender Niesel' : c >= 66 && c <= 67 ? 'Gefrierender Regen' : c === 77 ? 'Schneegriesel' : c >= 85 && c <= 86 ? 'Schneeschauer' : '–');
+let hub = { city: null }, last = null, span = (() => { try { return +localStorage.getItem('wb-wetter-std') === 48 ? 48 : 24; } catch { return 24; } })();
 const hm = s => s.slice(11, 16);
-function hours(h, deg) {
-  const n = h.time.length, W = 960, left = 34, slot = (W - left) / n;
-  const t = h.temperature_2m, lo = Math.floor(Math.min(...t) - 1), hi = Math.ceil(Math.max(...t) + 1), x = i => left + slot * i + slot / 2;
-  const frame = (i, H, label) => i % 6 === 0 ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${label}</text>` : '';
-  const y = v => 12 + (hi - v) / (hi - lo) * 128, mid = Math.round((hi + lo) / 2);
-  const temp = `<svg class="chart" viewBox="0 0 ${W} 170" role="img" aria-label="Temperatur je Stunde">${[hi - 1, mid, lo + 1].map(v => `<line x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v) + 4}">${v}${deg}</text>`).join('')}
-    <polyline class="temp" points="${t.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>${t.map((v, i) => `<g><title>${hm(h.time[i])}: ${Math.round(v)}${deg}, ${sky(h.weather_code[i])}</title><rect class="hit" x="${x(i) - slot / 2}" y="0" width="${slot}" height="150"/>${i % 6 === 0 ? `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--acc)"/><text x="${x(i)}" y="${y(v) - 9}" text-anchor="middle">${Math.round(v)}</text>` : ''}${frame(i, 170, hm(h.time[i]))}</g>`).join('')}</svg>`;
-  const p = h.precipitation_probability, py = v => 8 + (100 - v) / 100 * 60;
-  const rain = `<svg class="chart" viewBox="0 0 ${W} 90" role="img" aria-label="Regenwahrscheinlichkeit je Stunde">${[100, 50].map(v => `<line x1="${left}" x2="${W}" y1="${py(v)}" y2="${py(v)}"/><text x="0" y="${py(v) + 4}">${v}%</text>`).join('')}<line x1="${left}" x2="${W}" y1="68" y2="68"/>
-    ${p.map((v, i) => `<g><title>${hm(h.time[i])}: ${v ?? 0} %</title><rect class="hit" x="${x(i) - slot / 2}" y="0" width="${slot}" height="70"/><rect class="rain" x="${x(i) - slot / 2 + 1}" y="${py(v || 0)}" width="${slot - 2}" height="${68 - py(v || 0)}" rx="2"/>${frame(i, 90, hm(h.time[i]))}</g>`).join('')}</svg>`;
-  return `<div class="panel"><div class="panel-h"><span class="label">Temperatur, nächste 48 Stunden</span></div><div class="chartbox">${temp}</div></div>
-    <div class="panel"><div class="panel-h"><span class="label">Regenwahrscheinlichkeit</span></div><div class="chartbox">${rain}</div></div>`;
+const ok = v => typeof v === 'number' && isFinite(v);
+const r0 = v => Math.round(v) === 0 ? 0 : Math.round(v); // kein „-0°“
+
+const { icon, sky } = WBWetter, glowFor = WBWetter.glow;
+
+// ---------- Hilfen ----------
+const tempColor = (t, f) => { const c = f ? (t - 32) * 5 / 9 : t; return c <= -5 ? '#7cc4ff' : c <= 2 ? '#9fd8ff' : c <= 10 ? '#7fd8b0' : c <= 18 ? '#b8e07a' : c <= 25 ? '#ffd166' : '#ff8a5b'; };
+const uvText = u => u < 3 ? 'niedrig' : u < 6 ? 'mäßig' : u < 8 ? 'hoch' : u < 11 ? 'sehr hoch' : 'extrem';
+const dirArrow = deg => `<svg class="arrow" viewBox="0 0 16 16" style="transform:rotate(${deg + 180}deg)"><path fill="currentColor" d="M8 1l4 10-4-2.4L4 11z"/></svg>`;
+const compass = deg => ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
+const minutes = s => +s.slice(11, 13) * 60 + +s.slice(14, 16);
+const dur = m => `${Math.floor(m / 60)} Std. ${m % 60} Min.`;
+// Mondphase aus dem Datum (synodischer Monat), 0 = Neumond, 0,5 = Vollmond
+const moonAge = d => (((d - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.53059 + 29.53059) % 29.53059 / 29.53059;
+const MOONS = ['Neumond', 'Zunehmende Sichel', 'Erstes Viertel', 'Zunehmender Mond', 'Vollmond', 'Abnehmender Mond', 'Letztes Viertel', 'Abnehmende Sichel'];
+function moonSvg(p) {
+  const r = 16, k = Math.cos(p * 2 * Math.PI), wax = p < .5; // k: 1 = neu, -1 = voll
+  const lit = `M20 ${20 - r} A${r} ${r} 0 0 ${wax ? 1 : 0} 20 ${20 + r} A${Math.abs(k) * r} ${r} 0 0 ${(k > 0) === wax ? 0 : 1} 20 ${20 - r}z`;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" style="fill:color-mix(in srgb, var(--text) 12%, transparent)"/><path d="${lit}" style="fill:#efe6c8"/><circle cx="20" cy="20" r="${r}" style="fill:none;stroke:var(--line2)"/></svg>`;
 }
+// Glatte Kurve durch alle Punkte (Catmull-Rom als Bézier)
+const smooth = pts => pts.map((p, i) => { if (!i) return `M${p[0]},${p[1]}`; const a = pts[i - 2] || pts[i - 1], b = pts[i - 1], c = p, d = pts[i + 1] || p;
+  return `C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (d[0] - b[0]) / 6},${c[1] - (d[1] - b[1]) / 6} ${c[0]},${c[1]}`; }).join('');
+
+function isDay(t, d) { const i = d.time.indexOf(t.slice(0, 10)); if (i < 0) return true; const m = minutes(t); return m >= minutes(d.sunrise[i]) && m < minutes(d.sunset[i]); }
+
+function hours(h, d, deg) {
+  const n = Math.min(span, h.time.length), W = 960, left = 34, slot = (W - left) / n, x = i => left + slot * i + slot / 2;
+  const t = h.temperature_2m.slice(0, n), lo = Math.floor(Math.min(...t) - 1), hi = Math.ceil(Math.max(...t) + 1), y = v => 64 + (hi - v) / (hi - lo || 1) * 100;
+  const every = n > 24 ? 6 : 3, p = h.precipitation_probability.slice(0, n), py = v => 236 - (v || 0) / 100 * 40;
+  // Nachtstunden leicht hinterlegen
+  let night = '', s = -1;
+  for (let i = 0; i <= n; i++) { const dk = i < n && !isDay(h.time[i], d); if (dk && s < 0) s = i; if (!dk && s >= 0) { night += `<rect class="nacht" x="${left + slot * s}" y="44" width="${slot * (i - s)}" height="196"/>`; s = -1; } }
+  const pts = t.map((v, i) => [x(i), y(v)]);
+  const temp = `<svg class="chart" viewBox="0 0 ${W} 262" role="img" aria-label="Temperatur je Stunde"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.32"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${night}
+    ${[hi - 1, lo + 1].map(v => `<line x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="0" y="${y(v) + 4}">${v}${deg}</text>`).join('')}
+    <line x1="${left}" x2="${W}" y1="196" y2="196"/><line x1="${left}" x2="${W}" y1="236" y2="236"/><text x="0" y="200">100%</text>
+    <path d="${smooth(pts)}L${x(n - 1)},236L${x(0)},236z" fill="url(#fl)"/><path class="temp" d="${smooth(pts)}"/><line class="now" x1="${x(0)}" x2="${x(0)}" y1="44" y2="236"/>
+    ${t.map((v, i) => `<g><title>${hm(h.time[i])}: ${r0(v)}${deg}, ${sky(h.weather_code[i])}</title><rect class="hit" x="${x(i) - slot / 2}" y="0" width="${slot}" height="262"/>
+      <rect class="rain" x="${x(i) - slot / 2 + 1.5}" y="${py(p[i])}" width="${slot - 3}" height="${236 - py(p[i])}" rx="2"/>
+      ${i % every === 0 ? `${icon(h.weather_code[i], isDay(h.time[i], d)).replace('<svg class="ico"', `<svg class="ico" x="${x(i) - 14}" y="4" width="28" height="28"`)}<circle cx="${x(i)}" cy="${y(v)}" r="3.5" style="fill:var(--acc)"/><text class="tv" x="${x(i)}" y="${y(v) - 10}" text-anchor="middle">${r0(v)}°</text><text x="${x(i)}" y="256" text-anchor="middle">${i === 0 ? 'Jetzt' : hm(h.time[i])}</text>` : ''}</g>`).join('')}</svg>`;
+  return `<div class="panel"><div class="ph"><span class="label">Nächste Stunden</span><div class="row" style="gap:12px"><div class="legend"><span><i style="background:var(--acc)"></i>Temperatur</span><span><i style="background:var(--rain)"></i>Regenwahrscheinlichkeit</span></div>
+    <div class="seg" id="span"><button type="button" data-h="24" class="${span === 24 ? 'on' : ''}">24 Std.</button><button type="button" data-h="48" class="${span === 48 ? 'on' : ''}">48 Std.</button></div></div></div><div class="chartbox">${temp}</div></div>`;
+}
+
+function render() {
+  if (!last) return;
+  const { r, c, deg, wind } = last, n = r.current, d = r.daily, F = deg === '°F', day = ok(n.is_day) ? !!n.is_day : isDay(n.time || r.hourly.time[0], d);
+  const fact = (k, v, extra = '') => `<div class="fact"><div class="k">${k}</div><div class="v">${v}${extra}</div></div>`;
+  const facts = [
+    fact('Gefühlt', `${r0(n.apparent_temperature)}${deg}`),
+    fact('Wind', `${Math.round(n.wind_speed_10m)}<small>${wind}</small>`, ok(n.wind_direction_10m) ? `${dirArrow(n.wind_direction_10m)}<small>${compass(n.wind_direction_10m)}</small>` : ''),
+    ok(n.wind_gusts_10m) ? fact('Böen', `${Math.round(n.wind_gusts_10m)}<small>${wind}</small>`) : fact('Wind max.', `${Math.round(d.wind_speed_10m_max[0])}<small>${wind}</small>`),
+    fact('Luftfeuchte', `${n.relative_humidity_2m}<small>%</small>`),
+    fact('Regen heute', `${(d.precipitation_sum[0] ?? 0).toLocaleString('de-DE', { maximumFractionDigits: 1 })}<small>mm · ${d.precipitation_probability_max[0] ?? 0} %</small>`),
+    ok(d.uv_index_max?.[0]) ? fact('UV-Index', `${d.uv_index_max[0].toLocaleString('de-DE', { maximumFractionDigits: 1 })}<small class="${d.uv_index_max[0] >= 6 ? 'lvl' : ''}">${uvText(d.uv_index_max[0])}</small>`)
+      : ok(n.pressure_msl) ? fact('Luftdruck', `${Math.round(n.pressure_msl)}<small>hPa</small>`) : fact('Sonnenstunden', `${Math.round((minutes(d.sunset[0]) - minutes(d.sunrise[0])) / 60)}<small>Std.</small>`)
+  ];
+  // Kurzer Ausblick und Hinweise
+  const tmr = d.time.length > 1 ? 1 : 0, warn = [];
+  if (d.temperature_2m_min[tmr] <= (F ? 32 : 0) && (d.precipitation_probability_max[tmr] ?? 0) >= 40) warn.push('Glättegefahr – vorsichtig fahren');
+  if (Math.max(n.wind_gusts_10m || 0, d.wind_speed_10m_max[0] || 0) >= ({ 'km/h': 60, 'm/s': 17, mph: 37 }[wind] || 60)) warn.push('Kräftiger Wind möglich');
+  if ((d.uv_index_max?.[0] || 0) >= 6) warn.push('Hoher UV-Index – an Sonnenschutz denken');
+  if (!warn.length && (d.precipitation_probability_max[0] ?? 0) >= 60) warn.push('Regenschirm mitnehmen');
+  // Sonnenbogen
+  const sr = minutes(d.sunrise[0]), ss = minutes(d.sunset[0]), now = new Date(), nm = (n.time ? minutes(n.time) : now.getHours() * 60 + now.getMinutes());
+  const f = Math.max(0, Math.min(1, (nm - sr) / (ss - sr || 1))), ang = Math.PI * (1 - f), cx = 160, cy = 92, R = 80, sx = cx + R * Math.cos(ang), sy = cy - R * Math.sin(ang);
+  const sunNote = nm < sr ? `Sonnenaufgang in ${dur(sr - nm)}` : nm < ss ? `Sonnenuntergang in ${dur(ss - nm)}` : 'Die Sonne ist untergegangen';
+  const arc = `<div class="arcbox"><svg viewBox="0 0 320 138" role="img" aria-label="${esc(sunNote)}"><line class="hor" x1="20" x2="300" y1="${cy}" y2="${cy}"/><path class="track" d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${cx + R} ${cy}"/>
+    ${f > 0 ? `<path class="done" d="M${cx - R} ${cy} A${R} ${R} 0 0 1 ${sx.toFixed(1)} ${sy.toFixed(1)}"/>` : ''}${nm >= sr && nm <= ss ? `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="9" style="fill:var(--sun)"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="15" style="fill:var(--sun)" opacity=".2"/>` : ''}
+    <text class="big" x="${cx - R}" y="${cy + 20}" text-anchor="middle">${hm(d.sunrise[0])}</text><text class="big" x="${cx + R}" y="${cy + 20}" text-anchor="middle">${hm(d.sunset[0])}</text>
+    <text x="${cx}" y="${cy + 42}" text-anchor="middle">${sunNote}</text></svg></div>`;
+  const wMin = Math.min(...d.temperature_2m_min), wMax = Math.max(...d.temperature_2m_max), pos = v => (v - wMin) / (wMax - wMin || 1) * 100, nowT = n.temperature_2m;
+  const age = moonAge(Date.now()), dl = ss - sr, dl1 = d.sunrise[1] ? minutes(d.sunset[1]) - minutes(d.sunrise[1]) : null;
+  $('#out').innerHTML = `<div class="wx">
+    <div class="panel hero" style="--glowc:${glowFor(n.weather_code, day)}">
+      <div class="htop"><div class="ort"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span translate="no">${esc(c.name)}</span></div><span class="stand">${new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span></div>
+      <div class="main">${WBWetter.lebt(n.weather_code, day)}<div><div class="t">${r0(nowT)}<sup>${deg}</sup></div></div>
+        <div><div class="desc">${sky(n.weather_code)}</div><div class="sub">Heute <b>${r0(d.temperature_2m_min[0])}${deg}</b> bis <b>${r0(d.temperature_2m_max[0])}${deg}</b></div></div></div>
+      <div class="summary">${d.time.length > 1 ? `<span>Morgen ${r0(d.temperature_2m_min[1])}${deg} bis ${r0(d.temperature_2m_max[1])}${deg}, ${sky(d.weather_code[1])}.</span>` : ''}${warn.map(w => `<span class="warn">${w}</span>`).join('')}</div>
+    </div>
+    <div class="wside"><div class="facts">${facts.join('')}</div><div class="panel tight">${arc}</div></div>
+  </div>
+  ${hours(r.hourly, d, deg)}
+  <div class="wx">
+    <div class="panel"><div class="ph"><span class="label">7 Tage</span><span class="faint" style="font-size:12px">${r0(wMin)}${deg} – ${r0(wMax)}${deg}</span></div><div class="list days">${d.time.map((t, i) => {
+      const lo = d.temperature_2m_min[i], hi = d.temperature_2m_max[i], pr = d.precipitation_probability_max[i] ?? 0;
+      return `<div class="it" title="${esc(sky(d.weather_code[i]))}"><div class="dn">${i === 0 ? 'Heute' : new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'short' })}<small>${new Date(t + 'T12:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })}</small></div>${icon(d.weather_code[i])}
+        <span class="pp ${pr < 20 ? 'leer' : ''}" title="Regenwahrscheinlichkeit">☂ ${pr} %</span><span class="lo">${r0(lo)}°</span>
+        <div class="range"><b style="left:${pos(lo).toFixed(1)}%;right:${(100 - pos(hi)).toFixed(1)}%;background:linear-gradient(90deg, ${tempColor(lo, F)}, ${tempColor(hi, F)})"></b>${i === 0 && nowT >= wMin && nowT <= wMax ? `<i style="left:${pos(nowT).toFixed(1)}%" title="Jetzt"></i>` : ''}</div>
+        <span class="hi">${r0(hi)}°</span></div>`; }).join('')}</div></div>
+    <div class="panel"><div class="ph"><span class="label">Sonne & Mond</span></div><div class="sm">
+      ${fact('Sonnenaufgang', hm(d.sunrise[0]))}${fact('Sonnenuntergang', hm(d.sunset[0]))}
+      ${fact('Tageslänge', `${Math.floor(dl / 60)}<small>Std.</small> ${dl % 60}<small>Min.</small>`)}${dl1 !== null ? fact('Tageslänge morgen', `${dl1 - dl >= 0 ? '+' : '−'}${Math.abs(dl1 - dl)}<small>Min.</small>`) : ''}
+      <div class="moon">${moonSvg(age)}<div><div style="font-weight:700">${MOONS[Math.round(age * 8) % 8]}</div><div class="faint" style="font-size:12.5px">${Math.round((1 - Math.cos(age * 2 * Math.PI)) / 2 * 100)} % beleuchtet</div></div></div>
+    </div></div>
+  </div>`;
+}
+
 async function load() {
   const c = hub.city;
   if (!c) { $('#out').innerHTML = '<div class="empty">Such oben deinen Ort. Er gilt dann auch für die Startseite.</div>'; return; }
   const P = WB.getPrefs(), deg = P.tempUnit === 'f' ? '°F' : '°', wind = { kmh: 'km/h', ms: 'm/s', mph: 'mph' }[P.windUnit] || 'km/h';
   try {
     const params = new URLSearchParams({ latitude: c.lat, longitude: c.lon, timezone: 'auto', forecast_days: 7, forecast_hours: 48,
-      current: 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m',
+      current: 'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,pressure_msl,is_day',
       hourly: 'temperature_2m,precipitation_probability,weather_code',
-      daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max' });
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max' });
     if (P.tempUnit === 'f') params.set('temperature_unit', 'fahrenheit'); if (P.windUnit === 'ms') params.set('wind_speed_unit', 'ms'); if (P.windUnit === 'mph') params.set('wind_speed_unit', 'mph');
     const res = await fetch('https://api.open-meteo.com/v1/forecast?' + params); if (!res.ok) throw new Error();
-    const r = await res.json(), n = r.current, d = r.daily;
-    const fact = (l, v) => `<div><div class="label">${l}</div><b>${v}</b></div>`;
-    $('#out').innerHTML = `<div class="panel"><div class="panel-h"><span class="label" translate="no">${esc(c.name)}</span></div><div class="now"><div class="t">${Math.round(n.temperature_2m)}${deg}</div>
-      <div class="facts">${fact('Jetzt', sky(n.weather_code))}${fact('Gefühlt', Math.round(n.apparent_temperature) + deg)}${fact('Wind', Math.round(n.wind_speed_10m) + ' ' + wind)}${fact('Luftfeuchte', n.relative_humidity_2m + ' %')}${fact('Sonnenaufgang', hm(d.sunrise[0]))}${fact('Sonnenuntergang', hm(d.sunset[0]))}</div></div></div>
-      ${hours(r.hourly, deg)}
-      <div class="panel"><div class="panel-h"><span class="label">7 Tage</span></div><div class="list days">${d.time.map((t, i) => `<div class="it"><b>${i === 0 ? 'Heute' : new Date(t + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long' })}</b><span>${sky(d.weather_code[i])}</span>
-        <span class="tt"><b>${Math.round(d.temperature_2m_max[i])}${deg}</b> <span class="mute">${Math.round(d.temperature_2m_min[i])}${deg}</span></span><span title="Regenwahrscheinlichkeit">☂ ${d.precipitation_probability_max[i] ?? 0} %</span><span title="Wind">${Math.round(d.wind_speed_10m_max[i])} ${wind}</span></div>`).join('')}</div></div>`;
-  } catch { $('#out').innerHTML = '<div class="empty">Wetterdienst gerade nicht erreichbar.</div>'; }
+    last = { r: await res.json(), c, deg, wind }; render();
+  } catch { last = null; $('#out').innerHTML = '<div class="empty">Wetterdienst gerade nicht erreichbar.</div>'; }
 }
+$('#out').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; span = +b.dataset.h; try { localStorage.setItem('wb-wetter-std', span); } catch {} render(); });
 $('#f').onsubmit = async e => {
   e.preventDefault(); const q = $('#q').value.trim(); if (!q) return;
   const lang = window.WBI18N?.lang?.slice(0, 2) || 'de';

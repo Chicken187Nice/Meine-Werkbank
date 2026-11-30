@@ -1,0 +1,40 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Wetter-Seite neu (30.11.2026)
+Nächste Stunden¦Next hours¦Prochaines heures¦Próximas horas¦この先の時間¦未来几小时
+24 Std.¦24 h¦24 h¦24 h¦24時間¦24 小时
+48 Std.¦48 h¦48 h¦48 h¦48時間¦48 小时
+Böen¦Gusts¦Rafales¦Ráfagas¦突風¦阵风
+Wind max.¦Max. wind¦Vent max.¦Viento máx.¦最大風速¦最大风速
+Regen heute¦Rain today¦Pluie aujourd'hui¦Lluvia hoy¦今日の雨¦今日降雨
+UV-Index¦UV index¦Indice UV¦Índice UV¦UV指数¦紫外线指数
+Luftdruck¦Pressure¦Pression¦Presión¦気圧¦气压
+Sonnenstunden¦Daylight hours¦Heures de jour¦Horas de luz¦日照時間¦日照时长
+Tageslänge¦Day length¦Durée du jour¦Duración del día¦昼の長さ¦白昼时长
+Tageslänge morgen¦Day length tomorrow¦Durée du jour demain¦Duración mañana¦明日の昼の長さ¦明天白昼时长
+Sonne & Mond¦Sun & moon¦Soleil et lune¦Sol y luna¦太陽と月¦太阳与月亮
+mäßig¦moderate¦modéré¦moderado¦中程度¦中等
+sehr hoch¦very high¦très élevé¦muy alto¦非常に高い¦很高
+extrem¦extreme¦extrême¦extremo¦極端¦极高
+Min.¦min¦min¦min¦分¦分钟
+{0} Std. {1} Min.¦{0} h {1} min¦{0} h {1} min¦{0} h {1} min¦{0}時間{1}分¦{0} 小时 {1} 分钟
+Sonnenaufgang in {0}¦Sunrise in {0}¦Lever du soleil dans {0}¦Amanecer en {0}¦日の出まで{0}¦{0}后日出
+Sonnenuntergang in {0}¦Sunset in {0}¦Coucher du soleil dans {0}¦Atardecer en {0}¦日の入りまで{0}¦{0}后日落
+Die Sonne ist untergegangen¦The sun has set¦Le soleil est couché¦El sol se ha puesto¦日が沈みました¦太阳已落山
+Heute <0>{0}</0> bis <1>{1}</1>¦Today <0>{0}</0> to <1>{1}</1>¦Aujourd'hui de <0>{0}</0> à <1>{1}</1>¦Hoy de <0>{0}</0> a <1>{1}</1>¦今日 <0>{0}</0>〜<1>{1}</1>¦今天 <0>{0}</0> 至 <1>{1}</1>
+Morgen {0} bis {1}, {2}.¦Tomorrow {0} to {1}, {2}.¦Demain de {0} à {1}, {2}.¦Mañana de {0} a {1}, {2}.¦明日は{0}〜{1}、{2}。¦明天 {0} 至 {1}，{2}。
+Glättegefahr – vorsichtig fahren¦Risk of ice – drive carefully¦Risque de verglas – conduis prudemment¦Riesgo de hielo: conduce con cuidado¦路面凍結の恐れ – 運転に注意¦路面可能结冰 – 小心驾驶
+Kräftiger Wind möglich¦Strong wind possible¦Vent fort possible¦Posible viento fuerte¦強風の恐れ¦可能有强风
+Hoher UV-Index – an Sonnenschutz denken¦High UV index – use sun protection¦Indice UV élevé – pense à te protéger¦Índice UV alto: usa protección solar¦UV指数が高い – 日焼け対策を¦紫外线强 – 注意防晒
+Regenschirm mitnehmen¦Take an umbrella¦Prends un parapluie¦Lleva paraguas¦傘を持って行こう¦记得带伞
+{0} % beleuchtet¦{0} % illuminated¦{0} % éclairée¦{0} % iluminada¦{0}% 照らされている¦{0}% 被照亮
+Neumond¦New moon¦Nouvelle lune¦Luna nueva¦新月¦新月
+Zunehmende Sichel¦Waxing crescent¦Premier croissant¦Luna creciente¦三日月¦娥眉月
+Erstes Viertel¦First quarter¦Premier quartier¦Cuarto creciente¦上弦の月¦上弦月
+Zunehmender Mond¦Waxing gibbous¦Gibbeuse croissante¦Gibosa creciente¦十三夜月¦盈凸月
+Vollmond¦Full moon¦Pleine lune¦Luna llena¦満月¦满月
+Abnehmender Mond¦Waning gibbous¦Gibbeuse décroissante¦Gibosa menguante¦寝待月¦亏凸月
+Letztes Viertel¦Last quarter¦Dernier quartier¦Cuarto menguante¦下弦の月¦下弦月
+Abnehmende Sichel¦Waning crescent¦Dernier croissant¦Luna menguante¦有明月¦残月
+gefühlt <0>{0}</0>¦feels like <0>{0}</0>¦ressenti <0>{0}</0>¦sensación <0>{0}</0>¦体感 <0>{0}</0>¦体感 <0>{0}</0>
+Wind <0>{0}</0>¦Wind <0>{0}</0>¦Vent <0>{0}</0>¦Viento <0>{0}</0>¦風 <0>{0}</0>¦风 <0>{0}</0>
+Regen <0>{0}</0>¦Rain <0>{0}</0>¦Pluie <0>{0}</0>¦Lluvia <0>{0}</0>¦雨 <0>{0}</0>¦降雨 <0>{0}</0>

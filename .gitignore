@@ -42,6 +42,7 @@
 !/public/**/*.svg
 !/public/favicon.ico
 !/host/*.py
+!/host/*.sh
 
 # Bleiben immer draußen, auch wenn oben etwas passen würde
 .env

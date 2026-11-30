@@ -21,6 +21,16 @@ NOW = int(time.time() * 1000)
 ALL = '--alles' in sys.argv
 
 
+def env_value(key):
+    """Ein Wert aus der .env der Werkbank (z. B. WB_AUTO_DIR für die automatischen Sicherungen)."""
+    try:
+        with open(os.path.join(BASE, '.env'), encoding='utf-8') as f:
+            vals = [line.split('=', 1)[1].strip().strip('"\'') for line in f if line.startswith(key + '=')]
+        return vals[-1] if vals else ''
+    except OSError:
+        return ''
+
+
 def run(args, timeout=60):
     r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, env=ENV)
     if r.returncode:
@@ -130,7 +140,8 @@ def system():
         p = line.split(None, 5)
         disks.append({'mount': p[5], 'total': int(p[1]) * 1024, 'used': int(p[2]) * 1024, 'free': int(p[3]) * 1024, 'percent': int(p[4].rstrip('%'))})
     backups = []
-    for path in glob.glob(os.path.join(BASE, 'werkbank-daten*.tgz')):
+    auto = env_value('WB_AUTO_DIR')
+    for path in glob.glob(os.path.join(BASE, 'werkbank-daten*.tgz')) + (glob.glob(os.path.join(auto, 'werkbank-daten*.tgz')) if auto and os.path.abspath(auto) != BASE else []):
         st = os.stat(path)
         if st.st_size and 'importiert' not in os.path.basename(path):
             backups.append({'name': os.path.basename(path), 'size': st.st_size, 't': int(st.st_mtime * 1000)})

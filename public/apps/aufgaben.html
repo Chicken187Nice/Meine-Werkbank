@@ -6,10 +6,18 @@
 <style>
   .board { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; align-items: start; }
   @media (max-width: 860px) { .board { grid-template-columns: 1fr; } }
-  .col { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; min-height: 300px; }
-  .col.over { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 6%, var(--bg2)); }
-  .col h3 { display:flex; align-items:center; gap: 8px; font-size: 15px; margin: 2px 4px 12px; }
-  .col h3 .n { margin-left: auto; font: 600 12px var(--f-mono); color: var(--mute); }
+  /* Spalten: farbige Kopfkante je Spalte, leicht getönt; nur Design-Variablen, damit alle Designs passen */
+  .col { display: flex; flex-direction: column; min-height: 320px; padding: 0 10px 10px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+    background: color-mix(in srgb, var(--cc) 4%, var(--bg2)); box-shadow: inset 0 3px 0 var(--cc); transition: background .15s, border-color .15s; }
+  .col.over { border-color: var(--cc); background: color-mix(in srgb, var(--cc) 10%, var(--bg2)); }
+  .col .ch { display: flex; align-items: center; gap: 9px; margin: 0 -10px 10px; padding: 14px 14px 11px; border-bottom: 1px solid var(--line); }
+  .col .ch i { width: 10px; height: 10px; border-radius: 50%; background: var(--cc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cc) 22%, transparent); flex: none; }
+  .col h3 { margin: 0; font-size: 15px; }
+  .col .ch .n { margin-left: auto; min-width: 26px; padding: 2px 8px; border-radius: 999px; text-align: center; font: 700 12px var(--f-mono); color: var(--text); background: color-mix(in srgb, var(--cc) 16%, transparent); }
+  .col .prog { height: 4px; margin: -4px 4px 10px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; }
+  .col .prog b { display: block; height: 100%; border-radius: inherit; background: var(--cc); }
+  .col .leer { flex: 1; display: grid; place-items: center; min-height: 110px; padding: 14px; border: 1.5px dashed var(--line2); border-radius: calc(var(--r) - 4px); text-align: center; font-size: 13px; color: var(--faint); }
+  .col.over .leer { border-color: var(--cc); color: var(--text); }
   .task { background: var(--bg); border: 1px solid var(--line); border-left: 3px solid var(--pc, var(--line2)); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: grab; }
   .task:hover { border-color: var(--line2); border-left-color: var(--pc); }
   .task.dragging { opacity: .4; }
@@ -17,7 +25,10 @@
   .task .m { display:flex; gap: 6px; align-items:center; margin-top: 6px; flex-wrap: wrap; font-size: 12px; color: var(--mute); }
   .task .acts { display:none; gap: 4px; margin-left: auto; } .task:hover .acts { display:flex; }
   .due.over { color: var(--bad); font-weight: 600; } .due.today { color: var(--warn); font-weight: 600; }
-  .add { display:grid; grid-template-columns: 1fr 150px 130px 130px auto; gap: 8px; }
+  @media (max-width: 860px) { .col { min-height: 0; } .col .leer { min-height: 64px; } }
+  /* Am Handy gibt es kein Darüberfahren und kein Ziehen: Knöpfe immer zeigen */
+  @media (hover: none) { .task .acts { display: flex; } .task { cursor: default; } }
+  .add { display:grid; grid-template-columns: 1fr 150px 175px 150px auto; gap: 8px; }
   @media (max-width: 860px) { .add { grid-template-columns: 1fr 1fr; } }
 </style>
 </head><body>
@@ -52,14 +63,15 @@ function visible(t) {
 function render() {
   $('#tags').innerHTML = [...new Set(D.tasks.map(t => t.tag).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join('');
   $('#board').innerHTML = COLS.map(([id, name, c]) => { const l = D.tasks.filter(t => t.col === id && visible(t)).sort((a, b) => (b.prio - a.prio) || (a.due || '9').localeCompare(b.due || '9'));
-    return `<div class="col" data-col="${id}"><h3><span class="dot" style="background:${c}"></span>${name}<span class="n">${l.length}</span></h3>
+    const all = D.tasks.filter(t => visible(t)).length, pct = all ? Math.round(l.length / all * 100) : 0;
+    return `<div class="col" data-col="${id}" style="--cc:${c}"><div class="ch"><i></i><h3>${name}</h3><span class="n">${l.length}</span></div>${id === 'fertig' && all ? `<div class="prog" title="${pct} %"><b style="width:${pct}%"></b></div>` : ''}
       ${l.map(t => { const d = t.due ? daysBetween(today(), t.due) : null;
         return `<div class="task ${id === 'fertig' ? 'done' : ''}" draggable="true" data-id="${t.id}" style="--pc:${PRIO[t.prio][1]}"><div class="t">${esc(t.t)}</div>
-        <div class="m">${t.due ? `<span class="due ${id !== 'fertig' && d < 0 ? 'over' : id !== 'fertig' && d === 0 ? 'today' : ''}">${d === 0 ? 'heute' : d === 1 ? 'morgen' : d < 0 ? Math.abs(d) + ' T überfällig' : fmtDate(t.due, { day: '2-digit', month: 'short' })}</span>` : ''}
+        <div class="m">${t.due ? `<span class="due ${id !== 'fertig' && d < 0 ? 'over' : id !== 'fertig' && d === 0 ? 'today' : ''}">${id !== 'fertig' && d === 0 ? 'heute' : id !== 'fertig' && d === 1 ? 'morgen' : id !== 'fertig' && d < 0 ? Math.abs(d) + ' T überfällig' : fmtDate(t.due, { day: '2-digit', month: 'short' })}</span>` : ''}
         ${t.tag ? `<span class="chip">${esc(t.tag)}</span>` : ''}${t.note ? '<span title="' + esc(t.note) + '">📝</span>' : ''}${t.prio === 2 ? '<span class="bad">● hoch</span>' : ''}
-        <span class="acts">${id !== 'fertig' ? `<button class="sm" data-done="${t.id}" title="Erledigt">✓</button>` : ''}<button class="sm ghost" data-ed="${t.id}" title="Bearbeiten">✎</button><button class="sm ghost danger" data-del="${t.id}">✕</button></span></div></div>`; }).join('') || '<div class="faint" style="font-size:13px;padding:10px 4px">leer</div>'}</div>`; }).join('');
+        <span class="acts">${id !== 'fertig' ? `<button class="sm" data-done="${t.id}" title="Erledigt">✓</button>` : ''}<button class="sm ghost" data-ed="${t.id}" title="Bearbeiten">✎</button><button class="sm ghost danger" data-del="${t.id}">✕</button></span></div></div>`; }).join('') || `<div class="leer">${id === 'fertig' ? 'Noch nichts erledigt' : 'Leer – Aufgaben hierher ziehen'}</div>`}</div>`; }).join('');
   $$('.task').forEach(el => { el.ondragstart = e => { e.dataTransfer.setData('text/plain', el.dataset.id); el.classList.add('dragging'); }; el.ondragend = () => el.classList.remove('dragging'); });
-  $$('.col').forEach(c => { c.ondragover = e => { e.preventDefault(); c.classList.add('over'); }; c.ondragleave = () => c.classList.remove('over');
+  $$('.col').forEach(c => { c.ondragover = e => { e.preventDefault(); c.classList.add('over'); }; c.ondragleave = e => { if (!c.contains(e.relatedTarget)) c.classList.remove('over'); };
     c.ondrop = e => { e.preventDefault(); c.classList.remove('over'); const t = D.tasks.find(x => x.id === e.dataTransfer.getData('text/plain')); if (t) { t.col = c.dataset.col; if (t.col === 'fertig') t.doneAt = today(); save(); render(); } }; });
 }
 $('#addF').onsubmit = e => { e.preventDefault(); D.tasks.push({ id: uid(), t: $('#aT').value.trim(), due: $('#aD').value || null, prio: +$('#aP').value, tag: $('#aTag').value.trim(), col: 'offen', created: today() });
