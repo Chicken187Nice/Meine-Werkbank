@@ -260,7 +260,7 @@ Die Daten sammelt `host/sammeln.py` direkt auf dem Server und legt sie in `statu
 ```
 
 - **Docker:** Status, CPU, RAM, Neustarts. Jede Minute.
-- **Updates & Backups:** anstehende apt-Updates (alle 30 Minuten und innerhalb einer Minute nach `apt update`/`apt upgrade`), Neustart nötig, Speicherplatz, Alter der letzten Sicherung (`werkbank-daten*.tgz` aus `sichern.sh`).
+- **Updates & Backups:** anstehende apt-Updates (alle 30 Minuten und innerhalb einer Minute nach `apt update`/`apt upgrade`), Neustart nötig, Speicherplatz, Alter der letzten Sicherung (`werkbank-daten*.tgz` aus `sichern.sh` und der automatischen Sicherung).
 - **Heimnetz-Geräte:** alle 5 Minuten Ping und ARP-Tabelle im Heimnetz. Beim ersten Lauf gelten alle gefundenen Geräte als bekannt.
 
 Fehlersuche: `python3 host/sammeln.py --alles` von Hand ausführen. Entfernen: die Zeile aus der crontab löschen.
@@ -283,14 +283,16 @@ Messenger-Nachrichten sind verschlüsselt und werden nicht durchsucht.
 - **Haushalt:** wiederkehrende Aufgaben anlegen (oder einen Vorschlag antippen) und mit **Erledigt** abhaken. Fälliges steht oben, auf der Startseite unter „Heute“ und im Kalender.
 - **Fahrzeug:** Fahrzeug anlegen, die Termine für Hauptuntersuchung, Versicherung und Service eintragen und beim Tanken Kilometerstand, Liter und Preis notieren.
   Der Verbrauch wird von vollem Tank zu vollem Tank gerechnet, deshalb erscheint er ab der zweiten vollen Füllung. Erinnerungen kommen 30 Tage vorher.
-- **Wetter:** die nächsten 48 Stunden und sieben Tage für den Ort, der auch auf der Startseite gilt. Die Daten holt dein Browser direkt bei Open-Meteo; dabei werden die Koordinaten des Orts übermittelt.
+- **Wetter:** aktuelles Wetter mit gezeichnetem Symbol und Hinweisen (Glätte, Wind, UV, Schirm), Kacheln für gefühlte Temperatur, Wind, Böen, Luftfeuchte, Regen und UV, Sonnenbogen, die nächsten 24 oder 48 Stunden als Kurve mit Regenwahrscheinlichkeit, sieben Tage mit Temperatur-Spannbalken sowie Tageslänge und Mondphase. Gilt für den Ort, der auch auf der Startseite steht; die Wetter-Kachel dort sieht ähnlich aus und führt per Klick hierher. Die Daten holt dein Browser direkt bei Open-Meteo; dabei werden die Koordinaten des Orts übermittelt.
 
 Neue Nutzer bekommen die drei Kacheln erst, wenn du sie in der **Verwaltung** freigibst.
 
 ## Kalender
 
-- **+ Termin** oder Doppelklick auf einen Tag. Termine können mehrtägig sein und sich wöchentlich, monatlich oder jährlich wiederholen.
-- Oben das **Bundesland** wählen, dann stimmen die Feiertage.
+- Ansichten **Monat**, **Woche** und **Liste**; die Wahl merkt sich jedes Gerät. Heute ist farbig markiert, ein angeklickter Tag bekommt einen Rahmen, rechts stehen seine Einträge.
+- **+ Termin**, Doppelklick auf einen Tag oder das **+**, das beim Darüberfahren erscheint. Termine können mehrtägig sein (als durchgehender Balken) und sich wöchentlich, monatlich oder jährlich wiederholen.
+- Unter dem Kalender das **Bundesland** wählen, dann stimmen die Feiertage. Daneben lassen sich eigene Termine, Feiertage und jede andere Kachel ein- und ausblenden.
+- Tastatur: Pfeiltasten wechseln den Tag, Bild auf/ab blättert, Enter legt an, **T** springt zu heute, **N** öffnet einen neuen Termin. Am Handy blättert Wischen.
 - Zusätzlich erscheinen fällige Aufgaben, Countdowns, Reisen, Kündigungsfristen, Haushalt und Fahrzeugtermine, aber nur aus Kacheln, die du selbst nutzen darfst. Ändern kannst du sie in der jeweiligen Kachel.
 - **Als .ics speichern** erzeugt eine Datei mit deinen eigenen Terminen für Handy oder Outlook. Die Werkbank gleicht sich nicht selbst mit anderen Kalendern ab.
 
@@ -395,6 +397,10 @@ Ohne Internet werden die Outfits erst einmal ohne Fotos erstellt, und der Server
 
 Alles liegt im Docker-Volume `werkbank_werkbank-daten`. Jeder Nutzer kann unter *Mein Konto* seine Daten als JSON sichern und wieder einspielen.
 Alles komplett sichern: `sichern.bat` (Windows) bzw. `bash sichern.sh` (Linux).
+
+**Automatisch:** Jede Nacht um 3:30 sichert `host/auto-sichern.sh` alles als `werkbank-daten-auto-JJJJ-MM-TT.tgz` und behält die letzten 14 (`start.sh` richtet das ein). Ziel ist `WB_AUTO_DIR` in `.env`, am besten ein zweites Laufwerk; ohne Eintrag der Werkbank-Ordner. Ist das zweite Laufwerk nicht eingehängt, wird absichtlich nichts geschrieben, damit die Systemplatte nicht vollläuft. Die Sicherungen erscheinen in der Kachel „Updates & Backups“.
+Sicherungen enthalten Passwort-Hashes, 2FA-Schlüssel und Jellyfin-Zugänge. Laufwerke mit exFAT oder NTFS deshalb mit `umask=077` einhängen, dann kann sie nur dein Konto lesen.
+Wiederherstellen: die gewünschte Datei als `werkbank-daten.tgz` neben `start.sh` legen und `bash start.sh` ausführen.
 
 ## Auf GitHub sichern (nur für eigene Kopien)
 

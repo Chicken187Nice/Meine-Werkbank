@@ -52,7 +52,8 @@ New apps are visible only to the owner at first. Admins allow them per user unde
 - **Messenger:** messages, files (up to 8 MB) and voice notes (up to 3 minutes) are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, deleting for both, search, typing and online status, ticks for sent, delivered and read (read receipts can be switched off) and automatic locking.
 - **Jellyfin:** continue watching, favourites, libraries and search, with a player for subtitles, audio tracks, quality and full screen. Everyone signs in with their own Jellyfin account; the token stays on the server.
 - **Local AI assistant (optional):** a language model running on your own machine via Ollama. Ask it from its own page or from the button in the header of any page. It answers general questions and questions about your entries and your server. The server selects the data **before** the question is asked, using the same permissions as the apps, and only from the asking user's own folder. The model has no tools and cannot read anything else. It can also prepare entries (calendar, tasks, notes, shopping list, expenses and more) from commands in any of the six languages; nothing is saved until you confirm. Voice input: record a question with the microphone button, Whisper (whisper.cpp) transcribes it on your own machine, you check the text and send it. Limited to 75 % of the CPU. Set up with `bash ki-einrichten.sh` (downloads several GB).
-- **Calendar:** own and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips, cancellation deadlines, chores and vehicle dates from the other apps. Export as `.ics`.
+- **Calendar:** month, week and list view; own, multi-day and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips, cancellation deadlines, chores and vehicle dates from the other apps. Each source can be shown or hidden. Keyboard shortcuts (arrow keys, `T` for today, `N` for a new event) and swiping on phones. Export as `.ics`.
+- **Weather:** current conditions with drawn icons, hints (ice, wind, UV), the next 24 or 48 hours as a curve with rain probability, 7 days with temperature ranges, sunrise, sunset and moon phase. Data from Open-Meteo, fetched by your browser. The same look in small on the start page.
 - **Household:** recurring chores with due dates.
 - **Vehicle:** fuel log, consumption, and reminders for inspection, insurance and service.
 - **Time clock:** clock in and out, breaks, overtime balance, legal break warnings, CSV export.
@@ -143,6 +144,7 @@ bash start.sh
 - writes `.env` and puts your server's IP into the HTTPS certificate (your own extra lines in `.env` are kept)
 - builds and starts the container
 - installs a cron job that collects server data every minute
+- installs a cron job that backs up all data every night at 3:30 (see [Data & backups](#data--backups))
 - opens the ports in the firewall (ufw) if `sudo` works without a password, otherwise it prints the command for you
 
 For the Docker tile your user must be allowed to use Docker without `sudo`: run `sudo usermod -aG docker $USER`, then sign out and in again. Members of the `docker` group effectively have root rights.
@@ -230,7 +232,7 @@ The **System** page can show the current power draw. The measuring service is **
 |---|---|---|
 | Start, or apply changes | `bash start.sh` | `start.bat` |
 | Stop (data is kept) | `bash stop.sh` | `stop.bat` |
-| Back up all data | `bash sichern.sh` | `sichern.bat` |
+| Back up all data | `bash sichern.sh` (also runs automatically every night) | `sichern.bat` |
 | Update | back up, `git pull`, `bash start.sh` | back up, `git pull`, `start.bat` |
 | Read the log | `docker compose logs -f` | `docker compose logs -f` |
 
@@ -238,7 +240,7 @@ The container starts again by itself after a reboot (on Windows together with Do
 
 **Restore or move to another Linux machine:**
 
-1. Copy the backup next to `start.sh` and name it exactly **`werkbank-daten.tgz`** (`sichern.sh` adds the date to the name, so rename it).
+1. Copy the backup next to `start.sh` and name it exactly **`werkbank-daten.tgz`** (`sichern.sh` and the automatic backup add the date to the name, so rename it).
 2. Run `bash start.sh`. The backup is imported if there is no data yet.
 3. To **replace** existing data, first run `bash stop.sh` and `docker volume rm werkbank_werkbank-daten`. This permanently deletes the current data.
 
@@ -253,6 +255,7 @@ Backups contain all accounts and entries. Keep them private.
 | Docker, update or device tiles are empty | Check the cron job with `crontab -l`, then run `python3 host/sammeln.py --alles` and read the error. |
 | Site does not start | `docker inspect -f '{{.State.Health.Status}}' werkbank` should say `healthy`; otherwise read `docker compose logs werkbank`. |
 | No button to the power dashboard | You are using the internet address. Open Werkbank with the local IP. |
+| No new automatic backup | Run `bash host/auto-sichern.sh` and read the error. If `WB_AUTO_DIR` is on a second drive, it must be mounted; otherwise the backup stops on purpose instead of filling your system disk. |
 
 ---
 
@@ -285,6 +288,8 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_MSG_TOTAL_MB` | `2000` | Attachment storage for all users together |
 | `WB_RAM` | `1g` | Memory limit of the Werkbank container |
 | `WB_STROM_URL` | `http://host.docker.internal:5005` | Power consumption service, see [Power consumption](#power-consumption) |
+| `WB_AUTO_DIR` | *(Werkbank folder)* | Where the nightly backup goes, ideally a second drive, e.g. `/mnt/disk2/werkbank-backups` |
+| `WB_AUTO_KEEP` | `14` | How many nightly backups are kept |
 
 ---
 
@@ -292,7 +297,9 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 
 All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, settings, entries, encrypted messages, logs and the certificate.
 
-- **Full backup and restore:** see [Day to day](#5-day-to-day). Backups are not made automatically; the *Updates & backups* page warns when the last one is older than 7 days.
+- **Automatic backup:** every night at 3:30 `host/auto-sichern.sh` saves all data as `werkbank-daten-auto-YYYY-MM-DD.tgz` in `WB_AUTO_DIR` (default: the Werkbank folder) and keeps the newest 14. A damaged or empty archive is discarded. If `WB_AUTO_DIR` is meant to be on a second drive and that drive is not mounted, nothing is written. The *Updates & backups* page lists these backups too and warns when the last one is older than 7 days.
+- **Keep backups private:** they contain password hashes, 2FA secrets and Jellyfin tokens. Files on drives such as exFAT or NTFS get their permissions from the mount options. Mount them with `umask=077` so that only your user can read them.
+- **Full backup by hand and restore:** see [Day to day](#5-day-to-day).
 - **Per user:** everyone can export and import their own data as JSON under *My account*.
 - **AI models** are stored in separate volumes and are not part of the backup.
 
@@ -312,12 +319,13 @@ All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, setting
 ├── bericht.js           # weekly report: groups and summarises news
 ├── i18n/                # translations, one line per text: German¦English¦Français¦Español¦日本語¦中文
 ├── host/sammeln.py      # collects server data for the cockpit and admin tiles (cron)
+├── host/auto-sichern.sh # nightly backup (cron)
 ├── status/              # results of the collector (created on the server, not in Git)
 ├── werkzeug/skins.py    # draws the template backgrounds (public/assets/skins.css)
 ├── public/
 │   ├── index.html       # start page
 │   ├── login.html       # login, 2FA, password reset
-│   ├── assets/          # shared JS (core.js), design system (base.css, neu.css), settings, cockpit, search
+│   ├── assets/          # shared JS (core.js), design system (base.css, neu.css), settings, cockpit, search, calendar and weather helpers
 │   └── apps/            # one HTML file per app, plus account and admin
 ├── Dockerfile
 ├── docker-compose.yml   # app + optional Caddy (profile "internet"), Ollama and Whisper (profile "ki")
