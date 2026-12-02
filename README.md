@@ -84,7 +84,7 @@ Docker, updates and devices come from a small script on the host (`host/sammeln.
 
 - **Single sign-on / single log-out** across all apps. Users only see the apps they are allowed to use.
 - **User management:** admins create users and set app access, mandatory 2FA and other options. Only the owner can grant admin rights.
-- **Passwords:** scrypt hashes and a password policy (min. 10 characters, no common words). Users can be forced to change a password that an admin has set.
+- **Passwords:** scrypt hashes and a password policy (min. 10 characters, three kinds of characters below 16 characters, no common words, no repeats, sequences like abc/123 or keyboard rows, no passwords made almost only of common words and numbers, also not above 16 characters). The rules are checked live as a ticked list while typing. Users can be forced to change a password that an admin has set.
 - **Sessions:** you stay signed in until you sign out (sessions expire after 400 days without a visit). Admins can set automatic sign-out and an expiry date per user.
 - **2FA:**
   - TOTP (RFC 6238) with replay protection and 10 one-time recovery codes.

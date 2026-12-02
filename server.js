@@ -61,13 +61,44 @@ function pwVariants(p) {
 }
 async function matchPw(p, stored) { for (const v of pwVariants(p)) if (await checkPw(v, stored)) return true; return false; }
 const COMMON = ['passwort', 'password', '123456', '12345678', '123456789', 'qwertz', 'qwerty', 'hallo', 'letmein', 'iloveyou', 'admin', 'welcome', 'werkbank', OWNER, 'sommer', 'winter', 'fussball', 'schatz', 'abc123', 'baller'];
+// --- weakPw: Muster- und Wörterprüfung (Server und passwort-hilfe.js enthalten diesen Block wortgleich) ---
+const PW_WORDS = ['passwort', 'password', 'passwd', 'kennwort', 'geheim', 'secret', 'qwertz', 'qwerty', 'asdfgh', 'yxcvbn', 'zxcvbn', 'hallo', 'hello', 'welt', 'world', 'letmein', 'iloveyou', 'ichliebedich', 'admin', 'administrator', 'root', 'user', 'login', 'guest', 'test', 'testen', 'welcome', 'willkommen', 'werkbank', 'master', 'monkey', 'dragon', 'shadow', 'sunshine', 'princess', 'football', 'baseball', 'soccer', 'superman', 'batman', 'starwars', 'pokemon', 'minecraft', 'fortnite', 'google', 'facebook', 'instagram', 'whatsapp', 'apple', 'samsung', 'iphone', 'computer', 'internet', 'fussball', 'bayern', 'dortmund', 'schalke', 'werder', 'muenchen', 'berlin', 'hamburg', 'deutschland', 'germany', 'schatz', 'liebe', 'mama', 'papa', 'mutti', 'vati', 'baby', 'engel', 'hase', 'maus', 'hund', 'katze', 'blume', 'sonne', 'mond', 'sterne', 'himmel', 'sommer', 'winter', 'fruehling', 'herbst', 'januar', 'februar', 'maerz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember', 'montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonntag', 'abc', 'abcd', 'abcdef', 'abc123', 'baller', 'zuhause', 'freunde', 'familie', 'schule', 'ausbildung', 'michael', 'thomas', 'andreas', 'daniel', 'christian', 'alexander', 'sebastian', 'maximilian', 'lukas', 'jonas', 'leon', 'felix', 'julia', 'sarah', 'laura', 'lisa', 'anna', 'maria', 'sophie', 'lena', 'changeme', 'default', 'temp', 'temporary', 'newpass', 'neu', 'asdf', 'qaywsx', 'trustno', 'abgabe'];
+const PW_SEQ = ['abcdefghijklmnopqrstuvwxyz', '0123456789', 'qwertzuiop', 'qwertyuiop', 'asdfghjkl', 'yxcvbnm', 'zxcvbnm'];
+function weakPw(p) {
+  const l = p.toLowerCase();
+  // 1. Wiederholt sich (z. B. „Ab1!Ab1!Ab1!“ oder „aaaaaaaaaaaa“)
+  for (let k = 1; k <= l.length / 2; k++) { let same = true; for (let i = 0; i + k < l.length; i++) if (l[i] !== l[i + k]) { same = false; break; } if (same) return 'Das Passwort wiederholt sich. Nimm etwas, das sich nicht wiederholt';
+  }
+  if (new Set(l).size < 6) return 'Das Passwort hat zu wenige verschiedene Zeichen';
+  // 2. Zeichenfolgen (abc, 321, qwertz) und gleiche Zeichen in Reihe zählen nur einmal
+  let cut = 0, i = 0;
+  while (i < l.length - 1) {
+    let best = 1, j = i; while (j + 1 < l.length && l[j + 1] === l[i]) j++; best = j - i + 1;
+    for (const sq of PW_SEQ) { const a = sq.indexOf(l[i]); if (a < 0) continue; for (const d of [1, -1]) { let n = 1; while (i + n < l.length && sq[a + d * n] === l[i + n]) n++; best = Math.max(best, n); } }
+    if (best >= 3) { cut += best - 1; i += best; } else i++;
+  }
+  if (l.length - cut < 8) return 'Das Passwort besteht zu sehr aus einfachen Mustern wie Wiederholungen, Zeichenfolgen (abc, 123) oder Tastaturreihen';
+  // 3. Besteht es (fast) nur aus häufigen Wörtern, Zahlen und Zeichen? Auch ab 16 Zeichen
+  const base = l.replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u');
+  const words = [...PW_WORDS].sort((a, b) => b.length - a.length);
+  // Einmal mit den Zeichen wie getippt, einmal mit Ersatzschreibweisen (P@ssw0rt, 5ommer): Ziffern und Sonderzeichen zählen nicht als eigener Inhalt
+  const leet = one => base.replace(/0/g, 'o').replace(/1/g, one).replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/@/g, 'a').replace(/\$/g, 's');
+  for (const text of [base, leet('i'), leet('l')]) {
+    let s = text.replace(/[^a-z0-9]/g, ''), found = false;
+    for (const w of words) { const w2 = w.replace(/ae/g, 'a').replace(/oe/g, 'o').replace(/ue/g, 'u'); if (s.includes(w2)) { found = true; s = s.split(w2).join('.'); } }
+    if (found && s.replace(/[^a-z]/g, '').length <= 3) return 'Das Passwort besteht fast nur aus häufigen Wörtern und Zahlen. Nimm etwas Eigenes oder eine Passphrase aus mehreren ungewöhnlichen Wörtern';
+  }
+  return null;
+}
+// --- Ende weakPw ---
 function pwPolicy(p, name) {
   if (typeof p !== 'string' || p.length < 10 || p.length > 200) return 'Passwort: mindestens 10 Zeichen';
   const l = p.toLowerCase(); if (name && l.includes(String(name).toLowerCase())) return 'Passwort darf deinen Namen nicht enthalten';
   if (COMMON.some(c => l.includes(c)) && p.length < 16) return 'Passwort enthält ein sehr häufiges Wort. Nimm etwas Eigenes oder eine längere Passphrase';
   const classes = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(r => r.test(p)).length;
   if (p.length < 16 && classes < 3) return 'Unter 16 Zeichen brauchst du mindestens drei Arten: Klein-, Großbuchstaben, Ziffern, Sonderzeichen';
-  if (/^(.)\1+$/.test(p)) return 'Passwort zu einfach'; return null;
+  if (/^(.)\1+$/.test(p)) return 'Passwort zu einfach';
+  return weakPw(p);
 }
 
 // ---------- TOTP (RFC 6238) ----------

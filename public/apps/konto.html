@@ -67,7 +67,7 @@ const fail = (form, err) => typeof err === 'string' ? note(form, err) : note(for
 async function busy(form, text, fn) { const b = form.querySelector('button.primary, button.danger, button:not([type=button])'); const old = b.textContent; b.disabled = true; b.textContent = text; note(form, '');
   try { return await fn(); } catch (err) { fail(form, err); } finally { b.disabled = false; b.textContent = old; } }
 WBPass.attach($('#old'));
-WBPass.attach($('#new1'), { neu: true, repeat: $('#new2'), name: () => me?.name });
+WBPass.attach($('#new1'), { neu: true, always: true, repeat: $('#new2'), name: () => me?.name });
 $('#pwF').onsubmit = e => { e.preventDefault(); const form = e.target, o = $('#old').value, n = $('#new1').value;
   if (n !== $('#new2').value) return note(form, 'Die neuen Passwörter stimmen nicht überein.', '', 'Gib bei „Neues Passwort“ und „Wiederholen“ genau dasselbe ein.');
   busy(form, 'Speichere …', async () => {

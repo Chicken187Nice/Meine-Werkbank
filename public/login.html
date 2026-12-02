@@ -55,11 +55,11 @@ function msg(title, kind = '', hint = '', retryMin) { const box = $('#msg'); box
   const d = document.createElement('div'); d.className = 'msg ' + kind; WBPass.fill(d, title, hint, retryMin); box.appendChild(d); }
 if (qs.has('bye')) msg('Du wurdest überall abgemeldet.', 'ok', 'Melde dich mit Name und Passwort neu an.');
 else if (qs.get('grund') === 'abgemeldet') msg('Du bist nicht mehr angemeldet.', 'info', 'Das passiert, wenn die Sitzung abgelaufen ist oder ein Admin dein Passwort neu gesetzt hat. Melde dich neu an.');
-WBPass.attach($('#pass'), { neu: true, active: () => setup || resetMode, repeat: $('#pass2'), name: () => $('#name').value.trim() });
+WBPass.attach($('#pass'), { neu: true, always: true, active: () => setup || resetMode, repeat: $('#pass2'), name: () => $('#name').value.trim() });
 fetch('/api/auth/state').then(r => r.json()).then(s => { if (!s.setup) return $('#name').focus();
   setup = true; $('#langHint').classList.remove('hide'); $('#kicker').textContent = 'Ersteinrichtung'; $('#title').textContent = 'Hallo ' + s.owner + '!';
   $('#name').value = s.owner; $('#name').readOnly = true; msg(''); $('#pass2F').classList.remove('hide'); $('#pass2').required = true; $('#pass').autocomplete = 'new-password';
-  $('#btn').textContent = 'Owner-Konto anlegen'; $('#foot').textContent = 'Du wirst Owner und Admin. Nur du kannst weitere Nutzer anlegen. Mindestens 10 Zeichen, gern eine Passphrase.'; $('#pass').focus(); });
+  $('#btn').textContent = 'Owner-Konto anlegen'; $('#foot').textContent = 'Du wirst Owner und Admin. Nur du kannst weitere Nutzer anlegen. Mindestens 10 Zeichen, gern eine Passphrase.'; $('#pass').focus(); $('#pass').dispatchEvent(new Event('input')); });
 const fehler = (title, hint, retryMin) => Object.assign(new Error(title), { hint, retryMin });
 const post = async (u, b) => { let r; try { r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-WB': '1' }, body: JSON.stringify(b) }); }
   catch { throw fehler('Server nicht erreichbar', 'Prüfe deine Verbindung und versuch es gleich noch einmal.'); }

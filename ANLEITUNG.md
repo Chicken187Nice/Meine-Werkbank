@@ -85,7 +85,7 @@ Klappt es nicht: `docker logs werkbank-caddy` und `docker logs werkbank` ansehen
 
 ## Sicherheit
 
-- Passwörter mit scrypt gehasht. Passwortregeln: mindestens 10 Zeichen, keine häufigen Wörter, nicht der eigene Name, unter 16 Zeichen drei Zeichenarten.
+- Passwörter mit scrypt gehasht. Passwortregeln: mindestens 10 Zeichen, keine häufigen Wörter, nicht der eigene Name, unter 16 Zeichen drei Zeichenarten, keine Wiederholungen, Zeichenfolgen (abc, 123) oder Tastaturreihen und nicht (fast) nur häufige Wörter mit Zahlen (auch nicht ab 16 Zeichen). Die Regeln erscheinen beim Festlegen eines Passworts als Liste und werden beim Tippen abgehakt.
 - **Brute-Force-Schutz auf drei Ebenen, bleibt auch nach einem Neustart erhalten:**
   - Name + IP: nach 5 Fehlversuchen 15 Minuten gesperrt.
   - Konto (über alle IPs): nach 10 Fehlversuchen 30 Minuten.
