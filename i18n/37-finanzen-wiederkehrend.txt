@@ -1,0 +1,50 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Finanzen: wiederkehrende Buchungen, festes Sparen, Abos übernehmen (02.12.2026)
+Jeden Monat wiederholen¦Repeat every month¦Répéter chaque mois¦Repetir cada mes¦毎月繰り返す¦每月重复
+Jeden Monat wiederkehrend¦Recurring every month¦Récurrent chaque mois¦Recurrente cada mes¦毎月の定期項目¦每月定期项目
+Abos übernehmen¦Import subscriptions¦Importer les abonnements¦Importar suscripciones¦サブスクを取り込む¦导入订阅
+Alle aktiven Abos aus dem Abo-Killer übernehmen¦Import all active subscriptions from the subscription killer¦Importer tous les abonnements actifs de la chasse aux abonnements¦Importar todas las suscripciones activas del control de suscripciones¦サブスク管理のすべての有効なサブスクを取り込む¦导入订阅管家中所有有效的订阅
++ Neu¦+ New¦+ Nouveau¦+ Nuevo¦＋ 新規¦+ 新建
+Wiederkehrende Buchung bearbeiten¦Edit recurring entry¦Modifier l'opération récurrente¦Editar movimiento recurrente¦定期項目を編集¦编辑定期项目
+Neue wiederkehrende Buchung¦New recurring entry¦Nouvelle opération récurrente¦Nuevo movimiento recurrente¦新しい定期項目¦新建定期项目
+Wiederkehrende Buchung¦Recurring entry¦Opération récurrente¦Movimiento recurrente¦定期項目¦定期项目
+Sparen (Dauerauftrag)¦Saving (standing order)¦Épargne (ordre permanent)¦Ahorro (orden permanente)¦貯蓄（定期振替）¦储蓄（定期转账）
+Auf welches Sparziel?¦Into which savings goal?¦Vers quel objectif d'épargne ?¦¿A qué objetivo de ahorro?¦どの貯蓄目標に？¦存入哪个储蓄目标？
+kein Sparziel¦no savings goal¦aucun objectif d'épargne¦ningún objetivo de ahorro¦貯蓄目標なし¦无储蓄目标
+z. B. Miete, Gehalt, Sparkonto¦e.g. rent, salary, savings account¦p. ex. loyer, salaire, compte épargne¦p. ej. alquiler, sueldo, cuenta de ahorro¦例：家賃、給料、貯蓄口座¦例如：房租、工资、储蓄账户
+Rhythmus¦Frequency¦Fréquence¦Frecuencia¦周期¦周期
+Nächste Buchung am¦Next entry on¦Prochaine opération le¦Próximo movimiento el¦次回の記録日¦下次记账日期
+Bis (leer = unbefristet)¦Until (empty = no end)¦Jusqu'au (vide = sans fin)¦Hasta (vacío = sin fin)¦終了日（空欄＝無期限）¦截止日期（留空＝无期限）
+Liegt das Datum in der Vergangenheit, werden die verpassten Buchungen nachgetragen. Änderungen gelten nur für künftige Buchungen.¦If the date is in the past, the missed entries are added. Changes only apply to future entries.¦Si la date est passée, les opérations manquées sont ajoutées. Les modifications ne s'appliquent qu'aux opérations futures.¦Si la fecha es pasada, se añaden los movimientos omitidos. Los cambios solo afectan a los movimientos futuros.¦日付が過去の場合、抜けている記録が追加されます。変更は今後の記録にのみ適用されます。¦如果日期在过去，将补记漏掉的账目。修改只对以后的账目生效。
+Sparen¦Saving¦Épargne¦Ahorro¦貯蓄¦储蓄
+Gespart¦Saved¦Épargné¦Ahorrado¦貯蓄済み¦已存
+Fest gespart¦Saved by plan¦Épargne fixe¦Ahorro fijo¦定額貯蓄¦固定储蓄
+in diesem Monat¦this month¦ce mois-ci¦este mes¦今月¦本月
+übrig nach dem Sparen¦left after saving¦reste après l'épargne¦sobra tras ahorrar¦貯蓄後の残り¦储蓄后剩余
+Bleibt nach festen Kosten¦Left after fixed costs¦Reste après les frais fixes¦Queda tras los gastos fijos¦固定費の後に残る額¦扣除固定支出后剩余
+pro Monat, Quartals- und Jahresbeträge umgerechnet¦per month, quarterly and yearly amounts converted¦par mois, montants trimestriels et annuels convertis¦por mes, importes trimestrales y anuales convertidos¦月額（四半期・年額は換算）¦每月，季度和年度金额已折算
+nächste Buchung¦next entry¦prochaine opération¦próximo movimiento¦次回の記録¦下次账目
+beendet¦ended¦terminé¦finalizado¦終了¦已结束
+Miete, Gehalt, Sparrate oder Abos, die jeden Monat gleich sind¦Rent, salary, savings plan or subscriptions that are the same every month¦Loyer, salaire, épargne ou abonnements identiques chaque mois¦Alquiler, sueldo, ahorro o suscripciones que son iguales cada mes¦家賃・給料・積立・毎月同じサブスクなど¦房租、工资、定期储蓄或每月金额相同的订阅
++{0} pro Monat¦+{0} per month¦+{0} par mois¦+{0} al mes¦月＋{0}¦每月 +{0}
+noch¦another¦encore¦faltan¦あと¦还需
+Gebucht, wird jeden Monat wiederholt¦Booked, repeats every month¦Enregistré, se répète chaque mois¦Registrado, se repite cada mes¦記録しました（毎月繰り返し）¦已记账，每月重复
+Gespeichert, {0} Buchungen eingetragen¦Saved, {0} entries added¦Enregistré, {0} opérations ajoutées¦Guardado, {0} movimientos añadidos¦保存しました。{0}件を記録¦已保存，已添加 {0} 笔账目
+{0} wiederkehrende Buchungen eingetragen¦{0} recurring entries added¦{0} opérations récurrentes ajoutées¦{0} movimientos recurrentes añadidos¦定期項目を{0}件記録しました¦已添加 {0} 笔定期账目
+Im Abo-Killer gibt es keine aktiven Abos¦There are no active subscriptions in the subscription killer¦Aucun abonnement actif dans la chasse aux abonnements¦No hay suscripciones activas en el control de suscripciones¦サブスク管理に有効なサブスクはありません¦订阅管家中没有有效的订阅
+Alle aktiven Abos sind schon übernommen¦All active subscriptions have already been imported¦Tous les abonnements actifs sont déjà importés¦Todas las suscripciones activas ya están importadas¦有効なサブスクはすべて取り込み済みです¦所有有效订阅都已导入
+Alle aktiven Abos aus dem Abo-Killer als wiederkehrende Ausgaben übernehmen? Sie werden zu ihrem Verlängerungsdatum gebucht, gekündigte Abos hören automatisch auf. Im Tab „Voraussichtlich“ siehst du sie schon vorher.¦Import all active subscriptions from the subscription killer as recurring expenses? They are booked on their renewal date, cancelled ones stop automatically. You can see them beforehand in the "Expected" tab.¦Importer tous les abonnements actifs comme dépenses récurrentes ? Ils sont enregistrés à leur date de renouvellement, les abonnements résiliés s'arrêtent automatiquement. Vous les voyez avant dans l'onglet « Prévu ».¦¿Importar todas las suscripciones activas como gastos recurrentes? Se registran en su fecha de renovación; las canceladas se detienen solas. Puedes verlas antes en la pestaña «Previsto».¦有効なサブスクをすべて定期支出として取り込みますか？更新日に記録され、解約したものは自動的に止まります。「見込み」タブでは事前に確認できます。¦将所有有效订阅作为定期支出导入吗？它们会在续订日记账，已退订的会自动停止。在“预计”标签页中可以提前看到。
+{0} Abos übernommen¦{0} subscriptions imported¦{0} abonnements importés¦{0} suscripciones importadas¦{0}件のサブスクを取り込みました¦已导入 {0} 个订阅
+„Bis“ liegt vor dem Start¦"Until" is before the start¦« Jusqu'au » est avant le début¦«Hasta» es anterior al inicio¦「終了日」が開始日より前です¦“截止日期”早于开始日期
+Wiederkehrende Buchung löschen? Bereits eingetragene Buchungen bleiben.¦Delete recurring entry? Entries already booked stay.¦Supprimer l'opération récurrente ? Les opérations déjà enregistrées restent.¦¿Eliminar el movimiento recurrente? Los movimientos ya registrados se mantienen.¦定期項目を削除しますか？記録済みの項目は残ります。¦删除定期项目吗？已记的账目会保留。
+Jeden Monat einzahlen (€)¦Pay in every month (€)¦Verser chaque mois (€)¦Ingresar cada mes (€)¦毎月の入金額（€）¦每月存入（€）
+leer = keine feste Sparrate¦empty = no fixed saving plan¦vide = pas d'épargne fixe¦vacío = sin ahorro fijo¦空欄＝定額積立なし¦留空＝无固定储蓄
+Die Einzahlung wird ab dem nächsten Monatsersten automatisch gebucht und wächst das Ziel. Du findest sie auch unter „Jeden Monat wiederkehrend“.¦The payment is booked automatically from the first of next month and grows the goal. You can also find it under "Recurring every month".¦Le versement est enregistré automatiquement à partir du 1er du mois prochain et fait grandir l'objectif. Vous le retrouvez aussi sous « Récurrent chaque mois ».¦El ingreso se registra automáticamente desde el día 1 del próximo mes y hace crecer el objetivo. También lo encuentras en «Recurrente cada mes».¦入金は来月1日から自動的に記録され、目標に加算されます。「毎月の定期項目」にも表示されます。¦存款将从下个月 1 日起自动记账并计入目标。你也可以在“每月定期项目”中找到它。
+Eingetroffen¦Received¦Reçu¦Recibido¦実績¦已发生
+Voraussichtlich¦Expected¦Prévu¦Previsto¦見込み¦预计
+geplant¦planned¦prévu¦previsto¦予定¦计划
+Zeigt Buchungen, sobald sie eintreffen.¦Shows entries as soon as they happen.¦Affiche les opérations dès qu'elles ont lieu.¦Muestra los movimientos en cuanto se producen.¦記録は発生した時点で表示されます。¦账目在发生时显示。
+Zeigt den ganzen Monat: auch wiederkehrende Buchungen, die noch ausstehen (geplant).¦Shows the whole month, including recurring entries that are still due (planned).¦Affiche tout le mois, y compris les opérations récurrentes encore à venir (prévues).¦Muestra todo el mes, incluidos los movimientos recurrentes pendientes (previstos).¦今月全体を表示します。まだ先の定期項目（予定）も含みます。¦显示整个月，包括尚未到期的定期账目（计划）。
+schon gekommen¦already came¦déjà passé¦ya llegó¦すでに発生¦已发生
+Nächste 6 Monate (voraussichtlich)¦Next 6 months (expected)¦6 prochains mois (prévu)¦Próximos 6 meses (previsto)¦今後6か月（見込み）¦未来 6 个月（预计）
+Bereits gespart¦Already saved¦Déjà épargné¦Ya ahorrado¦貯蓄済み¦已存下

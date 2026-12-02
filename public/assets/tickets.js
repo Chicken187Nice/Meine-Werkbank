@@ -39,7 +39,7 @@
       ++run; clearInterval(timer);
       const me = await WB.me(), areas = ['Startseite', 'Anmeldung / Konto', ...APPS.filter(a => me.apps.includes(a.id) && !/^ticket/.test(a.id)).map(a => a.t), 'Sonstiges'];
       const opts = l => '<option value="">Bitte wählen</option>' + l.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
-      const area = (k, label, hint, max, min, rows) => `<label class="field${k === 'passiert' ? '' : ' bugonly'}"><span>${label}</span><textarea name="${k}" required minlength="${min}" maxlength="${max}" rows="${rows}" placeholder="${hint}"></textarea></label>`;
+      const area = (k, label, hint, max, min, rows) => `<label class="field${k === 'passiert' ? '' : ' bugonly'}"><span>${label}${min ? '' : ' <span class="faint">(optional)</span>'}</span><textarea name="${k}"${min ? ` required minlength="${min}"` : ''} maxlength="${max}" rows="${rows}" placeholder="${hint}"></textarea></label>`;
       view.innerHTML = `<form class="panel stack tk-form" id="nf"><h2>Neue Meldung</h2><p class="mute" style="font-size:13px">Bitte fülle alle Felder aus. Danach kannst du im Ticket jederzeit noch etwas nachtragen.</p>
         <label class="field"><span>Kategorie</span><select name="art" id="art" required>${Object.entries(ART).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select></label>
         <label class="field"><span>Titel: Worum geht es in einem Satz?</span><input name="titel" required minlength="4" maxlength="100" autocomplete="off"></label>
@@ -47,7 +47,7 @@
           <label class="field bugonly"><span>Wie schlimm ist es?</span><select name="schwere" required>${opts(Object.entries(SCHWERE))}</select></label>
           <label class="field bugonly"><span>An welchem Gerät?</span><select name="geraet" required>${opts(Object.entries(GERAET))}</select></label></div>
         ${area('passiert', '<span id="pl">Was ist passiert?</span>', 'Zum Beispiel: Nach dem Speichern ist mein Eintrag verschwunden.', 4000, 10, 4)}
-        ${area('erwartet', 'Was hättest du erwartet?', 'Zum Beispiel: Der Eintrag steht in der Liste.', 2000, 3, 2)}
+        ${area('erwartet', 'Was hättest du erwartet?', 'Zum Beispiel: Der Eintrag steht in der Liste.', 2000, 0, 2)}
         ${area('schritte', 'So kann man es nachstellen', '1. Kachel öffnen  2. Auf … klicken  3. …', 4000, 3, 4)}
         <p class="faint" style="font-size:12px">Dein Browser wird mitgeschickt. Bitte keine Passwörter eintragen.</p>
         <div class="notice hide" id="ferr"></div>

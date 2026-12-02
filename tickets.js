@@ -11,7 +11,7 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, f
   const save = () => writeJSON(FILE, db);
 
   // Die Felder des Formulars: [Pflicht-Mindestlänge, Höchstlänge]
-  const TEXT = { titel: [4, 100], passiert: [10, 4000], erwartet: [3, 2000], schritte: [3, 4000] };
+  const TEXT = { titel: [4, 100], passiert: [10, 4000], erwartet: [0, 2000], schritte: [3, 4000] };
   const NAMES = { titel: 'Titel', passiert: 'Was ist passiert?', erwartet: 'Was hättest du erwartet?', schritte: 'So kann man es nachstellen' };
   const CHOICE = { schwere: ['blockiert', 'stört', 'kleinigkeit'], geraet: ['pc', 'handy', 'tablet'] };
   const ARTEN = ['bug', 'vorschlag', 'wunsch', 'frage', 'sonstiges']; // Kategorie; nur 'bug' braucht das ganze Formular

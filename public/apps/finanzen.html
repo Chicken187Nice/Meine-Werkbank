@@ -27,7 +27,8 @@
     <div class="month-nav"><button class="icon" id="prev">‹</button><span class="m" id="mlabel"></span><button class="icon" id="next">›</button></div>
   </div>
 
-  <div class="g4" id="kpis"></div>
+  <div class="row" style="margin:6px 0 14px;gap:12px;flex-wrap:wrap;align-items:center"><div class="tabs" id="viewTabs"><button type="button" data-v="ist" class="on">Eingetroffen</button><button type="button" data-v="plan">Voraussichtlich</button></div><span class="mute" style="font-size:12px" id="viewHint"></span></div>
+  <div class="g4" id="kpis" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"></div>
 
   <div class="side" style="margin-top:14px">
     <div class="stack">
@@ -39,9 +40,14 @@
           <label class="field"><span>Kategorie</span><select id="cat"></select></label>
           <label class="field"><span>Notiz</span><input id="note" placeholder="z. B. Wocheneinkauf"></label>
           <label class="field"><span>Datum</span><input id="date" type="date"></label>
+          <label class="row" id="repWrap" style="gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" id="repeat"><span>Jeden Monat wiederholen</span></label>
           <div class="row" style="flex-wrap:nowrap"><button class="primary grow" id="txBtn">Buchen</button><button type="button" class="ghost hide" id="txCancel">Abbrechen</button></div>
         </div>
       </form>
+      <div class="panel">
+        <div class="panel-h"><span class="label">Jeden Monat wiederkehrend</span><span class="row" style="gap:6px"><button class="sm ghost" id="impAbos" type="button" title="Alle aktiven Abos aus dem Abo-Killer übernehmen">Abos übernehmen</button><button class="sm" id="addRec" type="button">+ Neu</button></span></div>
+        <div id="recSum"></div><div id="recs"></div>
+      </div>
       <div class="panel">
         <div class="panel-h"><span class="label">Sparziele</span><button class="sm" id="addGoal">+ Ziel</button></div>
         <div id="goals"></div>
@@ -50,7 +56,7 @@
 
     <div class="stack">
       <div class="panel">
-        <div class="panel-h"><span class="label">Letzte 6 Monate</span><span class="row" style="gap:14px;font-size:12px"><span class="row" style="gap:6px"><span class="dot" style="background:var(--good)"></span>Ein</span><span class="row" style="gap:6px"><span class="dot" style="background:var(--expense)"></span>Aus</span></span></div>
+        <div class="panel-h"><span class="label" id="chartT">Letzte 6 Monate</span><span class="row" style="gap:14px;font-size:12px"><span class="row" style="gap:6px"><span class="dot" style="background:var(--good)"></span>Ein</span><span class="row" style="gap:6px"><span class="dot" style="background:var(--expense)"></span>Aus</span></span></div>
         <div class="chart" id="chart"></div>
       </div>
       <div class="g2">
@@ -66,17 +72,33 @@
   <label class="field"><span>Name</span><input name="gname" required placeholder="z. B. Neuer Laptop"></label>
   <div class="fields"><label class="field"><span>Ziel (€)</span><input name="gtarget" inputmode="decimal" required></label>
   <label class="field"><span>Schon gespart (€)</span><input name="saved" inputmode="decimal" value="0"></label></div>
+  <label class="field"><span>Jeden Monat einzahlen (€)</span><input name="gmonthly" inputmode="decimal" placeholder="leer = keine feste Sparrate"></label>
+  <p class="mute" style="font-size:12px">Die Einzahlung wird ab dem nächsten Monatsersten automatisch gebucht und wächst das Ziel. Du findest sie auch unter „Jeden Monat wiederkehrend“.</p>
+  <div class="row end"><button value="cancel" class="ghost" formnovalidate>Abbrechen</button><button value="ok" class="primary">Speichern</button></div>
+</form></dialog>
+
+<dialog id="recDlg"><form method="dialog" class="stack" id="recForm">
+  <h3 id="recT">Wiederkehrende Buchung</h3>
+  <div class="fields"><label class="field"><span>Art</span><select name="rtype"><option value="out">Ausgabe</option><option value="in">Einnahme</option><option value="save">Sparen (Dauerauftrag)</option></select></label>
+  <label class="field"><span>Betrag (€)</span><input name="ramt" inputmode="decimal" required></label></div>
+  <label class="field" id="rcatW"><span>Kategorie</span><select name="rcat"></select></label>
+  <label class="field hide" id="rgoalW"><span>Auf welches Sparziel?</span><select name="rgoal"></select></label>
+  <label class="field"><span>Notiz</span><input name="rnote" placeholder="z. B. Miete, Gehalt, Sparkonto"></label>
+  <div class="fields"><label class="field"><span>Rhythmus</span><select name="revery"><option value="1">monatlich</option><option value="3">vierteljährlich</option><option value="6">halbjährlich</option><option value="12">jährlich</option></select></label>
+  <label class="field"><span>Nächste Buchung am</span><input name="rstart" type="date" required></label></div>
+  <label class="field"><span>Bis (leer = unbefristet)</span><input name="rend" type="date"></label>
+  <p class="mute" style="font-size:12px">Liegt das Datum in der Vergangenheit, werden die verpassten Buchungen nachgetragen. Änderungen gelten nur für künftige Buchungen.</p>
   <div class="row end"><button value="cancel" class="ghost" formnovalidate>Abbrechen</button><button value="ok" class="primary">Speichern</button></div>
 </form></dialog>
 
 <script>
 WB.header('finanzen');
-const { $, esc, eur, uid, today, fmtDate, pf, Store, toast, download } = WB;
-const CATS = { out: ['Lebensmittel','Wohnen','Mobilität','Freizeit','Abos','Kleidung','Gesundheit','Technik','Geschenke','Sonstiges'], in: ['Gehalt','Nebenjob','Verkauf','Geschenk','Erstattung','Sonstiges'] };
-let D = { tx: [], goals: [] };
+const { $, esc, eur, uid, today, ymd, parseYmd, fmtDate, pf, Store, toast, download } = WB;
+const CATS = { out: ['Lebensmittel','Wohnen','Mobilität','Freizeit','Abos','Kleidung','Gesundheit','Technik','Geschenke','Bereits gespart','Sonstiges'], in: ['Gehalt','Nebenjob','Verkauf','Geschenk','Erstattung','Sonstiges'] };
+let D = { tx: [], goals: [], rec: [] };
 let type = 'out', editTx = null, editGoal = null;
 function setType(t) { type = t; document.querySelectorAll('.type-toggle button').forEach(x => x.classList.toggle('on', x.dataset.t === t)); fillCats(); }
-function resetForm() { editTx = null; $('#amt').value = ''; $('#note').value = ''; $('#date').value = today(); $('#txBtn').textContent = 'Buchen'; $('#txCancel').classList.add('hide'); }
+function resetForm() { editTx = null; $('#repeat').checked = false; $('#repWrap').classList.remove('hide'); $('#amt').value = ''; $('#note').value = ''; $('#date').value = today(); $('#txBtn').textContent = 'Buchen'; $('#txCancel').classList.add('hide'); }
 let cur = new Date(); cur.setDate(1);
 
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
@@ -89,35 +111,62 @@ $('#txform').onsubmit = e => {
   e.preventDefault();
   const amount = pf($('#amt').value); if (!amount) return toast('Betrag fehlt');
   const v = { type, amount, cat: $('#cat').value, note: $('#note').value.trim(), date: $('#date').value || today() };
-  if (editTx) { Object.assign(D.tx.find(x => x.id === editTx), v); toast('Geändert'); } else { D.tx.push({ id: uid(), ...v }); toast('Gebucht'); }
+  if (type === 'out' && v.cat === 'Bereits gespart') v.type = 'save'; // zählt als Sparen, nicht als Ausgabe
+  if (editTx) { Object.assign(D.tx.find(x => x.id === editTx), v); toast('Geändert'); }
+  else { D.tx.push({ id: uid(), ...v });
+    if ($('#repeat').checked) { D.rec.push({ id: uid(), type: v.type, amount: v.amount, cat: v.cat, note: v.note, every: 1, start: v.date, last: v.date }); toast('Gebucht, wird jeden Monat wiederholt'); } else toast('Gebucht'); }
   resetForm(); save(); render(); $('#amt').focus();
 };
 $('#prev').onclick = () => { cur.setMonth(cur.getMonth()-1); render(); };
 $('#next').onclick = () => { cur.setMonth(cur.getMonth()+1); render(); };
 
-function sums(mk) {
-  let i = 0, o = 0; const byCat = {};
-  for (const t of D.tx) if (t.date.startsWith(mk)) {
-    if (t.type === 'in') i += t.amount; else { o += t.amount; byCat[t.cat] = (byCat[t.cat]||0) + t.amount; }
+// Beide Tabs nutzen dieselben Buchungen und Vorlagen. „Eingetroffen“ = nur echte Buchungen; „Voraussichtlich“ = zusätzlich die noch ausstehenden Termine der wiederkehrenden Vorlagen (geplant).
+let view = location.hash === '#prognose' ? 'plan' : 'ist';
+function monthTx(mk) {
+  const real = D.tx.filter(t => t.date.startsWith(mk)); if (view !== 'plan') return real;
+  const t0 = today(), out = [...real];
+  for (const r of D.rec) for (let k = 0; k < 800; k++) {
+    const date = addMonths(r.start, k * r.every); if (date.slice(0, 7) > mk || (r.end && date > r.end)) break;
+    if (!date.startsWith(mk) || date <= t0 || (r.last && date <= r.last)) continue;
+    out.push({ id: 'p-' + r.id + '-' + date, type: r.type, amount: r.amount, cat: r.type === 'save' ? 'Sparen' : r.cat, note: r.note || '', date, rec: r.id, planned: true });
   }
-  return { i, o, byCat };
+  // Abos aus dem Abo-Killer, deren Abbuchung in diesem Monat schon vor dem Übernehmen kam: nur hier sichtbar, nie als echte Buchung (die Vorlage beginnt erst danach)
+  if (mk === t0.slice(0, 7)) for (const r of D.rec) if (r.aboId) {
+    const date = addMonths(r.start, -r.every);
+    if (date.startsWith(mk) && date <= t0 && !(r.end && date > r.end) && !D.tx.some(x => x.rec === r.id && x.date === date))
+      out.push({ id: 'p-' + r.id + '-' + date, type: r.type, amount: r.amount, cat: r.cat, note: r.note || '', date, rec: r.id, planned: true, past: true });
+  }
+  return out;
+}
+$('#viewTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; view = b.dataset.v; history.replaceState(null, '', view === 'plan' ? '#prognose' : location.pathname + location.search); render(); };
+function sums(mk) {
+  let i = 0, o = 0, sv = 0; const byCat = {};
+  for (const t of monthTx(mk)) {
+    if (t.type === 'in') i += t.amount; else if (t.type === 'save') sv += t.amount; else { o += t.amount; byCat[t.cat] = (byCat[t.cat]||0) + t.amount; }
+  }
+  return { i, o, sv, byCat };
 }
 
 function render() {
+  document.querySelectorAll('#viewTabs button').forEach(x => x.classList.toggle('on', x.dataset.v === view));
+  $('#viewHint').textContent = view === 'plan' ? 'Zeigt den ganzen Monat: auch wiederkehrende Buchungen, die noch ausstehen (geplant).' : 'Zeigt Buchungen, sobald sie eintreffen.';
   const mk = key(cur);
   $('#mlabel').textContent = cur.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
   const s = sums(mk);
   const p = new Date(cur); p.setMonth(p.getMonth()-1); const ps = sums(key(p));
   const diff = ps.o ? ((s.o - ps.o) / ps.o * 100) : 0;
-  const rate = s.i ? ((s.i - s.o) / s.i * 100) : 0;
+  const rate = s.i ? ((s.i - s.o) / s.i * 100) : 0; // Anteil, der nicht ausgegeben wird (festes Sparen eingeschlossen)
   $('#kpis').innerHTML = `
-    <div class="panel stat"><div class="label">Einnahmen</div><div class="v good">${eur(s.i)}</div><div class="s">${D.tx.filter(t=>t.type==='in'&&t.date.startsWith(mk)).length} Buchungen</div></div>
+    <div class="panel stat"><div class="label">Einnahmen</div><div class="v good">${eur(s.i)}</div><div class="s">${monthTx(mk).filter(t=>t.type==='in').length} Buchungen</div></div>
     <div class="panel stat"><div class="label">Ausgaben</div><div class="v">${eur(s.o)}</div><div class="s">${ps.o ? (diff>0?'▲ ':'▼ ')+Math.abs(diff).toFixed(0)+' % zum Vormonat' : 'kein Vormonat'}</div></div>
-    <div class="panel stat"><div class="label">Bilanz</div><div class="v ${s.i-s.o>=0?'acc':'bad'}">${eur(s.i-s.o)}</div><div class="s">übrig diesen Monat</div></div>
-    <div class="panel stat"><div class="label">Sparquote</div><div class="v">${s.i ? rate.toFixed(0)+' %' : '–'}</div><div class="s">${rate>=20?'stark':'Ziel: 20 %'}</div></div>`;
+    <div class="panel stat"><div class="label">Bilanz</div><div class="v ${s.i-s.o-s.sv>=0?'acc':'bad'}">${eur(s.i-s.o-s.sv)}</div><div class="s">${s.sv ? 'übrig nach dem Sparen' : 'übrig diesen Monat'}</div></div>
+    <div class="panel stat"><div class="label">Sparquote</div><div class="v">${s.i ? rate.toFixed(0)+' %' : '–'}</div><div class="s">${rate>=20?'stark':'Ziel: 20 %'}</div></div>
+    ${s.sv ? `<div class="panel stat"><div class="label">Fest gespart</div><div class="v good">${eur(s.sv)}</div><div class="s">in diesem Monat</div></div>` : ''}`;
 
   // Chart
-  const months = []; for (let k=5;k>=0;k--){ const d=new Date(cur); d.setMonth(d.getMonth()-k); months.push(d); }
+  // Eingetroffen: die 6 Monate bis zum gewählten Monat. Voraussichtlich: der gewählte Monat und die 5 danach (Ausblick).
+  $('#chartT').textContent = view === 'plan' ? 'Nächste 6 Monate (voraussichtlich)' : 'Letzte 6 Monate';
+  const months = []; for (let k=0;k<6;k++){ const d=new Date(cur); d.setMonth(d.getMonth()+(view === 'plan' ? k : k-5)); months.push(d); }
   const data = months.map(d => ({ d, ...sums(key(d)) }));
   const max = Math.max(1, ...data.map(x => Math.max(x.i, x.o)));
   $('#chart').innerHTML = data.map(x => `<div class="col" title="${x.d.toLocaleDateString('de-DE',{month:'long'})}: +${eur(x.i)} / −${eur(x.o)}">
@@ -125,35 +174,40 @@ function render() {
     <span class="lbl">${x.d.toLocaleDateString('de-DE',{month:'short'})}</span></div>`).join('');
 
   // Kategorien
-  const cats = Object.entries(s.byCat).sort((a,b)=>b[1]-a[1]);
-  $('#cats').innerHTML = cats.length ? cats.map(([c,v]) => `<div class="c"><span>${esc(c)}</span><div class="bar"><i style="width:${v/cats[0][1]*100}%"></i></div><span class="mono" style="text-align:right">${eur(v,0)}</span></div>`).join('')
-    : '<div class="empty">Noch keine Ausgaben in diesem Monat</div>';
+  // „Bereits gespart“ steht als eigene Zeile bei den Kategorien, zählt aber nicht zu den Ausgaben
+  const cats = Object.entries(s.byCat).sort((a,b)=>b[1]-a[1]), cmax = Math.max(cats[0] ? cats[0][1] : 0, s.sv, 1);
+  $('#cats').innerHTML = (cats.length ? '' : '<div class="empty" style="padding:10px 0">Noch keine Ausgaben in diesem Monat</div>') + cats.map(([c,v]) => `<div class="c"><span>${esc(c)}</span><div class="bar"><i style="width:${v/cmax*100}%"></i></div><span class="mono" style="text-align:right">${eur(v,0)}</span></div>`).join('')
+      + `<div class="c" style="${cats.length ? 'border-top:1px dashed var(--line);margin-top:4px;padding-top:8px' : ''}"><span>Bereits gespart</span><div class="bar"><i style="width:${s.sv/cmax*100}%;background:var(--good)"></i></div><span class="mono good" style="text-align:right">${eur(s.sv,0)}</span></div>`;
 
   // Buchungen
-  const list = D.tx.filter(t => t.date.startsWith(mk)).sort((a,b)=>b.date.localeCompare(a.date));
+  const list = monthTx(mk).sort((a,b)=>b.date.localeCompare(a.date));
   $('#txs').innerHTML = list.length ? list.map(t => `<div class="it">
-    <div class="grow"><div>${esc(t.note || t.cat)}</div><div class="mute" style="font-size:12px">${esc(t.cat)} · ${fmtDate(t.date,{day:'2-digit',month:'short'})}</div></div>
-    <span class="tx-amt ${t.type==='in'?'good':''}">${t.type==='in'?'+':'−'}${eur(t.amount)}</span>
-    <button class="ghost sm" data-edtx="${t.id}" title="Bearbeiten">✎</button><button class="ghost sm danger" data-del="${t.id}" title="Löschen">✕</button></div>`).join('')
+    <div class="grow"><div>${esc(t.note || t.cat)}${t.planned ? ` <span class="chip">${t.past ? 'schon gekommen' : 'geplant'}</span>` : ''}</div><div class="mute" style="font-size:12px">${esc(t.cat)} · ${fmtDate(t.date,{day:'2-digit',month:'short'})}${t.rec ? ' · ↻' : ''}</div></div>
+    <span class="tx-amt ${t.type==='in'?'good':t.type==='save'?'acc':''}">${t.type==='in'?'+':t.type==='save'?'→ ':'−'}${eur(t.amount)}</span>
+    ${t.planned ? `<button class="ghost sm" data-redit="${t.rec}" title="Wiederkehrende Buchung bearbeiten">✎</button>` : `${t.type==='save' ? '' : `<button class="ghost sm" data-edtx="${t.id}" title="Bearbeiten">✎</button>`}<button class="ghost sm danger" data-del="${t.id}" title="Löschen">✕</button>`}</div>`).join('')
     : '<div class="empty">Keine Buchungen</div>';
 
   // Ziele (erreichte einmal feiern, dann nicht mehr auf der Startseite melden)
   D.goals.filter(g => g.saved >= g.target && !g.seen).forEach(g => { g.seen = true; toast('Sparziel erreicht: ' + g.name); save(); });
+  const gm = {}; for (const r of D.rec) if (r.type === 'save' && r.goal && nextDate(r)) gm[r.goal] = (gm[r.goal] || 0) + r.amount / r.every;
   $('#goals').innerHTML = D.goals.length ? D.goals.map(g => {
-    const pct = Math.min(100, g.saved / g.target * 100);
+    const pct = Math.min(100, g.saved / g.target * 100), mo = gm[g.id], left = Math.max(0, g.target - g.saved);
     return `<div class="goal"><div class="row between"><b>${esc(g.name)}</b><span class="mono mute" style="font-size:12px">${eur(g.saved,0)} / ${eur(g.target,0)}</span></div>
       <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
-      <div class="row"><span class="mute" style="font-size:12px">${pct.toFixed(0)} %</span><span class="grow"></span>
+      <div class="row"><span class="mute" style="font-size:12px">${pct.toFixed(0)} %${mo ? ` · <span>+${eur(mo, 0)} pro Monat</span>${left ? ` · <span>noch</span> ${Math.ceil(left / mo)} <span>Monate</span>` : ''}` : ''}</span><span class="grow"></span>
       <button class="sm" data-dep="${g.id}">+ Einzahlen</button><button class="sm ghost" data-gedit="${g.id}" title="Bearbeiten">✎</button><button class="sm ghost danger" data-gdel="${g.id}">✕</button></div></div>`;
   }).join('') : '<div class="empty">Leg ein Ziel an, z. B. Notgroschen</div>';
+  renderRecs();
 }
 
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.del) { if (!confirm('Buchung löschen?')) return; D.tx = D.tx.filter(x => x.id !== t.dataset.del); if (editTx === t.dataset.del) resetForm(); save(); render(); }
-  if (t.dataset.edtx) { const x = D.tx.find(y => y.id === t.dataset.edtx); editTx = x.id; setType(x.type); $('#cat').value = x.cat; $('#amt').value = String(x.amount).replace('.', ',');
+  if (t.dataset.del) { if (!confirm('Buchung löschen?')) return; const old = D.tx.find(x => x.id === t.dataset.del); if (old && old.type === 'save' && old.goal) { const g = D.goals.find(x => x.id === old.goal); if (g) g.saved = Math.max(0, g.saved - old.amount); } D.tx = D.tx.filter(x => x.id !== t.dataset.del); if (editTx === t.dataset.del) resetForm(); save(); render(); }
+  if (t.dataset.edtx) { const x = D.tx.find(y => y.id === t.dataset.edtx); editTx = x.id; $('#repWrap').classList.add('hide'); setType(x.type); $('#cat').value = x.cat; $('#amt').value = String(x.amount).replace('.', ',');
     $('#note').value = x.note || ''; $('#date').value = x.date; $('#txBtn').textContent = 'Änderung speichern'; $('#txCancel').classList.remove('hide'); $('#amt').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  if (t.dataset.gedit) { const g = D.goals.find(x => x.id === t.dataset.gedit); editGoal = g.id; const f = $('#goalDlg').querySelector('form'); f.gname.value = g.name; f.gtarget.value = String(g.target).replace('.', ','); f.saved.value = String(g.saved).replace('.', ','); $('#goalDlg').showModal(); }
+  if (t.dataset.gedit) { const g = D.goals.find(x => x.id === t.dataset.gedit); editGoal = g.id; const f = $('#goalDlg').querySelector('form'); f.gname.value = g.name; f.gtarget.value = String(g.target).replace('.', ','); f.saved.value = String(g.saved).replace('.', ','); const mr = goalRec(g.id); f.gmonthly.value = mr ? String(mr.amount).replace('.', ',') : ''; $('#goalDlg').showModal(); }
+  if (t.dataset.redit) openRec(D.rec.find(x => x.id === t.dataset.redit));
+  if (t.dataset.rdel && confirm('Wiederkehrende Buchung löschen? Bereits eingetragene Buchungen bleiben.')) { D.rec = D.rec.filter(x => x.id !== t.dataset.rdel); save(); render(); }
   if (t.dataset.gdel && confirm('Ziel löschen?')) { D.goals = D.goals.filter(x => x.id !== t.dataset.gdel); save(); render(); }
   if (t.dataset.dep) { const g = D.goals.find(x => x.id === t.dataset.dep); const v = pf(prompt('Wie viel einzahlen (€)?', '50') || 0); if (v) { g.saved += v; save(); render(); toast('Eingezahlt'); } }
 });
@@ -161,14 +215,99 @@ $('#addGoal').onclick = () => { editGoal = null; const d = $('#goalDlg'); d.quer
 $('#txCancel').onclick = resetForm;
 $('#goalDlg').addEventListener('close', () => {
   const d = $('#goalDlg'); if (d.returnValue !== 'ok') return; const f = d.querySelector('form');
-  const v = { name: f.gname.value, target: pf(f.gtarget.value), saved: pf(f.saved.value) };
-  if (editGoal) { const g = D.goals.find(x => x.id === editGoal); Object.assign(g, v); if (g.saved < g.target) g.seen = false; } else D.goals.push({ id: uid(), ...v }); save(); render();
+  const v = { name: f.gname.value, target: pf(f.gtarget.value), saved: pf(f.saved.value) }, monthly = pf(f.gmonthly.value), id = editGoal || uid();
+  if (editGoal) { const g = D.goals.find(x => x.id === editGoal); Object.assign(g, v); if (g.saved < g.target) g.seen = false; } else D.goals.push({ id, ...v });
+  // Feste monatliche Einzahlung = wiederkehrende Spar-Buchung auf dieses Ziel (leer oder 0 entfernt sie)
+  const mr = goalRec(id);
+  if (monthly > 0) { if (mr) mr.amount = monthly; else D.rec.push({ id: uid(), type: 'save', amount: monthly, cat: 'Sparen', note: v.name, every: 1, start: ymd(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1)), goal: id }); }
+  else if (mr) D.rec = D.rec.filter(x => x !== mr);
+  save(); render();
 });
 $('#csv').onclick = () => {
-  const rows = [['Datum','Typ','Kategorie','Notiz','Betrag']].concat(D.tx.sort((a,b)=>a.date.localeCompare(b.date)).map(t => [t.date, t.type==='in'?'Einnahme':'Ausgabe', t.cat, t.note, String(t.amount).replace('.',',')]));
+  const rows = [['Datum','Typ','Kategorie','Notiz','Betrag']].concat(D.tx.sort((a,b)=>a.date.localeCompare(b.date)).map(t => [t.date, t.type==='in'?'Einnahme':t.type==='save'?'Sparen':'Ausgabe', t.cat, t.note, String(t.amount).replace('.',',')]));
   download('finanzen.csv', '﻿' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'), 'text/csv');
 };
 
-(async () => { $('#date').value = today(); fillCats(); D = await Store.get('finanzen', D); render(); })();
+// ---------- Wiederkehrende Buchungen ----------
+// Eine Vorlage (D.rec) erzeugt beim Öffnen alle fälligen Buchungen bis heute. Gemerkt wird nur das letzte erzeugte Datum (last),
+// damit eine gelöschte Buchung nicht wiederkommt. type: out | in | save (festes Sparen, optional auf ein Sparziel).
+const addMonths = (s, m) => { const d = parseYmd(s), day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + m); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return ymd(d); };
+const goalRec = id => D.rec.find(r => r.type === 'save' && r.goal === id && r.every === 1 && nextDate(r));
+const EVERY = { 1: 'monatlich', 3: 'vierteljährlich', 6: 'halbjährlich', 12: 'jährlich' };
+function nextDate(r) { const t = today(); for (let k = 0; k < 800; k++) { const d = addMonths(r.start, k * r.every); if (r.end && d > r.end) return null; if (d > t && !(r.last && d <= r.last)) return d; } return null; }
+function genRecs() {
+  const t = today(); let n = 0;
+  for (const r of D.rec) for (let k = 0; k < 800; k++) {
+    const date = addMonths(r.start, k * r.every); if (date > t || (r.end && date > r.end)) break;
+    if (r.last && date <= r.last) continue;
+    const x = { id: uid(), type: r.type, amount: r.amount, cat: r.type === 'save' ? 'Sparen' : r.cat, note: r.note || '', date, rec: r.id };
+    if (r.type === 'save') { const g = r.goal && D.goals.find(y => y.id === r.goal); if (g) { g.saved += r.amount; x.goal = g.id; if (g.saved < g.target) g.seen = false; } }
+    D.tx.push(x); r.last = date; n++;
+  }
+  return n;
+}
+// Aus dem Abo-Killer übernommene Vorlagen enden, wenn das Abo dort gekündigt oder gelöscht wird (und starten wieder, wenn es reaktiviert wird)
+async function syncAbos() {
+  if (!D.rec.some(r => r.aboId)) return false;
+  const A = await Store.get('abos', { abos: [] }).catch(() => null); if (!A) return false; let ch = false;
+  for (const r of D.rec) if (r.aboId) {
+    const a = (A.abos || []).find(x => x.id === r.aboId);
+    if (!a || a.cancelled) { if (!r.end) { r.end = a ? a.cancelled : today(); r.endBy = 'abo'; ch = true; } }
+    else if (r.endBy === 'abo') { delete r.end; delete r.endBy; ch = true; }
+  }
+  return ch;
+}
+function renderRecs() {
+  const act = D.rec.filter(nextDate), per = t => act.filter(r => r.type === t).reduce((a, r) => a + r.amount / r.every, 0);
+  const i = per('in'), o = per('out'), v = per('save');
+  $('#recSum').innerHTML = act.length ? `<div class="stack" style="gap:3px;font-size:13px;margin-bottom:10px">
+    ${i ? `<div class="row between"><span>Einnahmen</span><span class="mono good">+${eur(i)}</span></div>` : ''}
+    ${o ? `<div class="row between"><span>Ausgaben</span><span class="mono">−${eur(o)}</span></div>` : ''}
+    ${v ? `<div class="row between"><span>Gespart</span><span class="mono acc">→ ${eur(v)}</span></div>` : ''}
+    ${i ? `<div class="row between" style="border-top:1px solid var(--line);padding-top:4px"><b>Bleibt nach festen Kosten</b><b class="mono ${i - o - v >= 0 ? 'acc' : 'bad'}">${eur(i - o - v)}</b></div>` : ''}
+    <div class="mute" style="font-size:11px">pro Monat, Quartals- und Jahresbeträge umgerechnet</div></div>` : '';
+  const list = [...D.rec].sort((a, b) => (!nextDate(a) - !nextDate(b)) || (nextDate(a) || '').localeCompare(nextDate(b) || ''));
+  $('#recs').innerHTML = list.length ? `<div class="list">${list.map(r => {
+    const n = nextDate(r), g = r.type === 'save' && r.goal && D.goals.find(y => y.id === r.goal);
+    return `<div class="it" style="${n ? '' : 'opacity:.55'}"><div class="grow"><div><span translate="no">${esc(r.note || r.cat)}</span>${r.aboId ? ' <span class="chip">Abo</span>' : ''}</div>
+      <div class="mute" style="font-size:12px"><span>${r.type === 'save' ? 'Sparen' : r.type === 'in' ? 'Einnahme' : 'Ausgabe'}</span>${g ? ` → <span translate="no">${esc(g.name)}</span>` : ''} · <span>${EVERY[r.every]}</span> · ${n ? `<span>nächste Buchung</span> ${fmtDate(n, { day: '2-digit', month: 'short' })}` : '<span>beendet</span>'}</div></div>
+      <span class="tx-amt ${r.type === 'in' ? 'good' : r.type === 'save' ? 'acc' : ''}">${r.type === 'in' ? '+' : r.type === 'save' ? '→ ' : '−'}${eur(r.amount)}</span>
+      <button class="ghost sm" data-redit="${r.id}" title="Bearbeiten">✎</button><button class="ghost sm danger" data-rdel="${r.id}" title="Löschen">✕</button></div>`; }).join('')}</div>`
+    : '<div class="empty">Miete, Gehalt, Sparrate oder Abos, die jeden Monat gleich sind</div>';
+}
+let editRec = null; const rf = () => $('#recForm');
+function recKind() { const f = rf(), t = f.rtype.value; f.rcat.innerHTML = (CATS[t] || []).map(c => `<option>${c}</option>`).join(''); $('#rcatW').classList.toggle('hide', t === 'save'); $('#rgoalW').classList.toggle('hide', t !== 'save'); }
+function openRec(r) {
+  editRec = r ? r.id : null; const f = rf(); f.reset(); $('#recT').textContent = r ? 'Wiederkehrende Buchung bearbeiten' : 'Neue wiederkehrende Buchung';
+  f.rgoal.innerHTML = '<option value="">kein Sparziel</option>' + D.goals.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join('');
+  f.rtype.value = r ? r.type : 'out'; recKind();
+  if (r) { f.ramt.value = String(r.amount).replace('.', ','); if (r.type !== 'save') f.rcat.value = r.cat; f.rgoal.value = r.goal || ''; f.rnote.value = r.note || ''; f.revery.value = r.every; f.rstart.value = nextDate(r) || r.start; f.rend.value = r.end || ''; }
+  else f.rstart.value = ymd(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1));
+  $('#recDlg').showModal();
+}
+$('#addRec').onclick = () => openRec();
+rf().rtype.onchange = recKind;
+$('#recDlg').addEventListener('close', () => {
+  if ($('#recDlg').returnValue !== 'ok') return; const f = rf(), type = f.rtype.value, amount = pf(f.ramt.value); if (!(amount > 0)) return toast('Betrag fehlt');
+  const v = { type: type === 'out' && f.rcat.value === 'Bereits gespart' ? 'save' : type, amount, cat: type === 'save' ? 'Sparen' : f.rcat.value, note: f.rnote.value.trim(), every: +f.revery.value, start: f.rstart.value, end: f.rend.value || null, goal: type === 'save' && f.rgoal.value || null };
+  if (v.type === 'save') v.cat = 'Sparen';
+  if (v.end && v.end < v.start) return toast('„Bis“ liegt vor dem Start');
+  if (editRec) { const r = D.rec.find(x => x.id === editRec); Object.assign(r, v); if (!v.end) { delete r.end; delete r.endBy; } if (r.last && v.start > r.last) r.last = null; }
+  else D.rec.push({ id: uid(), ...v });
+  const n = genRecs(); save(); render(); toast(n ? 'Gespeichert, ' + n + ' Buchungen eingetragen' : 'Gespeichert');
+});
+$('#impAbos').onclick = async () => {
+  const A = await Store.get('abos', { abos: [] }), act = (A.abos || []).filter(a => !a.cancelled && a.price > 0 && a.interval > 0 && a.renew);
+  if (!act.length) return toast('Im Abo-Killer gibt es keine aktiven Abos');
+  const have = new Set(D.rec.map(r => r.aboId).filter(Boolean)), fresh = act.filter(a => !have.has(a.id));
+  if (!fresh.length) return toast('Alle aktiven Abos sind schon übernommen');
+  if (!confirm('Alle aktiven Abos aus dem Abo-Killer als wiederkehrende Ausgaben übernehmen? Sie werden zu ihrem Verlängerungsdatum gebucht, gekündigte Abos hören automatisch auf. Im Tab „Voraussichtlich“ siehst du sie schon vorher.')) return;
+  const t = today();
+  for (const a of fresh) { let k = 0, d = a.renew; while (d < t && k < 800) { k++; d = addMonths(a.renew, k * a.interval); } D.rec.push({ id: uid(), type: 'out', amount: a.price, cat: 'Abos', note: a.name, every: a.interval, start: d, aboId: a.id }); }
+  genRecs(); save(); render(); toast(fresh.length + ' Abos übernommen');
+};
+
+(async () => { $('#date').value = today(); fillCats(); D = await Store.get('finanzen', D); D.tx ||= []; D.goals ||= []; D.rec ||= [];
+  const ch = await syncAbos(), n = genRecs(); if (ch || n) save(); render(); if (n) toast(n + ' wiederkehrende Buchungen eingetragen'); })();
 </script>
 </body></html>

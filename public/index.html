@@ -417,7 +417,7 @@ const L = (id, html) => $$(`[data-live="${id}"]`).forEach(el => el.innerHTML = h
 async function live() {
   const seen = new Set(), setLive = (id, html) => { seen.add(id); L(id, html); };
   const T = today(), jobs = {
-    finanzen: async () => { const d = await get('finanzen', { tx: [] }); const mk = T.slice(0, 7); let s = 0; d.tx.forEach(t => { if (t.date.startsWith(mk)) s += t.type === 'in' ? t.amount : -t.amount; }); if (d.tx.length) setLive('finanzen', `<span class="dot"></span>Monat ${eur(s, 0)}`); },
+    finanzen: async () => { const d = await get('finanzen', { tx: [] }); const mk = T.slice(0, 7); let s = 0; d.tx.forEach(t => { if (t.date.startsWith(mk)) s += t.type === 'in' ? t.amount : t.type === 'save' ? 0 : -t.amount; }); if (d.tx.length) setLive('finanzen', `<span class="dot"></span>Monat ${eur(s, 0)}`); },
     abos: async () => { const d = await get('abos', { abos: [] }); const a = d.abos.filter(x => !x.cancelled); if (a.length) setLive('abos', `<span class="dot"></span>${a.length} Abos · ${eur(a.reduce((s, x) => s + x.price / x.interval, 0))}/Mon.`); },
     gewohnheiten: async () => { const d = await get('gewohnheiten', { habits: [] }); if (d.habits.length) setLive('gewohnheiten', `<span class="dot"></span>Heute ${d.habits.filter(h => h.done.includes(T)).length}/${d.habits.length}`); },
     aufgaben: async () => { const d = await get('aufgaben', { tasks: [] }); const o = d.tasks.filter(t => t.col !== 'fertig'); if (o.length) setLive('aufgaben', `<span class="dot"></span>${o.length} offen`); },
@@ -517,7 +517,7 @@ const PRODUCERS = {
   abos: async T => { const d = await get('abos', { abos: [] });
     const l = d.abos.filter(a => !a.cancelled).map(a => { let r = a.renew; while (r < T) r = addMonths(r, a.interval); let dl = minusN(r, a.notice, a.unit); if (dl < T) { r = addMonths(r, a.interval); dl = minusN(r, a.notice, a.unit); } return { a, days: daysBetween(T, dl) }; }).filter(x => x.days <= 14).sort((x, y) => x.days - y.days);
     return l.slice(0, 2).map(x => ({ text: `Frist: ${x.a.name}`, sub: 'kündigen oder behalten?', val: x.days ? `${x.days} T` : 'heute', bad: x.days <= 3 })); },
-  finanzen: async T => { const d = await get('finanzen', { tx: [], goals: [] }); const out = []; const mk = T.slice(0, 7); let i = 0, o = 0; d.tx.forEach(t => { if (t.date.startsWith(mk)) t.type === 'in' ? i += t.amount : o += t.amount; });
+  finanzen: async T => { const d = await get('finanzen', { tx: [], goals: [] }); const out = []; const mk = T.slice(0, 7); let i = 0, o = 0; d.tx.forEach(t => { if (t.date.startsWith(mk)) t.type === 'in' ? i += t.amount : t.type !== 'save' && (o += t.amount); });
     if (o > i && i > 0) out.push({ text: 'Mehr ausgegeben als eingenommen', sub: `diesen Monat ${eur(o - i, 0)} im Minus`, val: eur(i - o, 0), bad: true });
     (d.goals || []).filter(g => g.saved >= g.target && !g.seen).forEach(g => out.push({ text: `Sparziel erreicht: ${g.name}`, sub: eur(g.target, 0) + ' zusammen', val: '✓' }));
     return out; },

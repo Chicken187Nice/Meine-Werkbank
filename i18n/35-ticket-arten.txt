@@ -14,3 +14,4 @@ Zum Beispiel: Eine Kachel für meine Hausaufgaben.¦For example: A tile for my h
 Zum Beispiel: Wie kann ich mein Passwort ändern?¦For example: How can I change my password?¦Par exemple : comment changer mon mot de passe ?¦Por ejemplo: ¿cómo cambio mi contraseña?¦例：パスワードはどう変更しますか？¦例如：如何修改密码？
 Schreib, was du loswerden möchtest.¦Write whatever is on your mind.¦Écrivez ce que vous avez à dire.¦Escribe lo que quieras contarnos.¦伝えたいことを書いてください。¦写下你想说的话。
 Bitte eine Kategorie wählen¦Please choose a category¦Choisissez une catégorie¦Elige una categoría¦カテゴリを選択してください¦请选择类别
+(optional)¦(optional)¦(facultatif)¦(opcional)¦（任意）¦（可选）

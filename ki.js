@@ -171,7 +171,7 @@ module.exports = ({ on, send, err, json, readRaw, SEC, PUB, canApp, userDir, rea
       if (Object.keys(cats).length) out.push('Ausgaben dieses Monats je Kategorie: ' + Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${cut(k, 30)} ${eur(v)}`).join(', '));
       out.push(`Saldo aller Buchungen: ${eur(sum(tx, 'in') - sum(tx, 'out'))}`);
       for (const g of arr(d.goals)) out.push(`Sparziel ${cut(g.name)}: ${eur(g.saved)} von ${eur(g.target)}, es fehlen ${eur(Math.max(0, num(g.target) - num(g.saved)))}`);
-      for (const t of [...tx].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 12)) out.push(`Buchung ${when(t.date)}: ${t.type === 'in' ? 'Einnahme' : 'Ausgabe'} ${eur(t.amount)}, ${cut(t.cat, 30)} ${cut(t.note, 50)}`);
+      for (const t of [...tx].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 12)) out.push(`Buchung ${when(t.date)}: ${t.type === 'in' ? 'Einnahme' : t.type === 'save' ? 'Gespart' : 'Ausgabe'} ${eur(t.amount)}, ${cut(t.cat, 30)} ${cut(t.note, 50)}`);
       return out;
     },
     abos(d) {
