@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script><script src="/assets/tickets.js"></script>
+<title>Bug melden</title>
+</head><body>
+<main class="wrap">
+  <div class="page-head"><div><div class="label">Hilfe</div><h1>Bug melden</h1><p>Etwas funktioniert nicht? Melde es hier. Deine Tickets sehen nur du und die Admins.</p></div></div>
+  <div id="view"><div class="faint">Lädt …</div></div>
+</main>
+<script>
+WB.header('tickets');
+WBTickets({ admin: false });
+</script>
+</body></html>

@@ -1,0 +1,188 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Neue Startseite, AMP und Tickets (01.12.2026)
+Täglich¦Daily¦Au quotidien¦Diario¦毎日¦日常使用
+Termine, Aufgaben, Nachrichten¦Events, tasks, messages¦Rendez-vous, tâches, messages¦Citas, tareas, mensajes¦予定・タスク・メッセージ¦日程、任务、消息
+Berichtsheft, Schule, Lernen¦Records, school, learning¦Carnet, école, apprentissage¦Registro, escuela, aprendizaje¦研修記録・学校・学習¦培训记录、学校、学习
+Spielserver, System, Netz¦Game servers, system, network¦Serveurs de jeu, système, réseau¦Servidores de juego, sistema, red¦ゲームサーバー・システム・ネット¦游戏服务器、系统、网络
+Zuhause & Geld¦Home & money¦Maison et argent¦Hogar y dinero¦暮らしとお金¦家与财务
+Finanzen, Küche, Fahrzeug¦Finances, kitchen, vehicle¦Finances, cuisine, véhicule¦Finanzas, cocina, vehículo¦家計・キッチン・車¦财务、厨房、车辆
+Filme, Spiele, Reisen¦Films, games, trips¦Films, jeux, voyages¦Películas, juegos, viajes¦映画・ゲーム・旅行¦电影、游戏、旅行
+Planen & Wissen¦Planning & info¦Organiser et suivre¦Planificar e informarse¦計画と情報¦计划与资讯
+Routinen, Fokus, Links¦Routines, focus, links¦Routines, concentration, liens¦Rutinas, concentración, enlaces¦習慣・集中・リンク¦习惯、专注、链接
+Kleine Helfer¦Handy helpers¦Petits utilitaires¦Pequeñas ayudas¦便利ツール¦小工具
+Hilfe¦Help¦Aide¦Ayuda¦ヘルプ¦帮助
+Fehler melden¦Report problems¦Signaler un problème¦Informar de errores¦不具合の報告¦报告问题
+Meine Favoriten¦My favourites¦Mes favoris¦Mis favoritos¦お気に入り¦我的收藏
+Mit der Stecknadel an jeder Kachel wählst du sie aus¦Pick them with the pin on any tile¦Choisissez-les avec l'épingle de chaque tuile¦Elígelos con el pin de cada mosaico¦各タイルのピンで選べます¦用每个磁贴上的图钉来选择
+Bug melden¦Report a bug¦Signaler un bug¦Informar de un fallo¦不具合を報告¦报告错误
+Fehler melden und Antworten lesen¦Report bugs and read replies¦Signaler des bugs et lire les réponses¦Informa de fallos y lee respuestas¦不具合を報告して返信を読む¦报告错误并查看回复
+Ticket-Verwaltung¦Ticket management¦Gestion des tickets¦Gestión de tickets¦チケット管理¦工单管理
+Alle Meldungen bearbeiten¦Handle all reports¦Traiter tous les signalements¦Gestionar todos los avisos¦すべての報告に対応¦处理所有报告
+Spielserver starten und stoppen¦Start and stop game servers¦Démarrer et arrêter les serveurs de jeu¦Iniciar y parar servidores de juego¦ゲームサーバーの起動と停止¦启动和停止游戏服务器
+{0}/{1} Server laufen¦{0}/{1} servers running¦{0}/{1} serveurs actifs¦{0}/{1} servidores activos¦{0}/{1} サーバー稼働中¦{0}/{1} 个服务器运行中
+Antworten auf deine Meldungen¦Replies to your reports¦Réponses à vos signalements¦Respuestas a tus avisos¦報告への返信¦对你报告的回复
+Neue Tickets und neue Nachrichten darin¦New tickets and new messages in them¦Nouveaux tickets et nouveaux messages¦Tickets nuevos y mensajes nuevos¦新しいチケットとメッセージ¦新工单及其中的新消息
+Ticket #{0} von {1}¦Ticket #{0} from {1}¦Ticket #{0} de {1}¦Ticket #{0} de {1}¦チケット #{0}（{1}）¦工单 #{0}，来自 {1}
+Neues in deinem Ticket #{0}¦News in your ticket #{0}¦Du nouveau dans votre ticket #{0}¦Novedades en tu ticket #{0}¦チケット #{0} に新着¦你的工单 #{0} 有新消息
+Etwas funktioniert nicht? Melde es hier. Deine Tickets sehen nur du und die Admins.¦Something not working? Report it here. Only you and the admins can see your tickets.¦Un problème ? Signalez-le ici. Seuls vous et les admins voyez vos tickets.¦¿Algo no funciona? Avísalo aquí. Solo tú y los admins veis tus tickets.¦動かないものはここで報告。チケットはあなたと管理者だけが見られます。¦有功能不正常？在这里报告。只有你和管理员能看到你的工单。
+Alle gemeldeten Fehler: ansehen, antworten und den Status setzen.¦All reported bugs: view, reply and set the status.¦Tous les bugs signalés : consulter, répondre et changer le statut.¦Todos los fallos: ver, responder y cambiar el estado.¦報告された不具合の確認・返信・状態変更。¦所有已报告的错误：查看、回复并设置状态。
++ Neuen Bug melden¦+ Report a new bug¦+ Signaler un nouveau bug¦+ Informar de un fallo¦＋ 新しい不具合を報告¦+ 报告新错误
+Neuen Bug melden¦Report a new bug¦Signaler un nouveau bug¦Informar de un fallo nuevo¦新しい不具合を報告¦报告新错误
+Geht gar nicht¦Completely broken¦Totalement bloqué¦No funciona nada¦全く使えない¦完全无法使用
+Stört¦Annoying¦Gênant¦Molesta¦不便¦有影响
+Kleinigkeit¦Minor¦Détail¦Detalle¦軽微¦小问题
+PC oder Laptop¦PC or laptop¦PC ou portable¦PC o portátil¦PC・ノートPC¦台式机或笔记本
+Handy¦Phone¦Téléphone¦Móvil¦スマホ¦手机
+Tablet¦Tablet¦Tablette¦Tableta¦タブレット¦平板
+{0} neu¦{0} new¦{0} nouveau(x)¦{0} nuevo(s)¦新着 {0}¦{0} 条新消息
+Noch keine Tickets. Sobald jemand einen Bug meldet, steht er hier.¦No tickets yet. Reported bugs appear here.¦Aucun ticket. Les bugs signalés apparaîtront ici.¦Aún no hay tickets. Los fallos aparecerán aquí.¦チケットはまだありません。報告があるとここに表示されます。¦还没有工单。有人报告错误后会显示在这里。
+Du hast noch nichts gemeldet. Wenn etwas nicht funktioniert, sag hier Bescheid.¦You haven't reported anything yet. If something breaks, tell us here.¦Vous n'avez encore rien signalé. En cas de problème, dites-le ici.¦Aún no has avisado de nada. Si algo falla, dilo aquí.¦まだ報告はありません。不具合があればここで知らせてください。¦你还没有报告任何问题。如有故障请在此告知。
+Anmeldung / Konto¦Sign-in / account¦Connexion / compte¦Acceso / cuenta¦ログイン・アカウント¦登录／账户
+Bitte wählen¦Please choose¦Choisissez¦Elige una opción¦選択してください¦请选择
+Bitte fülle alle Felder aus. Danach kannst du im Ticket jederzeit noch etwas nachtragen.¦Please fill in all fields. You can add more to the ticket at any time afterwards.¦Remplissez tous les champs. Vous pourrez ensuite compléter le ticket à tout moment.¦Rellena todos los campos. Después puedes añadir más en el ticket.¦すべて入力してください。後からいつでも追記できます。¦请填写所有字段。之后可随时在工单中补充。
+Titel: Worum geht es in einem Satz?¦Title: what is it about, in one sentence?¦Titre : de quoi s'agit-il en une phrase ?¦Título: ¿de qué trata en una frase?¦タイトル：一言でいうと？¦标题：用一句话说明问题
+Wo tritt es auf?¦Where does it happen?¦Où cela se produit-il ?¦¿Dónde ocurre?¦どこで起きますか？¦在哪里出现？
+Wie schlimm ist es?¦How bad is it?¦Quelle gravité ?¦¿Qué tan grave es?¦影響の大きさは？¦有多严重？
+An welchem Gerät?¦On which device?¦Sur quel appareil ?¦¿En qué dispositivo?¦どの端末ですか？¦在哪个设备上？
+Was ist passiert?¦What happened?¦Que s'est-il passé ?¦¿Qué ha pasado?¦何が起きましたか？¦发生了什么？
+Was hättest du erwartet?¦What did you expect?¦Qu'attendiez-vous ?¦¿Qué esperabas?¦本来どうなるはずでしたか？¦你原本期望什么？
+So kann man es nachstellen¦Steps to reproduce¦Étapes pour reproduire¦Cómo reproducirlo¦再現手順¦复现步骤
+Zum Beispiel: Nach dem Speichern ist mein Eintrag verschwunden.¦For example: My entry disappeared after saving.¦Par exemple : mon entrée a disparu après l'enregistrement.¦Por ejemplo: mi entrada desapareció al guardar.¦例：保存したら項目が消えた。¦例如：保存后我的条目消失了。
+Zum Beispiel: Der Eintrag steht in der Liste.¦For example: The entry is in the list.¦Par exemple : l'entrée figure dans la liste.¦Por ejemplo: la entrada aparece en la lista.¦例：項目が一覧に表示される。¦例如：条目出现在列表中。
+1. Kachel öffnen  2. Auf … klicken  3. …¦1. Open tile  2. Click …  3. …¦1. Ouvrir la tuile  2. Cliquer sur …  3. …¦1. Abrir el mosaico  2. Pulsar …  3. …¦1. タイルを開く  2. …をクリック  3. …¦1. 打开磁贴  2. 点击……  3. ……
+Dein Browser wird mitgeschickt. Bitte keine Passwörter eintragen.¦Your browser type is sent along. Please don't enter passwords.¦Votre navigateur est transmis. N'indiquez aucun mot de passe.¦Se envía tu navegador. No escribas contraseñas.¦ブラウザー情報も送信されます。パスワードは書かないでください。¦会一并发送浏览器信息。请勿填写密码。
+Ticket absenden¦Submit ticket¦Envoyer le ticket¦Enviar ticket¦チケットを送信¦提交工单
+Danke, dein Ticket ist angekommen¦Thanks, your ticket has arrived¦Merci, votre ticket est arrivé¦Gracias, tu ticket ha llegado¦チケットを受け付けました¦已收到你的工单
+‹ Zur Übersicht¦‹ Back to overview¦‹ Retour à la liste¦‹ Volver a la lista¦‹ 一覧へ戻る¦‹ 返回列表
+Zur Übersicht¦Back to overview¦Retour à la liste¦Volver a la lista¦一覧へ¦返回列表
+Browser¦Browser¦Navigateur¦Navegador¦ブラウザー¦浏览器
+Ticket löschen¦Delete ticket¦Supprimer le ticket¦Eliminar ticket¦チケットを削除¦删除工单
+Nachrichten¦Messages¦Messages¦Mensajes¦メッセージ¦消息
+Antwort schreiben …¦Write a reply …¦Écrire une réponse …¦Escribe una respuesta …¦返信を書く…¦写回复……
+Etwas vergessen? Schreib es hier dazu …¦Forgot something? Add it here …¦Un oubli ? Ajoutez-le ici …¦¿Olvidaste algo? Añádelo aquí …¦書き忘れはここに追記…¦忘了什么？在这里补充……
+Dieses Ticket ist erledigt. Eine neue Nachricht öffnet es wieder.¦This ticket is done. A new message reopens it.¦Ce ticket est terminé. Un nouveau message le rouvre.¦Este ticket está resuelto. Un mensaje nuevo lo reabre.¦このチケットは完了しています。書き込むと再開します。¦此工单已完成。发送新消息会重新打开。
+Status: Offen¦Status: open¦Statut : ouvert¦Estado: abierto¦状態：未対応¦状态：未处理
+Status: In Arbeit¦Status: in progress¦Statut : en cours¦Estado: en curso¦状態：対応中¦状态：处理中
+Status: Erledigt¦Status: done¦Statut : terminé¦Estado: resuelto¦状態：完了¦状态：已完成
+Noch keine Antwort.¦No reply yet.¦Pas encore de réponse.¦Aún sin respuesta.¦返信はまだありません。¦暂无回复。
+Noch keine Antwort. Ein Admin meldet sich hier.¦No reply yet. An admin will answer here.¦Pas encore de réponse. Un admin répondra ici.¦Aún sin respuesta. Un admin contestará aquí.¦返信はまだです。管理者がここに返信します。¦暂无回复。管理员会在这里答复。
+Dieses Ticket mit allen Nachrichten löschen?¦Delete this ticket and all its messages?¦Supprimer ce ticket et tous ses messages ?¦¿Eliminar este ticket con todos sus mensajes?¦このチケットと全メッセージを削除しますか？¦删除此工单及其所有消息？
+Nicht gesendet: {0}¦Not sent: {0}¦Non envoyé : {0}¦No enviado: {0}¦送信できません：{0}¦未发送：{0}
+Bitte „Titel“ ausfüllen (4 bis 100 Zeichen)¦Please fill in "Title" (4 to 100 characters)¦Remplissez « Titre » (4 à 100 caractères)¦Rellena «Título» (de 4 a 100 caracteres)¦「タイトル」を入力してください（4～100文字）¦请填写“标题”（4 到 100 个字符）
+Bitte „Was ist passiert?“ ausfüllen (10 bis 4000 Zeichen)¦Please fill in "What happened?" (10 to 4000 characters)¦Remplissez « Que s'est-il passé ? » (10 à 4000 caractères)¦Rellena «¿Qué ha pasado?» (de 10 a 4000 caracteres)¦「何が起きましたか？」を入力してください（10～4000文字）¦请填写“发生了什么？”（10 到 4000 个字符）
+Bitte „Was hättest du erwartet?“ ausfüllen (3 bis 2000 Zeichen)¦Please fill in "What did you expect?" (3 to 2000 characters)¦Remplissez « Qu'attendiez-vous ? » (3 à 2000 caractères)¦Rellena «¿Qué esperabas?» (de 3 a 2000 caracteres)¦「本来どうなるはずでしたか？」を入力してください（3～2000文字）¦请填写“你原本期望什么？”（3 到 2000 个字符）
+Bitte „So kann man es nachstellen“ ausfüllen (3 bis 4000 Zeichen)¦Please fill in "Steps to reproduce" (3 to 4000 characters)¦Remplissez « Étapes pour reproduire » (3 à 4000 caractères)¦Rellena «Cómo reproducirlo» (de 3 a 4000 caracteres)¦「再現手順」を入力してください（3～4000文字）¦请填写“复现步骤”（3 到 4000 个字符）
+Bitte alle Auswahlfelder ausfüllen¦Please fill in all selection fields¦Remplissez toutes les listes de choix¦Rellena todos los campos de selección¦選択項目をすべて選んでください¦请填写所有选择项
+Du hast sehr viele offene Tickets. Warte, bis welche erledigt sind.¦You have too many open tickets. Wait until some are done.¦Vous avez trop de tickets ouverts. Attendez que certains soient traités.¦Tienes demasiados tickets abiertos. Espera a que se resuelvan.¦未完了のチケットが多すぎます。対応をお待ちください。¦你的未完成工单过多，请等待处理。
+Zu viele neue Tickets in einer Stunde, bitte später weiter¦Too many new tickets in one hour, please continue later¦Trop de nouveaux tickets en une heure, réessayez plus tard¦Demasiados tickets en una hora, continúa más tarde¦1時間あたりの作成数が上限です。後でお試しください¦一小时内新建工单过多，请稍后再试
+Der Ticket-Speicher ist voll. Ein Admin muss alte Tickets löschen.¦Ticket storage is full. An admin has to delete old tickets.¦La réserve de tickets est pleine. Un admin doit en supprimer.¦El almacén de tickets está lleno. Un admin debe borrar antiguos.¦保存上限です。管理者が古いチケットを削除してください。¦工单存储已满，需要管理员删除旧工单。
+Nachricht: 1 bis 4000 Zeichen¦Message: 1 to 4000 characters¦Message : 1 à 4000 caractères¦Mensaje: de 1 a 4000 caracteres¦メッセージは1～4000文字¦消息：1 到 4000 个字符
+Dieses Ticket ist voll, bitte ein neues anlegen¦This ticket is full, please create a new one¦Ce ticket est plein, créez-en un nouveau¦Este ticket está lleno, crea uno nuevo¦このチケットは上限です。新しく作成してください¦此工单已满，请新建一个
+Dieses Ticket gibt es nicht¦This ticket doesn't exist¦Ce ticket n'existe pas¦Este ticket no existe¦このチケットは存在しません¦该工单不存在
+Unbekannter Status¦Unknown status¦Statut inconnu¦Estado desconocido¦不明な状態です¦未知状态
+Deine Spielserver ansehen, starten und stoppen, direkt in der Werkbank.¦View, start and stop your game servers right here.¦Consultez, démarrez et arrêtez vos serveurs de jeu ici.¦Mira, inicia y para tus servidores de juego aquí.¦ゲームサーバーの確認・起動・停止をここで。¦直接在这里查看、启动和停止游戏服务器。
+{0} von {1} Servern laufen¦{0} of {1} servers running¦{0} serveurs actifs sur {1}¦{0} de {1} servidores activos¦{1} 台中 {0} 台が稼働中¦{1} 个服务器中有 {0} 个在运行
+Dein AMP-Konto sieht keine Instanzen.¦Your AMP account sees no instances.¦Votre compte AMP ne voit aucune instance.¦Tu cuenta AMP no ve instancias.¦このAMPアカウントにはインスタンスがありません。¦你的 AMP 账户看不到任何实例。
+CPU¦CPU¦CPU¦CPU¦CPU¦CPU
+Spieler¦Players¦Joueurs¦Jugadores¦プレイヤー¦玩家
+Spieler online¦Players online¦Joueurs en ligne¦Jugadores en línea¦オンラインのプレイヤー¦在线玩家
+Instanz starten¦Start instance¦Démarrer l'instance¦Iniciar instancia¦インスタンス起動¦启动实例
+Server starten¦Start server¦Démarrer le serveur¦Iniciar servidor¦サーバー起動¦启动服务器
+Neu starten¦Restart¦Redémarrer¦Reiniciar¦再起動¦重启
+Stoppen¦Stop¦Arrêter¦Parar¦停止¦停止
+Instanz neu starten¦Restart instance¦Redémarrer l'instance¦Reiniciar instancia¦インスタンス再起動¦重启实例
+Instanz aus¦Instance off¦Instance éteinte¦Instancia apagada¦インスタンス停止¦实例关闭
+startet¦starting¦démarrage¦iniciando¦起動中¦启动中
+stoppt¦stopping¦arrêt en cours¦parando¦停止処理中¦停止中
+schläft ein¦going to sleep¦mise en veille¦entrando en reposo¦スリープ移行中¦即将休眠
+schläft¦sleeping¦en veille¦en reposo¦スリープ中¦休眠中
+wartet¦waiting¦en attente¦esperando¦待機中¦等待中
+wird installiert¦installing¦installation¦instalando¦インストール中¦安装中
+wird aktualisiert¦updating¦mise à jour¦actualizando¦更新中¦更新中
+wartet auf Eingabe¦awaiting input¦attend une saisie¦esperando entrada¦入力待ち¦等待输入
+Wartung¦Maintenance¦Maintenance¦Mantenimiento¦メンテナンス¦维护
+Adresse kopiert¦Address copied¦Adresse copiée¦Dirección copiada¦アドレスをコピーしました¦地址已复制
+‹ Alle Server¦‹ All servers¦‹ Tous les serveurs¦‹ Todos los servidores¦‹ すべてのサーバー¦‹ 所有服务器
+Befehl an den Server …¦Command to the server …¦Commande au serveur …¦Comando al servidor …¦サーバーへのコマンド…¦发送给服务器的命令……
+Befehl an den Server¦Command to the server¦Commande au serveur¦Comando al servidor¦サーバーへのコマンド¦发送给服务器的命令
+Es erscheinen die Zeilen, die ab dem Öffnen dieser Seite dazukommen. Befehle stehen im Protokoll.¦Shows lines added since this page was opened. Commands are logged.¦Affiche les lignes ajoutées depuis l'ouverture. Les commandes sont journalisées.¦Muestra las líneas desde que abriste la página. Los comandos se registran.¦このページを開いた後の行が表示されます。コマンドは記録されます。¦显示打开本页后新增的行。命令会被记录。
+Noch keine neuen Zeilen.¦No new lines yet.¦Pas encore de nouvelles lignes.¦Aún no hay líneas nuevas.¦新しい行はまだありません。¦暂无新内容。
+Die Instanz ist aus.¦The instance is off.¦L'instance est éteinte.¦La instancia está apagada.¦インスタンスは停止しています。¦实例已关闭。
+Spielserver „{0}“ stoppen?¦Stop game server "{0}"?¦Arrêter le serveur « {0} » ?¦¿Parar el servidor «{0}»?¦サーバー「{0}」を停止しますか？¦停止游戏服务器“{0}”？
+Spielserver „{0}“ neu starten?¦Restart game server "{0}"?¦Redémarrer le serveur « {0} » ?¦¿Reiniciar el servidor «{0}»?¦サーバー「{0}」を再起動しますか？¦重启游戏服务器“{0}”？
+Instanz „{0}“ ausschalten? Der Spielserver darin wird beendet.¦Turn off instance "{0}"? Its game server will be stopped.¦Éteindre l'instance « {0} » ? Son serveur de jeu sera arrêté.¦¿Apagar la instancia «{0}»? Su servidor se detendrá.¦インスタンス「{0}」を停止しますか？中のサーバーも終了します。¦关闭实例“{0}”？其中的游戏服务器会被结束。
+Instanz „{0}“ neu starten? Der Spielserver darin wird dabei beendet.¦Restart instance "{0}"? Its game server will be stopped.¦Redémarrer l'instance « {0} » ? Son serveur de jeu sera arrêté.¦¿Reiniciar la instancia «{0}»? Su servidor se detendrá.¦インスタンス「{0}」を再起動しますか？中のサーバーは一度終了します。¦重启实例“{0}”？其中的游戏服务器会被结束。
+Auftrag ist bei AMP. Der Stand ändert sich gleich.¦AMP received the request. The status will change shortly.¦Demande transmise à AMP. Le statut va changer.¦AMP ha recibido la orden. El estado cambiará pronto.¦AMPに送信しました。まもなく状態が変わります。¦请求已发送给 AMP，状态即将更新。
+AMP nicht erreichbar¦AMP not reachable¦AMP inaccessible¦AMP no disponible¦AMPに接続できません¦无法连接 AMP
+AMP antwortet gerade nicht. Läuft der Dienst auf dem Server?¦AMP is not responding. Is the service running on the server?¦AMP ne répond pas. Le service tourne-t-il sur le serveur ?¦AMP no responde. ¿Está activo el servicio?¦AMPが応答しません。サービスは起動していますか？¦AMP 没有响应。服务器上的服务在运行吗？
+In der Werkbank ist keine AMP-Adresse eingetragen.¦No AMP address is configured.¦Aucune adresse AMP n'est configurée.¦No hay dirección de AMP configurada.¦AMPのアドレスが設定されていません。¦未配置 AMP 地址。
+Mit AMP verbinden¦Connect to AMP¦Se connecter à AMP¦Conectar con AMP¦AMPに接続¦连接 AMP
+Melde dich einmal mit deinem eigenen AMP-Konto an. Passwort und Code werden nicht gespeichert, nur ein Zugangs-Token auf dem Server.¦Sign in once with your own AMP account. Password and code are not stored, only an access token on the server.¦Connectez-vous une fois avec votre compte AMP. Ni mot de passe ni code ne sont conservés, seulement un jeton sur le serveur.¦Entra una vez con tu cuenta AMP. No se guardan contraseña ni código, solo un token en el servidor.¦自分のAMPアカウントで一度ログインします。パスワードとコードは保存されず、トークンのみサーバーに保存されます。¦用你自己的 AMP 账户登录一次。不会保存密码和验证码，只在服务器上保存访问令牌。
+AMP-Benutzername¦AMP username¦Nom d'utilisateur AMP¦Usuario de AMP¦AMPユーザー名¦AMP 用户名
+AMP-Passwort¦AMP password¦Mot de passe AMP¦Contraseña de AMP¦AMPパスワード¦AMP 密码
+Code aus der Authenticator-App (AMP)¦Code from the authenticator app (AMP)¦Code de l'application d'authentification (AMP)¦Código de la app de autenticación (AMP)¦認証アプリのコード（AMP）¦验证器应用中的代码（AMP）
+Verbindung zu AMP trennen?¦Disconnect from AMP?¦Se déconnecter d'AMP ?¦¿Desconectar de AMP?¦AMPとの接続を解除しますか？¦断开与 AMP 的连接？
+AMP ist nicht eingerichtet (WB_AMP_URL fehlt)¦AMP is not set up (WB_AMP_URL missing)¦AMP n'est pas configuré (WB_AMP_URL manquant)¦AMP no está configurado (falta WB_AMP_URL)¦AMPが未設定です（WB_AMP_URL）¦未配置 AMP（缺少 WB_AMP_URL）
+AMP ist gerade nicht erreichbar¦AMP is currently unreachable¦AMP est momentanément inaccessible¦AMP no está disponible ahora¦現在AMPに接続できません¦暂时无法连接 AMP
+AMP antwortet mit Fehler {0}¦AMP returned error {0}¦AMP renvoie l'erreur {0}¦AMP devuelve el error {0}¦AMPがエラー {0} を返しました¦AMP 返回错误 {0}
+Unverständliche Antwort von AMP¦Unreadable response from AMP¦Réponse AMP illisible¦Respuesta de AMP ilegible¦AMPの応答を解釈できません¦无法解析 AMP 的响应
+Noch nicht mit AMP verbunden¦Not connected to AMP yet¦Pas encore connecté à AMP¦Aún sin conexión con AMP¦AMPに未接続です¦尚未连接 AMP
+AMP-Anmeldung abgelaufen, bitte neu verbinden¦AMP sign-in expired, please reconnect¦Connexion AMP expirée, reconnectez-vous¦La sesión de AMP caducó, vuelve a conectar¦AMPのログインが切れました。再接続してください¦AMP 登录已过期，请重新连接
+Dein AMP-Konto darf das nicht¦Your AMP account isn't allowed to do that¦Votre compte AMP n'en a pas le droit¦Tu cuenta AMP no puede hacer eso¦このAMPアカウントには権限がありません¦你的 AMP 账户无权执行
+AMP meldet: {0}¦AMP says: {0}¦AMP indique : {0}¦AMP indica: {0}¦AMPからの通知：{0}¦AMP 提示：{0}
+AMP lehnt das ab: {0}¦AMP refused: {0}¦AMP refuse : {0}¦AMP lo rechaza: {0}¦AMPが拒否しました：{0}¦AMP 拒绝：{0}
+AMP gibt für diese Instanz keinen Zugang¦AMP grants no access to this instance¦AMP ne donne pas accès à cette instance¦AMP no da acceso a esta instancia¦このインスタンスへのアクセスがありません¦AMP 未授予该实例的访问权限
+Die Instanz lehnt die Anmeldung ab¦The instance refused the sign-in¦L'instance refuse la connexion¦La instancia rechaza el acceso¦インスタンスがログインを拒否しました¦实例拒绝登录
+Diese Instanz gibt es nicht¦This instance doesn't exist¦Cette instance n'existe pas¦Esta instancia no existe¦このインスタンスはありません¦该实例不存在
+Diese Instanz ist in AMP gesperrt¦This instance is locked in AMP¦Cette instance est bloquée dans AMP¦Esta instancia está bloqueada en AMP¦AMPでロックされています¦该实例在 AMP 中被锁定
+Starte zuerst die Instanz¦Start the instance first¦Démarrez d'abord l'instance¦Inicia primero la instancia¦先にインスタンスを起動してください¦请先启动实例
+Befehl: 1 bis 500 Zeichen¦Command: 1 to 500 characters¦Commande : 1 à 500 caractères¦Comando: de 1 a 500 caracteres¦コマンドは1～500文字¦命令：1 到 500 个字符
+Bitte AMP-Name und Passwort eingeben¦Please enter AMP name and password¦Saisissez le nom et le mot de passe AMP¦Escribe usuario y contraseña de AMP¦AMPの名前とパスワードを入力してください¦请输入 AMP 用户名和密码
+Richte zuerst in AMP selbst die Zwei-Faktor-Anmeldung ein¦Set up two-factor sign-in in AMP first¦Configurez d'abord la double authentification dans AMP¦Configura primero el doble factor en AMP¦先にAMPで二要素認証を設定してください¦请先在 AMP 中设置双重验证
+Ändere zuerst in AMP selbst dein Passwort¦Change your password in AMP first¦Changez d'abord votre mot de passe dans AMP¦Cambia primero tu contraseña en AMP¦先にAMPでパスワードを変更してください¦请先在 AMP 中修改密码
+AMP lehnt die Anmeldung ab. Stimmt der Code?¦AMP refused the sign-in. Is the code correct?¦AMP refuse la connexion. Le code est-il correct ?¦AMP rechaza el acceso. ¿Es correcto el código?¦ログインできません。コードは正しいですか？¦AMP 拒绝登录。代码正确吗？
+AMP lehnt Name oder Passwort ab¦AMP refused name or password¦AMP refuse le nom ou le mot de passe¦AMP rechaza usuario o contraseña¦名前かパスワードが違います¦AMP 拒绝了用户名或密码
+AMP hat kein dauerhaftes Zugangs-Token geliefert¦AMP returned no permanent access token¦AMP n'a fourni aucun jeton permanent¦AMP no entregó un token permanente¦AMPが継続トークンを返しませんでした¦AMP 未返回长期访问令牌
+AMP verbinden¦Connect AMP¦Connecter AMP¦Conectar AMP¦AMP接続¦连接 AMP
+AMP verbunden¦AMP connected¦AMP connecté¦AMP conectado¦AMPに接続¦已连接 AMP
+AMP getrennt¦AMP disconnected¦AMP déconnecté¦AMP desconectado¦AMP接続解除¦已断开 AMP
+AMP-Anmeldung fehlgeschlagen¦AMP sign-in failed¦Échec de connexion AMP¦Fallo de acceso a AMP¦AMPログイン失敗¦AMP 登录失败
+Spielserver gesteuert¦Game server controlled¦Serveur de jeu piloté¦Servidor de juego controlado¦ゲームサーバー操作¦操作游戏服务器
+Befehl an Spielserver¦Command to game server¦Commande au serveur de jeu¦Comando al servidor de juego¦サーバーへのコマンド¦向游戏服务器发送命令
+AMP gesperrt: zu viele Fehlversuche¦AMP locked: too many failed attempts¦AMP bloqué : trop d'échecs¦AMP bloqueado: demasiados fallos¦AMPロック：失敗が多すぎます¦AMP 已锁定：失败次数过多
+Neues Ticket¦New ticket¦Nouveau ticket¦Ticket nuevo¦新規チケット¦新工单
+Ticket-Status geändert¦Ticket status changed¦Statut du ticket modifié¦Estado del ticket cambiado¦チケット状態の変更¦工单状态已更改
+Ticket gelöscht¦Ticket deleted¦Ticket supprimé¦Ticket eliminado¦チケット削除¦工单已删除
+online¦online¦en ligne¦en línea¦オンライン¦在线
+Organisieren¦Organise¦Organiser¦Organizar¦整理¦日程与任务
+Austausch & Auskunft¦Talk & info¦Échanger et s'informer¦Hablar e informarse¦会話と情報¦交流与查询
+Nachweise & Schule¦Records & school¦Justificatifs et école¦Registros y escuela¦記録と学校¦记录与学校
+Lernen & Bewerben¦Learning & applying¦Apprendre et postuler¦Aprender y postular¦学習と応募¦学习与求职
+Spielserver¦Game servers¦Serveurs de jeu¦Servidores de juego¦ゲームサーバー¦游戏服务器
+Überwachung¦Monitoring¦Surveillance¦Supervisión¦監視¦监控
+Pflege¦Maintenance¦Entretien¦Mantenimiento¦保守¦维护管理
+Netzwerk¦Network¦Réseau¦Red¦ネットワーク¦网络
+Geld & Post¦Money & mail¦Argent et courrier¦Dinero y correo¦お金と郵便¦财务与包裹
+Haus & Fahrzeug¦Home & vehicle¦Maison et véhicule¦Hogar y vehículo¦住まいと車¦家居与车辆
+Schauen & Spielen¦Watch & play¦Regarder et jouer¦Ver y jugar¦視聴と遊び¦观看与游戏
+Unterwegs & Stil¦Out & style¦Sorties et style¦Fuera y estilo¦お出かけとスタイル¦出行与风格
+Gewohnheiten & Fokus¦Habits & focus¦Habitudes et concentration¦Hábitos y enfoque¦習慣と集中¦习惯与专注
+Wissen & Links¦Knowledge & links¦Savoir et liens¦Saber y enlaces¦知識とリンク¦知识与链接
+Entwickeln¦Development¦Développement¦Desarrollo¦開発¦开发
+Weitere¦More¦Autres¦Más¦その他¦其他
+Kacheln anordnen¦Arrange tiles¦Organiser les tuiles¦Ordenar mosaicos¦タイルを並べ替え¦排列磁贴
+Kacheln verschieben, auch in andere Unterkategorien¦Move tiles, also into other subcategories¦Déplacer les tuiles, aussi vers d'autres sous-catégories¦Mover mosaicos, también a otras subcategorías¦タイルを別のサブカテゴリにも移動¦移动磁贴，也可移到其他子类别
+Kachel anfassen und in eine andere Unterkategorie ziehen, oder mit ‹ › verschieben¦Grab a tile and drag it into another subcategory, or move it with ‹ ›¦Saisissez une tuile et glissez-la dans une autre sous-catégorie, ou déplacez-la avec ‹ ›¦Arrastra un mosaico a otra subcategoría o muévelo con ‹ ›¦タイルをつかんで別のサブカテゴリへドラッグ、または ‹ › で移動¦拖动磁贴到其他子类别，或用 ‹ › 移动
+Lernen & Wissen¦Learning & knowledge¦Apprendre et savoir¦Aprender y saber¦学習と知識¦学习与知识
+Planen¦Planning¦Planifier¦Planificar¦計画¦计划
+Üben, Nachschlagen, Lesen¦Practise, look up, read¦S'entraîner, chercher, lire¦Practicar, consultar, leer¦練習・調べる・読む¦练习、查阅、阅读
+Berichtsheft, Schule, Bewerbung¦Records, school, applications¦Carnet, école, candidature¦Registro, escuela, solicitud¦研修記録・学校・応募¦培训记录、学校、求职
+Gewohnheiten, Fokus, Fristen¦Habits, focus, deadlines¦Habitudes, concentration, échéances¦Hábitos, enfoque, plazos¦習慣・集中・期限¦习惯、专注、期限
+Nachweise¦Records¦Justificatifs¦Registros¦記録¦记录
+Schule & Bewerbung¦School & applications¦École et candidatures¦Escuela y solicitudes¦学校と応募¦学校与求职
+Üben¦Practise¦S'entraîner¦Practicar¦練習¦练习
+Nachschlagen¦Look up¦Consulter¦Consultar¦調べる¦查阅
+Reihenfolge der Kategorien¦Order of categories¦Ordre des catégories¦Orden de las categorías¦カテゴリの順序¦类别顺序
+So stehen die Kategorien auf der Startseite, oben ist am wichtigsten.¦This is how the categories appear on the start page, the most important at the top.¦Voici l'ordre des catégories sur la page d'accueil, la plus importante en haut.¦Así aparecen las categorías en el inicio, la más importante arriba.¦ホームでのカテゴリの並びです。上ほど重要です。¦这是类别在首页的顺序，最重要的在最上面。
+Zurück zur Standardreihenfolge¦Back to default order¦Revenir à l'ordre par défaut¦Volver al orden estándar¦標準の順序に戻す¦恢复默认顺序
+Unterkategorie¦Subcategory¦Sous-catégorie¦Subcategoría¦サブカテゴリ¦子类别

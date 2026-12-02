@@ -68,7 +68,9 @@
     };
     const WIDTHS = { schmal: '980px', normal: '', breit: '1560px', voll: '100000px' };
     const THEME_IDS = Object.keys(THEMES), FONT_IDS = Object.keys(FONTS);
-    const SECTIONS = ['uebersicht', 'cockpit', 'angeheftet', 'zuletzt', 'kacheln'], HERO = ['uhr', 'heute', 'wetter'];
+    const SECTIONS = ['uebersicht', 'angeheftet', 'kacheln', 'zuletzt', 'cockpit'], HERO = ['uhr', 'heute', 'wetter'];
+    // Frühere Standardreihenfolgen: Wer sie nie selbst geändert hat, bekommt den neuen Aufbau (Merker „aufbau“)
+    const OLD_ORDER = { sections: ['uebersicht,cockpit,angeheftet,zuletzt,kacheln'], heroOrder: ['uhr,heute,wetter', 'heute,uhr,wetter'] };
     // Jede Einstellung: [Standardwert, erlaubte Werte | [min, max] | 'bool' | 'farbe' | Textlänge]
     const SPEC = {
       theme: ['auto', ['auto', 'system', ...THEME_IDS, 'eigen']], lastTheme: ['', ['', 'system', ...THEME_IDS, 'eigen']],
@@ -95,7 +97,7 @@
       // Aussehen im Ganzen: „klassisch“ ist das frühere Erscheinungsbild
       stil: ['neu', ['neu', 'klassisch']],
       // Startseite
-      heroLayout: ['auto', ['auto', 'gestapelt']], clockAlign: ['links', ['links', 'mitte']],
+      aufbau: [3, [3, 3]], heroLayout: ['auto', ['auto', 'gestapelt']], clockAlign: ['links', ['links', 'mitte']],
       showClock: [true, 'bool'], showToday: [true, 'bool'], showWeather: [true, 'bool'], showPins: [true, 'bool'], showFoot: [true, 'bool'],
       greet: ['auto', ['auto', 'eigen', 'aus']], greetText: ['', 60], clockStyle: ['digital', ['digital', 'analog', 'beides']], seconds: [true, 'bool'], hour12: [false, 'bool'],
       showDate: [true, 'bool'], dateStyle: ['lang', ['lang', 'kurz', 'zahlen']], showWeek: [true, 'bool'], showArc: [true, 'bool'],
@@ -113,7 +115,7 @@
       css: ['', 6000]
     };
     const BUILTIN = Object.keys(GROUPS), BASE = Object.fromEntries(BUILTIN.map(g => [g, GROUPS[g]]));
-    APPS.forEach(a => { a.t0 = a.t; a.g0 = a.g; });
+    APPS.forEach(a => { a.t0 = a.t; a.g0 = a.g; a.s0 = a.s || ''; });
     const OWN_COLORS = [['#ff8fab', '#c22d5c'], ['#7dd3fc', '#0369a1'], ['#fcd34d', '#8a5a00'], ['#86efac', '#15803d'], ['#d8b4fe', '#7e22ce'], ['#fdba74', '#c2410c'], ['#67e8f9', '#0e7490'], ['#bef264', '#4d7c0f']];
     const RESERVED = ['__proto__', 'constructor', 'prototype'];
     const isHex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -159,10 +161,10 @@
       out.apps = {};
       for (const a of APPS) {
         const v = isObj(r.apps) && Object.hasOwn(r.apps, a.id) ? r.apps[a.id] : null; if (!isObj(v)) continue;
-        const e = { name: text(v.name, 32), icon: emojiText(v.icon), color: isHex(v.color) ? v.color.toLowerCase() : '', size: ['breit', 'gross'].includes(v.size) ? v.size : '', g: isGroup(v.g) && v.g !== a.g0 ? v.g : '' };
+        const e = { name: text(v.name, 32), icon: emojiText(v.icon), color: isHex(v.color) ? v.color.toLowerCase() : '', size: ['breit', 'gross'].includes(v.size) ? v.size : '', g: isGroup(v.g) && v.g !== a.g0 ? v.g : '', s: typeof v.s === 'string' && v.s.length <= 30 && Object.values(GROUPS).some(x => (x.subs || []).includes(v.s)) && v.s !== a.s0 ? v.s : '' };
         const set = Object.fromEntries(Object.entries(e).filter(([, x]) => x)); if (Object.keys(set).length) out.apps[a.id] = set;
       }
-      out.sections = perm(r.sections, SECTIONS); out.heroOrder = perm(r.heroOrder, HERO);
+      for (const [k, all] of [['sections', SECTIONS], ['heroOrder', HERO]]) out[k] = perm(r.aufbau !== 3 && Array.isArray(r[k]) && OLD_ORDER[k].includes(r[k].join()) ? [] : r[k], all);
       if (!nested) {
         const profiles = [];
         for (const p of Array.isArray(r.profiles) ? r.profiles : []) { const n = text(p && p.n, 24); if (n && !profiles.some(x => x.n === n) && profiles.length < 8) { const q = normalizePrefs(p.p, true); profiles.push({ n, p: q }); } }
@@ -217,7 +219,7 @@
       for (const g of Object.keys(GROUPS)) if (!BUILTIN.includes(g)) delete GROUPS[g];
       BUILTIN.forEach(g => { GROUPS[g] = { ...BASE[g], label: p.groupNames[g] || g }; });
       p.ownGroups.forEach((g, i) => { GROUPS[g.n] = { c: OWN_COLORS[i % OWN_COLORS.length], d: g.d, label: g.n, own: true }; });
-      APPS.forEach(a => { const e = p.apps[a.id] || {}; a.t = e.name || a.t0; a.g = e.g || a.g0; });
+      APPS.forEach(a => { const e = p.apps[a.id] || {}; a.t = e.name || a.t0; a.g = e.g || a.g0; a.s = e.s || (e.g ? '' : a.s0); });
     }
     const groupLabel = g => (GROUPS[g] && GROUPS[g].label) || g;
     function groupColor(g) {

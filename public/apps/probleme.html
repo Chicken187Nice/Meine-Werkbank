@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<title>Häufige Probleme</title>
+<style>
+  .faq { display:flex; flex-direction: column; gap: 22px; max-width: 860px; }
+  .faq h2 { font-size: 15px; margin: 0 0 8px; color: var(--g, var(--acc)); }
+  .faq details { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg2); margin-bottom: 6px; }
+  .faq summary { cursor: pointer; padding: 11px 14px; font-weight: 600; font-size: 14.5px; list-style: none; display:flex; gap: 10px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: '›'; color: var(--mute); transition: transform .15s; flex: none; }
+  .faq details[open] > summary::before { transform: rotate(90deg); }
+  .faq details p { margin: 0; padding: 0 14px 14px 32px; font-size: 14px; line-height: 1.6; color: var(--mute); white-space: pre-line; }
+  .faq .hide { display: none; }
+  .tools { display:flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .tools input { flex: 1; min-width: 200px; max-width: 420px; }
+</style>
+</head><body>
+<main class="wrap">
+  <div class="page-head"><div><div class="label">Hilfe</div><h1>Häufige Probleme</h1><p>Typische Fragen und wie du sie selbst löst. Hilft nichts davon, melde es als Bug.</p></div></div>
+  <div class="tools"><input type="search" id="q" placeholder="Problem suchen …" aria-label="Problem suchen"><a class="btn" href="/apps/tickets#/neu">Bug melden</a></div>
+  <div class="faq" id="faq"></div>
+</main>
+<script>
+WB.header('probleme');
+const { $, $$, esc } = WB;
+const FAQ = [
+  ['Einstellungen und Startseite', [
+    ['Meine Einstellungen sind weg oder auf einem anderen Gerät anders', 'Die Einstellungen gehören zu deinem Konto und liegen auf dem Server. Prüfe, ob du auf beiden Geräten mit demselben Konto angemeldet bist, und lade die Seite neu (Strg + F5). Unter Einstellungen kannst du sie als Datei exportieren und auf einem anderen Gerät wieder importieren.'],
+    ['Die Startseite sieht komisch aus und ich will den Standard zurück', 'Öffne die Einstellungen (Zahnrad oben rechts), wähle den Reiter, den du verstellt hast (zum Beispiel Kacheln oder Aussehen), und klicke dort auf Zurücksetzen. Nur die Reihenfolge der Kategorien setzt du im Reiter Kacheln mit Zurück zur Standardreihenfolge zurück.'],
+    ['Eine Kachel fehlt auf der Startseite', 'Entweder hat der Admin sie für dich nicht freigegeben, oder du hast sie ausgeblendet. Ausgeblendete Kacheln schaltest du unter Einstellungen, Kacheln, Einzelne Kacheln wieder ein (Auf der Startseite zeigen). Über die Suche oben findest du jede freigegebene Kachel immer. Server-Kacheln (System, Docker, Pi-hole und andere) sehen nur Admins.'],
+    ['Wie verschiebe ich Kacheln oder ändere die Reihenfolge der Kategorien?', 'Kacheln: Auf der Startseite auf Kacheln anordnen klicken, die Kachel ziehen (auch in eine andere Unterkategorie oder Kategorie) oder mit den Pfeilen verschieben, dann Fertig. Kategorien: Einstellungen, Kacheln, Reihenfolge der Kategorien, mit den Pfeilen nach oben oder unten schieben.'],
+    ['Es ist alles zu klein, zu groß oder zu hell', 'Einstellungen, Aussehen: dort stellst du Design, Schriftgröße, Abstände und Farben ein. Hell und Dunkel wechselst du mit dem Halbmond-Symbol oben rechts.'],
+    ['Die Seite ist teilweise noch deutsch', 'Wähle ganz oben in den Einstellungen deine Sprache. Deine eigenen Einträge, Nachrichten im Messenger und Namen aus Jellyfin werden nie übersetzt, alles andere schon. Lade die Seite einmal neu, falls noch etwas stehen geblieben ist.'],
+    ['Ich bekomme zu viele oder gar keine Hinweise', 'Auf der Startseite steht bei Heute der Knopf Hinweise einstellen. Dort schaltest du jede Kachel einzeln ein oder aus. Die Glocke an einer Kachel macht dasselbe nur für diese Kachel.'],
+  ]],
+  ['Anmeldung und Konto', [
+    ['Ich habe mein Passwort vergessen', 'Klicke auf der Anmeldeseite auf Passwort vergessen. Mit der Zwei-Faktor-Anmeldung kannst du es selbst zurücksetzen. Hast du keine eingerichtet, setzt der Admin es für dich zurück.'],
+    ['Mein Konto ist gesperrt, es kamen zu viele Fehlversuche', 'Warte einige Minuten und versuche es dann erneut. Ein Admin kann die Sperre sofort aufheben (Protokoll, Anmeldungen, Aufheben).'],
+    ['Der Code der Zwei-Faktor-Anmeldung wird nicht angenommen', 'Prüfe, ob die Uhrzeit deines Handys automatisch eingestellt ist, sonst stimmt der Code nicht. Der Code wechselt alle 30 Sekunden, nimm einen frischen. Verlierst du das Handy, nutze einen deiner Wiederherstellungscodes oder frag den Admin.'],
+    ['Ich werde ständig abgemeldet', 'Wie lange eine Anmeldung gilt, legt der Admin für dein Konto fest. Ändert sich dein Passwort, werden außerdem alle anderen Geräte abgemeldet. Unter Mein Konto siehst du alle angemeldeten Geräte.'],
+  ]],
+  ['Apps', [
+    ['Etwas wurde nicht gespeichert oder ist wieder verschwunden', 'Meist war die Verbindung kurz weg. Lade die Seite neu und prüfe, ob der Eintrag da ist, und trage ihn sonst noch einmal ein. Bearbeitest du dieselbe Seite gleichzeitig auf zwei Geräten, gewinnt der letzte Stand, arbeite dann nur an einem Gerät. Passiert es immer wieder, melde es als Bug mit den Schritten zum Nachstellen.'],
+    ['Das Wetter zeigt keinen Ort', 'Klicke auf der Startseite oder auf der Wetter-Seite auf Ort wählen und suche deinen Ort. Er wird für dein Konto gespeichert.'],
+    ['Messenger: Nachrichten oder Mikrofon gehen nicht', 'Der Messenger verschlüsselt mit deinem Passwort. Melde dich neu an, wenn Nachrichten nicht lesbar sind. Für das Mikrofon muss der Browser den Zugriff erlauben (Schloss-Symbol in der Adressleiste) und die Seite über eine sichere Adresse (https) geöffnet sein.'],
+    ['Jellyfin oder AMP lässt sich nicht verbinden', 'Du meldest dich dort mit deinem eigenen Konto des jeweiligen Dienstes an, nicht mit dem Werkbank-Passwort. Meldet die Seite, dass der Dienst nicht erreichbar ist, läuft er auf dem Server nicht oder die Adresse stimmt nicht, das prüft der Admin. Ist die Anmeldung abgelaufen, verbinde dich einfach neu.'],
+    ['Der KI-Assistent antwortet nicht oder sehr langsam', 'Die KI läuft auf dem eigenen Server. Die erste Antwort nach längerer Pause dauert, weil das Modell erst geladen wird. Kommt gar nichts, muss der Admin prüfen, ob der KI-Dienst läuft.'],
+    ['Eine Seite zeigt Kein Zugriff', 'Diese Kachel ist für dein Konto nicht freigegeben. Bitte den Admin, sie unter Verwaltung für dich einzuschalten. Server-Kacheln (zum Beispiel System, Docker, Pi-hole, Dienste-Monitor, AMP) gibt es nur für Admins.'],
+  ]],
+];
+const frag = FAQ.map(([cat, list]) => `<section data-cat><h2>${esc(cat)}</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')
+  + '<p class="faint hide" id="none">Nichts gefunden. Melde das Problem gern als Bug.</p>';
+$('#faq').innerHTML = frag;
+function filter() {
+  const w = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+  $$('#faq details').forEach(d => { const ok = w.every(x => d.textContent.toLowerCase().includes(x)); d.classList.toggle('hide', !ok); if (ok) n++; if (w.length && ok) d.open = true; else if (!w.length) d.open = false; });
+  $$('#faq [data-cat]').forEach(s => s.classList.toggle('hide', !s.querySelector('details:not(.hide)')));
+  $('#none').classList.toggle('hide', n > 0);
+}
+$('#q').oninput = filter;
+const open = decodeURIComponent(location.hash.slice(1)); if (open) { const d = $$('#faq details').find(x => x.querySelector('summary').textContent.toLowerCase().includes(open.toLowerCase())); if (d) d.open = true; }
+</script>
+</body></html>

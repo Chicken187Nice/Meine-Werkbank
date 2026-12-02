@@ -17,6 +17,10 @@
 !/.gitattributes
 !/server.js
 !/jellyfin.js
+!/amp.js
+!/tickets.js
+!/geoip.js
+!/weltkarte.js
 !/bericht.js
 !/ki.js
 !/ki-eintragen.js

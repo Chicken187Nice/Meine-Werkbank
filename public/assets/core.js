@@ -51,6 +51,13 @@
     fahrzeug: '<path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
     wetter: '<circle cx="8" cy="8" r="3.5"/><path d="M8 1.5v1.5M1.5 8H3M3.4 3.4l1 1M12.6 3.4l-1 1"/><path d="M10 20h8a3.5 3.5 0 0 0 .3-7A5 5 0 0 0 9 14a3 3 0 0 0 1 6z"/>',
     pakete: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10M7.5 5l9 4"/>',
+    amp: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M13 7.5h4M13 16.5h4"/>',
+    serverdb: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>',
+    aktivdb: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
+    karte: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/>',
+    probleme: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>',
+    tickets: '<path d="M8 9a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"/><path d="M12 11v8M9 5L7.5 3.5M15 5l1.5-1.5M8 12H4M20 12h-4M8 16l-3.500 3M16 16l3.5 3"/>',
+    ticketadmin: '<path d="M3 8V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a3 3 0 0 0 0 6v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a3 3 0 0 0 0-6z"/><path d="M8 10h8M8 14h5"/>',
     jellyfin: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5.5 3-5.5 3z"/>',
     cockpit: '<path d="M3 17a9 9 0 1 1 18 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.4"/><path d="M5.5 17h1M17.5 17h1M12 9.5v1"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>',
@@ -67,58 +74,68 @@
   const drawn = (name, size) =>
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || ''}</svg>`;
 
-  // Bereiche mit eigener Farbe: [dunkles Design, helles Design]
+  // Bereiche mit eigener Farbe: [dunkles Design, helles Design]. Reihenfolge = Wichtigkeit auf der Startseite.
   const GROUPS = {
-    'Alltag':        { c: ['#3ddc97', '#0b8a58'], d: 'Geld, Essen, Routinen' },
-    'Organisation':  { c: ['#a78bfa', '#6a46d6'], d: 'Aufgaben, Notizen, Termine' },
-    'Ausbildung':    { c: ['#5aa9ff', '#1b66c9'], d: 'Berichtsheft, Schule, C#' },
-    'Style & Social':{ c: ['#ff5a6e', '#d02840'], d: 'Outfits und Messenger' },
-    'Freizeit':      { c: ['#ffbd4a', '#a86a00'], d: 'Spiele und Entscheidungen' },
-    'Werkzeuge':     { c: ['#3cc8d8', '#0a8494'], d: 'Rechner, Passwörter, Reisen' },
-    'Technik':       { c: ['#a3e635', '#4d7c0f'], d: 'Pi-hole, Dienste, System' }
+    'Täglich':        { c: ['#a78bfa', '#6a46d6'], d: 'Termine, Aufgaben, Nachrichten', subs: ['Organisieren', 'Austausch & Auskunft'] },
+    'Ausbildung':     { c: ['#5aa9ff', '#1b66c9'], d: 'Berichtsheft, Schule, Bewerbung', subs: ['Nachweise', 'Schule & Bewerbung'] },
+    'Lernen & Wissen':{ c: ['#fb923c', '#c2410c'], d: 'Üben, Nachschlagen, Lesen', subs: ['Üben', 'Nachschlagen'] },
+    'Server':         { c: ['#a3e635', '#4d7c0f'], d: 'System, Pflege, Netz (nur Admins)', subs: ['Überwachung', 'Pflege', 'Netzwerk'] },
+    'Zuhause & Geld': { c: ['#3ddc97', '#0b8a58'], d: 'Finanzen, Küche, Fahrzeug', subs: ['Geld & Post', 'Haus & Fahrzeug'] },
+    'Freizeit':       { c: ['#ffbd4a', '#a86a00'], d: 'Filme, Spiele, Reisen', subs: ['Schauen & Spielen', 'Unterwegs & Stil'] },
+    'Planen':         { c: ['#ff5a6e', '#d02840'], d: 'Gewohnheiten, Fokus, Fristen', subs: [] },
+    'Werkzeuge':      { c: ['#3cc8d8', '#0a8494'], d: 'Kleine Helfer', subs: ['Alltag', 'Entwickeln'] },
+    'Hilfe':          { c: ['#fda4af', '#be123c'], d: 'Fehler melden', subs: [] }
   };
+  // Reihenfolge = Reihenfolge im Bereich. k: Wörter, unter denen die Suche die Kachel auch findet
   const APPS = [
-    { id: 'finanzen', t: 'Finanzen', g: 'Alltag', d: 'Einnahmen, Ausgaben, Sparziele' },
-    { id: 'abos', t: 'Abo-Killer', g: 'Alltag', d: 'Abos und Kündigungsfristen' },
-    { id: 'kueche', t: 'Küche', g: 'Alltag', d: 'Vorrat, Wochenplan, Einkaufsliste' },
-    { id: 'gewohnheiten', t: 'Gewohnheiten', g: 'Alltag', d: 'Streaks, Heatmap, Level' },
-    { id: 'haushalt', t: 'Haushalt', g: 'Alltag', d: 'Putzplan mit Fälligkeiten' },
-    { id: 'fahrzeug', t: 'Fahrzeug', g: 'Alltag', d: 'Tankbuch, Verbrauch, TÜV' },
-    { id: 'wetter', t: 'Wetter', g: 'Alltag', d: '48 Stunden und 7 Tage' },
-    { id: 'aufgaben', t: 'Aufgaben', g: 'Organisation', d: 'Kanban mit Fälligkeiten' },
-    { id: 'notizen', t: 'Notizen', g: 'Organisation', d: 'Markdown und Checklisten' },
-    { id: 'countdown', t: 'Countdowns', g: 'Organisation', d: 'Urlaub, Geburtstage, Deadlines' },
-    { id: 'fokus', t: 'Fokus-Timer', g: 'Organisation', d: 'Pomodoro mit Statistik' },
-    { id: 'lesezeichen', t: 'Lesezeichen', g: 'Organisation', d: 'Deine wichtigsten Links' },
-    { id: 'wochenbericht', t: 'Wochenbericht', g: 'Organisation', d: 'Die Ereignisse der Woche' },
-    { id: 'berichtsheft', t: 'Berichtsheft', g: 'Ausbildung', d: 'Ausbildungsnachweis pro Woche' },
-    { id: 'schule', t: 'Schule', g: 'Ausbildung', d: 'Stundenplan und Notenschnitt' },
-    { id: 'lernen', t: 'C#-Trainer', g: 'Ausbildung', d: 'Karteikarten, Quiz, Java → C#' },
-    { id: 'tippen', t: 'Tipp-Trainer', g: 'Ausbildung', d: 'Tempo und Genauigkeit, mit Code' },
-    { id: 'erklaert', t: 'Erklärt', g: 'Ausbildung', d: 'Netz, Krypto, Motor interaktiv' },
-    { id: 'bewerbung', t: 'Bewerbungs-Kit', g: 'Ausbildung', d: 'Lebenslauf, Anschreiben, Interview' },
-    { id: 'outfits', t: 'Outfits', g: 'Style & Social', d: '6 neue Looks jeden Montag' },
-    { id: 'messenger', t: 'Messenger', g: 'Style & Social', d: 'Ende-zu-Ende-verschlüsselt' },
-    { id: 'spiele', t: 'Spielhalle', g: 'Freizeit', d: 'Snake mit Twist, Reaktionstest' },
-    { id: 'entscheiden', t: 'Entscheider', g: 'Freizeit', d: 'Matrix oder Glücksrad' },
-    { id: 'rechner', t: 'Rechner', g: 'Werkzeuge', d: 'Kredit, Strom, Sparplan, Miete' },
-    { id: 'reisen', t: 'Reiseplaner', g: 'Werkzeuge', d: 'Route, Packliste, Budget' },
-    { id: 'passwort', t: 'Passwort-Schmiede', g: 'Werkzeuge', d: 'Starke Passwörter, lokal' },
-    { id: 'pihole', t: 'Pi-hole', g: 'Technik', d: 'Warnungen, Blockrate, Schalter' },
-    { id: 'monitor', t: 'Dienste-Monitor', g: 'Technik', d: 'Erreichbarkeit und Zertifikate' },
-    { id: 'system', t: 'System', g: 'Technik', d: 'CPU, RAM, Speicher, Laufzeit' },
-    { id: 'protokoll', t: 'Protokoll', g: 'Technik', d: 'Zugriffe, Anmeldungen, Sperren' },
-    { id: 'docker', t: 'Docker', g: 'Technik', d: 'Container, Auslastung, Neustarts' },
-    { id: 'wartung', t: 'Updates & Backups', g: 'Technik', d: 'Updates, Sicherung, Speicherplatz' },
-    { id: 'geraete', t: 'Heimnetz-Geräte', g: 'Technik', d: 'Wer ist im Netz, was ist neu' },
-    { id: 'pakete', t: 'Pakete', g: 'Alltag', d: 'Sendungen verfolgen' },
-    { id: 'jellyfin', t: 'Jellyfin', g: 'Freizeit', d: 'Filme und Serien vom Server' },
-    { id: 'kalender', t: 'Kalender', g: 'Organisation', d: 'Termine, Feiertage, Fristen' },
-    { id: 'arbeitszeit', t: 'Arbeitszeit', g: 'Ausbildung', d: 'Stempeluhr und Stundenkonto' },
-    { id: 'merkliste', t: 'Merkliste', g: 'Freizeit', d: 'Filme, Serien, Bücher, Spiele' },
-    { id: 'ablage', t: 'Ablage', g: 'Werkzeuge', d: 'Texte zwischen Handy und PC' },
-    { id: 'devtools', t: 'Dev-Werkzeuge', g: 'Werkzeuge', d: 'JSON, Regex, Base64, Hashes' },
-    { id: 'ki', t: 'KI-Assistent', g: 'Werkzeuge', d: 'Lokale KI auf deinem Server' }
+    { id: 'kalender', s: 'Organisieren', t: 'Kalender', g: 'Täglich', d: 'Termine, Feiertage, Fristen', k: 'datum urlaub geburtstag' },
+    { id: 'aufgaben', s: 'Organisieren', t: 'Aufgaben', g: 'Täglich', d: 'Kanban mit Fälligkeiten', k: 'todo to-do liste' },
+    { id: 'notizen', s: 'Organisieren', t: 'Notizen', g: 'Täglich', d: 'Markdown und Checklisten', k: 'merken zettel text' },
+    { id: 'messenger', s: 'Austausch & Auskunft', t: 'Messenger', g: 'Täglich', d: 'Ende-zu-Ende-verschlüsselt', k: 'chat nachrichten schreiben' },
+    { id: 'ki', s: 'Austausch & Auskunft', t: 'KI-Assistent', g: 'Täglich', d: 'Lokale KI auf deinem Server', k: 'chatbot fragen ai' },
+    { id: 'wetter', s: 'Austausch & Auskunft', t: 'Wetter', g: 'Täglich', d: '48 Stunden und 7 Tage', k: 'regen temperatur vorhersage' },
+    { id: 'berichtsheft', s: 'Nachweise', t: 'Berichtsheft', g: 'Ausbildung', d: 'Ausbildungsnachweis pro Woche', k: 'azubi ihk nachweis' },
+    { id: 'arbeitszeit', s: 'Nachweise', t: 'Arbeitszeit', g: 'Ausbildung', d: 'Stempeluhr und Stundenkonto', k: 'stempeln überstunden zeiterfassung' },
+    { id: 'schule', s: 'Schule & Bewerbung', t: 'Schule', g: 'Ausbildung', d: 'Stundenplan und Notenschnitt', k: 'noten klausur prüfung berufsschule' },
+    { id: 'lernen', s: 'Üben', t: 'C#-Trainer', g: 'Lernen & Wissen', d: 'Karteikarten, Quiz, Java → C#', k: 'programmieren csharp lernkarten' },
+    { id: 'tippen', s: 'Üben', t: 'Tipp-Trainer', g: 'Lernen & Wissen', d: 'Tempo und Genauigkeit, mit Code', k: 'tastatur schreiben zehnfinger' },
+    { id: 'erklaert', s: 'Üben', t: 'Erklärt', g: 'Lernen & Wissen', d: 'Netz, Krypto, Motor interaktiv', k: 'lernen erklärung' },
+    { id: 'bewerbung', s: 'Schule & Bewerbung', t: 'Bewerbungs-Kit', g: 'Ausbildung', d: 'Lebenslauf, Anschreiben, Interview', k: 'job cv' },
+    { id: 'system', s: 'Überwachung', t: 'System', g: 'Server', d: 'CPU, RAM, Speicher, Laufzeit', k: 'auslastung platte strom' },
+    { id: 'docker', s: 'Überwachung', t: 'Docker', g: 'Server', d: 'Container, Auslastung, Neustarts', k: 'container' },
+    { id: 'wartung', s: 'Pflege', t: 'Updates & Backups', g: 'Server', d: 'Updates, Sicherung, Speicherplatz', k: 'sicherung backup aktualisieren wartung' },
+    { id: 'monitor', s: 'Überwachung', t: 'Dienste-Monitor', g: 'Server', d: 'Erreichbarkeit und Zertifikate', k: 'online offline uptime' },
+    { id: 'pihole', s: 'Netzwerk', t: 'Pi-hole', g: 'Server', d: 'Warnungen, Blockrate, Schalter', k: 'werbung blocker dns' },
+    { id: 'geraete', s: 'Netzwerk', t: 'Heimnetz-Geräte', g: 'Server', d: 'Wer ist im Netz, was ist neu', k: 'netzwerk wlan ip' },
+    { id: 'karte', s: 'Netzwerk', t: 'Weltkarte', g: 'Server', d: 'Server, Dienste und Anmeldeorte weltweit', k: 'karte standort anmeldung herkunft playit tunnel frankfurt münchen geoip verbindungen' },
+    { id: 'serverdb', s: 'Überwachung', t: 'Server-Tabellen', g: 'Server', d: 'Container, Geräte, Dienste und Platten als Tabellen', k: 'datenbank tabelle liste container docker geräte dienste platten backups csv export' },
+    { id: 'aktivdb', s: 'Pflege', t: 'Aktivitäts-Tabellen', g: 'Server', d: 'Anmeldungen, Zugriffe, Konten, Änderungen, Tickets', k: 'datenbank tabelle liste anmeldungen zugriffe konten protokoll tickets csv export' },
+    { id: 'protokoll', s: 'Pflege', t: 'Protokoll', g: 'Server', d: 'Zugriffe, Anmeldungen, Sperren', k: 'log sicherheit login' },
+    { id: 'finanzen', s: 'Geld & Post', t: 'Finanzen', g: 'Zuhause & Geld', d: 'Einnahmen, Ausgaben, Sparziele', k: 'geld budget konto sparen' },
+    { id: 'abos', s: 'Geld & Post', t: 'Abo-Killer', g: 'Zuhause & Geld', d: 'Abos und Kündigungsfristen', k: 'vertrag kündigen' },
+    { id: 'pakete', s: 'Geld & Post', t: 'Pakete', g: 'Zuhause & Geld', d: 'Sendungen verfolgen', k: 'dhl lieferung sendung' },
+    { id: 'kueche', s: 'Haus & Fahrzeug', t: 'Küche', g: 'Zuhause & Geld', d: 'Vorrat, Wochenplan, Einkaufsliste', k: 'rezepte kochen essen einkaufen' },
+    { id: 'haushalt', s: 'Haus & Fahrzeug', t: 'Haushalt', g: 'Zuhause & Geld', d: 'Putzplan mit Fälligkeiten', k: 'putzen' },
+    { id: 'fahrzeug', s: 'Haus & Fahrzeug', t: 'Fahrzeug', g: 'Zuhause & Geld', d: 'Tankbuch, Verbrauch, TÜV', k: 'auto tanken motorrad' },
+    { id: 'jellyfin', s: 'Schauen & Spielen', t: 'Jellyfin', g: 'Freizeit', d: 'Filme und Serien vom Server', k: 'video stream mediathek' },
+    { id: 'spiele', s: 'Schauen & Spielen', t: 'Spielhalle', g: 'Freizeit', d: 'Snake mit Twist, Reaktionstest', k: 'spiele games' },
+    { id: 'merkliste', s: 'Schauen & Spielen', t: 'Merkliste', g: 'Freizeit', d: 'Filme, Serien, Bücher, Spiele', k: 'watchlist' },
+    { id: 'amp', s: 'Schauen & Spielen', t: 'AMP', g: 'Freizeit', d: 'Spielserver starten und stoppen', k: 'minecraft ark spielserver gameserver konsole cubecoders' },
+    { id: 'reisen', s: 'Unterwegs & Stil', t: 'Reiseplaner', g: 'Freizeit', d: 'Route, Packliste, Budget', k: 'urlaub koffer' },
+    { id: 'outfits', s: 'Unterwegs & Stil', t: 'Outfits', g: 'Freizeit', d: '6 neue Looks jeden Montag', k: 'kleidung mode style' },
+    { id: 'entscheiden', s: 'Unterwegs & Stil', t: 'Entscheider', g: 'Freizeit', d: 'Matrix oder Glücksrad', k: 'zufall' },
+    { id: 'gewohnheiten', s: '', t: 'Gewohnheiten', g: 'Planen', d: 'Streaks, Heatmap, Level', k: 'habit routine' },
+    { id: 'fokus', s: '', t: 'Fokus-Timer', g: 'Planen', d: 'Pomodoro mit Statistik', k: 'timer wecker konzentration' },
+    { id: 'countdown', s: '', t: 'Countdowns', g: 'Planen', d: 'Urlaub, Geburtstage, Deadlines', k: 'tage bis' },
+    { id: 'wochenbericht', s: 'Nachschlagen', t: 'Wochenbericht', g: 'Lernen & Wissen', d: 'Die Ereignisse der Woche', k: 'nachrichten news rss' },
+    { id: 'lesezeichen', s: 'Nachschlagen', t: 'Lesezeichen', g: 'Lernen & Wissen', d: 'Deine wichtigsten Links', k: 'bookmarks webseiten' },
+    { id: 'ablage', s: 'Alltag', t: 'Ablage', g: 'Werkzeuge', d: 'Texte zwischen Handy und PC', k: 'zwischenablage kopieren' },
+    { id: 'passwort', s: 'Alltag', t: 'Passwort-Schmiede', g: 'Werkzeuge', d: 'Starke Passwörter, lokal', k: 'generator kennwort' },
+    { id: 'rechner', s: 'Alltag', t: 'Rechner', g: 'Werkzeuge', d: 'Kredit, Strom, Sparplan, Miete', k: 'taschenrechner zinsen' },
+    { id: 'devtools', s: 'Entwickeln', t: 'Dev-Werkzeuge', g: 'Werkzeuge', d: 'JSON, Regex, Base64, Hashes', k: 'entwickler programmieren' },
+    { id: 'probleme', s: 'Hilfe', t: 'Häufige Probleme', g: 'Hilfe', d: 'Fehler selbst beheben, Einstellungen', k: 'faq hilfe lösung problem einstellungen anleitung passwort' },
+    { id: 'tickets', s: 'Hilfe', t: 'Bug melden', g: 'Hilfe', d: 'Fehler melden und Antworten lesen', k: 'ticket problem hilfe support fehler' },
+    { id: 'ticketadmin', s: 'Hilfe', t: 'Ticket-Verwaltung', g: 'Hilfe', d: 'Alle Meldungen bearbeiten', k: 'bug support fehler admin' }
   ].map((a, i) => ({ ...a, nr: String(i + 1).padStart(2, '0') }));
   // ---------- Persönliche Einstellungen (Motor in design.js) ----------
   const D = window.WBDesign({ APPS, GROUPS, toast: m => toast(m), save: (k, v) => Store.set(k, v), logout: () => logout(true) });
@@ -132,7 +149,7 @@
 
   // ---------- Server-API (Login-Session per Cookie, CSRF-Header) ----------
   // Antworten mit selbst Eingetragenem oder Namen (für die Übersetzung wichtig, siehe i18n.js)
-  const OWN_DATA = /^\/api\/(?:data\/(?!ki\b)|auth\/me|msg\/(?:users|conv)|admin\/users|jf\/(?!status)|docker|geraete|monitor|news\/(?:reports\/|build)|outfits|rezepte)/;
+  const OWN_DATA = /^\/api\/(?:data\/(?!ki\b)|auth\/me|msg\/(?:users|conv)|admin\/users|jf\/(?!status)|amp\/(?!status)|tickets|ticketadmin|docker|geraete|monitor|news\/(?:reports\/|build)|outfits|rezepte)/;
   async function api(url, opt = {}) {
     const o = { method: opt.method || 'GET', headers: { 'X-WB': '1' }, cache: 'no-store' };
     if (opt.body !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }
@@ -279,6 +296,11 @@
     document.addEventListener('wb-prefs', () => { if (!app) return; const q = s => document.querySelector(s); document.title = app.t + ' · Werkbank';
       el.querySelector('.crumb b').textContent = app.t; el.querySelector('.crumb .idx').textContent = groupLabel(app.g); const ic = q('.page-head .app-ico'); if (ic) ic.innerHTML = icon(app.id, 22); });
     el.querySelector('#wb-out').onclick = logout;
+    // Wird der Zugriff auf diese Seite entzogen, während man darauf ist, geht es zurück zur Startseite
+    if (app) { let kicked = false;
+      const guard = async () => { if (kicked || document.hidden) return;
+        try { const u = (await api('/api/auth/me')).user; if (u && Array.isArray(u.apps) && !u.apps.includes(app.id) && !u.owner) { kicked = true; toast('Dir wurde der Zugriff auf diese Seite entzogen'); setTimeout(() => { location.href = '/'; }, 1800); } } catch {} };
+      setInterval(guard, 8000); document.addEventListener('visibilitychange', guard); }
     const c = el.querySelector('#wb-clock');
     const tick = () => { c.textContent = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
     tick(); setInterval(tick, 10000);

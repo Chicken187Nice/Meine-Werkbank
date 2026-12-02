@@ -38,7 +38,7 @@
   <div><div class="row between" style="margin-bottom:8px"><span class="label">Zugriff auf Seiten</span><div class="row" style="gap:4px"><button type="button" class="chip" data-pre="none">Keine</button><button type="button" class="chip" data-pre="alltag">Alltag</button><button type="button" class="chip" data-pre="lernen">Lernen</button><button type="button" class="chip" data-pre="chat">Nur Messenger</button></div></div>
     <label class="allrow"><input type="checkbox" id="allBox"><span class="grow"><b>Alles freigeben</b><br><span class="faint" style="font-size:12px" id="allHint"></span></span></label>
     <div class="appgrid" id="appgrid"></div>
-    <div class="appgrid" style="margin-top:6px;grid-template-columns:1fr"><label><input type="checkbox" name="cockpit"><span>Cockpit auf der Startseite <span class="faint">(Server-Anzeigen links und rechts)</span></span></label></div></div>
+    <div class="appgrid" style="margin-top:6px;grid-template-columns:1fr"><label><input type="checkbox" name="cockpit"><span>Cockpit auf der Startseite <span class="faint">(nur für Admins; Server-Anzeigen links und rechts)</span></span></label></div></div>
   <div class="fields">
     <label class="field"><span>Zugang gültig bis (leer = unbegrenzt)</span><input type="date" name="expires"></label>
     <label class="field"><span>Automatisch abmelden nach Inaktivität</span><select name="sessionHours"><option value="0">Nie (angemeldet bleiben)</option><option value="1">1 Stunde</option><option value="4">4 Stunden</option><option value="12">12 Stunden</option><option value="24">1 Tag</option><option value="168">7 Tage</option><option value="720">30 Tage</option></select></label></div>
@@ -65,7 +65,7 @@ const { $, $$, esc, api, toast, APPS } = WB;
 let me, U = [], appIds = [], edit = null, lf = '', req2fa = false;
 // Admins brauchen 2FA immer: Häkchen fest gesetzt
 function sync2fa(u) { const f = $('#f'), forced = !!(u?.owner || f.admin.checked); f.require2fa.disabled = forced; f.require2fa.checked = forced || req2fa; $('#tfaHint').textContent = forced ? '(Admins immer)' : ''; }
-$('#f').addEventListener('change', e => { const t = e.target; if (t.name === 'require2fa') req2fa = t.checked; if (t.name === 'admin') sync2fa(edit);
+$('#f').addEventListener('change', e => { const t = e.target; if (t.name === 'require2fa') req2fa = t.checked; if (t.name === 'admin') { sync2fa(edit); cockpitSync(); } if (t.name === 'cockpit') t.dataset.touched = '1';
   if (t.id === 'allBox') boxes().filter(i => !i.disabled).forEach(i => i.checked = t.checked); syncAll(); });
 const PRE = { alltag: ['finanzen','abos','kueche','gewohnheiten','countdown','notizen','fokus','kalender','merkliste','ablage'], lernen: ['lernen','erklaert','tippen','notizen','fokus','arbeitszeit','devtools'], chat: ['messenger'] };
 const appName = id => (APPS.find(a => a.id === id) || { t: id }).t;
@@ -77,10 +77,11 @@ function render() {
   $('#list').innerHTML = U.map(u => `<div class="u"><span class="av ${u.owner ? 'owner' : ''}">${esc(u.name[0].toUpperCase())}</span>
     <div><b>${esc(u.name)}</b> ${u.display ? `<span class="mute" style="font-size:13px">nennt sich „${esc(u.display)}“</span>` : ''} ${u.owner ? '<span class="chip on">Owner</span>' : u.admin ? '<span class="chip on">Admin</span>' : ''} ${u.setup2fa ? '<span class="chip warn">2FA fehlt noch</span>' : u.require2fa ? '<span class="chip">2FA Pflicht</span>' : ''} ${!u.active ? '<span class="chip bad">deaktiviert</span>' : ''} ${u.lockedUntil ? `<span class="chip bad">gesperrt bis ${time(u.lockedUntil)}</span>` : ''} ${u.mustChange ? '<span class="chip warn">PW-Wechsel offen</span>' : ''}
       <div class="faint" style="font-size:12px">${u.lastLogin ? 'zuletzt ' + new Date(u.lastLogin).toLocaleString('de-DE') : 'noch nie angemeldet'} · ${u.sessions} Sitzung(en)${u.totp ? ' · 2FA' : ''}${u.expires ? ' · bis ' + new Date(u.expires).toLocaleDateString('de-DE') : ''}${u.note ? ' · ' + esc(u.note) : ''}</div></div>
-    <div class="apps">${u.owner ? '<span class="chip on">alle Seiten</span>' : u.apps.length ? u.apps.map(a => `<span class="chip">${esc(appName(a))}</span>`).join('') : '<span class="faint" style="font-size:12px">keine Seiten</span>'}</div>
-    <div class="row"><button class="sm" data-edit="${u.id}">Bearbeiten</button></div></div>`).join('');
+    <div class="apps">${u.owner ? '<span class="chip on">alle Seiten</span>' : u.apps.some(a => !AUTO.includes(a)) ? u.apps.filter(a => !AUTO.includes(a)).map(a => `<span class="chip">${esc(appName(a))}</span>`).join('') : '<span class="faint" style="font-size:12px">keine Seiten</span>'}</div>
+    <div class="row">${u.block ? `<span class="chip bad" title="${u.block.until ? 'bis ' + esc(new Date(u.block.until).toLocaleString('de-DE')) : 'bis zur Entsperrung'}">gesperrt${u.block.until ? ' bis ' + esc(new Date(u.block.until).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : ''}</span><button class="sm primary" data-unblock="${u.id}">Entsperren</button>` : !u.owner && u.id !== me.id && (me.owner || !u.admin) ? `<button class="sm" data-block="${u.id}">Konto sperren</button>` : ''}<button class="sm" data-edit="${u.id}">Bearbeiten</button></div></div>`).join('');
 }
-const ADMIN_ONLY = ['protokoll', 'docker', 'wartung', 'geraete'];
+const ADMIN_ONLY = ['protokoll', 'docker', 'wartung', 'geraete', 'amp', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb'];
+const AUTO = ['tickets', 'ticketadmin', 'probleme']; // gibt es ohne Freigabe
 function grid(sel) { $('#appgrid').innerHTML = appIds.map(a => `<label><input type="checkbox" value="${a}" ${sel.includes(a) ? 'checked' : ''}><span>${esc(appName(a))}${ADMIN_ONLY.includes(a) ? ' <span class="faint">· nur Admins</span>' : ''}</span></label>`).join(''); }
 // Server- und Netz-Seiten gibt es nur für Admins; „Alles freigeben“ hakt an, was für dieses Konto möglich ist
 const boxes = () => [...$$('#appgrid input'), $('#f').cockpit];
@@ -92,12 +93,14 @@ function syncAll() {
   $('#allHint').textContent = owner ? 'Der Owner darf immer alles.' : `${n} von ${open.length} freigegeben${admin ? '' : ' · Seiten nur für Admins zählen nicht mit'}`;
 }
 const genPw = () => { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; const a = crypto.getRandomValues(new Uint32Array(16)); return [...a].map(x => c[x % c.length]).join('').match(/.{4}/g).join('-'); };
+// Das Cockpit zeigt Serverdaten und gibt es deshalb nur für Admins: bei normalen Konten ist das Häkchen gesperrt und aus.
+function cockpitSync() { const f = $('#f'), ok = !!(edit?.owner || edit?.admin || (me.owner && f.admin.checked)); f.cockpit.disabled = !ok || !!edit?.owner; if (!ok) f.cockpit.checked = false; else if (!edit?.admin && !edit?.owner && f.admin.checked && !f.cockpit.dataset.touched) f.cockpit.checked = true; }
 function open(u) {
   edit = u || null; const f = $('#f'); f.reset();
   $('#dT').textContent = u ? u.name : 'Neuer Nutzer'; $('#dBadge').textContent = u ? (u.owner ? 'Owner' : u.admin ? 'Admin' : 'Nutzer') : 'neu';
   f.uname.value = u ? u.name : ''; f.uname.disabled = !!u; f.uname.required = !u;
   $('#pwL').textContent = u ? 'Neues Passwort setzen (leer = unverändert)' : 'Startpasswort'; f.pass.required = !u; f.pass.value = u ? '' : genPw();
-  grid(u ? (u.owner ? appIds : u.apps) : []); f.cockpit.checked = u ? u.cockpit : true; f.cockpit.disabled = !!u?.owner;
+  grid(u ? (u.owner ? appIds : u.apps) : []); delete f.cockpit.dataset.touched; f.cockpit.checked = u ? u.cockpit : false; cockpitSync();
   f.expires.value = u?.expires || ''; f.sessionHours.value = String(u?.sessionHours ?? 0);
   $('#dName').classList.toggle('hide', !u?.display); $('#dNameV').textContent = u?.display || '';
   f.active.checked = u ? u.active : true; f.mustChange.checked = u ? u.mustChange : true; f.admin.checked = !!u?.admin;
@@ -114,6 +117,7 @@ const when = t => t ? new Date(t).toLocaleString('de-DE', { day: '2-digit', mont
 const time = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
 // Was passiert, wenn sich diese Person jetzt anmeldet?
 function nextLogin(u) {
+  if (u.block) return 'Anmelden nicht möglich, der Zugang ist gesperrt ' + (u.block.until ? 'bis ' + new Date(u.block.until).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr.' : 'bis du ihn entsperrst.');
   if (!u.active) return 'Anmelden nicht möglich, der Zugang ist deaktiviert.';
   if (u.expires && new Date().toISOString().slice(0, 10) > u.expires) return 'Anmelden nicht möglich, der Zugang ist abgelaufen.';
   const s = ['Passwort' + (u.totp ? ' und Code aus der App' : '')]; if (u.mustChange) s.push('eigenes Passwort festlegen'); if (u.setup2fa) s.push('Zwei-Faktor einrichten');
@@ -173,11 +177,19 @@ async function showPw(who, pw, must, existing, before) {
 }
 $('#pwOk').onclick = () => $('#pwDlg').close();
 $('#pwDlg').addEventListener('close', () => { $('#pwShow').textContent = ''; $('#pwCopy').onclick = null; });
-document.addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) open(U.find(u => u.id === b.dataset.edit));
+document.addEventListener('click', async e => {
+  const bl = e.target.closest('[data-block]'), ub = e.target.closest('[data-unblock]');
+  if (bl) { const u = U.find(x => x.id === bl.dataset.block); if (!u) return;
+    const v = await WB.editForm('„' + u.name + '“ sperren', [{ k: 'h', l: 'Wie lange?', type: 'select', v: '24', opts: [['1', '1 Stunde'], ['8', '8 Stunden'], ['24', '1 Tag'], ['168', '1 Woche'], ['720', '30 Tage'], ['0', 'Bis ich wieder entsperre']] }]);
+    if (!v) return; try { await api('/api/admin/users/' + u.id + '/sperre', { method: 'POST', body: { hours: +v.h } }); toast(u.name + ' ist gesperrt'); await load(); } catch (x) { toast(x.message); } return; }
+  if (ub) { const u = U.find(x => x.id === ub.dataset.unblock); if (!u) return; try { await api('/api/admin/users/' + u.id + '/sperre', { method: 'DELETE' }); toast(u.name + ' ist wieder frei'); await load(); } catch (x) { toast(x.message); } return; }
+  const b = e.target.closest('[data-edit]'); if (b) open(U.find(u => u.id === b.dataset.edit));
   const l = e.target.closest('[data-lf]'); if (l) { lf = l.dataset.lf; $$('[data-lf]').forEach(x => x.classList.toggle('on', x === l)); log(); } });
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); ['users','log'].forEach(t => $('#t-' + t).classList.toggle('hide', t !== b.dataset.t)); if (b.dataset.t === 'log') log(); };
-const EVENTS = { login: 'Angemeldet', 'login-fehler': 'Anmeldung fehlgeschlagen: Name oder Passwort falsch', '2fa-fehler': 'Anmeldung fehlgeschlagen: 2FA-Code falsch', 'login-gesperrt': 'Abgelehnt, weil gerade gesperrt', 'login-deaktiviert': 'Abgelehnt: Zugang deaktiviert', 'login-abgelaufen': 'Abgelehnt: Zugang abgelaufen', 'login-neues-gerät': 'Anmeldung von neuem Gerät', logout: 'Abgemeldet', 'logout-überall': 'Auf allen Geräten abgemeldet', 'admin-abgemeldet': 'Von Admin abgemeldet',
+const EVENTS = { 'konto-gesperrt': 'Konto gesperrt', 'konto-entsperrt': 'Konto entsperrt', 'login-gesperrt-admin': 'Anmeldung abgewiesen: Konto vom Admin gesperrt', login: 'Angemeldet', 'login-fehler': 'Anmeldung fehlgeschlagen: Name oder Passwort falsch', '2fa-fehler': 'Anmeldung fehlgeschlagen: 2FA-Code falsch', 'login-gesperrt': 'Abgelehnt, weil gerade gesperrt', 'login-deaktiviert': 'Abgelehnt: Zugang deaktiviert', 'login-abgelaufen': 'Abgelehnt: Zugang abgelaufen', 'login-neues-gerät': 'Anmeldung von neuem Gerät', logout: 'Abgemeldet', 'logout-überall': 'Auf allen Geräten abgemeldet', 'admin-abgemeldet': 'Von Admin abgemeldet',
   'sperre-ipacct': 'Gesperrt: zu viele Fehlversuche von dieser Adresse', 'sperre-acct': 'Konto gesperrt: Fehlversuche von mehreren Stellen', 'sperre-ip': 'Adresse gesperrt: zu viele Fehlversuche', 'sperre-reset': 'Zurücksetzen gesperrt: zu viele Versuche', 'sperre-jf': 'Jellyfin-Verbinden gesperrt', 'sperre-aufgehoben': 'Sperre aufgehoben',
+  'amp-verbunden': 'AMP verbunden', 'amp-getrennt': 'AMP getrennt', 'amp-fehler': 'AMP-Anmeldung fehlgeschlagen', 'amp-aktion': 'Spielserver gesteuert', 'amp-befehl': 'Befehl an Spielserver', 'sperre-amp': 'AMP gesperrt: zu viele Fehlversuche',
+  'ticket-neu': 'Neues Ticket', 'ticket-stand': 'Ticket-Status geändert', 'ticket-gelöscht': 'Ticket gelöscht',
   'nutzer-angelegt': 'Nutzer angelegt', 'nutzer-geändert': 'Nutzer geändert', 'nutzer-gelöscht': 'Nutzer gelöscht', 'passwort-geändert': 'Eigenes Passwort geändert', 'passwort-zurückgesetzt': 'Passwort vom Admin neu gesetzt', 'passwort-selbst-zurückgesetzt': 'Passwort mit 2FA selbst zurückgesetzt', 'reset-fehler': 'Zurücksetzen fehlgeschlagen', '2fa-aktiviert': '2FA eingerichtet', '2fa-deaktiviert': '2FA ausgeschaltet', '2fa-zurückgesetzt': '2FA vom Admin zurückgesetzt', 'wiederherstellungscodes-neu': 'Neue Wiederherstellungscodes erzeugt', setup: 'Ersteinrichtung', 'setup-blockiert': 'Ersteinrichtung von außen blockiert', 'jellyfin-fehler': 'Jellyfin-Verbinden fehlgeschlagen', 'jellyfin-verbunden': 'Jellyfin verbunden', 'jellyfin-getrennt': 'Jellyfin getrennt', 'pihole-blocking': 'Pi-hole-Blocker geschaltet', 'pihole-einstellung': 'Pi-hole-Einstellung geändert', 'outfits-neu': 'Outfits neu geladen', 'name-geändert': 'Anzeigename geändert', 'messenger-schlüssel': 'Messenger-Schlüssel angelegt', 'monitor-geändert': 'Dienste-Monitor geändert', 'neues-gerät-im-netz': 'Neues Gerät im Heimnetz', 'dhl-schlüssel': 'DHL-Schlüssel geändert', 'sprache-website': 'Sprache der Website geändert' };
 async function log() { const l = (await api('/api/admin/audit')).filter(x => !lf || x.ev.includes(lf) || (lf === 'fehler' && /gesperrt|abgelaufen|deaktiviert/.test(x.ev)));
   $('#log').innerHTML = l.map(x => `<div class="it"><span class="faint">${new Date(x.t).toLocaleString('de-DE')}</span><span class="ev ${/fehler|gesperrt/.test(x.ev) ? 'bad' : ''}" title="${esc(x.ev)}">${esc(EVENTS[x.ev] || x.ev)}</span><span>${esc(x.user)}</span><span class="faint">${esc(x.ip)}</span><span class="mute">${esc(x.detail)}</span></div>`).join('') || '<div class="faint">Nichts</div>'; }

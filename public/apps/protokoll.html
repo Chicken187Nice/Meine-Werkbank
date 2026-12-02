@@ -47,7 +47,7 @@ WB.header('protokoll');
 const { $, $$, esc, api, toast } = WB;
 const SRC = { tunnel: 'Tunnel', internet: 'Internet', heimnetz: 'Heimnetz', tailscale: 'Tailscale', '': '–' };
 const RES = { ok: 'Angemeldet', setup: 'Ersteinrichtung', 'reset-ok': 'Passwort zurückgesetzt', 'code-nötig': 'Passwort richtig, Code angefragt', passwort: 'Name oder Passwort falsch', 'code-falsch': '2FA-Code falsch',
-  gesperrt: 'Gesperrt (zu viele Fehler)', deaktiviert: 'Konto deaktiviert', abgelaufen: 'Zugang abgelaufen', tempolimit: 'Tempolimit erreicht', 'setup-blockiert': 'Ersteinrichtung blockiert', 'reset-fehler': 'Zurücksetzen fehlgeschlagen' };
+  gesperrt: 'Gesperrt (zu viele Fehler)', deaktiviert: 'Konto deaktiviert', abgelaufen: 'Zugang abgelaufen', blockiert: 'Zugang vom Admin gesperrt', tempolimit: 'Tempolimit erreicht', 'setup-blockiert': 'Ersteinrichtung blockiert', 'reset-fehler': 'Zurücksetzen fehlgeschlagen' };
 const size = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' KB' : (b / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB';
 const n = v => v.toLocaleString('de-DE');
 const time = t => new Date(t).toLocaleTimeString('de-DE');
@@ -74,7 +74,7 @@ async function traffic(mine) {
 }
 async function logins(mine) {
   const [d, s] = await Promise.all([api('/api/protokoll/anmeldungen?filter=' + $('#lf').value), api('/api/protokoll/sperren')]); if (mine !== seq) return;
-  const KIND = { ipacct: 'diese IP für diesen Namen', ip: 'diese IP für alle Konten', acct: 'Konto, nur für unbekannte Geräte', reset: 'Passwort zurücksetzen', jf: 'Jellyfin verbinden' };
+  const KIND = { ipacct: 'diese IP für diesen Namen', ip: 'diese IP für alle Konten', acct: 'Konto, nur für unbekannte Geräte', reset: 'Passwort zurücksetzen', jf: 'Jellyfin verbinden', amp: 'AMP verbinden' };
   put('#locks', table(['Gesperrt bis', 'Name', 'IP', 'Gilt für', 'Stufe', ''], s.map(x => `<tr><td class="mono bad">✕ ${when(x.until)}</td><td>${esc(x.name || '–')}</td><td class="mono">${esc(x.ip || '–')}</td><td>${esc(KIND[x.kind] || x.kind)}</td><td class="mono">${x.level}</td>
     <td><button class="sm primary" data-unlock="${esc(x.id)}" data-who="${esc(x.name || x.ip)}">Aufheben</button></td></tr>`), 'Gerade ist nichts gesperrt'));
   $('#unlockAll').classList.toggle('hide', s.length < 2); if (s.length < 2) disarm();

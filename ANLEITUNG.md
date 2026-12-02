@@ -141,6 +141,30 @@ Die Kachel **Jellyfin** (Bereich Freizeit) zeigt Filme und Serien in der Werkban
 - Von unterwegs (playit) ist die Qualität auf „mittel“ voreingestellt. Umwandeln rechnet ohne Grafikkarte auf dem Prozessor.
 - Adresse ändern: `WB_JELLYFIN_URL` in `.env` (Standard `http://host.docker.internal:8096`).
 
+## AMP (nur Admins)
+
+Die Kachel **AMP** (Bereich Server) steuert die Spielserver von CubeCoders AMP auf demselben Rechner: Übersicht mit Zustand, CPU, Speicher, Spielerzahl und Adresse, dazu Starten, Stoppen, Neustarten und eine Live-Konsole je Server.
+
+- Nur für Admins (Bereich Freizeit, neben Jellyfin). Der Besitzer sieht sie automatisch, andere Admins bekommen sie wie die übrigen Server-Kacheln unter **Admin** freigegeben.
+- Jeder Admin verbindet sich einmal mit seinem **eigenen AMP-Konto** (bei Zwei-Faktor in AMP auch mit dem Code). Das Passwort wird nicht gespeichert, nur das „Angemeldet bleiben“-Token von AMP (`/data/amp.json`, nur für den Dienst lesbar). Es verlässt den Server nie. Wer die Freigabe verliert oder gelöscht wird, dessen Token wird verworfen.
+- Die Werkbank bietet nur Ansehen, Starten, Stoppen, Neustarten (Server in der Instanz und die Instanz selbst) und Konsolenbefehle an. Anlegen, Löschen, Dateien, Konten und Einstellungen bleiben in AMP. Was dein AMP-Konto dort nicht darf, geht auch hier nicht. Jede Aktion steht im Protokoll.
+- Fünf Fehlversuche beim Verbinden sperren kurz, wie bei Jellyfin (Aufheben im Protokoll).
+- Adresse ändern: `WB_AMP_URL` in `.env` (Standard `http://host.docker.internal:8080`).
+
+## Server-Kacheln und Cockpit nur für Admins
+
+System, Docker, Updates & Backups, Dienste-Monitor, Pi-hole, Heimnetz-Geräte, Protokoll und AMP sehen nur Admins (der Besitzer automatisch, andere Admins nach Freigabe). Das Cockpit (Server-Anzeigen links und rechts) gibt es ebenfalls nur für Admins; bei normalen Konten ist es aus, auch wenn es früher angehakt war. Wer vorher eine dieser Kacheln als normales Konto hatte, sieht sie nicht mehr.
+
+## Häufige Probleme (Hilfe)
+
+Die Kachel **Häufige Probleme** (Bereich Hilfe, für jedes Konto) listet typische Fragen mit Lösung: Einstellungen und Startseite, Anmeldung und Konto, Apps. Mit Suchfeld; hilft nichts davon, führt ein Knopf direkt zum Bug-Formular. Die Texte stehen in `public/apps/probleme.html` und die Übersetzungen in `i18n/32-hilfe.txt`.
+
+## Fehler melden (Tickets)
+
+Jedes Konto hat die Kachel **Bug melden** (Bereich Hilfe, auch als Link unten auf der Startseite). Ein Ticket beginnt mit der **Kategorie**: Bug / Fehler, Verbesserungsvorschlag, Neue Funktion wünschen, Frage / Hilfe oder Sonstiges. Bei einem Bug sind alle Felder Pflicht: Titel, Bereich, Schweregrad, Gerät, Was ist passiert, Was hast du erwartet, Schritte zum Nachstellen. Bei den anderen Kategorien genügen Titel, Bereich und Beschreibung. Ältere Tickets gelten als Bug. Dein Browser wird automatisch mitgeschickt. Danach kannst du im Ticket jederzeit etwas nachtragen; schreibst du in ein erledigtes Ticket, wird es wieder offen. Du siehst nur deine eigenen Tickets.
+
+Admins haben zusätzlich **Ticket-Verwaltung** (ohne Freigabe): alle Tickets, Filter Offen/Erledigt/Alle, antworten, Stand setzen (Offen, In Arbeit, Erledigt) und löschen. Neue Tickets und Antworten erscheinen als Hinweis auf der Startseite (abschaltbar). Wird ein Konto gelöscht, verschwinden auch seine Tickets. Grenzen: 10 neue Tickets pro Stunde und 30 offene je Konto.
+
 ## Sprache
 
 Die Websiten gibt es auf **Deutsch, Englisch, Französisch, Spanisch, Japanisch und Chinesisch (vereinfacht)**.
@@ -167,6 +191,10 @@ Was **nicht** übersetzt wird: deine eigenen Einträge, Nachrichten im Messenger
 - Rezepte werden beim Öffnen oder Übernehmen übersetzt, Wochenberichte im Hintergrund, sobald sie erstellt sind.
 - Fragen im KI-Chat gehen vor: Die Übersetzung pausiert dann.
 - Ein kleines Modell macht Fehler. Prüfe bei Rezepten Mengen und Zeiten am Original (Link im Rezept).
+
+## Aufbau der Startseite
+
+Die Kacheln stehen nach Wichtigkeit in neun Bereichen: Täglich, Ausbildung, Lernen & Wissen, Server, Zuhause & Geld, Freizeit, Planen, Werkzeuge, Hilfe. Die Reihenfolge der Bereiche stellst du unter Einstellungen, Kacheln, **Reihenfolge der Kategorien** ein; bei jeder Kachel kannst du dort auch Bereich und Unterkategorie wählen. Im neuen Aussehen ist jeder Bereich ein Band, darin steht jede **Unterkategorie** (z. B. Server → Spielserver, Überwachung, Pflege, Netzwerk) als Spalte mit Überschrift, jede Kachel ist eine kompakte Zeile mit dem aktuellen Stand oder der Beschreibung. Mit **Kacheln anordnen** (Knopf über den Bereichen) ziehst du Kacheln innerhalb einer Unterkategorie, in andere Unterkategorien oder andere Bereiche (oder verschiebst sie mit ‹ ›); das gilt nur für dein Konto. Oben stehen „Heute“, Uhr und Wetter, darunter **Meine Favoriten** (mit der Stecknadel wählbar), dann alle Bereiche; „Zuletzt benutzt“ und das Cockpit folgen unten. Die Suche findet Kacheln auch über Stichwörter („minecraft“, „noten“, „bug“) und Enter öffnet den besten Namenstreffer. Wer die Reihenfolge nie selbst geändert hat, bekommt die neue automatisch; eigene Einstellungen (Spaltenzahl, Liste, Klassisch, Reihenfolge) haben immer Vorrang.
 
 ## Aussehen: Neu oder Klassisch
 
@@ -416,3 +444,30 @@ Dateien nicht gleichzeitig auf der GitHub-Webseite und auf dem Server ändern.
 ## Port ändern
 
 Eine Datei `.env` neben `docker-compose.yml` anlegen bzw. ändern, z. B. `WB_HTTP_PORT=3000` und `WB_HTTPS_PORT=3443`. Danach neu starten.
+
+## Weltkarte (nur Admins)
+
+Die Kachel **Weltkarte** (Bereich Server) zeigt auf einer blauen Hologramm-Weltkarte, wo Server und Dienste stehen (Quadrate) und von wo sich Konten anmelden (Kreise). Orange Linien verbinden sie: Anmeldungen von außen laufen über den Tunnel (z. B. playit) zum Heimserver. Rechts siehst du die Dienste und die Anmeldungen der letzten 30 Tage. Hinfahren zeigt Name, Ort, Anzahl und letzte Anmeldung. Oben wechselst du zwischen „Alle Punkte“, „Europa“ und „Welt“.
+
+- **Standorte:** in der `.env` als `Name|Breite|Länge` eintragen, z. B. `WB_MAP_HOME=Mein Server|52.5200|13.4050` und `WB_MAP_HUB=Tunnel|53.5511|9.9937`.
+- **Anmeldeorte:** Dafür braucht es die kostenlose Datenbank **DB-IP Lite City** (`.mmdb`, entpackt nach `geo/dbip-city-lite.mmdb`). Sie wird nur lokal gelesen, keine IP-Adresse wird an Dritte gesendet; an den Browser gehen nur Ortsnamen. Ohne Datei erscheinen nur Server, Heimnetz und Tailscale.
+
+## Stundenplan: Zeiten und Anzahl der Stunden
+
+Unter **Schule → Stundenplan** öffnet „Zeiten und Stunden anpassen“ eine Liste mit Beginn und Ende jeder Stunde. Pausen ergeben sich aus den Lücken. Du kannst Stunden hinzufügen (bis 16), entfernen oder mit „Standard“ zurücksetzen. Die Startseite nutzt die Zeiten automatisch.
+
+## Konto zeitweise sperren
+
+In der **Verwaltung** hat jedes Konto den Knopf **Konto sperren**: 1 Stunde, 8 Stunden, 1 Tag, 1 Woche, 30 Tage oder „Bis ich wieder entsperre“. Die Person wird sofort abgemeldet, kann sich nicht mehr anmelden und kommt auf keine Seite. **Entsperren** gibt den Zugang sofort wieder frei, eine zeitliche Sperre endet von selbst. Den Owner und dich selbst kannst du nicht sperren, Admins sperrt nur der Owner. Im Protokoll steht „Zugang vom Admin gesperrt“.
+
+## Zugriff entzogen: Rauswurf von der Seite
+
+Nimmst du jemandem eine Kachel weg, während die Person auf dieser Seite ist, wird sie nach wenigen Sekunden mit einem Hinweis zur Startseite geschickt.
+
+## Messenger: Hörfortschritt bei Sprachnachrichten
+
+Unter einer Sprachnachricht zeigt ein dünner Balken, wie weit der Empfänger zugehört hat: Er färbt sich in der Farbe der Kachel (Kategoriefarbe bzw. deine Akzentfarbe) bis zu dieser Stelle, genau wie die „gelesen“-Haken. Es wird nur der Prozentwert übertragen, und nur wenn die Lesebestätigungen eingeschaltet sind.
+
+## Tabellen-Kacheln (nur Admins)
+
+**Server-Tabellen** zeigt Container, Geräte im Heimnetz, überwachte Dienste sowie Festplatten und Sicherungen. **Aktivitäts-Tabellen** zeigt Anmeldungen, Zugriffe, Konten, Änderungen und Tickets. Beide haben Suche, Sortierung per Spaltenkopf, Filter, Antippen einer Zeile für alle Angaben und „CSV“ zum Speichern. Die Daten kommen von den jeweiligen Kacheln (Dienste, Geräte, Protokoll, Tickets); fehlt dir deren Freigabe, bleibt der Reiter leer mit Hinweis.

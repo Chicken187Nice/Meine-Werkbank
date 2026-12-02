@@ -38,16 +38,18 @@
 :where(:root[data-stil="neu"]) .jump button:hover { border-color: var(--g); }
 :where(:root[data-stil="neu"]) .jump button.on { background: color-mix(in srgb, var(--g) 22%, var(--bg2)); border-color: var(--g); }
 
-/* ---------- Startseite: Angeheftet und Zuletzt als schmale Leiste ---------- */
+/* ---------- Startseite: Favoriten groß, „Zuletzt“ als schmale Leiste ---------- */
 :where(:root[data-stil="neu"]) .sec.pinned { margin-top: 14px; }
 :where(:root[data-stil="neu"]) .sec.pinned .sec-h { margin-bottom: 8px; }
-:where(:root[data-stil="neu"]) .sec.pinned .sec-h h2 { font-size: 15px; }
-:where(:root[data-stil="neu"]) .sec.pinned .sec-h > span { display: none; }
-:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
-:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile { flex: 1 1 190px; max-width: 290px; min-height: 0; padding: 9px 40px 9px 10px; grid-template-columns: calc(34px * var(--icon, 1)) minmax(0,1fr); gap: 0 11px; align-content: center; background: var(--bg2); border-color: var(--line); }
-:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .ico { grid-row: span 2; width: calc(34px * var(--icon, 1)); height: calc(34px * var(--icon, 1)); align-self: center; }
+:where(:root[data-stil="neu"]) .sec.pinned .sec-h h2 { font-size: 16px; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tiles:not([data-cols]) { grid-template-columns: repeat(auto-fill, minmax(min(var(--tmin-u, 215px), 100%), 1fr)); gap: var(--tgap, 10px); }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile { min-height: 78px; padding: 13px 40px 13px 14px; grid-template-columns: calc(44px * var(--icon, 1)) minmax(0,1fr); gap: 1px 13px; align-content: center;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--g) 17%, var(--bg2)), var(--bg2) 75%); border-color: color-mix(in srgb, var(--g) 40%, var(--line)); }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .ico { grid-row: span 2; width: calc(44px * var(--icon, 1)); height: calc(44px * var(--icon, 1)); align-self: center; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile h3 { font-size: 16.5px; margin: 0; }
 :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile p { display: none; }
 :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .live { margin: 0; min-height: 0; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) #recentSec .tile { min-height: 0; padding-top: 8px; padding-bottom: 8px; background: var(--bg2); border-color: var(--line); }
 
 /* ---------- Startseite: Bereiche als Schubladen ---------- */
 :where(:root[data-stil="neu"]) div:has(> .sec) { container-type: inline-size; }
@@ -90,7 +92,10 @@
   :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile .ico { width: calc(32px * var(--icon, 1)); height: calc(32px * var(--icon, 1)); }
   :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile h3 { font-size: 13.5px; overflow-wrap: anywhere; hyphens: auto; }
   :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile p { display: none; }
-  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile { flex-basis: 140px; padding-right: 8px; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tiles:not([data-cols]) { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile { min-height: 58px; padding: 9px 8px; grid-template-columns: calc(34px * var(--icon, 1)) minmax(0,1fr); gap: 0 9px; }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .ico { width: calc(34px * var(--icon, 1)); height: calc(34px * var(--icon, 1)); }
+  :where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile h3 { font-size: 14px; }
   :where(:root[data-stil="neu"][data-tiles="karten"]) .sec .tile :is(.pin, .bell) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { :where(:root[data-stil="neu"]) * { scroll-behavior: auto !important; } }
@@ -117,3 +122,43 @@
 }
 /* Beim Anordnen sind Stecknadel und Glocke auch am Handy da */
 @media (max-width: 560px) { :root[data-stil="neu"][data-tiles="karten"] .arranging .sec .tile :is(.pin, .bell) { display: inline-flex; } }
+
+/* ---------- Startseite: Bereiche untereinander, darin Unterkategorien nebeneinander ("board") ----------
+   Jeder Bereich ist ein Band mit eigener Farbe. Darin steht jede Unterkategorie mit Überschrift als Spalte, je Kachel eine Zeile. */
+:where(:root[data-stil="neu"]) div.board { margin-top: 18px; }
+:where(:root[data-stil="neu"]) div.board > .sec { display: block; margin: 0 0 14px; padding: 10px 14px 14px 16px; scroll-margin-top: calc(var(--topbar-h, 0px) + 56px); }
+:where(:root[data-stil="neu"]) div.board > .sec + .sec { margin-top: 0; }
+:where(:root[data-stil="neu"]) div.board > .sec.hidden { display: none; }
+:where(:root[data-stil="neu"]) div.board > .sec .sec-h { margin-bottom: 8px; }
+:where(:root[data-stil="neu"]) div.board > .sec.closed .sec-h { margin-bottom: 0; }
+:where(:root[data-stil="neu"]) div.board .subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 12px 26px; align-items: start; }
+:where(:root[data-stil="neu"]) div.board .sub.hidden { display: none; }
+:where(:root[data-stil="neu"]) div.board .sub h4 { margin: 2px 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font: 600 11.5px var(--f-mono, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--g, var(--mute)); }
+:where(:root[data-stil="neu"]) div.board .subs.one .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 1px 26px; }
+@media (min-width: 561px) {
+  :where(:root[data-stil="neu"]) div.board > .sec .tiles { grid-template-columns: minmax(0,1fr); gap: 1px; }
+  :where(:root[data-stil="neu"]) div.board > .sec .subs.one .tiles { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 1px 26px; }
+  :where(:root[data-stil="neu"]) div.board .sec .tile { min-height: 48px; padding: 6px 8px; grid-template-columns: calc(32px * var(--icon, 1)) minmax(0,1fr); }
+  :where(:root[data-stil="neu"]) div.board .sec .tile .ico { width: calc(32px * var(--icon, 1)); height: calc(32px * var(--icon, 1)); }
+  :where(:root[data-stil="neu"]) div.board .sec .tile .ico svg { width: calc(17px * var(--icon, 1)); height: calc(17px * var(--icon, 1)); }
+  /* Eine zweite Zeile: der aktuelle Stand, sonst die Beschreibung */
+  :where(:root[data-stil="neu"]) div.board .sec .tile p, :where(:root[data-stil="neu"]) div.board .sec .tile .live { display: block; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :where(:root[data-stil="neu"]) div.board .sec .tile .live .dot { display: inline-block; margin-right: 6px; vertical-align: middle; }
+  :where(:root[data-stil="neu"]) div.board .sec .tile .live:empty { display: none; }
+  :root[data-stil="neu"] div.board:not(.no-live) .sec .tile:has(.live:not(:empty)) p, :root[data-stil="neu"] div.board.no-desc .sec .tile p, :root[data-stil="neu"] div.board.no-live .sec .tile .live { display: none; }
+}
+@media (max-width: 560px) { :where(:root[data-stil="neu"]) div.board .subs { grid-template-columns: minmax(0,1fr); gap: 10px; } }
+/* Anordnen: leere Unterkategorien sind Ablageflächen */
+body.arranging div.board .sub .tiles { min-height: 56px; border: 1px dashed var(--line); border-radius: var(--r-sm); padding: 4px; }
+.gbar { display: flex; justify-content: flex-end; margin: 10px 0 -4px; }
+.searching ~ .gbar, body:has(.searching) .gbar { display: none; }
+body.arranging .gbar { display: none; }
+/* Schmale Bildschirme: lange Stände brechen um statt die Kachel zu sprengen */
+:where(:root[data-stil="neu"]) .tile .live { min-width: 0; overflow-wrap: anywhere; }
+:where(:root[data-stil="neu"][data-tiles="karten"]) .sec.pinned .tile .live:empty { display: none; }
+/* Abstände (Einstellung „Dichte“) gelten auch im Brett */
+@media (min-width: 561px) {
+  :root[data-stil="neu"][data-tiles="karten"][data-density="kompakt"] div.board .sec .tile { padding-top: 3px; padding-bottom: 3px; min-height: 40px; }
+  :root[data-stil="neu"][data-tiles="karten"][data-density="luftig"] div.board .sec .tile { padding-top: 9px; padding-bottom: 9px; min-height: 58px; }
+  :root[data-stil="neu"][data-tiles="karten"][data-density="luftig"] div.board > .sec { margin-bottom: 22px; }
+}

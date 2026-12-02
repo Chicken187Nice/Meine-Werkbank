@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<script src="/assets/tabellen.js"></script>
+<title>Server-Tabellen</title>
+</head><body>
+<main class="wrap">
+  <div class="page-head"><div><div class="label">Server</div><h1>Server-Tabellen</h1><p>Alles zum Server in durchsuchbaren Tabellen: Container, Geräte im Heimnetz, überwachte Dienste, Festplatten und Sicherungen. Klick auf eine Spalte sortiert, Klick auf eine Zeile zeigt alle Angaben, „CSV“ speichert die Ansicht.</p></div></div>
+  <div id="host"></div>
+</main>
+<script>
+WB.header('serverdb');
+const { api } = WB, ok = v => v ? 'ok' : 'bad';
+WBTabellen(document.getElementById('host'), { sets: [
+  { id: 'container', label: 'Container', sort: { k: 'name', d: 'asc' }, filters: ['state', 'project'], note: 'Stand vom Sammler auf dem Server',
+    load: async () => { const d = await api('/api/docker'); if (d.error && !(d.containers || []).length) throw new Error(d.error); return d.containers; },
+    chips: [{ id: 'run', l: 'läuft', f: r => r.state === 'running' }, { id: 'prob', l: 'mit Problem', f: r => !!r.problem }, { id: 'stop', l: 'gestoppt', f: r => r.state !== 'running' }],
+    cols: [{ k: 'name', l: 'Name' }, { k: 'state', l: 'Status', t: 'badge', b: v => v === 'running' ? 'ok' : v === 'restarting' ? 'warn' : 'bad', map: v => ({ running: 'läuft', exited: 'beendet', restarting: 'Neustart', paused: 'pausiert', dead: 'defekt', created: 'erstellt' })[v] || v }, { k: 'project', l: 'Projekt' }, { k: 'image', l: 'Image' },
+      { k: 'cpu', l: 'CPU', t: 'pct', warn: 70, bad: 90 }, { k: 'memPerc', l: 'RAM-Anteil', t: 'pct', warn: 60, bad: 85 }, { k: 'mem', l: 'RAM', t: 'bytes' }, { k: 'restarts', l: 'Neustarts', t: 'num' }, { k: 'started', l: 'Gestartet', t: 'ago' }, { k: 'problem', l: 'Problem', long: true }],
+    more: [{ k: 'health', l: 'Health' }, { k: 'exit', l: 'Exit-Code' }, { k: 'id', l: 'ID' }] },
+  { id: 'geraete', label: 'Geräte', sort: { k: 'ip', d: 'asc' }, filters: ['online'],
+    load: async () => { const d = await api('/api/geraete'); if (d.error && !(d.devices || []).length) throw new Error(d.error); return d.devices; },
+    chips: [{ id: 'on', l: 'online', f: r => r.online }, { id: 'new', l: 'unbekannt', f: r => !r.known }],
+    cols: [{ k: 'name', l: 'Bezeichnung', v: r => r.name || '' }, { k: 'ip', l: 'IP', v: r => r.ip, t: 'ipv' }, { k: 'host', l: 'Hostname' }, { k: 'mac', l: 'MAC' }, { k: 'online', l: 'Status', t: 'badge', b: v => v ? 'ok' : '', v: r => r.online, map: v => v ? 'online' : 'offline' },
+      { k: 'known', l: 'Bekannt', t: 'bool' }, { k: 'private', l: 'Zufalls-MAC', t: 'bool' }, { k: 'first', l: 'Zuerst gesehen', t: 'date' }, { k: 'last', l: 'Zuletzt gesehen', t: 'ago' }] },
+  { id: 'dienste', label: 'Dienste', sort: { k: 'name', d: 'asc' }, filters: ['status'],
+    load: async () => { const d = await api('/api/monitor'); return d.targets.map(t => { const s = d.state[t.id] || {}; return { name: t.name, type: t.type, target: t.target, status: s.up == null ? 'offen' : s.up ? (s.warn ? 'Warnung' : 'online') : 'offline', ms: s.ms, code: s.code, days: s.days, since: s.since, last: s.last, error: s.error || s.warn || '' }; }); },
+    chips: [{ id: 'on', l: 'online', f: r => r.status === 'online' }, { id: 'off', l: 'offline', f: r => r.status === 'offline' }],
+    cols: [{ k: 'name', l: 'Name' }, { k: 'status', l: 'Status', t: 'badge', b: v => v === 'online' ? 'ok' : v === 'offline' ? 'bad' : 'warn' }, { k: 'type', l: 'Art' }, { k: 'target', l: 'Ziel' }, { k: 'ms', l: 'Antwort ms', t: 'num' }, { k: 'code', l: 'HTTP', t: 'num' }, { k: 'days', l: 'Zertifikat Tage', t: 'num' }, { k: 'since', l: 'Seit', t: 'ago' }, { k: 'error', l: 'Hinweis', long: true }] },
+  { id: 'platten', label: 'Platten & Backups', sort: { k: 'wo', d: 'asc' },
+    load: async () => { const d = await api('/api/wartung'); const rows = (d.disks || []).map(x => ({ art: 'Festplatte', wo: x.mount, gross: x.total, belegt: x.used, frei: x.free, pct: x.percent })); (d.backups || []).forEach(b => rows.push({ art: 'Sicherung', wo: b.name, gross: b.size, wann: b.t })); return rows; },
+    chips: [{ id: 'd', l: 'Festplatten', f: r => r.art === 'Festplatte' }, { id: 'b', l: 'Sicherungen', f: r => r.art === 'Sicherung' }],
+    cols: [{ k: 'art', l: 'Art', t: 'badge' }, { k: 'wo', l: 'Pfad / Datei' }, { k: 'gross', l: 'Größe', t: 'bytes' }, { k: 'belegt', l: 'Belegt', t: 'bytes' }, { k: 'frei', l: 'Frei', t: 'bytes' }, { k: 'pct', l: 'Füllstand', t: 'pct', warn: 80, bad: 92 }, { k: 'wann', l: 'Erstellt', t: 'date' }] }
+] });
+</script>
+</body></html>

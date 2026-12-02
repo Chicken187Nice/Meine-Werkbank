@@ -31,13 +31,16 @@
   .m .meta > :not(.ticks.read) { opacity: .7; }
   .ticks { display: inline-flex; align-items: center; justify-content: center; height: 13px; }
   .ticks svg { width: 14.25px; height: 9px; display: block; }
-  /* Gelesen: rot in einer hellen Kapsel, damit man es auch auf einer roten Blase sieht */
-  .ticks.read { color: #d60f2c; background: #fff; border-radius: 999px; padding: 0 4px; box-shadow: 0 1px 2px rgba(0,0,0,.22); }
+  /* Gelesen: in der Akzentfarbe (Farbe der Kategorie) in einer hellen Kapsel, damit man es auch auf einer gleichfarbigen Blase sieht */
+  .ticks.read { color: var(--acc); background: #fff; border-radius: 999px; padding: 0 4px; box-shadow: 0 1px 2px rgba(0,0,0,.22); }
   .ticks.read svg path { stroke-width: 2.6; }
   .m.bad { border-color: var(--bad); color: var(--bad); background: transparent; }
   .quote { display:block; width: 100%; text-align:left; border:0; border-left: 3px solid currentColor; background: color-mix(in srgb, currentColor 10%, transparent); color: inherit; border-radius: 6px; padding: 5px 9px; margin-bottom: 6px; font-weight: 400; font-size: 12.5px; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; max-width: 320px; }
   .quote b { display:block; font-size: 11px; }
   .att img { display:block; max-width: min(320px, 100%); max-height: 280px; border-radius: 8px; cursor: zoom-in; margin-bottom: 4px; }
+  .heard { width: 260px; max-width: 100%; height: 5px; border-radius: 3px; background: color-mix(in srgb, currentColor 22%, transparent); overflow: hidden; margin: -1px 0 6px; }
+  .me .heard { background: rgba(255,255,255,.88); box-shadow: 0 0 0 1px rgba(0,0,0,.12); } /* auf der eigenen Blase hat sie dieselbe Farbe wie der Balken */
+  .heard i { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 3px; transition: width .4s linear; }
   .att audio { display:block; width: 260px; max-width: 100%; margin-bottom: 4px; }
   .att .file { display:inline-flex; gap: 8px; align-items:center; border: 1px solid currentColor; background: transparent; color: inherit; margin-bottom: 4px; max-width: 100%; } .att .file span { overflow:hidden; text-overflow: ellipsis; }
   .reacts { display:flex; gap: 4px; margin-top: -4px; padding: 0 6px; flex-wrap: wrap; position: relative; } .reacts button { padding: 1px 7px; border-radius: 99px; font-size: 13px; background: var(--bg2); } .reacts button.mine { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, var(--bg2)); }
@@ -93,7 +96,7 @@ const ITER = 600000, INFO = te.encode('werkbank-msg-v1'), FILE_MAX = 8 * 1024 * 
 const QUICK = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 const EMOJI = '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😍 🥰 😘 😎 🤓 🤔 🤨 😐 🙄 😏 😬 😴 🥱 😋 😛 😜 🤪 🤯 🥳 😢 😭 😤 😠 😡 🤬 😱 😳 🥺 😇 🤗 🤫 🫡 💀 👀 👍 👎 👌 ✌️ 🤞 👊 👏 🙌 🙏 💪 🫶 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 🔥 ✨ ⭐ 🎉 🎂 🎁 ✅ ❌ ❓ ❗ 💯 ⚡ ☕ 🍕 🍔 🍻 ⚽ 🎮 💻 📱 🚗 🏠 📅 ⏰'.split(' ');
 let me = null, keys = null, contacts = [], sel = null, conv = [], prefs = { lastRead: {}, verified: {} }, es = null, myFp = '';
-let peerRead = 0, peerGot = 0, reply = null, editing = null, pending = null, drafts = {}, typingFrom = {}, convSeq = 0, view = new Map(), findTerm = '';
+let heardMap = {}, peerRead = 0, peerGot = 0, reply = null, editing = null, pending = null, drafts = {}, typingFrom = {}, convSeq = 0, view = new Map(), findTerm = '';
 const blobs = new Map(); // Anhang-ID -> Promise der lokalen Adresse (entschlüsselt, nur in diesem Tab)
 const svg = d => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`; // eigene Symbole, unabhängig von Emoji-Schriften
 const IC = {
@@ -252,7 +255,7 @@ function headline() {
 async function openConv(id) {
   if (sel && $('#txt') && !editing) drafts[sel.id] = $('#txt').value; // Entwürfe bleiben nur im Arbeitsspeicher
   stopRec(false); sel = contacts.find(c => c.id === id); if (!sel) return; const my = ++convSeq;
-  reply = editing = pending = null; findTerm = ''; conv = []; peerRead = 0; peerGot = 0; $('#chat').classList.add('open'); drawContacts();
+  reply = editing = pending = null; findTerm = ''; conv = []; heardMap = {}; peerRead = 0; peerGot = 0; $('#chat').classList.add('open'); drawContacts();
   const dis = sel.pub ? '' : 'disabled';
   $('#pane').innerHTML = `<div class="pane-h"><button class="ghost icon back" data-act="back" aria-label="Zurück">←</button><span class="av">${esc(sel.name[0].toUpperCase())}</span><div class="grow"><b>${esc(sel.name)}</b><div id="sub" class="mute" style="font-size:12px"></div></div>
     <button class="sm ghost" data-act="find" title="Im Chat suchen" aria-label="Im Chat suchen">${IC.find}</button>${sel.pub ? `<button class="sm ${sel.changed ? 'danger' : ''}" id="fp" title="Sicherheitsnummer prüfen">${IC.shield}<span class="${sel.changed ? '' : 'long'}">${sel.changed ? '⚠ Schlüssel prüfen' : 'Sicherheitsnummer'}</span></button>` : ''}
@@ -271,7 +274,7 @@ async function openConv(id) {
   $('#txt').oninput = () => { grow(); sendTyping(); };
   $('#cf').onsubmit = submit;
   $('#findIn').oninput = e => { findTerm = e.target.value.trim().toLowerCase(); drawMsgs(false); };
-  const partner = sel, [list, read] = await Promise.all([api('/api/msg/conv/' + id), api('/api/msg/read/' + id).catch(() => ({ ts: 0 }))]);
+  const partner = sel, [list, read, hm] = await Promise.all([api('/api/msg/conv/' + id), api('/api/msg/read/' + id).catch(() => ({ ts: 0 })), api('/api/msg/heard/' + id).catch(() => ({}))]); heardMap = hm || {};
   const done = []; for (const m of list) done.push({ ...m, dec: await decryptMsg(m, partner) });
   if (my !== convSeq || !keys) return; // inzwischen wurde ein anderer Chat geöffnet
   const have = new Set(done.map(m => m.id)); conv = done.concat(conv.filter(m => !have.has(m.id))); peerRead = Math.max(peerRead, read.ts); peerGot = Math.max(peerGot, read.got || 0);
@@ -291,12 +294,21 @@ function build() {
 const linkify = text => text.split(/(https?:\/\/[^\s<>"']+)/g).map((part, i) => i % 2 ? `<a href="${esc(part)}" target="_blank" rel="noopener noreferrer">${esc(part)}</a>` : esc(part)).join('');
 const preview = v => v ? v.p.file ? (v.p.file.voice ? '🎤 Sprachnachricht' : '📎 ' + safeName(v.p.file.name)) + (v.text ? ' · ' + v.text : '') : v.text : 'Nachricht nicht mehr vorhanden';
 const who = id => id === me.id ? 'Du' : sel.name;
+// Balken unter Sprachnachrichten in der Akzentfarbe: so weit wurde zugehört (wie die „gelesen“-Haken)
+const heardBar = id => `<div class="heard" data-heard="${esc(id)}" role="img" aria-label="${esc(tr('Angehört'))}: ${Math.round((heardMap[id] || 0) * 100)} %" title="${esc(tr('Angehört'))}: ${Math.round((heardMap[id] || 0) * 100)} %"><i style="width:${Math.round((heardMap[id] || 0) * 100)}%"></i></div>`;
+function setHeard(id, f) { if (!(f > (heardMap[id] || 0))) return; heardMap[id] = f; const b = document.querySelector(`[data-heard="${id}"]`); if (b) { b.firstElementChild.style.width = Math.round(f * 100) + '%'; b.title = b.ariaLabel = `${tr('Angehört')}: ${Math.round(f * 100)} %`; } }
+function trackHeard(node, v) { // Empfänger: Fortschritt merken und an den Absender melden
+  if (v.m.from === me.id || !v.p.file?.voice) return; let sent = heardMap[v.m.id] || 0, last = 0;
+  const report = force => { const d = isFinite(node.duration) && node.duration > 0 ? node.duration : +v.p.file.voice || 0; if (!d) return; const f = node.ended ? 1 : Math.min(1, node.currentTime / d); if (f <= (heardMap[v.m.id] || 0)) return; setHeard(v.m.id, f);
+    if (prefs.receipts === false || (!force && Date.now() - last < 1500) || f <= sent) return; last = Date.now(); sent = f; api('/api/msg/heard/' + v.m.from, { method: 'POST', body: { msg: v.m.id, f } }).catch(() => {}); };
+  node.addEventListener('timeupdate', () => report(false)); node.addEventListener('pause', () => report(true)); node.addEventListener('ended', () => report(true));
+}
 function attachment(f) {
   const mime = mimeOf(f), kind = IMG.includes(mime) ? 'img' : AUD.includes(mime) ? 'audio' : 'file';
   if (kind === 'file') return `<div class="att"><button type="button" class="file" data-file="${esc(f.id)}">${IC.file} <span translate="no">${esc(safeName(f.name))}</span> · ${sizeText(+f.size || 0)}</button></div>`;
   return `<div class="att" data-media="${esc(f.id)}" data-kind="${kind}"><span style="font-size:12px;opacity:.7">${kind === 'img' ? 'Bild' : 'Sprachnachricht'} wird entschlüsselt …</span></div>`;
 }
-// Ein Haken: beim Server angekommen. Zwei: zugestellt. Zwei in Rot: gelesen.
+// Ein Haken: beim Server angekommen. Zwei: zugestellt. Zwei in der Akzentfarbe: gelesen.
 const tickSvg = d => `<svg viewBox="0 0 19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const ONE = tickSvg('M5 6.4 8.4 9.8 15 2.4'), TWO = tickSvg('M1.4 6.4 4.8 9.8 11.4 2.4M8.6 9.2l.6.6 7.9-7.4');
 function ticks(ts) {
@@ -314,7 +326,7 @@ function drawMsgs(stick = true) {
     const quote = v.p.re ? `<button type="button" class="quote" data-jump="${esc(v.p.re)}"><b>${view.has(v.p.re) ? esc(who(view.get(v.p.re).m.from)) : ''}</b><span ${view.get(v.p.re)?.p.file ? '' : 'translate="no"'}>${esc(preview(view.get(v.p.re)).slice(0, 120))}</span></button>` : '';
     return sep + `<div class="mw ${mine ? 'me' : 'them'} ${hit ? 'hit' : ''} ${open === key ? 'act' : ''}" data-ref="${esc(key)}">
       <div class="tools">${m.dec.ok ? QUICK.slice(0, 4).map(e => `<button type="button" data-react="${e}" title="Reagieren">${e}</button>`).join('') + `<button type="button" data-act="more" title="Weitere Reaktionen">＋</button><button type="button" data-act="reply" title="Antworten">↩</button>${v.text ? '<button type="button" data-act="copy" title="Kopieren">⧉</button>' : ''}${mine && !v.p.file ? '<button type="button" data-act="edit" title="Bearbeiten">✎</button>' : ''}` : ''}${mine ? '<button type="button" data-act="del" title="Für beide löschen">✕</button>' : ''}</div>
-      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? ticks(m.ts) : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
+      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) + (v.p.file.voice ? heardBar(m.id) : '') : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? ticks(m.ts) : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
       ${Object.keys(counts).length ? `<div class="reacts">${Object.entries(counts).map(([e, c]) => `<button type="button" data-react="${esc(e)}" class="${c.mine ? 'mine' : ''}">${esc(e)}${c.n > 1 ? ' ' + c.n : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('') || '<div class="empty" style="margin:auto;border:0">Noch keine Nachrichten. Sag Hallo.</div>';
   for (const el of $$('[data-media]', box)) { const old = media.get(el.dataset.media); if (old) { el.replaceWith(old); continue; } loadMedia(el); }
   if ($('#findN')) $('#findN').textContent = findTerm ? hits + ' Treffer' : '';
@@ -325,7 +337,7 @@ async function loadMedia(el) {
   try { const url = await fileUrl(v.p.file), box = $('#msgs'), end = box && box.scrollHeight - box.scrollTop - box.clientHeight < 120;
     const node = document.createElement(el.dataset.kind === 'img' ? 'img' : 'audio');
     if (el.dataset.kind === 'img') { node.alt = safeName(v.p.file.name); node.onload = () => { if (end) box.scrollTop = box.scrollHeight; }; } else node.controls = true;
-    node.src = url; el.replaceChildren(node); el.classList.add('ready');
+    node.src = url; el.replaceChildren(node); el.classList.add('ready'); if (el.dataset.kind === 'audio') trackHeard(node, v);
   } catch (e) { el.textContent = '⚠ Anhang nicht lesbar: ' + (e.message || 'Schlüssel passt nicht'); }
 }
 function banners() {
@@ -400,6 +412,7 @@ function connect() {
     if (ev.type === 'del') { const gone = conv.find(m => m.id === ev.id); if (gone) { conv = conv.filter(m => m !== gone); if (reply === ref(gone) || editing === ref(gone)) cancelBanner(); drawMsgs(false); } loadContacts(); }
     if (ev.type === 'typing') { typingFrom[ev.from] = Date.now() + 5000; drawContacts(); headline(); setTimeout(() => { drawContacts(); headline(); }, 5100); }
     if (ev.type === 'read' && sel?.id === ev.from) { peerRead = Math.max(peerRead, ev.ts); drawMsgs(false); }
+    if (ev.type === 'heard' && sel?.id === ev.from) setHeard(ev.msg, ev.f);
     if (ev.type === 'got' && sel?.id === ev.from) { peerGot = Math.max(peerGot, ev.ts); drawMsgs(false); }
     if (ev.type === 'presence') { const c = contacts.find(x => x.id === ev.id); if (c) { c.online = ev.online; drawContacts(); headline(); } }
     if (ev.type === 'keys') { clearTimeout(loading); loading = setTimeout(loadContacts, 200); } };

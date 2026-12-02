@@ -1,0 +1,25 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Tabellen-Kacheln, Konto sperren, Hörfortschritt, Zugriff entzogen (01.12.2026)
+Server-Tabellen¦Server tables¦Tableaux du serveur¦Tablas del servidor¦サーバー表¦服务器表格
+Aktivitäts-Tabellen¦Activity tables¦Tableaux d'activité¦Tablas de actividad¦アクティビティ表¦活动表格
+Container, Geräte, Dienste und Platten als Tabellen¦Containers, devices, services and disks as tables¦Conteneurs, appareils, services et disques en tableaux¦Contenedores, dispositivos, servicios y discos en tablas¦コンテナ、機器、サービス、ディスクを表で表示¦以表格显示容器、设备、服务和磁盘
+Anmeldungen, Zugriffe, Konten, Änderungen, Tickets¦Sign-ins, requests, accounts, changes, tickets¦Connexions, accès, comptes, modifications, tickets¦Inicios de sesión, accesos, cuentas, cambios, tickets¦ログイン、アクセス、アカウント、変更、チケット¦登录、访问、账户、更改、工单
+Einträge¦entries¦entrées¦entradas¦件¦条
+Keine Einträge¦No entries¦Aucune entrée¦Sin entradas¦項目なし¦没有条目
+CSV¦CSV¦CSV¦CSV¦CSV¦CSV
+ja¦yes¦oui¦sí¦はい¦是
+nein¦no¦non¦no¦いいえ¦否
+gerade eben¦just now¦à l'instant¦ahora mismo¦たった今¦刚刚
+Für diese Tabelle fehlt dir die Freigabe der passenden Kachel.¦You do not have access to the tile this table needs.¦Vous n'avez pas accès à la tuile nécessaire pour ce tableau.¦No tienes acceso al icono que necesita esta tabla.¦この表に必要なタイルへのアクセス権がありません。¦你没有此表所需图块的访问权限。
+Konto sperren¦Block account¦Bloquer le compte¦Bloquear cuenta¦アカウントを停止¦停用账户
+Wie lange?¦For how long?¦Combien de temps ?¦¿Por cuánto tiempo?¦期間は?¦多长时间?
+1 Stunde¦1 hour¦1 heure¦1 hora¦1時間¦1小时
+8 Stunden¦8 hours¦8 heures¦8 horas¦8時間¦8小时
+1 Tag¦1 day¦1 jour¦1 día¦1日¦1天
+1 Woche¦1 week¦1 semaine¦1 semana¦1週間¦1周
+30 Tage¦30 days¦30 jours¦30 días¦30日¦30天
+Bis ich wieder entsperre¦Until I unblock again¦Jusqu'à ce que je débloque¦Hasta que lo desbloquee¦解除するまで¦直到我解除
+Dein Zugang ist gesperrt¦Your access is blocked¦Votre accès est bloqué¦Tu acceso está bloqueado¦アクセスが停止されています¦你的访问已被停用
+Angehört¦Listened¦Écouté¦Escuchado¦再生済み¦已收听
+Dir wurde der Zugriff auf diese Seite entzogen¦Your access to this page was removed¦Votre accès à cette page a été retiré¦Se te ha retirado el acceso a esta página¦このページへのアクセスが取り消されました¦你对此页面的访问权限已被移除
+Zeiten und Stunden¦Times and lessons¦Horaires et cours¦Horarios y clases¦時間とコマ数¦时间和课时

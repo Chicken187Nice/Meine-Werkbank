@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<script src="/assets/weltkarte-daten.js"></script>
+<script src="/assets/weltkarte-linien.js"></script>
+<title>Weltkarte</title>
+<style>
+  main.wrap { max-width: var(--wb-wa, 1380px); }
+  .world { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+  .mapbox { position: relative; border: 1px solid #1c474c; border-radius: var(--r, 14px); overflow: hidden; background: radial-gradient(120% 90% at 50% 40%, #0d2a33 0%, #07181f 55%, #04100f 100%); box-shadow: 0 0 0 1px #00dcc81a inset, 0 0 40px #00dcc810; }
+  .mapbox canvas { display: block; width: 100%; height: clamp(360px, 52vw, 680px); }
+  .hud { position: absolute; pointer-events: none; font: 600 10.5px/1.4 var(--f-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: #5fc7d3; }
+  .hud.tl { left: 14px; top: 12px; } .hud.br { right: 14px; bottom: 10px; text-align: right; opacity: .75; }
+  .legend { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 16px; align-items: center; font: 600 11px var(--f-mono, monospace); letter-spacing: .08em; color: #a6dbe2; pointer-events: none; text-transform: uppercase; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border: 2px solid #ff8a1f; margin-right: 7px; vertical-align: -1px; box-shadow: 0 0 8px #ff8a1f88; }
+  .legend i.c { border-radius: 50%; background: #ff8a1f; }
+  .views { position: absolute; right: 12px; top: 10px; display: flex; gap: 6px; }
+  .mapbox canvas { cursor: grab; touch-action: none; } .mapbox canvas.grab { cursor: grabbing; } .mapbox canvas:focus-visible { outline: 2px solid #ff8a1f; outline-offset: -3px; }
+  .views button.sq { width: 30px; padding: 5px 0; font-size: 14px; line-height: 1; }
+  .legend i.p { width: 16px; height: 0; border: 0; border-top: 3px solid #a855f7; box-shadow: 0 0 8px #a855f788; vertical-align: 3px; border-radius: 0; background: none; }
+  .hud.tl2 { left: 14px; top: 30px; opacity: .6; font-size: 9.5px; }
+  .views button { background: #06161dcc; color: #8fd8e2; border: 1px solid #1c474c; border-radius: 3px; font: 600 11px var(--f-mono, monospace); letter-spacing: .08em; padding: 5px 10px; text-transform: uppercase; }
+  .views button.on { color: #ffb066; border-color: #ff8a1f; box-shadow: 0 0 10px #ff8a1f44; }
+  .tip { position: absolute; z-index: 3; min-width: 150px; max-width: 280px; padding: 9px 12px; background: #06161df2; border: 1px solid #ff8a1f; border-radius: 3px; color: #dff6f8; font-size: 12.5px; line-height: 1.5; pointer-events: none; box-shadow: 0 0 18px #ff8a1f33; }
+  .tip b { color: #ffb066; } .tip small { color: #8fb9c0; display: block; }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .side h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+  .side h3 i { width: 10px; height: 10px; border: 2px solid #ff8a1f; display: inline-block; } .side h3 i.c { border-radius: 50%; background: #ff8a1f; }
+  .side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .side li { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; min-width: 0; } .side li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .side .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: var(--good); } .side .dot.warn { background: var(--warn); } .side .dot.down { background: var(--bad); } .side .dot.none { background: var(--faint); }
+  .side details summary { cursor: pointer; font-size: 13px; color: var(--mute); margin-top: 8px; }
+  .side details ul { margin-top: 8px; max-height: 260px; overflow: auto; }
+  .side small { color: var(--faint); }
+  @media (max-width: 1000px) { .world { grid-template-columns: minmax(0, 1fr); } .mapbox canvas { height: clamp(300px, 70vw, 520px); } .legend { gap: 10px; font-size: 10px; } }
+</style>
+</head><body>
+<main class="wrap">
+  <div class="page-head"><div><div class="label">Server</div><h1>Weltkarte</h1><p>Wo deine Server und Dienste stehen und von wo sich Konten anmelden. Quadrate sind Server, Kreise sind Anmeldungen.</p></div></div>
+  <div class="notice hide" id="err" style="margin-bottom:12px"></div>
+  <div class="world">
+    <div class="mapbox" id="box">
+      <canvas id="cv" tabindex="0" role="img" aria-label="Weltkarte mit Servern und Anmeldungen"></canvas>
+      <div class="hud tl">Netz · Live</div>
+      <div class="hud tl2">Ziehen zum Drehen · Mausrad zum Zoomen</div>
+      <div class="views"><button type="button" class="sq" id="zin" aria-label="Hineinzoomen" title="Hineinzoomen">+</button><button type="button" class="sq" id="zout" aria-label="Herauszoomen" title="Herauszoomen">−</button><button type="button" id="zfit">Alle Punkte</button></div>
+      <div class="legend"><span><i></i>Server</span><span><i class="c"></i>Anmeldung</span><span><i class="p"></i>Tunnel</span></div>
+      <div class="hud br" id="attr"></div>
+      <div class="tip hide" id="tip"></div>
+    </div>
+    <aside class="side" id="side"><div class="faint">Lädt …</div></aside>
+  </div>
+</main>
+<script>
+WB.header('karte');
+const { $, $$, esc, api } = WB, T = s => window.WBI18N ? WBI18N.t(s) : s;
+const K = window.WBWeltKarte;
+let D = null, nodes = [], edges = [], land = null, pts = null, coast = null, borders = null, t0 = performance.now(), raf = 0, W = 0, H = 0, dpr = 1, fitted = false, used = [];
+const OR = '#ff8a1f', OR2 = '#ffb066', PU = '#a855f7', PU2 = '#d8b4fe', LAND = '38,150,205', TAU = Math.PI * 2;
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || (WB.getPrefs && WB.getPrefs().motion === false);
+const rad = d => d * Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---------- Land-Maske ----------
+function decodeMask() {
+  const bin = atob(K.mask), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a;
+}
+const isLand = (lat, lon) => { if (!land) return false; const r = Math.floor((K.lat0 - lat) / K.step), c = Math.floor((lon - K.lon0) / K.step); if (r < 0 || r >= K.h || c < 0 || c >= K.w) return false; const k = r * K.w + c; return (land[k >> 3] & (128 >> (k & 7))) !== 0; };
+
+// ---------- Kugel: Ansicht und Projektion ----------
+const V = { lon: 10, lat: 30, zoom: 1, tLon: 10, tLat: 30, tZoom: 1, vx: 0, vy: 0, drag: false, go: false };
+const ZMIN = 0.75, ZMAX = 25;
+let R = 200, R0 = 200, mx = 0, my = 0, M = { cl: 1, sl: 0, cp: 1, sp: 0 };
+const normLon = l => ((l + 540) % 360) - 180;
+function setRot() { const l = rad(V.lon), p = rad(V.lat); M = { cl: Math.cos(l), sl: Math.sin(l), cp: Math.cos(p), sp: Math.sin(p) }; R = R0 * V.zoom; }
+const vec = (lat, lon) => { const a = rad(lat), o = rad(lon), c = Math.cos(a); return [c * Math.sin(o), Math.sin(a), c * Math.cos(o)]; };
+function scr(v, k = 1) { // Weltvektor -> [x, y, Tiefe]; Tiefe > 0 heißt: auf der Vorderseite
+  const x = v[0] * k, y = v[1] * k, z = v[2] * k, x1 = x * M.cl - z * M.sl, z1 = x * M.sl + z * M.cl;
+  return [mx + R * x1, my - R * (y * M.cp - z1 * M.sp), y * M.sp + z1 * M.cp];
+}
+
+// ---------- Daten: Landpunkte (Sechseck-Raster auf der Kugel) und Linien ----------
+const GRID = 0.6; // Grad zwischen den Punkten
+function makePts() {
+  const out = []; let row = 0;
+  for (let lat = -90 + GRID / 2; lat < 90; lat += GRID * 0.866, row++) {
+    const n = Math.max(1, Math.round(360 * Math.cos(rad(lat)) / GRID)), off = (row % 2) * 0.5;
+    for (let i = 0; i < n; i++) { const lon = -180 + (i + off) * 360 / n; if (isLand(lat, lon)) out.push(...vec(lat, lon)); }
+  }
+  pts = Float32Array.from(out);
+}
+function decodeLines(list, q) { // "x,y,dx,dy,…" in Zwanzigstel-Grad -> Vektoren
+  return list.map(s => { const a = s.split(',').map(Number), out = []; let x = a[0], y = a[1]; out.push(...vec(y / q, x / q)); for (let i = 2; i + 1 < a.length; i += 2) { x += a[i]; y += a[i + 1]; out.push(...vec(y / q, x / q)); } return Float32Array.from(out); });
+}
+
+// ---------- Verbindungen und Punkte ----------
+function build() {
+  nodes = []; edges = [];
+  if (D.home) nodes.push({ id: 'home', kind: 'server', name: D.home.name, lat: D.home.lat, lon: D.home.lon, role: T('Heimserver') });
+  if (D.hub) nodes.push({ id: 'hub', kind: 'server', name: D.hub.name, lat: D.hub.lat, lon: D.hub.lon, role: T('Tunnel') });
+  const byPlace = new Map();
+  for (const u of D.users) { if (u.lat == null || u.lon == null) continue; const k = u.local ? 'local-' + u.local : u.lat + '/' + u.lon; (byPlace.get(k) || byPlace.set(k, []).get(k)).push(u); }
+  for (const list of byPlace.values()) list.forEach((u, i) => nodes.push({ id: 'u' + nodes.length, kind: 'user', u, name: u.name, lat: u.lat, lon: u.lon, slot: i, slots: list.length, local: u.local }));
+  const home = nodes.find(n => n.id === 'home'), hub = nodes.find(n => n.id === 'hub');
+  if (hub && home) edges.push({ a: hub, b: home, w: 3, flow: 1, hub: true });
+  for (const n of nodes) if (n.kind === 'user') {
+    const via = n.local ? home : (n.u.source === 'tunnel' || n.u.source === 'internet') && hub ? hub : home;
+    if (via && via !== n) edges.push({ a: n, b: via, w: Math.min(2.6, 1 + Math.log10(n.u.n + 1)), flow: 1, local: !!n.local });
+  }
+}
+function pos(n) { // Bildschirmposition; null, wenn der Punkt auf der Rückseite der Kugel liegt
+  const p = scr(vec(n.lat, n.lon)); if (p[2] <= 0.02) return null; let x = p[0], y = p[1];
+  if (n.kind === 'server') return [x, y];
+  if (n.local) { const a = rad(-60 + n.slot * (360 / Math.max(n.slots, 3))), r = 26; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; }
+  if (n.slots > 1) { const a = rad(n.slot * (360 / n.slots) - 90), r = 8; return [x + Math.cos(a) * r, y + Math.sin(a) * r]; } // nur wenn mehrere am selben Ort stehen
+  return [x, y];
+}
+function gc(a, b, N = 56) { // Großkreis zwischen zwei Orten, in der Mitte leicht angehoben
+  const A = vec(a.lat, a.lon), B = vec(b.lat, b.lon), om = Math.acos(clamp(A[0] * B[0] + A[1] * B[1] + A[2] * B[2], -1, 1)); if (om < 1e-4) return null;
+  const so = Math.sin(om), lift = Math.min(0.22, om * 0.28), out = [];
+  for (let i = 0; i <= N; i++) { const t = i / N, k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so; out.push(scr([A[0] * k1 + B[0] * k2, A[1] * k1 + B[1] * k2, A[2] * k1 + B[2] * k2], 1 + lift * Math.sin(Math.PI * t))); }
+  return out;
+}
+
+// ---------- Zeichnen ----------
+const cv = $('#cv'), cx = cv.getContext('2d');
+function resize() {
+  const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = Math.round(r.width); H = Math.round(r.height);
+  cv.width = W * dpr; cv.height = H * dpr; mx = W / 2; my = H / 2; R0 = Math.min(W, H) * 0.42; invalidate();
+}
+function lineVec(fn, n) { let down = false; for (let i = 0; i < n; i++) { const p = scr(fn(i)); if (p[2] > 0) { if (down) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); down = true; } else down = false; } }
+function strokeLines(list) { // Linien als ein Pfad, nur der sichtbare Teil
+  const c = M.cl, s = M.sl, cp = M.cp, sp = M.sp; cx.beginPath();
+  for (const L of list) { let down = false; for (let i = 0; i < L.length; i += 3) { const x = L[i], y = L[i + 1], z = L[i + 2], x1 = x * c - z * s, z1 = x * s + z * c, d = y * sp + z1 * cp; if (d > 0) { const X = mx + R * x1, Y = my - R * (y * cp - z1 * sp); if (down) cx.lineTo(X, Y); else cx.moveTo(X, Y); down = true; } else down = false; } }
+  cx.stroke();
+}
+function render(now) {
+  const t = (now - t0) / 1000, anim = !reduce(); setRot(); used = [];
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+  // Lufthülle und Kugel
+  let g = cx.createRadialGradient(mx, my, R * 0.97, mx, my, R * 1.16); g.addColorStop(0, 'rgba(0,220,200,.26)'); g.addColorStop(1, 'rgba(0,220,200,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(mx, my, R * 1.16, 0, TAU); cx.fill();
+  g = cx.createRadialGradient(mx - R * 0.3, my - R * 0.35, R * 0.08, mx, my, R); g.addColorStop(0, '#11404d'); g.addColorStop(0.6, '#082631'); g.addColorStop(1, '#041219');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(mx, my, R, 0, TAU); cx.fill();
+  cx.strokeStyle = 'rgba(0,220,200,.45)'; cx.lineWidth = 1.2; cx.stroke();
+  // Gitternetz
+  cx.strokeStyle = 'rgba(0,220,200,.09)'; cx.lineWidth = 1; cx.beginPath();
+  for (let lat = -60; lat <= 60; lat += 30) lineVec(i => vec(lat, i * 3 - 180), 121);
+  for (let lon = -180; lon < 180; lon += 30) lineVec(i => vec(i * 3 - 90, lon), 61);
+  cx.stroke();
+  // Land: ein Sechseck-Raster aus Punkten, alle in derselben Farbe (am Rand der Kugel etwas blasser)
+  const c = M.cl, s = M.sl, cp = M.cp, sp = M.sp, edge = [[], []], dyn = rad(GRID) * R > 7; let gd = GRID;
+  if (!dyn) {
+    for (let i = 0; i < pts.length; i += 3) {
+      const x = pts[i], y = pts[i + 1], z = pts[i + 2], x1 = x * c - z * s, z1 = x * s + z * c, d = y * sp + z1 * cp; if (d <= 0) continue;
+      (d > 0.3 ? edge[0] : edge[1]).push(mx + R * x1, my - R * (y * cp - z1 * sp));
+    }
+  } else { // stark herangezoomt: nur den sichtbaren Ausschnitt mit feinerem Raster füllen, damit die Punkte dicht bleiben
+    gd = clamp(5 / R * 180 / Math.PI, 0.04, GRID); const rho = Math.asin(Math.min(1, Math.hypot(W, H) / 2 / R)) * 180 / Math.PI, rowH = gd * 0.866, pad = 6;
+    const lat0 = Math.max(-90, V.lat - rho), lat1 = Math.min(90, V.lat + rho), pole = lat1 >= 89 || lat0 <= -89, cl = Math.max(0.05, Math.cos(rad(Math.max(Math.abs(lat0), Math.abs(lat1)))));
+    for (let row = Math.ceil((lat0 + 90 - gd / 2) / rowH); ; row++) {
+      const lat = -90 + gd / 2 + row * rowH; if (lat > lat1) break;
+      const n = Math.max(1, Math.round(360 * Math.cos(rad(lat)) / gd)), off = (row & 1) * 0.5, step = 360 / n, half = pole ? 180 : Math.min(180, rho / cl);
+      const cla = Math.cos(rad(lat)), sla = Math.sin(rad(lat));
+      for (let i = Math.floor((V.lon - half + 180) / step - off); i <= Math.ceil((V.lon + half + 180) / step - off); i++) {
+        const lon = -180 + (i + off) * step, o = rad(lon), x = cla * Math.sin(o), z = cla * Math.cos(o), x1 = x * c - z * s, z1 = x * s + z * c, d = sla * sp + z1 * cp; if (d <= 0) continue;
+        const X = mx + R * x1, Y = my - R * (sla * cp - z1 * sp); if (X < -pad || X > W + pad || Y < -pad || Y > H + pad || !isLand(lat, normLon(lon))) continue;
+        (d > 0.3 ? edge[0] : edge[1]).push(X, Y);
+      }
+    }
+  }
+  const r = clamp(rad(gd) * R * 0.3, 0.6, 3);
+  [[edge[0], 0.8], [edge[1], 0.45]].forEach(([a, al]) => { cx.fillStyle = `rgba(${LAND},${al})`; cx.beginPath(); for (let i = 0; i < a.length; i += 2) { cx.moveTo(a[i] + r, a[i + 1]); cx.arc(a[i], a[i + 1], r, 0, TAU); } cx.fill(); });
+  // Küsten und Ländergrenzen
+  const lw = 0.8 + Math.min(0.8, V.zoom * 0.1); cx.lineJoin = 'round'; cx.lineWidth = lw;
+  cx.strokeStyle = 'rgba(70,205,230,.55)'; strokeLines(coast);
+  cx.strokeStyle = 'rgba(190,240,250,.8)'; cx.lineWidth = lw * 0.9; strokeLines(borders);
+  // Abtastzeilen
+  cx.fillStyle = 'rgba(0,220,200,.02)'; for (let y = (anim ? (t * 12) % 4 : 0); y < H; y += 4) cx.fillRect(0, y, W, 1);
+  const P = new Map(nodes.map(n => [n, pos(n)]));
+  // Linien
+  for (const e of edges) {
+    const col = e.hub ? PU : OR, col2 = e.hub ? PU2 : OR2, a = P.get(e.a), b = P.get(e.b); let L;
+    if (e.local) { if (!a || !b) continue; L = [[a[0], a[1], 1], [b[0], b[1], 1]]; } else { L = gc(e.a, e.b); if (!L) continue; }
+    cx.save(); cx.strokeStyle = col; cx.shadowColor = col; cx.shadowBlur = 8; cx.globalAlpha = e.hub ? 0.95 : 0.7; cx.lineWidth = e.hub ? 2.4 : Math.max(1, e.w * 0.7); cx.beginPath();
+    let down = false; for (const p of L) { if (p[2] > 0.02) { if (down) cx.lineTo(p[0], p[1]); else cx.moveTo(p[0], p[1]); down = true; } else down = false; } cx.stroke(); cx.restore();
+    if (anim) for (let k = 0; k < 2; k++) { const u = ((t * 0.28 + k / 2 + Math.abs(e.a.lon % 7) / 17) % 1) * (L.length - 1), i = Math.floor(u), f = u - i, p0 = L[i], p1 = L[Math.min(L.length - 1, i + 1)]; if (p0[2] <= 0.02 || p1[2] <= 0.02) continue;
+      cx.save(); cx.fillStyle = col2; cx.shadowColor = col; cx.shadowBlur = 9; cx.beginPath(); cx.arc(p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f, 2, 0, TAU); cx.fill(); cx.restore(); }
+  }
+  // Punkte (Server zuerst, damit ihre Namen immer stehen)
+  for (const n of [...nodes.filter(n => n.kind === 'server'), ...nodes.filter(n => n.kind !== 'server')]) {
+    const p = P.get(n); if (!p) continue; const [x, y] = p;
+    if (n.kind === 'server') {
+      const sq = 6, pulse = anim ? 1 + 0.16 * Math.sin(t * 2.2) : 1;
+      cx.save(); cx.strokeStyle = 'rgba(255,138,31,.45)'; cx.lineWidth = 1; cx.strokeRect(x - (sq + 4) * pulse, y - (sq + 4) * pulse, (sq + 4) * 2 * pulse, (sq + 4) * 2 * pulse); cx.restore();
+      cx.save(); cx.shadowColor = OR; cx.shadowBlur = 12; cx.fillStyle = '#1a0f05'; cx.strokeStyle = OR; cx.lineWidth = 2; cx.fillRect(x - sq, y - sq, sq * 2, sq * 2); cx.strokeRect(x - sq, y - sq, sq * 2, sq * 2); cx.restore();
+      cx.fillStyle = OR2; cx.fillRect(x - 2, y - 2, 4, 4);
+      n.lab = [x, n.id === 'hub' ? y - 22 : y + 22];
+    } else {
+      const rr = 3 + Math.min(2.5, Math.log2(n.u.n + 1) * 0.7), ring = anim ? 1 + 0.22 * Math.sin(t * 2 + x) : 1;
+      cx.save(); cx.strokeStyle = 'rgba(255,138,31,.4)'; cx.lineWidth = 1; cx.beginPath(); cx.arc(x, y, (rr + 4) * ring, 0, TAU); cx.stroke(); cx.restore();
+      cx.save(); cx.shadowColor = OR; cx.shadowBlur = 8; cx.fillStyle = OR; cx.beginPath(); cx.arc(x, y, rr, 0, TAU); cx.fill(); cx.restore();
+      cx.fillStyle = '#2a1204'; cx.beginPath(); cx.arc(x, y, rr * 0.35, 0, TAU); cx.fill();
+      label(n.name, x, y - rr - 9, '#ffd2a1', false);
+    }
+  }
+  for (const n of nodes) if (n.lab && P.get(n)) label(n.name, n.lab[0], n.lab[1], OR2, true);
+  // Eckklammern
+  cx.strokeStyle = 'rgba(0,220,200,.35)'; cx.lineWidth = 1.5; const L = 18, m = 8;
+  for (const [x, y, sx, sy] of [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]]) { cx.beginPath(); cx.moveTo(x, y + sy * L); cx.lineTo(x, y); cx.lineTo(x + sx * L, y); cx.stroke(); }
+}
+function label(text, x, y, color, strong) {
+  cx.save(); cx.font = `${strong ? 700 : 600} ${strong ? 12.5 : 11}px ui-monospace, Menlo, Consolas, monospace`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  const w = Math.min(cx.measureText(text).width, 180) + 10, bx = Math.max(2, Math.min(W - w - 2, x - w / 2)), box = [bx, y - 9, bx + w, y + 9];
+  if (!strong && used.some(u => box[0] < u[2] && box[2] > u[0] && box[1] < u[3] && box[3] > u[1])) { cx.restore(); return; } // Beschriftung überlappt: weglassen, das Hinweisfeld nennt den Namen
+  used.push(box); cx.fillStyle = 'rgba(4,16,20,.72)'; cx.fillRect(box[0], y - 9, w, 18);
+  cx.fillStyle = color; cx.fillText(text.length > 24 ? text.slice(0, 23) + '…' : text, Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)), y + 0.5); cx.restore();
+}
+
+// ---------- Bewegung: Trägheit, Flug zu einem Ziel ----------
+let lastT = 0;
+function step(now) {
+  const dt = clamp(now - (lastT || now - 16), 1, 100), k = 1 - Math.pow(0.86, dt / 16.7), fr = Math.pow(0.93, dt / 16.7); lastT = now; let m = false;
+  if (!V.drag && (Math.abs(V.vx) > 0.003 || Math.abs(V.vy) > 0.003)) { V.lon = normLon(V.lon + V.vx); V.lat = clamp(V.lat + V.vy, -89, 89); V.vx *= fr; V.vy *= fr; V.tLon = V.lon; V.tLat = V.lat; m = true; }
+  if (V.go) {
+    const dl = normLon(V.tLon - V.lon), da = V.tLat - V.lat, dz = V.tZoom - V.zoom;
+    if (Math.abs(dl) < 0.02 && Math.abs(da) < 0.02 && Math.abs(dz) < 0.002) { V.lon = V.tLon; V.lat = V.tLat; V.zoom = V.tZoom; V.go = false; }
+    else { V.lon = normLon(V.lon + dl * k); V.lat += da * k; V.zoom += dz * k; m = true; }
+  }
+  return m;
+}
+function frame(now) { raf = 0; const m = step(now); render(now); if (m || (!reduce() && !document.hidden)) raf = requestAnimationFrame(frame); }
+function invalidate() { if (!raf) raf = requestAnimationFrame(frame); }
+function fit(animate = true) { // Ansicht so wählen, dass alle Punkte zu sehen sind
+  const p = nodes.filter(n => n.lat != null); let lat = 30, lon = 10, z = 1;
+  if (p.length) {
+    const s = [0, 0, 0]; for (const n of p) { const v = vec(n.lat, n.lon); s[0] += v[0]; s[1] += v[1]; s[2] += v[2]; }
+    const l = Math.hypot(...s) || 1, c = s.map(x => x / l); lat = Math.asin(clamp(c[1], -1, 1)) * 180 / Math.PI; lon = Math.atan2(c[0], c[2]) * 180 / Math.PI;
+    let md = 0; for (const n of p) { const v = vec(n.lat, n.lon); md = Math.max(md, Math.acos(clamp(c[0] * v[0] + c[1] * v[1] + c[2] * v[2], -1, 1))); }
+    z = clamp(1 / Math.sin(clamp(md * 1.3, rad(9), rad(80))), 0.9, 6);
+  }
+  V.tLat = clamp(lat, -80, 80); V.tLon = lon; V.tZoom = z; V.vx = V.vy = 0;
+  if (animate && !reduce()) V.go = true; else { V.lat = V.tLat; V.lon = V.tLon; V.zoom = V.tZoom; V.go = false; }
+  invalidate();
+}
+function zoomBy(f) { V.tZoom = clamp(V.tZoom * f, ZMIN, ZMAX); V.tLon = V.lon; V.tLat = V.lat; if (reduce()) { V.zoom = V.tZoom; V.go = false; } else V.go = true; invalidate(); }
+
+// ---------- Bedienung: ziehen, zoomen ----------
+const ptrs = new Map(); let pinch = 0;
+const pdist = () => { const a = [...ptrs.values()]; return Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); };
+cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch {} ptrs.set(e.pointerId, [e.clientX, e.clientY]); V.go = false; if (ptrs.size === 1) { V.drag = true; V.vx = V.vy = 0; } if (ptrs.size === 2) pinch = pdist(); cv.classList.add('grab'); });
+cv.addEventListener('pointermove', e => {
+  const prev = ptrs.get(e.pointerId); if (!prev) return hover(e);
+  const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]); tip.classList.add('hide');
+  if (ptrs.size === 1) { const k = 180 / Math.PI / R; V.lon = normLon(V.lon - dx * k); V.lat = clamp(V.lat + dy * k, -89, 89); V.vx = -dx * k; V.vy = dy * k; V.tLon = V.lon; V.tLat = V.lat; }
+  else if (ptrs.size === 2) { const d = pdist(); if (pinch > 0) { V.zoom = clamp(V.zoom * d / pinch, ZMIN, ZMAX); V.tZoom = V.zoom; } pinch = d; }
+  invalidate();
+});
+const release = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; if (!ptrs.size) { V.drag = false; cv.classList.remove('grab'); invalidate(); } };
+cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
+cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key]; if (k) { e.preventDefault(); V.tLon = normLon(V.lon + k[0] / Math.max(1, V.zoom)); V.tLat = clamp(V.lat + k[1] / Math.max(1, V.zoom), -89, 89); V.go = !reduce(); if (!V.go) { V.lon = V.tLon; V.lat = V.tLat; } invalidate(); } else if (e.key === '+' || e.key === '=') zoomBy(1.4); else if (e.key === '-') zoomBy(1 / 1.4); });
+
+// ---------- Hinweisfeld beim Darüberfahren ----------
+const tip = $('#tip'), when = t => new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+function hover(e) {
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let hit = null, best = 16;
+  for (const n of nodes) { const p = pos(n); if (!p) continue; const d = Math.hypot(p[0] - x, p[1] - y); if (d < best) { best = d; hit = n; } }
+  if (!hit) { tip.classList.add('hide'); cv.style.cursor = ''; return; }
+  cv.style.cursor = 'pointer';
+  if (hit.kind === 'server') tip.innerHTML = `<b translate="no">${esc(hit.name)}</b><small>${esc(hit.role)}</small>${hit.id === 'home' ? esc(`${D.services.filter(s => s.state === 'ok').length}/${D.services.length} ${T('Dienste laufen')}`) : esc(T('Alle Anmeldungen von außen laufen hier durch'))}`;
+  else tip.innerHTML = `<b translate="no">${esc(hit.name)}</b><small translate="no">${esc(hit.u.place)}</small>${esc(hit.u.n)}× ${esc(T('angemeldet'))}<small>${esc(T('zuletzt'))} ${when(hit.u.last)}</small>`;
+  tip.classList.remove('hide'); const tw = tip.offsetWidth; tip.style.left = Math.max(6, Math.min(W - tw - 6, x + 14)) + 'px'; tip.style.top = Math.max(6, Math.min(H - tip.offsetHeight - 6, y + 14)) + 'px';
+}
+cv.addEventListener('pointerleave', () => tip.classList.add('hide'));
+
+// ---------- Seitenleiste ----------
+function side() {
+  const dot = s => `<span class="dot ${s === 'ok' ? '' : s}"></span>`, svc = D.services, bad = svc.filter(s => s.state !== 'ok').length;
+  const server = [D.home && `<div class="panel"><h3><i></i><span translate="no">${esc(D.home.name)}</span></h3>
+      <div style="font-size:13px;color:var(--mute)">${esc(T('Heimserver'))} · ${svc.length ? `${svc.filter(s => s.state === 'ok').length}/${svc.length} ${esc(T('Dienste laufen'))}` : esc(T('keine Dienstdaten'))}${bad ? ` · <span class="bad">${bad} ${esc(T('gestört'))}</span>` : ''}${D.devices ? ` · ${D.devices} ${esc(T('Geräte im Heimnetz'))}` : ''}</div>
+      ${svc.length ? `<details><summary>${esc(T('Dienste anzeigen'))}</summary><ul>${svc.map(s => `<li><span translate="no">${dot(s.state)}${esc(s.name)}</span><small>${s.kind ? esc(T('Monitor-Ziel')) : 'Docker'}</small></li>`).join('')}</ul></details>` : ''}</div>`,
+    D.hub && `<div class="panel"><h3><i></i><span translate="no">${esc(D.hub.name)}</span></h3><div style="font-size:13px;color:var(--mute)">${esc(T('Tunnel: nimmt alle Verbindungen von außen an und leitet sie weiter an'))} <b translate="no">${esc(D.home ? D.home.name : '')}</b></div></div>`].filter(Boolean).join('');
+  const users = D.users.length ? `<ul>${D.users.map(u => `<li><span><b translate="no">${esc(u.name)}</b> <small translate="no">${esc(u.place)}</small></span><small>${u.n}× · ${esc(when(u.last))}</small></li>`).join('')}</ul>` : `<div class="faint" style="font-size:13px">${esc(T('Keine Anmeldungen in den letzten 30 Tagen.'))}</div>`;
+  const un = D.unplaced.length ? `<p class="faint" style="font-size:12px;margin-top:10px">${esc(T('Ohne Ort (nicht in der Datenbank):'))} <span translate="no">${esc(D.unplaced.map(x => x.name + ' ' + x.n + '×').join(', '))}</span></p>` : '';
+  $('#side').innerHTML = (server || `<div class="notice">${esc(T('Der Standort des Servers ist nicht eingetragen (WB_MAP_HOME in .env).'))}</div>`)
+    + `<div class="panel"><h3><i class="c"></i>${esc(T('Anmeldungen'))} · ${D.days} ${esc(T('Tage'))}</h3>${users}${un}</div>`
+    + (D.geo ? '' : `<div class="notice">${esc(T('Keine IP-Ortsdatenbank gefunden: Anmeldungen von außen lassen sich nicht auf der Karte verorten.'))}</div>`);
+  $('#attr').textContent = T(D.attribution.includes('DB-IP') ? 'IP-Ortsdaten: DB-IP.com (CC BY 4.0) · Karte: Natural Earth' : 'Karte: Natural Earth');
+}
+
+async function load() {
+  try { D = await api('/api/weltkarte'); } catch (e) { $('#err').textContent = e.message; $('#err').classList.remove('hide'); return; }
+  $('#err').classList.add('hide'); build(); side(); if (!fitted) { fitted = true; fit(false); } invalidate();
+}
+$('#zin').onclick = () => zoomBy(1.5); $('#zout').onclick = () => zoomBy(1 / 1.5); $('#zfit').onclick = () => fit(true);
+land = decodeMask(); makePts(); { const Lk = window.WBWeltLinien; coast = decodeLines(Lk.coast, Lk.q); borders = decodeLines(Lk.borders, Lk.q); } resize();
+addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 120); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) invalidate(); });
+load(); setInterval(() => { if (!document.hidden) load().catch(() => {}); }, 60000);
+</script>
+</body></html>

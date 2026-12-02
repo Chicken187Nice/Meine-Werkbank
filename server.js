@@ -21,8 +21,10 @@ for (const d of ['u', 'msg/keys', 'msg/conv', 'tls', 'outfits']) fs.mkdirSync(pa
 
 const APPS = ['finanzen', 'abos', 'kueche', 'gewohnheiten', 'aufgaben', 'notizen', 'countdown', 'fokus', 'lesezeichen', 'wochenbericht',
   'berichtsheft', 'schule', 'lernen', 'tippen', 'erklaert', 'bewerbung', 'outfits', 'messenger', 'spiele', 'entscheiden', 'rechner', 'reisen', 'passwort', 'pihole', 'monitor', 'system', 'protokoll', 'docker', 'wartung', 'geraete', 'pakete', 'jellyfin',
-  'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki', 'haushalt', 'fahrzeug', 'wetter'];
-const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete']; // Server- und Netzdaten, fremde IPs: nie für normale Nutzer
+  'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki', 'haushalt', 'fahrzeug', 'wetter', 'amp', 'tickets', 'ticketadmin', 'probleme', 'karte', 'serverdb', 'aktivdb'];
+const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete', 'amp', 'ticketadmin', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb']; // Server- und Netzdaten, fremde IPs, Spielserver: nie für normale Nutzer
+// Ohne Freigabe in der Verwaltung: „Bug melden“ hat jedes Konto, die Ticket-Übersicht jeder Admin
+const AUTO_APPS = { tickets: () => true, probleme: () => true, ticketadmin: u => !!(u.admin || u.owner) };
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
@@ -41,7 +43,7 @@ if (!fs.existsSync(STAY_MARK)) { for (const u of users) if ((u.sessionHours || 1
 let sessT; const saveSessions = () => { clearTimeout(sessT); sessT = setTimeout(() => writeJSON(F.sessions, sessions), 500); };
 function log(ev, user, ip, detail = '') { audit.push({ t: new Date().toISOString(), ev, user, ip, detail }); if (audit.length > 2000) audit = audit.slice(-2000); writeJSON(F.audit, audit); }
 
-let jf = null; // Jellyfin-Modul, wird beim Aufbau der Routen gesetzt
+let jf = null, amp = null, tickets = null; // Module, werden beim Aufbau der Routen gesetzt
 
 // ---------- Passwörter ----------
 const SCRYPT = { N: 32768, r: 8, p: 1, maxmem: 96 * 1024 * 1024 };
@@ -81,16 +83,19 @@ const totpOk = (secret, code) => { const s = Math.floor(Date.now() / 30000); ret
 const needs2fa = u => !!(u.admin || u.owner || u.require2fa);
 const setup2fa = u => needs2fa(u) && !(u.totp && u.totp.enabled);
 const locked = u => !!u.mustChange || setup2fa(u); // nur noch „Mein Konto“ erreichbar
+const appsOf = u => [...new Set([...(u.owner ? APPS : u.apps), ...Object.keys(AUTO_APPS)])].filter(a => APPS.includes(a) && (AUTO_APPS[a] ? AUTO_APPS[a](u) : u.admin || !ADMIN_APPS.includes(a)));
 // name = vom Admin angelegter Benutzername (zum Anmelden), display = selbst gewählter Name
 const shownName = u => u.display || u.name;
 const foldName = s => String(s || '').toLowerCase().replace(/[ ._'-]/g, '');
 const nameTaken = (n, self) => users.some(u => u !== self && [u.name, u.display].some(x => x && foldName(x) === foldName(n)));
-const pub = u => ({ id: u.id, name: u.name, display: u.display || '', shown: shownName(u), askName: !u.nameAsked, require2fa: needs2fa(u), setup2fa: setup2fa(u), admin: !!u.admin, owner: !!u.owner, apps: (u.owner ? APPS : u.apps.filter(a => APPS.includes(a))).filter(a => u.admin || !ADMIN_APPS.includes(a)), active: u.active,
-  mustChange: !!u.mustChange, cockpit: u.owner || u.cockpit !== false, expires: u.expires || null, sessionHours: u.sessionHours, totp: !!(u.totp && u.totp.enabled), created: u.created, lastLogin: u.lastLogin || null, note: u.note || '',
+const pub = u => ({ id: u.id, name: u.name, display: u.display || '', shown: shownName(u), askName: !u.nameAsked, require2fa: needs2fa(u), setup2fa: setup2fa(u), admin: !!u.admin, owner: !!u.owner, apps: appsOf(u), active: u.active,
+  mustChange: !!u.mustChange, cockpit: !!(u.owner || (u.admin && u.cockpit !== false)), /* Server-Anzeigen nur für Admins */ expires: u.expires || null, sessionHours: u.sessionHours, totp: !!(u.totp && u.totp.enabled), created: u.created, lastLogin: u.lastLogin || null, block: blocked(u) ? { until: u.block.until || null, by: u.block.by || '' } : null, note: u.note || '',
   lang: L.valid(u.lang), siteLang: L.valid(settings().lang) || 'de' });
 const findUser = id => users.find(u => u.id === id);
-const canApp = (u, app) => u.owner || (u.admin || !ADMIN_APPS.includes(app)) && (app === 'messenger' || APPS.includes(app)) && u.apps.includes(app);
-const expired = u => u.expires && new Date().toISOString().slice(0, 10) > u.expires;
+const canApp = (u, app) => Object.hasOwn(AUTO_APPS, app) ? AUTO_APPS[app](u) : u.owner || (u.admin || !ADMIN_APPS.includes(app)) && (app === 'messenger' || APPS.includes(app)) && u.apps.includes(app);
+// Sperre durch einen Admin: bis zu einer Zeit oder bis zur Entsperrung (until = null). Wirkt überall wie ein abgelaufener Zugang.
+const blocked = u => !!(u && u.block && (!u.block.until || Date.now() < u.block.until));
+const expired = u => blocked(u) || !!(u.expires && new Date().toISOString().slice(0, 10) > u.expires);
 const sha = t => crypto.createHash('sha256').update(t).digest('hex');
 function parseCookies(req) { const o = {}; (req.headers.cookie || '').split(';').forEach(c => { const i = c.indexOf('='); if (i > 0) o[c.slice(0, i).trim()] = decodeURIComponent(c.slice(i + 1).trim()); }); return o; }
 // sessionHours 0 = angemeldet bleiben (läuft erst nach 400 Tagen ohne Besuch ab, länger speichern Browser keine Cookies)
@@ -128,7 +133,7 @@ const viaProxy = req => TRUST_PROXY && req.socket.localPort === PROXY_PORT;
 const LOCK_FILE = path.join(DATA, 'lockouts.json');
 let guard = readJSON(LOCK_FILE, {}); let guardT;
 const saveGuard = () => { clearTimeout(guardT); guardT = setTimeout(() => writeJSON(LOCK_FILE, guard), 300); };
-const RULES = { ipacct: [5, 15], acct: [10, 30], ip: [20, 60], reset: [5, 60], jf: [5, 15] };
+const RULES = { ipacct: [5, 15], acct: [10, 30], ip: [20, 60], reset: [5, 60], jf: [5, 15], amp: [5, 15] };
 const isPrivateIp = ip => /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|::1$|fc|fd|fe80:|localhost$)/i.test(ip || '');
 function ipOf(req) {
   const sock = (req.socket.remoteAddress || '').replace('::ffff:', '');
@@ -245,7 +250,7 @@ function trackRequest(req, res) {
     const p = String(req.url).split('?')[0].slice(0, 200);
     if (s !== 'tunnel' && ip === '127.0.0.1' && p === '/api/health') return; // Selbsttest des Containers
     if (p.startsWith('/api/protokoll') && res.statusCode < 400) return;       // das Protokoll protokolliert sich nicht selbst
-    if ((p === '/api/cockpit' || p === '/api/system/strom') && res.statusCode < 400) return; // die Anzeigen fragen alle paar Sekunden
+    if ((p === '/api/cockpit' || p === '/api/system/strom' || p === '/api/auth/me')  && res.statusCode < 400) return; // die Anzeigen fragen alle paar Sekunden
     const head = req.method.length + req.url.length + 12 + req.rawHeaders.reduce((n, h) => n + h.length + 2, 0);
     trafficBuf.push({ t, ip, s, m: req.method, p, c: res.statusCode, ms: Date.now() - t, i: head + (req.complete ? +req.headers['content-length'] || 0 : 0),
       o: Math.max(0, (sock.bytesWritten || 0) - sent), u: req.wbUser || '' });
@@ -615,6 +620,7 @@ on('POST', /^\/api\/auth\/login$/, async (q, res) => {
     return now ? err(res, 401, msg, { retryMin: now, hint: `Das war ein Versuch zu viel: Die Anmeldung ist jetzt ${now} Min. gesperrt. ${LOCK_HINT}` }) : err(res, 401, msg, { hint: help + ' ' + triesText(triesLeft(keys)) }); };
   if (!u || !ok) return failNow('Name oder Passwort falsch', 'login-fehler');
   if (!u.active) { log('login-deaktiviert', name, ip); loginLog(q.req, name, 'deaktiviert'); return err(res, 403, 'Dieser Zugang ist deaktiviert', { hint: 'Name und Passwort stimmen. Bitte einen Admin, den Zugang wieder zu aktivieren.' }); }
+  if (blocked(u)) { log('login-gesperrt-admin', name, ip); loginLog(q.req, name, 'blockiert'); return err(res, 403, 'Dein Zugang ist gesperrt', { hint: 'Name und Passwort stimmen. Ein Admin hat deinen Zugang ' + (u.block.until ? 'bis ' + new Date(u.block.until).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr ' : '') + 'gesperrt. Frag bei ihm nach.' }); }
   if (expired(u)) { log('login-abgelaufen', name, ip); loginLog(q.req, name, 'abgelaufen'); return err(res, 403, 'Dieser Zugang ist abgelaufen', { hint: 'Name und Passwort stimmen. Bitte einen Admin, das Ablaufdatum zu verlängern.' }); }
   if (u.totp && u.totp.enabled) { if (!b.code) { loginLog(q.req, name, 'code-nötig'); return send(res, 200, { need2fa: true }); } if (!secondFactor(u, b.code)) return failNow('Code falsch', '2fa-fehler'); }
   clearFails('ipacct:' + name + '|' + ip); if (!known) log('login-neues-gerät', name, ip, String(q.req.headers['user-agent'] || '').slice(0, 80));
@@ -706,7 +712,17 @@ const sanitize = (b, actor, target) => {
   if (target && target.owner) { delete o.admin; delete o.active; delete o.apps; delete o.expires; delete o.cockpit; }
   return o;
 };
-on('GET', /^\/api\/admin\/users$/, (q, res) => send(res, 200, { apps: APPS, users: users.map(u => ({ ...pub(u), sessions: Object.values(sessions).filter(s => s.uid === u.id).length, msgKey: fs.existsSync(path.join(DATA, 'msg/keys', u.id + '.json')), pwAt: u.pwAt || null, pwBy: u.pwBy || null, lockedUntil: userLock(u.name) || null })) }), adminOnly);
+on('GET', /^\/api\/admin\/users$/, (q, res) => send(res, 200, { apps: APPS.filter(a => !AUTO_APPS[a]), users: users.map(u => ({ ...pub(u), sessions: Object.values(sessions).filter(s => s.uid === u.id).length, msgKey: fs.existsSync(path.join(DATA, 'msg/keys', u.id + '.json')), pwAt: u.pwAt || null, pwBy: u.pwBy || null, lockedUntil: userLock(u.name) || null })) }), adminOnly);
+// Konto sperren (zeitweise oder bis zur Entsperrung): der Mensch kommt auf keine Seite mehr, offene Sitzungen enden sofort
+const blockTarget = (q, res, m) => { const t = findUser(m[1]); if (!t) { err(res, 404, 'Nicht gefunden'); return null; }
+  if (t.owner || t.id === q.u.id) { err(res, 403, t.owner ? 'Der Owner lässt sich nicht sperren' : 'Du kannst dich nicht selbst sperren'); return null; }
+  if (t.admin && !q.u.owner) { err(res, 403, 'Nur der Owner sperrt Admins'); return null; } return t; };
+on('POST', /^\/api\/admin\/users\/([a-f0-9]+)\/sperre$/, async (q, res, m) => { const t = blockTarget(q, res, m); if (!t) return;
+  const b = await json(q.req), h = +b.hours; if (!(h === 0 || (h >= 1 && h <= 24 * 365))) return err(res, 400, 'Dauer ungültig');
+  t.block = { until: h ? Date.now() + Math.round(h * 3600e3) : null, by: q.u.name, at: Date.now() }; killSessions(t.id); saveUsers(); pushAll({ type: 'keys' });
+  log('konto-gesperrt', q.u.name, ipOf(q.req), t.name + (h ? ' · ' + h + ' h' : ' · bis zur Entsperrung')); send(res, 200, { ok: true }); }, adminOnly);
+on('DELETE', /^\/api\/admin\/users\/([a-f0-9]+)\/sperre$/, (q, res, m) => { const t = blockTarget(q, res, m); if (!t) return; if (!t.block) return err(res, 404, 'Dieses Konto ist nicht gesperrt');
+  delete t.block; saveUsers(); pushAll({ type: 'keys' }); log('konto-entsperrt', q.u.name, ipOf(q.req), t.name); send(res, 200, { ok: true }); }, adminOnly);
 on('POST', /^\/api\/admin\/users\/([a-f0-9]+)\/entsperren$/, (q, res, m) => { const t = findUser(m[1]); if (!t) return err(res, 404, 'Nicht gefunden');
   if (t.admin && !q.u.owner && t.id !== q.u.id) return err(res, 403, 'Nur der Owner bearbeitet Admins');
   if (!clearUserLocks(t.name)) return err(res, 404, 'Für diesen Namen läuft keine Sperre'); log('sperre-aufgehoben', q.u.name, ipOf(q.req), 'Verwaltung · ' + t.name); send(res, 200, { ok: true }); }, adminOnly);
@@ -734,13 +750,14 @@ on('PUT', /^\/api\/admin\/users\/([a-f0-9]+)$/, async (q, res, m) => {
   // Live-Verbindungen kappen, sobald etwas nicht mehr erlaubt ist
   if (setup2fa(t) || !canApp(t, 'messenger')) for (const [k, s] of Object.entries(sessions)) if (s.uid === t.id) closeStreams(k);
   if (setup2fa(t) || !canApp(t, 'jellyfin')) jf.cutUser(t.id);
+  if (!t.active || !canApp(t, 'amp')) await amp.forget(t.id); // gespeicherten Zugang zum Spielserver gleich verwerfen
   if (b.display === '') pushAll({ type: 'keys' });
   saveUsers(); log('nutzer-geändert', q.u.name, ipOf(q.req), t.name); send(res, 200, pub(t));
 }, adminOnly);
 on('DELETE', /^\/api\/admin\/users\/([a-f0-9]+)$/, async (q, res, m) => {
   const t = findUser(m[1]); if (!t) return err(res, 404, 'Nicht gefunden'); if (t.owner) return err(res, 403, 'Der Owner kann nicht gelöscht werden');
   if (t.id === q.u.id) return err(res, 403, 'Du kannst dich nicht selbst löschen'); if (t.admin && !q.u.owner) return err(res, 403, 'Nur der Owner löscht Admins');
-  await jf.forget(t.id); killSessions(t.id); users = users.filter(u => u !== t); saveUsers(); dropFiles(f => f.from === t.id || f.to === t.id);
+  await jf.forget(t.id); await amp.forget(t.id); tickets.forget(t.id); killSessions(t.id); users = users.filter(u => u !== t); saveUsers(); dropFiles(f => f.from === t.id || f.to === t.id);
   fs.rmSync(userDir(t.id), { recursive: true, force: true }); fs.rmSync(path.join(DATA, 'msg/keys', t.id + '.json'), { force: true });
   for (const f of fs.readdirSync(path.join(DATA, 'msg/conv'))) if (f.includes(t.id)) fs.rmSync(path.join(DATA, 'msg/conv', f), { force: true });
   pushAll({ type: 'keys' }); log('nutzer-gelöscht', q.u.name, ipOf(q.req), t.name); send(res, 200, { ok: true });
@@ -960,7 +977,7 @@ function dropFiles(test) { let n = 0; for (const [id, f] of Object.entries(files
 const sendRate = new Map(); // Nutzer -> { n, t }: Schutz gegen Fluten
 function msgRate(uid, limit = 120) { const now = Date.now(), r = sendRate.get(uid) || { n: 0, t: now }; if (now - r.t > 60e3) { r.n = 0; r.t = now; } r.n++; sendRate.set(uid, r); return r.n <= limit; }
 on('POST', /^\/api\/msg\/file\/([a-f0-9]+)$/, async (q, res, m) => {
-  const to = findUser(m[1]); if (!to || to.id === q.u.id || !to.active || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
+  const to = findUser(m[1]); if (!to || to.id === q.u.id || !to.active || expired(to) || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
   const declared = +q.req.headers['content-length'] || 0; if (declared > FILE_MAX) return err(res, 413, 'Datei zu groß (höchstens 8 MB)');
   const used = () => Object.values(files).filter(f => f.from === q.u.id).reduce((n, f) => n + f.size, 0);
   const running = uploading.get(q.u.id) || 0;
@@ -985,12 +1002,12 @@ on('GET', /^\/api\/msg\/file\/([a-f0-9]{32})$/, (q, res, m) => { const f = Objec
 // Verwaiste Uploads nach einer Stunde, abgelaufene Nachrichten samt Anhang jede Minute entfernen
 setInterval(() => { const now = Date.now(); const gone = new Set();
   for (const f of fs.readdirSync(path.join(DATA, 'msg/conv'))) { if (!f.endsWith('.json')) continue; const p = path.join(DATA, 'msg/conv', f); const l = readJSON(p, []);
-    const k = l.filter(m => !m.ttl || m.ts + m.ttl > now); if (k.length !== l.length) { for (const m of l) if (m.file && !k.includes(m)) gone.add(m.file); writeJSON(p, k); } }
+    const k = l.filter(m => !m.ttl || m.ts + m.ttl > now); if (k.length !== l.length) { for (const m of l) if (m.file && !k.includes(m)) { gone.add(m.file); if (typeof heard !== 'undefined' && heard[m.id]) { delete heard[m.id]; writeJSON(HEARD_FILE, heard); } } writeJSON(p, k); } }
   dropFiles((f, id) => gone.has(id) || (!f.msg && now - f.t > 3600e3)); }, 60e3);
 
 on('POST', /^\/api\/msg\/send$/, async (q, res) => {
   const b = await json(q.req); const to = findUser(b.to);
-  if (!to || to.id === q.u.id || !to.active || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
+  if (!to || to.id === q.u.id || !to.active || expired(to) || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
   if (b.from !== q.u.id || !b64ok(b.ct, 60000) || !b64ok(b.iv, 32) || !b64ok(b.sig, 200) || Math.abs(Date.now() - b.ts) > 5 * 60e3) return err(res, 400, 'Ungültige Nachricht');
   if (!b.keys || Object.keys(b.keys).sort().join() !== [q.u.id, to.id].sort().join() || !Object.values(b.keys).every(k => b64ok(k.epk, 400) && b64ok(k.salt, 64) && b64ok(k.iv, 32) && b64ok(k.wk, 200))) return err(res, 400, 'Ungültige Schlüssel');
   const file = b.file === undefined ? null : String(b.file);
@@ -1006,7 +1023,7 @@ on('POST', /^\/api\/msg\/send$/, async (q, res) => {
 }, ms);
 on('DELETE', /^\/api\/msg\/conv\/([a-f0-9]+)\/([a-f0-9]+)$/, (q, res, m) => { const f = convFile(q.u.id, m[1]); const l = readJSON(f, []); const x = l.find(y => y.id === m[2]);
   if (!x || x.from !== q.u.id) return err(res, 403, 'Nur eigene Nachrichten'); writeJSON(f, l.filter(y => y !== x)); if (x.file) dropFiles((_, id) => id === x.file);
-  push(m[1], { type: 'del', id: x.id }); push(q.u.id, { type: 'del', id: x.id }); send(res, 200, { ok: true }); }, ms);
+  if (heard[x.id]) { delete heard[x.id]; writeJSON(HEARD_FILE, heard); } push(m[1], { type: 'del', id: x.id }); push(q.u.id, { type: 'del', id: x.id }); send(res, 200, { ok: true }); }, ms);
 
 // „tippt …“ und Lesebestätigungen: nur flüchtige Hinweise, abschaltbar im Browser
 on('POST', /^\/api\/msg\/typing\/([a-f0-9]+)$/, (q, res, m) => { const to = findUser(m[1]);
@@ -1016,6 +1033,19 @@ on('POST', /^\/api\/msg\/read\/([a-f0-9]+)$/, async (q, res, m) => { const b = a
   if (!to || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
   const k = q.u.id + '>' + to.id; if (ts > (reads[k] || 0)) { reads[k] = ts; writeJSON(READ_FILE, reads); push(to.id, { type: 'read', from: q.u.id, ts }); } send(res, 200, { ok: true }); }, ms);
 on('GET', /^\/api\/msg\/read\/([a-f0-9]+)$/, (q, res, m) => send(res, 200, { ts: reads[m[1] + '>' + q.u.id] || 0, got: got[m[1] + '>' + q.u.id] || 0 }), ms);
+// Hörfortschritt von Sprachnachrichten: wie weit hat jemand zugehört (0 bis 1). Nur der Anteil, nie der Inhalt.
+const HEARD_FILE = path.join(DATA, 'msg/heard.json'); let heard = readJSON(HEARD_FILE, {});
+on('POST', /^\/api\/msg\/heard\/([a-f0-9]+)$/, async (q, res, m) => { const b = await json(q.req), from = findUser(m[1]);
+  if (!from || from.id === q.u.id || expired(from) || !canApp(from, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
+  if (!msgRate('heard:' + q.u.id, 240)) return err(res, 429, 'Zu viele Meldungen, bitte kurz warten');
+  const id = String(b.msg || ''), x = readJSON(convFile(q.u.id, from.id), []).find(y => y.id === id);
+  if (!x || x.from !== from.id || !x.file) return err(res, 400, 'Keine Sprachnachricht');
+  const frac = Math.round(Math.min(1, Math.max(0, +b.f || 0)) * 100) / 100, old = heard[id];
+  if (!old || frac > old.f) { heard[id] = { from: from.id, by: q.u.id, f: frac }; writeJSON(HEARD_FILE, heard); push(from.id, { type: 'heard', from: q.u.id, msg: id, f: frac }); }
+  send(res, 200, { ok: true }); }, ms);
+on('GET', /^\/api\/msg\/heard\/([a-f0-9]+)$/, (q, res, m) => { const out = {};
+  for (const [id, h] of Object.entries(heard)) if ((h.from === q.u.id && h.by === m[1]) || (h.from === m[1] && h.by === q.u.id)) out[id] = h.f;
+  send(res, 200, out); }, ms);
 // Bestätigung für Nachrichten, die live angekommen sind
 on('POST', /^\/api\/msg\/delivered\/([a-f0-9]+)$/, async (q, res, m) => { const b = await json(q.req), from = findUser(m[1]);
   if (!from || from.id === q.u.id || !canApp(from, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
@@ -1111,7 +1141,7 @@ on('DELETE', /^\/api\/geraete\/([0-9a-f:]{17})$/, (q, res, m) => { delete devs.l
 
 // Aktuell gesperrte Anmeldungen (für die Protokoll-Kachel)
 function lockInfo(k) { const i = k.indexOf(':'), kind = k.slice(0, i), v = k.slice(i + 1); let name = '', ip = '';
-  if (kind === 'jf') { if (v.startsWith('ip-')) ip = v.slice(3); else name = findUser(v)?.name || v; }
+  if (kind === 'jf' || kind === 'amp') { if (v.startsWith('ip-')) ip = v.slice(3); else name = findUser(v)?.name || v; }
   else if (kind === 'ipacct') { const x = v.lastIndexOf('|'); name = v.slice(0, x); ip = v.slice(x + 1); } else if (kind === 'acct' || (kind === 'reset' && !net.isIP(v))) name = v; else ip = v;
   return { id: sha(k).slice(0, 24), kind, name, ip }; }
 const activeLocks = () => { const now = Date.now(); return Object.entries(guard).filter(([, g]) => g.until > now); };
@@ -1121,9 +1151,9 @@ on('GET', /^\/api\/protokoll\/sperren$/, (q, res) => send(res, 200, activeLocks(
 on('POST', /^\/api\/protokoll\/sperren\/aufheben$/, async (q, res) => { const b = await json(q.req);
   const hit = activeLocks().filter(([k]) => b.alle === true || sha(k).slice(0, 24) === b.id);
   if (!hit.length) return err(res, 404, 'Diese Sperre gibt es nicht mehr');
-  const now = Date.now(), freed = hit.map(([k]) => lockInfo(k));
-  clearFails(...hit.map(([k]) => k), ...Object.entries(guard).filter(([k, g]) => { if (g.until > now) return false; const o = lockInfo(k), j = k.startsWith('jf:');
-    return freed.some(f => (f.kind === 'jf') === j && (f.name && o.name === f.name || f.ip && o.ip === f.ip)); }).map(([k]) => k));
+  const now = Date.now(), freed = hit.map(([k]) => lockInfo(k)), area = k => /^(jf|amp):/.exec(k)?.[1] || ''; // Fremdzugänge zählen getrennt vom Login
+  clearFails(...hit.map(([k]) => k), ...Object.entries(guard).filter(([k, g]) => { if (g.until > now) return false; const o = lockInfo(k);
+    return freed.some(f => area(f.kind + ':') === area(k) && (f.name && o.name === f.name || f.ip && o.ip === f.ip)); }).map(([k]) => k));
   for (const f of freed) log('sperre-aufgehoben', q.u.name, ipOf(q.req), [f.kind, f.name, f.ip].filter(Boolean).join(' · '));
   send(res, 200, { ok: true, count: freed.length }); }, logAdmin);
 
@@ -1206,6 +1236,15 @@ on('GET', /^\/api\/cockpit$/, async (q, res) => {
 
 // ---------- Jellyfin ----------
 jf = require('./jellyfin.js')({ on, send, err, json, SEC, DATA, log, ipOf, viaProxy, lockLeft, recordFail, clearFails, slow, findUser });
+
+// ---------- AMP (Spielserver, nur Admins) ----------
+amp = require('./amp.js')({ on, send, err, json, DATA, log, ipOf, lockLeft, recordFail, clearFails, slow });
+
+// ---------- Weltkarte (nur Admins) ----------
+require('./weltkarte.js')({ on, send, readLog, loginFile: LOGIN_FILE, loginOk: LOGIN_OK, hostData, monTargets, monState: () => monState });
+
+// ---------- Tickets ----------
+tickets = require('./tickets.js')({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, findUser, shownName });
 
 // ---------- KI-Assistent ----------
 // Was die KI über den Server erfahren darf. Wer davon etwas sieht, entscheidet ki.js nach den Freigaben des Kontos.

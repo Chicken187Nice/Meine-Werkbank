@@ -202,11 +202,12 @@
   </section>
   <div class="ck-row" id="ckRow" aria-label="Cockpit"></div>
 
-  <section class="sec pinned" id="pinSec"><div class="sec-h"><h2 style="--g:var(--acc)"><i></i>Angeheftet</h2><span>Deine schnellsten Wege</span></div><div class="tiles" id="pins"></div></section>
+  <section class="sec pinned" id="pinSec"><div class="sec-h"><h2 style="--g:var(--acc)"><i></i>Meine Favoriten</h2><span>Mit der Stecknadel an jeder Kachel wählst du sie aus</span></div><div class="tiles" id="pins"></div></section>
   <section class="sec pinned" id="recentSec"><div class="sec-h"><h2 style="--g:var(--acc)"><i></i>Zuletzt benutzt</h2><span>Da warst du zuletzt</span></div><div class="tiles" id="recent"></div></section>
+  <div class="gbar"><button type="button" class="sm" id="arrBtn" title="Kacheln verschieben, auch in andere Unterkategorien">Kacheln anordnen</button></div>
   <div id="groups"></div>
 
-  <div class="foot"><span>Werkbank · läuft in Docker auf deinem Server</span><span><span class="kbd">/</span> suchen · <span class="kbd">Esc</span> in jeder App führt zurück · Stecknadel heftet an</span></div>
+  <div class="foot"><span>Werkbank · läuft in Docker auf deinem Server · <a href="/apps/tickets#/neu">Bug melden</a></span><span><span class="kbd">/</span> suchen · <span class="kbd">Esc</span> in jeder App führt zurück · Stecknadel heftet an</span></div>
 </main>
 <aside class="ck" id="ckR" aria-label="Cockpit rechts"></aside>
 </div>
@@ -299,7 +300,7 @@ const tile = (a, off) => { const p = P(), size = p.apps[a.id]?.size, ext = a.lin
   const acts = arranging ? `<button class="ghost move" data-shift="-1" title="nach vorn" aria-label="${esc(a.t)} nach vorn">‹</button><button class="ghost move" data-shift="1" title="nach hinten" aria-label="${esc(a.t)} nach hinten">›</button>`
     : !p.tileButtons ? '' : `${NOTIFY[a.id] ? `<button class="ghost bell ${notifyOn(a.id) ? 'on' : ''}" data-bell="${a.id}" title="${notifyOn(a.id) ? 'Hinweise auf der Startseite: an. ' : 'Hinweise aus. '}${esc(NOTIFY[a.id].l)}">${icon(notifyOn(a.id) ? 'bell' : 'belloff', 14)}</button>` : ''}
   <button class="ghost pin ${pinned ? 'on' : ''}" data-pin="${a.id}" title="${pinned ? 'Lösen' : 'Anheften'}">${icon('pin', 14)}</button>`;
-  return `<a class="tile${off ? ' off' : ''}${size ? ' ' + size : ''}" href="${a.link ? esc(a.url) : '/apps/' + a.id}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}${arranging ? ' draggable="true"' : ''} data-id="${a.id}" data-s="${esc([a.t, a.d, WB.groupLabel(a.g)].flatMap(x => window.WBI18N ? [x, WBI18N.t(x)] : [x]).join(' ').toLowerCase())}" style="--g:${WB.appColor(a)}">
+  return `<a class="tile${off ? ' off' : ''}${size ? ' ' + size : ''}" href="${a.link ? esc(a.url) : '/apps/' + a.id}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}${arranging ? ' draggable="true"' : ''} data-id="${a.id}" data-s="${esc([a.t, a.d, WB.groupLabel(a.g), a.k || ''].flatMap(x => window.WBI18N ? [x, WBI18N.t(x)] : [x]).join(' ').toLowerCase())}" style="--g:${WB.appColor(a)}">
   <span class="ico">${ico}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p><div class="live"${a.link ? '' : ` data-live="${a.id}"`}></div><span class="tact">${acts}</span></a>`; };
 const groupList = () => { const known = [...Object.keys(GROUPS), LINKS], o = P().order.filter(g => known.includes(g)); return [...o, ...known.filter(g => !o.includes(g))]; };
 function sortTiles(list) { const p = P(), pos = id => { const i = p.tileOrder.indexOf(id); return i < 0 ? 1e6 : i; };
@@ -317,13 +318,20 @@ function tiles() {
   $('#recent').innerHTML = recent.map(a => tile(a)).join(''); $('#recentSec').classList.toggle('off', !p.showRecent || !recent.length);
   for (const id of ['#pins', '#recent']) { const el = $(id); if (p.cols) { el.dataset.cols = p.cols; el.style.setProperty('--cols', p.cols); } else delete el.dataset.cols; }
   const inGroup = g => all.filter(a => a.g === g);
-  const section = (g, label, desc, color, l, fold) => `<section class="sec${fold ? ' foldable' : ''}${fold && p.closed.includes(g) ? ' closed' : ''}" data-g="${esc(g)}" style="--g:${color}"><div class="sec-h"${fold ? ` role="button" tabindex="0" aria-expanded="${!p.closed.includes(g)}"` : ''}><h2 style="--g:${color}"><i></i>${esc(label)}</h2><span>${esc(desc)}</span></div><div class="tiles"${cols}>${l.map(a => tile(a, off(a))).join('')}</div></section>`;
+  // Unterkategorien eines Bereichs: jede mit eigener Überschrift und eigenem Ziehfeld
+  const subs = (g, l) => { const names = GROUPS[g]?.subs || [], box = (n, x) => `<div class="sub" data-sub="${esc(n)}">${n ? `<h4>${esc(n)}</h4>` : ''}<div class="tiles"${cols}>${x.map(a => tile(a, off(a))).join('')}</div></div>`;
+    if (g === '*' || names.length < 2) return `<div class="subs one">${box('', l)}</div>`;
+    const blocks = names.map((n, i) => [n, l.filter(a => a.s === n || (!i && !names.includes(a.s)))]); // Kacheln ohne passende Unterkategorie landen in der ersten
+    return `<div class="subs">${blocks.filter(([, x]) => x.length || arranging).map(([n, x]) => box(n, x)).join('')}</div>`; };
+  const section = (g, label, desc, color, l, fold) => `<section class="sec${fold ? ' foldable' : ''}${fold && p.closed.includes(g) ? ' closed' : ''}" data-g="${esc(g)}" style="--g:${color}"><div class="sec-h"${fold ? ` role="button" tabindex="0" aria-expanded="${!p.closed.includes(g)}"` : ''}><h2 style="--g:${color}"><i></i>${esc(label)}</h2><span>${esc(desc)}</span></div>${subs(g, l)}</section>`;
   $('#groups').innerHTML = (p.groupMode === 'eins'
     ? (all.length ? section('*', 'Alle Kacheln', '', 'var(--acc)', sortTiles(groupList().flatMap(inGroup)), false) : '')
     : groupList().map(g => { const l = inGroup(g); return l.length || (arranging && GROUPS[g]) ? section(g, WB.groupLabel(g), GROUPS[g]?.d || '', gc(g), sortTiles(l), p.foldable && !arranging) : ''; }).join(''))
     || '<div class="empty">Dir sind noch keine Seiten freigegeben. Frag den Admin.</div>';
   jumpBar();
   $('#groups').classList.toggle('no-head', !p.groupHead);
+  // Bereiche nebeneinander als Spalten („alles auf einen Blick“); eigene Spaltenzahl oder Sammelansicht behalten ihr Raster
+  $('#groups').classList.toggle('board', p.stil === 'neu' && p.tiles === 'karten' && p.groupMode === 'gruppen' && !p.cols);
   for (const el of [$('#groups'), $('#pinSec'), $('#recentSec')]) { el.classList.toggle('no-desc', !p.tileDesc); el.classList.toggle('no-live', !p.tileLive); el.classList.toggle('no-gdesc', !p.groupDesc); }
   filterTiles();
   live();
@@ -377,8 +385,8 @@ function saveArrangement(box) {
   if (box.id === 'recent') return tiles();
   const p = P(), apps = { ...p.apps }; let links = p.links;
   const order = $$('#groups .tile').map(t => t.dataset.id);
-  if (p.groupMode !== 'eins') for (const sec of $$('#groups .sec')) for (const t of sec.querySelectorAll('.tile')) { const id = t.dataset.id, g = sec.dataset.g, a = APPS.find(x => x.id === id);
-    if (a) apps[id] = { ...(apps[id] || {}), g: g === a.g0 || g === LINKS ? '' : g }; else links = links.map(l => l.id === id ? { ...l, g: g === LINKS ? '' : g } : l); }
+  if (p.groupMode !== 'eins') for (const sec of $$('#groups .sec')) for (const t of sec.querySelectorAll('.tile')) { const id = t.dataset.id, g = sec.dataset.g, a = APPS.find(x => x.id === id), sn = t.closest('.sub')?.dataset.sub || '', sn2 = (GROUPS[g]?.subs || []).includes(sn) ? sn : '';
+    if (a) apps[id] = { ...(apps[id] || {}), g: g === a.g0 || g === LINKS ? '' : g, s: sn2 === a.s0 && g === a.g0 ? '' : sn2 }; else links = links.map(l => l.id === id ? { ...l, g: g === LINKS ? '' : g } : l); }
   WB.setPrefs({ sort: 'eigen', tileOrder: [...order, ...p.tileOrder.filter(i => !order.includes(i))], apps, links });
   clearTimeout(redraw); tileLook = lookOf(); tiles();
 }
@@ -388,14 +396,15 @@ document.addEventListener('dragover', e => { if (!dragged) return; const box = e
   const from = dragged.parentElement; if ((box.id === 'pins') !== (from.id === 'pins') || box.id === 'recent' || from.id === 'recent' && box !== from) return;
   e.preventDefault(); const over = e.target.closest('.tile'); if (over === dragged) return;
   if (!over) return void box.appendChild(dragged);
-  const r = over.getBoundingClientRect(), after = P().tiles === 'liste' ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2; box.insertBefore(dragged, after ? over.nextSibling : over); });
+  const r = over.getBoundingClientRect(), after = P().tiles === 'liste' || box.closest('.board') ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2; box.insertBefore(dragged, after ? over.nextSibling : over); });
 document.addEventListener('drop', e => { if (dragged) e.preventDefault(); });
 document.addEventListener('dragend', () => { if (!dragged) return; const box = dragged.parentElement; dragged.classList.remove('dragging'); dragged = null; saveArrangement(box); });
+$('#arrBtn').onclick = () => arrange(true);
 function arrange(on) {
   arranging = on; document.body.classList.toggle('arranging', on); $('.arrbar')?.remove(); tiles();
   if (!on) return;
   const bar = document.createElement('div'); bar.className = 'arrbar';
-  bar.innerHTML = '<span>Kacheln ziehen oder mit ‹ › verschieben</span><button class="primary sm">Fertig</button>'; document.body.appendChild(bar); bar.querySelector('button').onclick = () => arrange(false);
+  bar.innerHTML = '<span>Kachel anfassen und in eine andere Unterkategorie ziehen, oder mit ‹ › verschieben</span><button class="primary sm">Fertig</button>'; document.body.appendChild(bar); bar.querySelector('button').onclick = () => arrange(false);
   ($('#groups .tile:not(.off)') || $('#groups'))?.scrollIntoView({ block: 'center' });
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && arranging && !document.querySelector('dialog[open]')) arrange(false); });
@@ -435,6 +444,9 @@ async function live() {
     merkliste: async () => { const d = await get('merkliste', { items: [] }), n = s => d.items.filter(i => i.status === s).length; if (d.items.length) setLive('merkliste', `<span class="dot"></span>${n('offen')} geplant · ${n('laeuft')} läuft`); },
     ablage: async () => { const d = await get('ablage', { items: [] }); if (d.items.length) setLive('ablage', `<span class="dot"></span>${d.items.length} abgelegt`); },
     pakete: async () => { const d = await get('pakete', { pakete: [] }); const n = d.pakete.filter(p => !p.done).length; if (n) setLive('pakete', `<span class="dot"></span>${n} offen`); },
+    amp: async () => { const r = await api('/api/amp/instances').catch(() => null); if (r) setLive('amp', `<span class="dot"></span>${r.instances.filter(x => x.running && x.state === 20).length}/${r.instances.length} Server laufen`); },
+    tickets: async () => { const r = await api('/api/tickets').catch(() => null), n = r ? r.tickets.filter(t => t.status !== 'erledigt').length : 0; if (n) setLive('tickets', `<span class="dot"></span>${n} offen`); },
+    ticketadmin: async () => { const r = await api('/api/ticketadmin').catch(() => null), n = r ? r.tickets.filter(t => t.status !== 'erledigt').length : 0; if (n) setLive('ticketadmin', `<span class="dot"></span>${n} offen`); },
     system: async () => { const s = await api('/api/system').catch(() => null); if (s) setLive('system', `<span class="dot"></span>RAM ${Math.round((1 - s.mem.free / s.mem.total) * 100)} %${s.disk ? ' · Disk ' + Math.round((1 - s.disk.free / s.disk.total) * 100) + ' %' : ''}${(s.drives || []).map(d => ` · ${esc(d.name)} ${d.percent} %`).join('')}`); }
   };
   await Promise.all(Object.entries(jobs).filter(([k]) => has(k)).map(([, f]) => f().catch(() => {})));
@@ -442,6 +454,8 @@ async function live() {
 }
 // ---------- Hinweise: jede Kachel meldet, was fehlt (pro Kachel abschaltbar) ----------
 const NOTIFY = {
+  ticketadmin: { l: 'Neue Tickets und neue Nachrichten darin', def: true },
+  tickets: { l: 'Antworten auf deine Meldungen', def: true },
   aufgaben: { l: 'Fällige und überfällige Aufgaben', def: true },
   kalender: { l: 'Termine heute und morgen', def: true },
   arbeitszeit: { l: 'Eingestempelt oder Ausstempeln vergessen', def: true },
@@ -474,6 +488,8 @@ const notifyOn = id => (hub.notify && id in hub.notify) ? hub.notify[id] : !!(NO
 const addMonths = (s, m) => { const x = parseYmd(s); const day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + m); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return ymd(x); };
 const minusN = (s, n, u) => { const x = parseYmd(s); if (u === 'd') x.setDate(x.getDate() - n); else if (u === 'w') x.setDate(x.getDate() - 7 * n); else x.setMonth(x.getMonth() - n); return ymd(x); };
 const PRODUCERS = {
+  ticketadmin: async () => (await api('/api/ticketadmin')).tickets.filter(t => t.neu).slice(0, 3).map(t => ({ text: t.titel, sub: `Ticket #${t.nr} von ${t.von}`, val: 'neu', href: '/apps/ticketadmin#/t/' + t.id })),
+  tickets: async () => (await api('/api/tickets')).tickets.filter(t => t.neu).slice(0, 3).map(t => ({ text: t.titel, sub: `Neues in deinem Ticket #${t.nr}`, val: t.neu, href: '/apps/tickets#/t/' + t.id })),
   aufgaben: async T => { const d = await get('aufgaben', { tasks: [] }); const o = d.tasks.filter(t => t.col !== 'fertig' && t.due && t.due <= T); const over = o.filter(t => t.due < T).length;
     return o.length ? [{ text: o.length === 1 ? o[0].t : `${o.length} Aufgaben fällig`, sub: over ? `${over} davon überfällig` : 'heute fällig', val: o.length, bad: !!over }] : []; },
   kalender: async (T, now) => { const d = await get('kalender', { events: [], land: 'BY' }), K = WBKalender, M = ymd(K.plus(K.day(T), 1)), out = [];
@@ -555,7 +571,7 @@ async function loadToday() {
 function drawToday() {
   const p = P(), n = p.todayMax, items = p.todayOnlyBad ? todayItems.filter(i => i.bad) : todayItems, max = showAll ? 99 : n;
   $('.hero .today').classList.toggle('compact', p.todayCompact); $('.hero .today').classList.toggle('noicons', !p.todayIcons);
-  $('#todayList').innerHTML = items.length ? items.slice(0, max).map(i => `<a class="ti" href="/apps/${i.id}" style="--g:${WB.appColor(APPS.find(a => a.id === i.id))}"><span class="ic" data-mute="${i.id}" title="Hinweise von ${esc(APPS.find(a => a.id === i.id).t)} ausschalten"><span class="ic-app">${icon(i.id, 16)}</span><span class="ic-off">${icon('belloff', 16)}</span></span><span class="tx">${esc(i.text)}<small>${esc(i.sub || '')}</small></span><span class="val ${i.bad ? 'bad' : ''}">${esc(String(i.val ?? ''))}</span></a>`).join('')
+  $('#todayList').innerHTML = items.length ? items.slice(0, max).map(i => `<a class="ti" href="${esc(i.href || '/apps/' + i.id)}" style="--g:${WB.appColor(APPS.find(a => a.id === i.id))}"><span class="ic" data-mute="${i.id}" title="Hinweise von ${esc(APPS.find(a => a.id === i.id).t)} ausschalten"><span class="ic-app">${icon(i.id, 16)}</span><span class="ic-off">${icon('belloff', 16)}</span></span><span class="tx">${esc(i.text)}<small>${esc(i.sub || '')}</small></span><span class="val ${i.bad ? 'bad' : ''}">${esc(String(i.val ?? ''))}</span></a>`).join('')
       + (items.length > n ? `<button class="ghost sm" id="more" style="margin-top:4px">${showAll ? 'Weniger anzeigen' : `+ ${items.length - n} weitere`}</button>` : '')
     : `<div style="padding:18px 0"><div style="font:600 18px var(--f-display)">Alles erledigt.</div><p class="mute" style="font-size:13px;margin-top:6px">Nichts Fälliges, keine Warnungen. Welche Kacheln hier melden dürfen, stellst du mit der Glocke ein. Fahr über ein Symbol, um die Hinweise einer Kachel direkt hier auszuschalten.</p></div>`;
   const m = $('#more'); if (m) m.onclick = () => { showAll = !showAll; drawToday(); };
@@ -614,10 +630,11 @@ function askName() {
 // ---------- Suche (findet auch ausgeblendete Kacheln) ----------
 function filterTiles() { const q = $('#q').value.trim().toLowerCase(); for (const s of ['#pinSec', '#recentSec']) $(s).classList.toggle('hidden', !!q); $('#groups').classList.toggle('searching', !!q);
   $$('#groups .tile').forEach(t => t.classList.toggle('hidden', !!q && !q.split(/\s+/).every(w => t.dataset.s.includes(w))));
+  $$('#groups .sub').forEach(s => s.classList.toggle('hidden', !arranging && !s.querySelector(q ? '.tile:not(.hidden)' : '.tile:not(.off)')));
   $$('#groups .sec').forEach(s => s.classList.toggle('hidden', !s.querySelector(q ? '.tile:not(.hidden)' : '.tile:not(.off)'))); }
 let finder = null; // Treffer in den eigenen Einträgen
 $('#q').oninput = () => { filterTiles(); finder?.update(); };
-$('#q').onkeydown = e => { if (finder?.key(e)) return; if (e.key === 'Enter') { const t = $('#groups .tile:not(.hidden)' + (e.target.value.trim() ? '' : ':not(.off)')); if (!t) { const a = finder?.first(); if (a) location.href = '/apps/' + a.id; return; } used(t.dataset.id); t.target ? window.open(t.href, '_blank', 'noopener,noreferrer') : location.href = t.href; } if (e.key === 'Escape') { e.target.value = ''; filterTiles(); e.target.blur(); } };
+$('#q').onkeydown = e => { if (finder?.key(e)) return; if (e.key === 'Enter') { const w = e.target.value.trim().toLowerCase(), l = $$('#groups .tile:not(.hidden)' + (w ? '' : ':not(.off)')), t = (w && l.find(x => x.querySelector('h3').textContent.toLowerCase().startsWith(w))) || l[0]; if (!t) { const a = finder?.first(); if (a) location.href = '/apps/' + a.id; return; } used(t.dataset.id); t.target ? window.open(t.href, '_blank', 'noopener,noreferrer') : location.href = t.href; } if (e.key === 'Escape') { e.target.value = ''; filterTiles(); e.target.blur(); } };
 document.addEventListener('keydown', e => { if (e.key === '/' && P().hotkeys && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
 // Zifferntasten öffnen die angehefteten Kacheln
 document.addEventListener('keydown', e => { if (!P().numberKeys || !/^[1-9]$/.test(e.key) || e.ctrlKey || e.altKey || e.metaKey || arranging || document.querySelector('dialog[open]') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
@@ -628,7 +645,7 @@ const FR = { uhr: '1.05fr', heute: '1.25fr', wetter: '.9fr' }, HEROSEL = { uhr: 
 function layout() { const p = P(), on = { uhr: p.showClock, heute: p.showToday, wetter: p.showWeather }, hero = $('#hero');
   const cards = p.heroOrder.map(k => { const el = $(HEROSEL[k]); el.classList.toggle('off', !on[k]); return el; }); if (cards.some((el, i) => hero.children[i] !== el)) cards.forEach(el => hero.appendChild(el));
   const vis = p.heroOrder.filter(k => on[k]); hero.dataset.n = vis.length; hero.dataset.stack = p.heroLayout === 'gestapelt' ? 1 : 0;
-  hero.style.removeProperty('--herocols'); if (vis.length === 3 && p.heroOrder.join() !== 'uhr,heute,wetter') hero.style.setProperty('--herocols', vis.map(k => FR[k]).join(' '));
+  hero.style.removeProperty('--herocols'); if (vis.length === 3) hero.style.setProperty('--herocols', vis.map(k => FR[k]).join(' '));
   $('.clock-card').classList.toggle('mitte', p.clockAlign === 'mitte');
   // Reihenfolge der Abschnitte
   const wrap = $('main.wrap'), foot = $('.foot'), ids = { uebersicht: '#hero', cockpit: '#ckRow', angeheftet: '#pinSec', zuletzt: '#recentSec', kacheln: '#groups' };
@@ -641,7 +658,7 @@ function layout() { const p = P(), on = { uhr: p.showClock, heute: p.showToday, 
   $('.topbar .row').classList.toggle('nonames', !p.showNames); }
 let ready = false, redraw = 0, tileLook = '', wxLook = '', ckEvery = 0;
 // Kacheln nur neu aufbauen, wenn sich an ihnen etwas ändert, und nicht bei jedem Reglerschritt
-const lookOf = () => { const p = P(); return JSON.stringify([p.hidden, p.order, p.closed, p.cols, p.tileDesc, p.tileLive, p.tileButtons, p.groupHead, p.groupDesc, p.groupMode, p.sort, p.tileOrder, p.foldable, p.showRecent, p.newTab, p.colors, p.groups, p.groupNames, p.ownGroups, p.apps, p.links, p.accent, p.myBg, p.cBg,
+const lookOf = () => { const p = P(); return JSON.stringify([p.stil, p.tiles, p.hidden, p.order, p.closed, p.cols, p.tileDesc, p.tileLive, p.tileButtons, p.groupHead, p.groupDesc, p.groupMode, p.sort, p.tileOrder, p.foldable, p.showRecent, p.newTab, p.colors, p.groups, p.groupNames, p.ownGroups, p.apps, p.links, p.accent, p.myBg, p.cBg,
   p.todayMax, p.todayCompact, p.todayIcons, p.todayOnlyBad, document.documentElement.dataset.phase]); };
 const wxOf = () => { const p = P(); return [p.tempUnit, p.windUnit, p.fcDays, p.wxDetails].join(); };
 function restyle() { layout(); if (!ready) return; tick(); clearTimeout(redraw); redraw = setTimeout(() => { setThemeIcon(); drawArc();
@@ -662,7 +679,7 @@ layout();
   $('#kiBtn').innerHTML = icon('ki', 18); WB.kiButton($('#kiBtn'), me, '');
   setThemeIcon(); tick(); setInterval(tick, 1000); drawArc();
   hub = Object.assign(hub, await Store.get('hub', hub)); if (!Array.isArray(hub.pins)) hub.pins = [];
-  if (!hub.pins.length && !hub.pinsInit) { hub.pins = ['aufgaben', 'berichtsheft', 'schule', 'outfits'].filter(has); hub.pinsInit = true; Store.set('hub', hub); }
+  if (!hub.pins.length && !hub.pinsInit) { hub.pins = ['kalender', 'aufgaben', 'notizen', 'messenger', 'berichtsheft'].filter(has); hub.pinsInit = true; Store.set('hub', hub); }
   ready = true; tileLook = lookOf(); wxLook = wxOf(); ckEvery = P().ckEvery; tiles(); loadToday(); weather(); ckInit();
   if (P().focusSearch) $('#q').focus();
   if (me.askName) askName();

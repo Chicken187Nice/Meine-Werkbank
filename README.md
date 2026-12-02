@@ -16,7 +16,7 @@ The interface is available in **six languages**. The source texts are German, an
 
 ### The start page
 - **Six languages:** German, English, French, Spanish, Japanese and Chinese (simplified). The owner picks the site language during setup, and every user can switch their own at the top of the settings. Source texts are German; Japanese and Chinese have not been reviewed by native speakers.
-- **Tiles in colour-coded groups:** Everyday, Organisation, Apprenticeship, Style & Social, Leisure, Tools and Tech.
+- **Tiles ordered by importance:** nine colour-coded groups (Daily, Apprenticeship, Learning & knowledge, Server, Home & money, Leisure, Planning, Tools, Help). With the new layout each group is a band, and inside it every subcategory (e.g. Server → Game servers, Monitoring, Maintenance, Network) is a labelled column of compact rows. The order of the categories can be changed in the settings (Tiles tab). **Arrange tiles** lets users drag tiles within and between subcategories and groups (or move them with ‹ ›), saved per user; favourites come right after the overview, "recently used" and the cockpit sit at the bottom. Search also finds tiles by related words (e.g. "minecraft", "grades", "bug") and Enter opens the best name match. Users who never changed the section order get the new order automatically; own settings always win.
 - **"Today" feed:** shows what needs your attention, e.g. an unfinished training log, a due subscription or a Pi-hole warning.
 - **Notifications:** configurable per tile. Hover an icon to mute it, with undo.
 - **Pins, clock and weather.**
@@ -31,15 +31,17 @@ The interface is available in **six languages**. The source texts are German, an
 
 | Group | Apps |
 |---|---|
-| **Everyday** | Finances & savings goals · Subscriptions & cancellation deadlines · Kitchen · Habits · Household chores · Vehicle · Weather · Parcels |
-| **Organisation** | Calendar · Kanban tasks · Notes (Markdown, checklists) · Countdowns · Focus timer · Bookmarks · Weekly news report (RSS) |
-| **Apprenticeship** | Training log (Berichtsheft) · School timetable & grades · C# trainer for Java developers · Typing trainer · Interactive explainers (networking, cryptography, engines) · Job application kit · Time clock |
-| **Style & Social** | Weekly outfits · End-to-end encrypted messenger |
-| **Leisure** | Mini games · Decision helper · Jellyfin · Watch & reading list |
-| **Tools** | Calculators (loan, electricity, savings, rent) · Travel planner · Password generator · Clipboard · Developer tools · Local AI assistant |
-| **Tech** | Pi-hole · Uptime monitor · System · Log · Docker · Updates & backups · Home network devices |
+| **Daily** | Calendar · Kanban tasks · Notes · Encrypted messenger · Local AI assistant · Weather |
+| **Apprenticeship** | Training log (Berichtsheft) · Time clock · School timetable & grades · Job application kit |
+| **Learning & knowledge** | C# trainer · Typing trainer · Interactive explainers · Weekly news report · Bookmarks |
+| **Server** (admins only) | System · Docker · Updates & backups · Uptime monitor · Pi-hole · Home network devices · Log |
+| **Home & money** | Finances · Subscriptions · Kitchen · Household chores · Vehicle · Parcels |
+| **Leisure** | Jellyfin · AMP (admins) · Mini games · Watch & reading list · Travel planner · Weekly outfits · Decision helper |
+| **Planning** | Habits · Focus timer · Countdowns |
+| **Tools** | Clipboard · Password generator · Calculators · Developer tools |
+| **Help** | Common problems (FAQ) · Report a bug · Ticket management (admins) |
 
-New apps are visible only to the owner at first. Admins allow them per user under **Admin**; *Log*, *Docker*, *Updates & backups* and *Home network devices* are for admins only.
+New apps are visible only to the owner at first. Admins allow them per user under **Admin**; All server tiles (*System*, *Docker*, *Updates & backups*, *Uptime monitor*, *Pi-hole*, *Home network devices*, *Log*) and *AMP* are for admins only, as is the server cockpit. *Common problems* and *Report a bug* are available to every account and *Ticket management* to every admin without any grant.
 
 #### Highlights
 - **Kitchen:**
@@ -51,6 +53,8 @@ New apps are visible only to the owner at first. Admins allow them per user unde
 - **Outfits:** 6 new urban looks every Monday (slim top, baggy pants) in black & white or black & red. They come from real shop products with images and direct product links. Old weeks are deleted automatically.
 - **Messenger:** messages, files (up to 8 MB) and voice notes (up to 3 minutes) are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, deleting for both, search, typing and online status, ticks for sent, delivered and read (read receipts can be switched off) and automatic locking.
 - **Jellyfin:** continue watching, favourites, libraries and search, with a player for subtitles, audio tracks, quality and full screen. Everyone signs in with their own Jellyfin account; the token stays on the server.
+- **AMP (admins only):** start, stop and restart the game servers of a CubeCoders AMP installation on the same machine, with CPU/RAM/player meters, address and a live console. Each admin signs in once with their own AMP account (including its two-factor code); the password is never stored, only AMP's "remember me" token on the server, which never reaches the browser. Only viewing, start/stop/restart and console commands are offered; creating, deleting, files and settings stay in AMP. Every action is logged.
+- **Tickets:** every account can send a report through a form that starts with a **category** (bug, improvement suggestion, feature request, question / help, other). A bug needs title, area, severity, device, what happened, what was expected and steps to reproduce; the other categories only need title, area and a description and afterwards add more in the ticket chat. Admins get a second tile with all tickets, replies, status (open, in progress, done) and deletion. Users only ever see their own tickets; unread replies show up in the notifications.
 - **Local AI assistant (optional):** a language model running on your own machine via Ollama. Ask it from its own page or from the button in the header of any page. It answers general questions and questions about your entries and your server. The server selects the data **before** the question is asked, using the same permissions as the apps, and only from the asking user's own folder. The model has no tools and cannot read anything else. It can also prepare entries (calendar, tasks, notes, shopping list, expenses and more) from commands in any of the six languages; nothing is saved until you confirm. Voice input: record a question with the microphone button, Whisper (whisper.cpp) transcribes it on your own machine, you check the text and send it. Limited to 75 % of the CPU. Set up with `bash ki-einrichten.sh` (downloads several GB).
 - **Calendar:** month, week and list view; own, multi-day and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips, cancellation deadlines, chores and vehicle dates from the other apps. Each source can be shown or hidden. Keyboard shortcuts (arrow keys, `T` for today, `N` for a new event) and swiping on phones. Export as `.ics`.
 - **Weather:** current conditions with drawn icons, hints (ice, wind, UV), the next 24 or 48 hours as a curve with rain probability, 7 days with temperature ranges, sunrise, sunset and moon phase. Data from Open-Meteo, fetched by your browser. The same look in small on the start page.
@@ -101,7 +105,7 @@ Docker, updates and devices come from a small script on the host (`host/sammeln.
 - The messenger has no forward secrecy. Someone who has your password **and** the server data can read old messages.
 - Attachments are end-to-end encrypted and therefore **not scanned for viruses**.
 - The protection against prompt injection is not complete; small models in particular can still be misled by text in your data.
-- Apart from the messenger content, data is stored unencrypted on the server. Backups contain it too, including Jellyfin tokens.
+- Apart from the messenger content, data is stored unencrypted on the server. Backups contain it too, including Jellyfin and AMP tokens.
 
 > The security measures follow common best practices but have **not been professionally audited**. See [Disclaimer](#license--disclaimer).
 
@@ -179,6 +183,7 @@ Everything here can be added later. After changing `.env` or `docker-compose.yml
 | [Internet access](#internet-access) | domain and two lines in `.env` |
 | [Local AI assistant](#local-ai-assistant) | `bash ki-einrichten.sh` |
 | [Power consumption](#power-consumption) | separate service on port 5005 |
+| **AMP** | On the same machine it is found at port 8080. Elsewhere, set `WB_AMP_URL` in `.env`. Each admin signs in once on the AMP page with their AMP account. |
 | **Jellyfin** | On the same machine it is found at port 8096. Elsewhere, set `WB_JELLYFIN_URL` in `.env`. Each user signs in once on the Jellyfin page with their Jellyfin account. |
 | **Pi-hole** | An admin enters the address and password on the Pi-hole page. |
 | **Parcels** (DHL status) | An admin enters a free DHL API key on the Parcels page. |
@@ -284,6 +289,7 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_OLLAMA_URL` | `http://ollama:11434` | Address of Ollama |
 | `WB_STT_URL` | `http://whisper:8080` | Address of the speech recognition |
 | `WB_JELLYFIN_URL` | `http://host.docker.internal:8096` | Your Jellyfin server |
+| `WB_AMP_URL` | `http://host.docker.internal:8080` | Your AMP server (admins only) |
 | `WB_MSG_QUOTA_MB` | `300` | Attachment storage per user in the messenger |
 | `WB_MSG_TOTAL_MB` | `2000` | Attachment storage for all users together |
 | `WB_RAM` | `1g` | Memory limit of the Werkbank container |
@@ -310,6 +316,8 @@ All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, setting
 ```
 ├── server.js            # backend (auth, API, HTTPS) – no npm dependencies
 ├── jellyfin.js          # Jellyfin proxy
+├── amp.js               # AMP (game servers) proxy, admins only
+├── tickets.js           # bug tickets
 ├── ki.js                # AI assistant: permissions, data selection, Ollama
 ├── ki-eintragen.js      # AI assistant: proposes entries, validates and saves them after a click
 ├── ki-sprachen.js       # AI assistant: question keywords for the other languages
@@ -367,3 +375,18 @@ This project is licensed under the [MIT License](LICENSE).
 - **Third-party content:** outfit suggestions show product images, names and links from public online shops. All images, brand names and trademarks belong to their respective owners. I am not affiliated with these shops and receive no commission.
 - **External services:** some features use third-party services (e.g. TheMealDB, RSS feeds, online shops). They may change or stop working at any time.
 - **Not professional advice:** the finance and other tools are simple helpers for personal organisation.
+
+### World map (admins only)
+
+The **Weltkarte** tile shows a dot-matrix world map in a blue hologram style: squares are servers (home server and an optional tunnel such as playit.gg), circles are accounts, orange lines connect them. Sign-in places come from the sign-in log (last 30 days). Locations are looked up **locally**: no IP address ever leaves the server, and the browser only receives place names and counts.
+
+- Set the server and tunnel positions in `.env` as `Name|latitude|longitude`: `WB_MAP_HOME=My server|52.5200|13.4050`, `WB_MAP_HUB=Tunnel|53.5511|9.9937`.
+- Optional IP database: download the free **DB-IP Lite City** file (`dbip-city-lite-YYYY-MM.mmdb.gz`, CC BY 4.0, attribution is shown on the map), unpack it to `geo/dbip-city-lite.mmdb` next to `docker-compose.yml`. Without it the map still works, but outside sign-ins cannot be placed. The land data is derived from Natural Earth (public domain).
+
+### Account blocking, kick on revoked access, voice progress, table tiles
+
+- **Block an account (admins):** *Administration → Block account* (1 hour … 30 days, or until you unblock). The person is signed out immediately, cannot sign in and reaches no page; *Unblock* restores access at once. Owner and yourself cannot be blocked; only the owner blocks admins. Sign-in log shows "blocked by admin".
+- **Access revoked while on a page:** open pages check every few seconds; if the tile was removed from the account, the person is sent back to the start page with a note.
+- **Messenger:** under voice messages a thin bar turns red up to the point the recipient has listened (like the red read ticks; only the percentage is sent, and only if read receipts are on).
+- **Table tiles (admins):** *Server tables* (containers, devices, monitored services, disks and backups) and *Activity tables* (sign-ins, requests, accounts, changes, tickets): search, sort, filter, row details, CSV export. They reuse the data of the existing tiles.
+- **School timetable:** times and number of lessons (up to 16) are editable.

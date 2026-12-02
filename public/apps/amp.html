@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<title>AMP</title>
+<style>
+  main.wrap { max-width: var(--wb-wa, 1280px); }
+  .connect { max-width: 440px; margin: 30px auto; }
+  .srv { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .sv { display:flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .sv.off { opacity: .75; }
+  .sv h3 { font-size: 17px; overflow-wrap: anywhere; } .sv h3 a { text-decoration: none; } .sv h3 a:hover { color: var(--acc); }
+  .sv small { color: var(--mute); font-size: 12px; }
+  .state { flex: none; } .state.up { color: var(--good); border-color: var(--good); } .state.mid { color: var(--warn); border-color: var(--warn); } .state.err { color: var(--bad); border-color: var(--bad); }
+  .meters { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .meters b { display:block; font: 600 15px var(--f-mono); margin: 3px 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meters span { font-size: 11px; color: var(--mute); }
+  .addr { display:flex; gap: 8px; align-items:center; font: 12px var(--f-mono); color: var(--mute); } .addr code { overflow-wrap: anywhere; min-width: 0; }
+  .acts { display:flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .acts .brk { flex-basis: 100%; height: 0; }
+  .detail { display:grid; grid-template-columns: minmax(0, 340px) minmax(0,1fr); gap: 14px; align-items: start; }
+  .con { font: 12px/1.5 var(--f-mono); background: #07090c; color: #d6dde6; border-radius: var(--r-sm); border: 1px solid var(--line); height: 52vh; overflow: auto; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .con i { color: #7e8a99; font-style: normal; }
+  .players { display:flex; gap: 6px; flex-wrap: wrap; }
+  @media (max-width: 800px) { .detail { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head><body>
+<main class="wrap">
+  <div class="page-head">
+    <div><div class="label">Server</div><h1>AMP</h1><p>Deine Spielserver ansehen, starten und stoppen, direkt in der Werkbank.</p></div>
+    <div class="row hide" id="acc"><span class="chip" id="who" translate="no"></span><button class="sm" id="unlink">Verbindung trennen</button></div>
+  </div>
+  <div id="view"><div class="faint">Lädt …</div></div>
+</main>
+<script>
+WB.header('amp');
+const { $, $$, esc, api, toast } = WB;
+let S = null, timer = 0, run = 0, busy = new Set(), LIST = [];
+const post = (url, body = {}) => api(url, { method: 'POST', body });
+const draw = (el, html) => { if (el._html === html) return false; el.innerHTML = el._html = html; return true; };
+
+// ---------- Anzeige ----------
+const kind = x => !x.running ? '' : x.state === 20 ? 'up' : x.state === 100 ? 'err' : [0, 50].includes(x.state) ? '' : 'mid';
+const mem = mb => mb >= 1024 ? (mb / 1024).toFixed(1).replace('.', ',') + ' GB' : Math.round(mb) + ' MB';
+function meters(x) {
+  const m = (label, v, text) => v ? `<div><span>${label}</span><b>${text}</b><div class="bar"><i style="width:${Math.max(0, Math.min(100, v.percent))}%"></i></div></div>` : '';
+  const all = m('CPU', x.cpu, `${x.cpu?.percent} %`) + m('RAM', x.mem, x.mem ? mem(x.mem.value) : '') + m('Spieler', x.players, x.players ? `${x.players.value}${x.players.max ? ' / ' + x.players.max : ''}` : '');
+  return all ? `<div class="meters">${all}</div>` : '';
+}
+function actions(x) {
+  const b = (a, label, cls = '') => `<button type="button" class="sm ${cls}" data-act="${a}" data-id="${x.id}"${busy.has(x.id) ? ' disabled' : ''}>${label}</button>`;
+  if (x.suspended) return '';
+  if (!x.running) return b('instanz-start', 'Instanz starten', 'primary');
+  // 0 = gestoppt, 50 = schläft, 100 = Fehler: der Spielserver lässt sich starten
+  const idle = [0, 50, 100].includes(x.state);
+  return (idle ? b('start', 'Server starten', 'primary') : b('neustart', 'Neu starten') + b('stop', 'Stoppen', 'danger')) + '<span class="brk"></span>' + b('instanz-neustart', 'Instanz neu starten', 'ghost') + b('instanz-stop', 'Instanz aus', 'ghost danger');
+}
+const head = (x, link) => `<div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><h3 translate="no">${link ? `<a href="#/i/${x.id}">${esc(x.title)}</a>` : esc(x.title)}</h3><small translate="no">${esc(x.game)}</small></div><span class="chip state ${kind(x)}">${esc(x.zustand)}</span></div>`;
+const address = x => x.endpoint ? `<div class="addr"><code translate="no">${esc(x.endpoint)}</code><button type="button" class="ghost sm" data-copy="${esc(x.endpoint)}">Kopieren</button></div>` : '';
+const card = x => `<div class="panel sv${x.running ? '' : ' off'}">${head(x, true)}${meters(x)}${address(x)}<div class="acts">${actions(x)}</div></div>`;
+
+// ---------- Übersicht ----------
+function paintList() {
+  const up = LIST.filter(x => x.running && x.state === 20).length;
+  draw($('#sum'), LIST.length ? `${up} von ${LIST.length} Servern laufen` : '');
+  draw($('#srv'), LIST.length ? LIST.map(card).join('') : '<div class="empty">Dein AMP-Konto sieht keine Instanzen.</div>');
+}
+async function overview() {
+  const my = ++run; view('<p class="mute" id="sum" style="margin-bottom:14px"></p><div class="notice hide" id="err" style="margin-bottom:14px"></div><div class="srv" id="srv"><div class="faint">Lädt …</div></div>');
+  const load = async () => { const r = await api('/api/amp/instances'); if (my !== run) return; LIST = r.instances; $('#err').classList.add('hide'); paintList(); };
+  poll(my, load, 5000);
+}
+
+// ---------- Eine Instanz mit Konsole ----------
+async function detail(id) {
+  const my = ++run; view(`<p style="margin-bottom:12px"><a class="btn ghost sm" href="#/">‹ Alle Server</a></p><div class="notice hide" id="err" style="margin-bottom:14px"></div>
+    <div class="detail"><section class="panel sv" id="info"><div class="faint">Lädt …</div></section>
+    <section class="panel stack"><div class="label">Konsole</div><div class="con" id="con" translate="no" role="log"></div>
+      <form class="row" id="cf" style="flex-wrap:nowrap"><input id="cmd" maxlength="500" autocomplete="off" spellcheck="false" placeholder="Befehl an den Server …" aria-label="Befehl an den Server"><button class="primary">Senden</button></form>
+      <p class="faint" style="font-size:12px">Es erscheinen die Zeilen, die ab dem Öffnen dieser Seite dazukommen. Befehle stehen im Protokoll.</p></section></div>`);
+  const load = async () => {
+    const r = await api('/api/amp/instance/' + id); if (my !== run) return; const x = r.instance;
+    LIST = [x]; $('#err').classList.add('hide');
+    draw($('#info'), `${head(x)}${meters(x)}${address(x)}${r.players.length ? `<div><div class="label">Spieler online</div><div class="players" style="margin-top:8px">${r.players.map(p => `<span class="chip" translate="no">${esc(p)}</span>`).join('')}</div></div>` : ''}<div class="acts">${actions(x)}</div>`);
+    const con = $('#con'), low = con.scrollHeight - con.scrollTop - con.clientHeight < 40;
+    if (draw(con, r.lines.map(l => `<div><i>${esc(l.source)}:</i> ${esc(l.text)}</div>`).join('') || `<i>${x.running ? 'Noch keine neuen Zeilen.' : 'Die Instanz ist aus.'}</i>`) && low) con.scrollTop = con.scrollHeight;
+    $('#cmd').disabled = !x.running;
+  };
+  $('#cf').onsubmit = async e => { e.preventDefault(); const text = $('#cmd').value.trim(); if (!text) return;
+    try { await post(`/api/amp/instance/${id}/konsole`, { text }); if (my === run) { $('#cmd').value = ''; setTimeout(() => load().catch(() => {}), 600); } } catch (err) { toast(err.message); } };
+  poll(my, load, 2500);
+}
+
+// ---------- Nachladen ----------
+let reload = () => Promise.resolve();
+function poll(my, load, ms) {
+  let going = false;
+  reload = async () => {
+    if (my !== run || going) return; going = true;
+    try { await load(); }
+    catch (e) {
+      if (my !== run) return;
+      if (e.status === 409 && /verbinden|verbunden/.test(e.message)) return start();
+      $('#err').textContent = e.message; $('#err').classList.remove('hide');
+    } finally { going = false; }
+  };
+  clearInterval(timer); timer = setInterval(() => { if (!document.hidden) reload(); }, ms); reload();
+}
+const view = html => { const v = $('#view'); v.innerHTML = html; };
+
+const ASK = { stop: 'Spielserver „{0}“ stoppen?', neustart: 'Spielserver „{0}“ neu starten?', 'instanz-stop': 'Instanz „{0}“ ausschalten? Der Spielserver darin wird beendet.', 'instanz-neustart': 'Instanz „{0}“ neu starten? Der Spielserver darin wird dabei beendet.' };
+$('#view').addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Adresse kopiert'); } catch { toast('Kopieren ging nicht. Markiere den Text und drück Strg + C.'); } return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const { act, id } = b.dataset, x = LIST.find(i => i.id === id); if (!x) return;
+  if (ASK[act]) { const q = window.WBI18N ? WBI18N.t(ASK[act]) : ASK[act]; if (!confirm(q.replace('{0}', () => x.title))) return; }
+  busy.add(id); b.disabled = true;
+  try { await post(`/api/amp/instance/${id}/${act}`); toast('Auftrag ist bei AMP. Der Stand ändert sich gleich.'); }
+  catch (err) { toast(err.message); }
+  // Kurz gesperrt lassen, damit niemand doppelt klickt, solange AMP den alten Stand meldet
+  setTimeout(() => { busy.delete(id); for (const el of [$('#srv'), $('#info')]) if (el) el._html = ''; reload(); }, 2500);
+});
+
+// ---------- Verbinden ----------
+function connectView() {
+  ++run; clearInterval(timer); const s = S;
+  if (!s.configured || !s.reachable) { view(`<div class="panel connect stack"><h2>AMP nicht erreichbar</h2><p class="mute">${s.configured ? 'AMP antwortet gerade nicht. Läuft der Dienst auf dem Server?' : 'In der Werkbank ist keine AMP-Adresse eingetragen.'}</p><button class="primary" id="again">Erneut versuchen</button></div>`); $('#again').onclick = start; return; }
+  view(`<form class="panel connect stack" id="login"><h2>Mit AMP verbinden</h2>
+    <p class="mute" style="font-size:14px">Melde dich einmal mit deinem eigenen AMP-Konto an. Passwort und Code werden nicht gespeichert, nur ein Zugangs-Token auf dem Server.</p>
+    <label class="field"><span>AMP-Benutzername</span><input id="au" autocomplete="off" required maxlength="100"></label>
+    <label class="field"><span>AMP-Passwort</span><input id="ap" type="password" autocomplete="off" required maxlength="200"></label>
+    <label class="field hide" id="codeRow"><span>Code aus der Authenticator-App (AMP)</span><input id="ac" inputmode="numeric" autocomplete="one-time-code" maxlength="20"></label>
+    <div class="notice hide" id="lerr"></div><button class="primary" id="go">Verbinden</button></form>`);
+  $('#login').onsubmit = async e => {
+    e.preventDefault(); $('#go').disabled = true; $('#lerr').classList.add('hide');
+    try {
+      const r = await post('/api/amp/login', { user: $('#au').value, pass: $('#ap').value, code: $('#ac').value });
+      if (r.need2fa) { $('#codeRow').classList.remove('hide'); $('#ac').required = true; $('#ac').focus(); $('#go').disabled = false; return; }
+      start();
+    } catch (err) { $('#lerr').textContent = err.message; $('#lerr').classList.remove('hide'); $('#go').disabled = false; }
+  };
+  $('#au').focus();
+}
+function route() { const m = location.hash.match(/^#\/i\/([0-9a-fA-F-]{36})$/); if (m) detail(m[1]); else overview(); }
+async function start() {
+  ++run; clearInterval(timer);
+  try { S = await api('/api/amp/status'); } catch (e) { view(`<div class="notice">${esc(e.message)}</div>`); return; }
+  $('#acc').classList.toggle('hide', !S.connected); $('#who').textContent = S.user;
+  if (S.connected && S.reachable) route(); else connectView();
+}
+$('#unlink').onclick = async () => { if (!confirm('Verbindung zu AMP trennen?')) return; try { await post('/api/amp/logout'); } catch (e) { toast(e.message); } start(); };
+window.addEventListener('hashchange', () => { if (S?.connected) route(); });
+start();
+</script>
+</body></html>

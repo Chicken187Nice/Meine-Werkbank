@@ -19,7 +19,7 @@
     hintergrund: ['skinBg', 'skinDeko', 'bg', 'patSize', 'patStrength', 'grad', 'grad1', 'grad2', 'gradAngle', 'img', 'imgDim', 'imgBlur', 'imgFit', 'imgPos', 'glow', 'glowPower', 'glowColor', 'alpha', 'blur', 'headAlpha'],
     schrift: ['font', 'headFont', 'numFont', 'scale', 'weight', 'lineHeight', 'letter', 'headScale', 'headCaps', 'clockScale'],
     form: ['radius', 'card', 'borderW', 'tint', 'density', 'width', 'icons', 'iconSize', 'iconStroke', 'hover', 'motion', 'scrollbar'],
-    start: ['sections', 'heroOrder', 'heroLayout', 'clockAlign', 'showClock', 'showToday', 'showWeather', 'showPins', 'showFoot', 'greet', 'greetText', 'clockStyle', 'seconds', 'hour12', 'showDate', 'dateStyle', 'showWeek', 'showArc',
+    start: ['aufbau', 'sections', 'heroOrder', 'heroLayout', 'clockAlign', 'showClock', 'showToday', 'showWeather', 'showPins', 'showFoot', 'greet', 'greetText', 'clockStyle', 'seconds', 'hour12', 'showDate', 'dateStyle', 'showWeek', 'showArc',
       'todayMax', 'todayCompact', 'todayIcons', 'todayOnlyBad', 'tempUnit', 'windUnit', 'fcDays', 'wxDetails', 'headFix', 'brand', 'showBrand', 'showSearch', 'showPhase', 'showThemeBtn', 'showCkBtn', 'showNames'],
     kacheln: ['groupMode', 'sort', 'foldable', 'showRecent', 'tiles', 'cols', 'tileMin', 'tileGap', 'tileHeight', 'secGap', 'tileAlign', 'tileBar', 'tileDesc', 'tileLive', 'tileButtons', 'groupHead', 'groupDesc', 'order', 'closed', 'hidden', 'tileOrder', 'apps', 'groupNames', 'ownGroups', 'links'],
     cockpit: ['ckSize', 'ckAlpha', 'ckLines', 'ckEvery', 'ckColor'],
@@ -134,7 +134,7 @@
       <h3>Abstände und Breite</h3>${seg('density', 'Abstände', [['kompakt', 'Kompakt'], ['normal', 'Normal'], ['luftig', 'Luftig']])}${seg('width', 'Breite des Inhalts', [['schmal', 'Schmal'], ['normal', 'Normal'], ['breit', 'Breit'], ['voll', 'Voll']], 'Wirkt auf großen Bildschirmen')}
       <h3>Verhalten</h3>${seg('hover', 'Beim Überfahren einer Kachel', [['heben', 'Anheben'], ['leuchten', 'Leuchten'], ['zoom', 'Vergrößern'], ['keiner', 'Nichts']])}${sw('motion', 'Animationen', 'Aus: nichts bewegt oder blendet sich ein')}
       ${seg('scrollbar', 'Scrollleisten', [['normal', 'Normal'], ['schmal', 'Schmal'], ['aus', 'Unsichtbar']])}`,
-    start: () => { const p = P(), SN = { uebersicht: 'Übersicht (Uhr, Heute, Wetter)', cockpit: 'Cockpit (auf schmalen Bildschirmen)', angeheftet: 'Angeheftet', zuletzt: 'Zuletzt benutzt', kacheln: 'Kacheln' }, HN = { uhr: 'Begrüßung und Uhr', heute: 'Heute', wetter: 'Wetter' };
+    start: () => { const p = P(), SN = { uebersicht: 'Übersicht (Uhr, Heute, Wetter)', cockpit: 'Cockpit (auf schmalen Bildschirmen)', angeheftet: 'Meine Favoriten', zuletzt: 'Zuletzt benutzt', kacheln: 'Kacheln' }, HN = { uhr: 'Begrüßung und Uhr', heute: 'Heute', wetter: 'Wetter' };
       return `<h3>Was angezeigt wird</h3>${sw('showClock', 'Begrüßung und Uhr')}${sw('showToday', '„Heute“ mit Hinweisen')}${sw('showWeather', 'Wetter')}${sw('showPins', 'Angeheftete Kacheln')}${sw('showRecent', 'Zuletzt benutzt')}${sw('showFoot', 'Fußzeile mit Tastenhilfe')}
       ${homeOnly([['notify', 'Hinweise'], ['city', 'Wetterort']], 'Hinweise und Wetterort')}
       <h3>Reihenfolge der Abschnitte</h3><div class="set-list">${p.sections.map((s, i) => row(SN[s], mover('sections', s, i, p.sections.length, SN[s]))).join('')}</div>
@@ -155,6 +155,9 @@
       ${range('tileMin', 'Mindestbreite', 10, 'Wirkt, wenn Spalten auf „Auto“ steht')}${range('tileHeight', 'Mindesthöhe', 10)}${range('tileGap', 'Abstand zwischen Kacheln')}${range('secGap', 'Abstand zwischen Abschnitten')}
       ${seg('tileAlign', 'Inhalt', [['links', 'Links'], ['mitte', 'Mittig']])}${seg('tileBar', 'Farbstreifen', [['keine', 'Keiner'], ['links', 'Links'], ['oben', 'Oben']])}
       ${sw('tileDesc', 'Beschreibungen')}${sw('tileLive', 'Live-Zeilen', 'z. B. „3 offen“')}${sw('tileButtons', 'Glocke und Stecknadel')}${sw('groupHead', 'Überschriften der Bereiche')}${sw('groupDesc', 'Untertitel der Bereiche')}
+      <h3>Reihenfolge der Kategorien</h3><p class="faint" style="font-size:12px">So stehen die Kategorien auf der Startseite, oben ist am wichtigsten.</p>
+      <div class="set-list">${groups.map((g, i) => row(groupLabel(g), mover('order', g, i, groups.length, groupLabel(g)))).join('')}</div>
+      ${p.order.length ? row('Zurück zur Standardreihenfolge', '<button type="button" class="sm" data-act="orderreset">Zurücksetzen</button>') : ''}
       <h3>Bereiche</h3>${groups.map((g, i) => { const own = GROUPS[g]?.own; return card('g:' + g, `<i style="--g:${groupColor(g)};background:var(--g)"></i>${esc(groupLabel(g))}<small>${own ? 'eigener Bereich' : g === LINKS ? 'deine Links' : ''}</small>`,
         `${g === LINKS ? '' : row('Name', `<input type="text" data-grpname="${esc(g)}" maxlength="24" value="${esc(own ? g : p.groupNames[g] || '')}" placeholder="${esc(g)}" aria-label="Name des Bereichs">`)}
          ${g === LINKS ? '' : row('Farbe', `<span class="set-color">${p.groups[g] ? `<button type="button" class="ghost sm" data-groupreset="${esc(g)}">Standard</button>` : ''}<input type="color" data-group="${esc(g)}" value="${hexOf(groupColor(g))}" aria-label="Farbe"></span>`)}
@@ -167,7 +170,8 @@
          ${row('Symbol (Emoji)', `<input type="text" data-app="${a.id}" data-f="icon" maxlength="8" value="${esc(e.icon || '')}" placeholder="Standard" aria-label="Symbol">`)}
          ${row('Farbe', `<span class="set-color">${e.color ? `<button type="button" class="ghost sm" data-appreset="${a.id}">Standard</button>` : ''}<input type="color" data-app="${a.id}" data-f="color" value="${hexOf(appColor(a))}" aria-label="Farbe"></span>`)}
          ${row('Größe', `<select data-app="${a.id}" data-f="size" aria-label="Größe">${options([['', 'Normal'], ['breit', 'Breit'], ['gross', 'Groß']], e.size || '')}</select>`)}
-         ${row('Bereich', `<select data-app="${a.id}" data-f="g" aria-label="Bereich">${options(groupOpts, a.g)}</select>`)}`); }).join('')}
+         ${row('Bereich', `<select data-app="${a.id}" data-f="g" aria-label="Bereich">${options(groupOpts, a.g)}</select>`)}
+         ${(GROUPS[a.g]?.subs || []).length > 1 ? row('Unterkategorie', `<select data-app="${a.id}" data-f="s" aria-label="Unterkategorie">${options(GROUPS[a.g].subs.map(n => [n, n]), a.s)}</select>`) : ''}`); }).join('')}
       <h3>Eigene Links</h3><p class="faint" style="font-size:12px">Kacheln zu beliebigen Webseiten, z. B. Router, Mails oder dein NAS. Sie öffnen in einem neuen Tab.</p>
       ${p.links.map(l => card('l:' + l.id, `<i style="--g:${appColor({ id: l.id, c: l.c, g: l.g || LINKS })};background:var(--g)"></i>${esc(l.n)}<small>${esc(l.g ? groupLabel(l.g) : LINKS)}</small>`,
         `${row('Name', `<input type="text" data-link="${l.id}" data-f="n" maxlength="32" value="${esc(l.n)}" aria-label="Name">`)}${row('Adresse', `<input type="url" data-link="${l.id}" data-f="u" maxlength="500" value="${esc(l.u)}" aria-label="Adresse">`)}
@@ -243,7 +247,7 @@
     change({ ownGroups: p.ownGroups.map(g => g.n === old ? { ...g, n: input } : g), groups, order: p.order.map(ren), closed: p.closed.map(ren),
       apps: Object.fromEntries(Object.entries(p.apps).map(([id, e]) => [id, e.g === old ? { ...e, g: input } : e])), links: p.links.map(l => ({ ...l, g: ren(l.g) })) });
   }
-  function setApp(id, f, v) { const apps = { ...P().apps }; apps[id] = { ...(apps[id] || {}), [f]: v }; return { apps }; }
+  function setApp(id, f, v) { const apps = { ...P().apps }; apps[id] = { ...(apps[id] || {}), [f]: v }; if (f === 'g') apps[id].s = ''; return { apps }; } // neuer Bereich: Unterkategorie fällt auf die erste zurück
   const setLink = (id, f, v) => ({ links: P().links.map(l => l.id === id ? { ...l, [f]: v } : l) });
   const webAddress = v => { try { const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(v) ? v : 'https://' + v); return /^https?:$/.test(u.protocol) && u.hostname ? u.href : ''; } catch { return ''; } };
   async function shrink(file) {
@@ -275,6 +279,7 @@
     bildweg: () => { D.setImage(''); draw(true); },
     export: () => download('werkbank-einstellungen.json', JSON.stringify({ werkbankEinstellungen: 1, ui: P(), bild: D.getImage() || undefined }), 'application/json'),
     import: () => $('[data-file]', dlg).click(),
+    orderreset: () => change({ order: [] }),
     tabreset: b => { if (!sure(b)) return; const def = normalizePrefs({}); if (tab === 'hintergrund') D.setImage(''); change(Object.fromEntries(TAB_KEYS[tab].map(k => [k, def[k]]))); toast('Bereich zurückgesetzt'); },
     reset: b => { if (!sure(b)) return; D.setImage(''); change({ profiles: P().profiles, stil: P().stil }, true); toast('Einstellungen zurückgesetzt'); }
   };

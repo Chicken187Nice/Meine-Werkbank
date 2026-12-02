@@ -6,6 +6,9 @@
 <style>
   .plan { display:grid; grid-template-columns: 56px repeat(5, minmax(0,1fr)); gap: 6px; }
   .plan .h { font: 600 12px var(--f-mono); color: var(--mute); text-align:center; padding: 6px 0; }
+  .tedit { display:grid; grid-template-columns: 32px 1fr 1fr 34px; gap: 8px; align-items:center; max-height: 52vh; overflow:auto; padding-right: 4px; }
+  .tedit .n { color: var(--mute); font: 600 12px var(--f-mono); text-align:center; }
+  .tedit button.x { padding: 6px 0; }
   .plan .h.today { color: var(--acc); }
   .plan .n { font: 600 12px var(--f-mono); color: var(--faint); display:flex; flex-direction:column; justify-content:center; align-items:center; line-height:1.2; }
   .cell { min-height: 54px; border: 1px dashed var(--line2); border-radius: 9px; padding: 6px 8px; cursor: pointer; font-size: 13px; background: transparent; text-align: left; display:block; width:100%; color: var(--text); }
@@ -25,7 +28,7 @@
     <div><div class="label">Ausbildung</div><h1>Schule</h1><p>Berufsschul-Stundenplan und Noten mit Gewichtung. Klick auf ein Feld, um es zu bearbeiten. Die aktuelle Stunde ist markiert, und die Startseite zeigt dir die Stunden von heute.</p></div>
     <div class="tabs" id="tabs"><button class="on" data-t="plan">Stundenplan</button><button data-t="noten">Noten</button></div>
   </div>
-  <section id="t-plan" class="panel"><div class="plan" id="plan"></div></section>
+  <section id="t-plan" class="panel"><div class="plan" id="plan"></div><div class="row end" style="margin-top:12px"><button class="ghost" id="tEdit" type="button">Zeiten und Stunden anpassen</button></div></section>
   <section id="t-noten" class="hide side">
     <div class="stack">
       <div class="panel stat"><div class="label">Gesamtschnitt</div><div class="v acc" id="total">–</div><div class="s" id="totalS"></div></div>
@@ -38,6 +41,13 @@
     <div class="panel" id="subjList"></div>
   </section>
 </main>
+<dialog id="td"><form method="dialog" class="stack" id="tf">
+  <h3>Zeiten und Stunden</h3>
+  <p class="faint" style="margin:0;font-size:13px">Lege für jede Stunde Beginn und Ende fest. Pausen entstehen durch die Lücke zwischen zwei Stunden. Es sind bis zu 16 Stunden möglich.</p>
+  <div class="tedit" id="tRows"></div>
+  <div class="row between"><button type="button" class="ghost" id="tAdd">Stunde hinzufügen</button><button type="button" class="ghost" id="tReset">Standard</button></div>
+  <div class="row end"><button value="cancel" class="ghost" formnovalidate>Abbrechen</button><button value="ok" class="primary">Speichern</button></div>
+</form></dialog>
 <dialog id="cd"><form method="dialog" class="stack" id="cf">
   <h3 id="cdT">Stunde</h3>
   <label class="field"><span>Fach (leer = frei)</span><input name="fach" list="subjects"></label>
@@ -75,6 +85,21 @@ function renderGrades() {
       <div class="grades">${l.map(g => `<button class="gr g${Math.round(g.v)}" data-g="${g.id}" title="${esc((g.w === 2 ? 'Schulaufgabe' : 'kleiner Leistungsnachweis') + (g.n ? ' · ' + g.n : '') + ' · ' + g.d + ' · Klick zum Bearbeiten')}">${String(g.v).replace('.', ',')}${g.w === 2 ? '²' : ''}</button>`).join('')}</div></div>`; }).join('')
     : '<div class="empty">Trag deine erste Note ein. Schulaufgaben zählen doppelt.</div>';
 }
+let tmp = [];
+function tRows() { $('#tRows').innerHTML = tmp.map(([a, b], i) => `<span class="n">${i + 1}</span><input type="time" required value="${esc(a)}" data-i="${i}" data-k="0" aria-label="Beginn der ${i + 1}. Stunde"><input type="time" required value="${esc(b)}" data-i="${i}" data-k="1" aria-label="Ende der ${i + 1}. Stunde"><button type="button" class="ghost x" data-del="${i}" aria-label="${i + 1}. Stunde entfernen" ${tmp.length <= 1 ? 'disabled' : ''}>×</button>`).join(''); }
+const addMin = (t, m) => { const [h, mi] = t.split(':').map(Number), v = Math.min(23 * 60 + 59, h * 60 + mi + m); return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'); };
+$('#tEdit').onclick = () => { tmp = D.times.map(t => [...t]); tRows(); $('#td').showModal(); };
+$('#tAdd').onclick = () => { if (tmp.length >= 16) return toast('Mehr als 16 Stunden gehen nicht'); const last = tmp[tmp.length - 1] || ['07:45', '08:30']; tmp.push([addMin(last[1], 5), addMin(last[1], 50)]); tRows(); };
+$('#tReset').onclick = () => { tmp = TIMES.map(t => [...t]); tRows(); };
+$('#tRows').addEventListener('input', e => { const i = e.target.dataset.i; if (i != null) tmp[+i][+e.target.dataset.k] = e.target.value; });
+$('#tRows').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b || tmp.length <= 1) return; tmp.splice(+b.dataset.del, 1); tRows(); });
+$('#td').addEventListener('close', () => { if ($('#td').returnValue !== 'ok') return;
+  if (tmp.some(t => !t[0] || !t[1] || t[1] <= t[0])) return toast('Jede Stunde braucht einen Beginn vor dem Ende');
+  if (tmp.some((t, i) => i && t[0] < tmp[i - 1][1])) return toast('Stunden dürfen sich nicht überschneiden');
+  // Stunden, die wegfallen, nehmen ihre Einträge mit; die übrigen behalten ihre Nummer, wenn hinten gekürzt wird
+  const old = D.times.length; D.times = tmp.map(t => [...t]);
+  if (D.times.length < old) for (const k of Object.keys(D.plan)) if (+k.split('-')[1] >= D.times.length) delete D.plan[k];
+  save(); renderPlan(); toast('Zeiten gespeichert'); });
 document.addEventListener('click', e => { const c = e.target.closest('[data-c]');
   if (c) { edit = c.dataset.c; const x = D.plan[edit] || {}; const f = $('#cf'); f.fach.value = x.fach || ''; f.raum.value = x.raum || ''; f.lehrer.value = x.lehrer || ''; f.farbe.value = x.fach ? colorFor(x.fach) : PAL[Object.keys(D.colors).length % PAL.length];
     const [d, s] = edit.split('-'); $('#cdT').textContent = `${DAYS[d]}, ${+s + 1}. Stunde`; $('#cd').showModal(); }
@@ -88,6 +113,6 @@ $('#gF').onsubmit = e => { e.preventDefault(); const v = +$('#gV').value; if (v 
   D.grades.push({ id: uid(), s: $('#gS').value.trim(), v, w: +$('#gT').value, n: $('#gN').value.trim(), d: today() }); colorFor($('#gS').value.trim()); $('#gV').value = ''; $('#gN').value = ''; save(); renderGrades(); toast('Gespeichert'); };
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); ['plan', 'noten'].forEach(t => $('#t-' + t).classList.toggle('hide', t !== b.dataset.t)); };
 setInterval(renderPlan, 60000);
-(async () => { D = Object.assign(D, await Store.get('schule', D)); renderPlan(); renderGrades(); })();
+(async () => { D = Object.assign(D, await Store.get('schule', D)); if (!Array.isArray(D.times) || !D.times.length) D.times = TIMES.map(t => [...t]); renderPlan(); renderGrades(); })();
 </script>
 </body></html>

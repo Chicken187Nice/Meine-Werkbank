@@ -1,0 +1,16 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Ticket-Kategorien (02.12.2026)
++ Neue Meldung¦+ New report¦+ Nouveau signalement¦+ Nuevo aviso¦＋ 新しい報告¦+ 新报告
+Neue Meldung¦New report¦Nouveau signalement¦Nuevo aviso¦新しい報告¦新报告
+Kategorie¦Category¦Catégorie¦Categoría¦カテゴリ¦类别
+Bug / Fehler¦Bug / error¦Bug / erreur¦Fallo / error¦不具合・エラー¦错误 / 故障
+Verbesserungsvorschlag¦Suggestion for improvement¦Suggestion d'amélioration¦Sugerencia de mejora¦改善の提案¦改进建议
+Neue Funktion wünschen¦Request a new feature¦Demander une nouvelle fonction¦Pedir una función nueva¦新機能の要望¦希望新功能
+Frage / Hilfe¦Question / help¦Question / aide¦Pregunta / ayuda¦質問・ヘルプ¦提问 / 求助
+Worum geht es?¦What is it about?¦De quoi s'agit-il ?¦¿De qué se trata?¦何についてですか？¦关于什么？
+Beschreibung¦Description¦Description¦Descripción¦説明¦说明
+Zum Beispiel: Die Liste könnte nach Datum sortiert werden.¦For example: The list could be sorted by date.¦Par exemple : la liste pourrait être triée par date.¦Por ejemplo: la lista podría ordenarse por fecha.¦例：リストを日付順に並べ替えられると便利です。¦例如：列表可以按日期排序。
+Zum Beispiel: Eine Kachel für meine Hausaufgaben.¦For example: A tile for my homework.¦Par exemple : une tuile pour mes devoirs.¦Por ejemplo: un mosaico para mis deberes.¦例：宿題用のタイルがほしい。¦例如：一个用于作业的磁贴。
+Zum Beispiel: Wie kann ich mein Passwort ändern?¦For example: How can I change my password?¦Par exemple : comment changer mon mot de passe ?¦Por ejemplo: ¿cómo cambio mi contraseña?¦例：パスワードはどう変更しますか？¦例如：如何修改密码？
+Schreib, was du loswerden möchtest.¦Write whatever is on your mind.¦Écrivez ce que vous avez à dire.¦Escribe lo que quieras contarnos.¦伝えたいことを書いてください。¦写下你想说的话。
+Bitte eine Kategorie wählen¦Please choose a category¦Choisissez une catégorie¦Elige una categoría¦カテゴリを選択してください¦请选择类别

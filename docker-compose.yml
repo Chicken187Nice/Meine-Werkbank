@@ -10,6 +10,7 @@ services:
       - "${WB_HTTPS_BIND:-0.0.0.0}:${WB_HTTPS_PORT:-8443}:8443"   # verschlüsselt (HTTPS) für Handy/anderen PC im Heimnetz (nur IPv4, damit die echte IP ankommt)
     volumes:
       - werkbank-daten:/data    # Nutzer, Einstellungen, verschlüsselte Nachrichten
+      - ./geo:/geo:ro             # Weltkarte: lokale IP-Ortsdatenbank (optional, siehe README)
       - ./status:/hoststatus:ro # Serverdaten vom Sammler (host/sammeln.py), nur lesend. Kein Docker-Socket im Container.
     environment:
       - TZ=Europe/Berlin
@@ -23,6 +24,11 @@ services:
       - WB_TRUST_PROXY=${WB_TRUST_PROXY:-0}
       # Jellyfin auf demselben Server. Nur die Werkbank spricht mit dieser Adresse, nie der Browser.
       - WB_JELLYFIN_URL=${WB_JELLYFIN_URL:-http://host.docker.internal:8096}
+      # AMP (Spielserver) auf demselben Server, Kachel nur für Admins. Auch hier spricht nur die Werkbank mit dieser Adresse.
+      - WB_AMP_URL=${WB_AMP_URL:-http://host.docker.internal:8080}
+      # Weltkarte (nur Admins): Standort des Servers und des Tunnels, Format Name|Breite|Länge (eigene Werte in .env)
+      - WB_MAP_HOME=${WB_MAP_HOME:-}
+      - WB_MAP_HUB=${WB_MAP_HUB:-}
       # Strom-Dashboard auf demselben Server (Anzeige "Stromverbrauch" auf der Seite System)
       - WB_STROM_URL=${WB_STROM_URL:-http://host.docker.internal:5005}
       # Lokale KI (Dienst "ollama" unten). Das erste Modell, das vorausgewählt ist:

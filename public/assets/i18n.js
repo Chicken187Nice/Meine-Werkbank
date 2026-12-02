@@ -25,7 +25,7 @@
   const cache = new Map();
   // Eigene Einträge bleiben, wie sie sind, auch wenn sie zufällig wie ein Text der Oberfläche lauten.
   // core.js meldet hier, was aus den gespeicherten Daten kommt; gemerkt werden nur frei eingetippte Felder.
-  const own = new Set(), FREE = new Set('t title titel name display b body txt text note notiz desc dest task thema inhalt q a fach raum n s u g vendor label progress series overview tagline role host tag tags extra content wheel'.split(' '));
+  const own = new Set(), FREE = new Set('t title titel name display b body txt text note notiz desc dest task thema inhalt q a fach raum n s u g vendor label progress series overview tagline role host tag tags extra content wheel von passiert erwartet schritte browser game endpoint players lines'.split(' '));
   function keep(data, key = '', depth = 0) {
     if (typeof data === 'string') { if (FREE.has(key)) for (const line of [data, ...(data.includes('\n') ? data.split('\n').flatMap(l => [l, l.replace(/^[\s>#*-]+(\[.\]\s*)?/, '')]) : [])]) { const n = norm(line); if (n && !own.has(n)) { own.add(n); cache.clear(); } } }
     else if (data && typeof data === 'object' && depth < 9) for (const [k, v] of Object.entries(data)) keep(v, Array.isArray(data) ? key : k, depth + 1);

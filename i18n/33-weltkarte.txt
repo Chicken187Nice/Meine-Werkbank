@@ -1,0 +1,40 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Weltkarte und Stundenplan-Zeiten (01.12.2026)
+Weltkarte¦World map¦Carte du monde¦Mapa mundial¦世界地図¦世界地图
+Server, Dienste und Anmeldeorte weltweit¦Servers, services and sign-in locations worldwide¦Serveurs, services et lieux de connexion dans le monde¦Servidores, servicios y lugares de inicio de sesión en todo el mundo¦世界中のサーバー、サービス、ログイン場所¦全球服务器、服务和登录地点
+Wo deine Server und Dienste stehen und von wo sich Konten anmelden. Quadrate sind Server, Kreise sind Anmeldungen.¦Where your servers and services are and where accounts sign in from. Squares are servers, circles are sign-ins.¦Où se trouvent vos serveurs et services et d'où les comptes se connectent. Les carrés sont des serveurs, les ronds des connexions.¦Dónde están tus servidores y servicios y desde dónde inician sesión las cuentas. Los cuadrados son servidores, los círculos son inicios de sesión.¦サーバーとサービスの場所、およびアカウントのログイン元を表示します。四角はサーバー、丸はログインです。¦显示服务器和服务的位置以及账户的登录来源。方块是服务器,圆圈是登录。
+Alle Punkte¦All points¦Tous les points¦Todos los puntos¦すべての地点¦所有地点
+Europa¦Europe¦Europe¦Europa¦ヨーロッパ¦欧洲
+Welt¦World¦Monde¦Mundo¦世界¦全球
+Netz · Live¦Network · Live¦Réseau · Direct¦Red · En vivo¦ネットワーク · ライブ¦网络 · 实时
+Anmeldung¦Sign-in¦Connexion¦Inicio de sesión¦ログイン¦登录
+Heimserver¦Home server¦Serveur local¦Servidor doméstico¦自宅サーバー¦家用服务器
+Tunnel¦Tunnel¦Tunnel¦Túnel¦トンネル¦隧道
+Dienste laufen¦services running¦services actifs¦servicios activos¦サービス稼働中¦个服务运行中
+keine Dienstdaten¦no service data¦pas de données de service¦sin datos de servicios¦サービスデータなし¦没有服务数据
+gestört¦faulty¦en panne¦con fallo¦異常¦异常
+Geräte im Heimnetz¦devices on the home network¦appareils sur le réseau local¦dispositivos en la red doméstica¦ホームネットワーク上の機器¦家庭网络中的设备
+Dienste anzeigen¦Show services¦Afficher les services¦Mostrar servicios¦サービスを表示¦显示服务
+Monitor-Ziel¦Monitor target¦Cible de surveillance¦Objetivo de monitoreo¦監視対象¦监控目标
+Tunnel: nimmt alle Verbindungen von außen an und leitet sie weiter an¦Tunnel: accepts all connections from outside and forwards them to¦Tunnel : reçoit toutes les connexions extérieures et les transmet à¦Túnel: acepta todas las conexiones externas y las reenvía a¦トンネル:外部からの接続をすべて受け付け、次に転送します:¦隧道:接收所有外部连接并转发到
+Alle Anmeldungen von außen laufen hier durch¦All sign-ins from outside pass through here¦Toutes les connexions extérieures passent par ici¦Todos los inicios de sesión externos pasan por aquí¦外部からのログインはすべてここを経由します¦所有外部登录都经过这里
+angemeldet¦signed in¦connecté¦sesión iniciada¦ログイン済み¦已登录
+zuletzt¦last¦dernière fois¦última vez¦最終¦最近
+Keine Anmeldungen in den letzten 30 Tagen.¦No sign-ins in the last 30 days.¦Aucune connexion ces 30 derniers jours.¦Ningún inicio de sesión en los últimos 30 días.¦過去30日間にログインはありません。¦最近30天没有登录。
+Ohne Ort (nicht in der Datenbank):¦No location (not in the database):¦Sans lieu (absent de la base) :¦Sin ubicación (no está en la base de datos):¦場所不明(データベースにありません):¦无位置(不在数据库中):
+Der Standort des Servers ist nicht eingetragen (WB_MAP_HOME in .env).¦The server location is not set (WB_MAP_HOME in .env).¦L'emplacement du serveur n'est pas renseigné (WB_MAP_HOME dans .env).¦La ubicación del servidor no está configurada (WB_MAP_HOME en .env).¦サーバーの場所が未設定です(.env の WB_MAP_HOME)。¦未设置服务器位置(.env 中的 WB_MAP_HOME)。
+Keine IP-Ortsdatenbank gefunden: Anmeldungen von außen lassen sich nicht auf der Karte verorten.¦No IP location database found: sign-ins from outside cannot be placed on the map.¦Aucune base de localisation IP trouvée : les connexions extérieures ne peuvent pas être placées sur la carte.¦No se encontró una base de datos de ubicación IP: los inicios de sesión externos no se pueden situar en el mapa.¦IP位置データベースが見つかりません。外部からのログインは地図上に表示できません。¦未找到IP位置数据库:外部登录无法显示在地图上。
+IP-Ortsdaten: DB-IP.com (CC BY 4.0) · Karte: Natural Earth¦IP location data: DB-IP.com (CC BY 4.0) · Map: Natural Earth¦Données de localisation IP : DB-IP.com (CC BY 4.0) · Carte : Natural Earth¦Datos de ubicación IP: DB-IP.com (CC BY 4.0) · Mapa: Natural Earth¦IP位置データ:DB-IP.com (CC BY 4.0) · 地図:Natural Earth¦IP位置数据:DB-IP.com (CC BY 4.0) · 地图:Natural Earth
+Karte: Natural Earth¦Map: Natural Earth¦Carte : Natural Earth¦Mapa: Natural Earth¦地図:Natural Earth¦地图:Natural Earth
+Zeiten und Stunden anpassen¦Adjust times and lessons¦Adapter les horaires et les cours¦Ajustar horarios y clases¦時間とコマ数を調整¦调整时间和课时数
+Zeiten und Stunden¦Times and lessons¦Horaires et cours¦Horarios y clases¦時間とコマ数¦时间和课时
+Lege für jede Stunde Beginn und Ende fest. Pausen entstehen durch die Lücke zwischen zwei Stunden. Es sind bis zu 16 Stunden möglich.¦Set the start and end of each lesson. Breaks are the gaps between two lessons. Up to 16 lessons are possible.¦Définissez le début et la fin de chaque cours. Les pauses sont les intervalles entre deux cours. Jusqu'à 16 cours sont possibles.¦Define el inicio y el fin de cada clase. Los recreos son los huecos entre dos clases. Se admiten hasta 16 clases.¦各コマの開始と終了を設定します。休み時間は2つのコマの間の空き時間です。最大16コマまで設定できます。¦设置每节课的开始和结束时间。课间休息就是两节课之间的空隙。最多可设置16节课。
+Stunde hinzufügen¦Add lesson¦Ajouter un cours¦Añadir clase¦コマを追加¦添加课时
+Zeiten gespeichert¦Times saved¦Horaires enregistrés¦Horarios guardados¦時間を保存しました¦时间已保存
+Mehr als 16 Stunden gehen nicht¦No more than 16 lessons are possible¦Pas plus de 16 cours possibles¦No se admiten más de 16 clases¦17コマ以上は設定できません¦最多只能设置16节课
+Jede Stunde braucht einen Beginn vor dem Ende¦Each lesson needs a start before its end¦Chaque cours doit commencer avant sa fin¦Cada clase necesita un inicio anterior a su fin¦各コマの開始は終了より前にしてください¦每节课的开始必须早于结束
+Stunden dürfen sich nicht überschneiden¦Lessons must not overlap¦Les cours ne doivent pas se chevaucher¦Las clases no deben solaparse¦コマが重ならないようにしてください¦课时不能重叠
+(nur für Admins; Server-Anzeigen links und rechts)¦(admins only; server displays on the left and right)¦(administrateurs uniquement ; affichages serveur à gauche et à droite)¦(solo administradores; indicadores del servidor a izquierda y derecha)¦(管理者のみ。左右にサーバー表示)¦(仅管理员;左右两侧的服务器显示)
+Ziehen zum Drehen · Mausrad zum Zoomen¦Drag to rotate · scroll to zoom¦Faire glisser pour tourner · molette pour zoomer¦Arrastrar para girar · rueda para hacer zoom¦ドラッグで回転 · ホイールでズーム¦拖动旋转 · 滚轮缩放
+Hineinzoomen¦Zoom in¦Zoomer¦Acercar¦拡大¦放大
+Herauszoomen¦Zoom out¦Dézoomer¦Alejar¦縮小¦缩小

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<script src="/assets/tabellen.js"></script>
+<title>Aktivitäts-Tabellen</title>
+</head><body>
+<main class="wrap">
+  <div class="page-head"><div><div class="label">Server</div><h1>Aktivitäts-Tabellen</h1><p>Wer hat sich wann angemeldet, was wurde aufgerufen und verändert, welche Konten und Tickets gibt es? Durchsuchbar, sortierbar und als CSV exportierbar. Klick auf eine Zeile zeigt alle Angaben.</p></div></div>
+  <div id="host"></div>
+</main>
+<script>
+WB.header('aktivdb');
+const { api } = WB, SRC = { heimnetz: 'Heimnetz', tailscale: 'Tailscale', tunnel: 'Tunnel', internet: 'Internet', '': '' };
+const RES = { ok: 'erfolgreich', setup: 'Ersteinrichtung', 'reset-ok': 'Passwort zurückgesetzt', passwort: 'falsches Passwort', 'code-falsch': 'falscher Code', 'code-nötig': 'Code nötig', gesperrt: 'gesperrt (Fehlversuche)', deaktiviert: 'deaktiviert', abgelaufen: 'abgelaufen', blockiert: 'vom Admin gesperrt', tempolimit: 'Tempolimit', 'reset-fehler': 'Reset fehlgeschlagen', 'setup-blockiert': 'Einrichtung blockiert' };
+const good = v => ['erfolgreich', 'Ersteinrichtung', 'Passwort zurückgesetzt'].includes(v) ? 'ok' : v === 'Code nötig' ? 'warn' : 'bad';
+WBTabellen(document.getElementById('host'), { sets: [
+  { id: 'anmeldungen', label: 'Anmeldungen', sort: { k: 't', d: 'desc' }, filters: ['r', 's', 'name'], note: 'letzte 500',
+    load: async () => (await api('/api/protokoll/anmeldungen')).entries.map(e => ({ ...e, r: RES[e.r] || e.r, s: SRC[e.s] ?? e.s, geraet: String(e.ua || '').replace(/\(([^)]*)\).*/, '$1').slice(0, 60) })),
+    chips: [{ id: 'ok', l: 'erfolgreich', f: r => r.kind === 'ok' }, { id: 'bad', l: 'fehlgeschlagen', f: r => r.kind === 'fehler' }],
+    cols: [{ k: 't', l: 'Zeit', t: 'date' }, { k: 'name', l: 'Konto' }, { k: 'r', l: 'Ergebnis', t: 'badge', b: good }, { k: 's', l: 'Herkunft' }, { k: 'ip', l: 'IP' }, { k: 'neu', l: 'Neues Gerät', t: 'bool' }, { k: 'geraet', l: 'Gerät', long: true }] },
+  { id: 'zugriffe', label: 'Zugriffe heute', sort: { k: 't', d: 'desc' }, filters: ['m', 's', 'c'], note: 'letzte 300',
+    load: async () => (await api('/api/protokoll/zugriffe')).entries.map(e => ({ ...e, s: SRC[e.s] ?? e.s, c: String(e.c) })),
+    chips: [{ id: 'err', l: 'Fehler (ab 400)', f: r => +r.c >= 400 }],
+    cols: [{ k: 't', l: 'Zeit', t: 'date' }, { k: 'm', l: 'Methode' }, { k: 'p', l: 'Pfad', long: true }, { k: 'c', l: 'Status', t: 'badge', b: v => +v >= 500 ? 'bad' : +v >= 400 ? 'warn' : 'ok' }, { k: 'u', l: 'Konto' }, { k: 'ip', l: 'IP' }, { k: 's', l: 'Herkunft' }, { k: 'i', l: 'Empfangen', t: 'bytes' }, { k: 'o', l: 'Gesendet', t: 'bytes' }, { k: 'ms', l: 'Dauer ms', t: 'num' }] },
+  { id: 'konten', label: 'Konten', sort: { k: 'name', d: 'asc' }, filters: ['rolle', 'status'],
+    load: async () => (await api('/api/admin/users')).users.map(u => ({ name: u.name, display: u.display, rolle: u.owner ? 'Owner' : u.admin ? 'Admin' : 'Nutzer', status: u.block ? 'gesperrt' : !u.active ? 'deaktiviert' : 'aktiv', lastLogin: u.lastLogin, created: u.created, sessions: u.sessions, totp: u.totp, apps: u.owner ? 'alle' : (u.apps || []).length, expires: u.expires, note: u.note })),
+    chips: [{ id: 'a', l: 'aktiv', f: r => r.status === 'aktiv' }, { id: 'g', l: 'gesperrt', f: r => r.status === 'gesperrt' }, { id: 't', l: 'mit 2FA', f: r => r.totp }],
+    cols: [{ k: 'name', l: 'Konto' }, { k: 'display', l: 'Anzeigename' }, { k: 'rolle', l: 'Rolle', t: 'badge' }, { k: 'status', l: 'Status', t: 'badge', b: v => v === 'aktiv' ? 'ok' : 'bad' }, { k: 'totp', l: '2FA', t: 'bool' }, { k: 'apps', l: 'Kacheln', t: 'num' }, { k: 'sessions', l: 'Sitzungen', t: 'num' }, { k: 'lastLogin', l: 'Letzte Anmeldung', t: 'ago' }, { k: 'created', l: 'Angelegt', t: 'date' }, { k: 'expires', l: 'Läuft ab' }, { k: 'note', l: 'Notiz', long: true }] },
+  { id: 'verwaltung', label: 'Änderungen', sort: { k: 't', d: 'desc' }, filters: ['ev', 'user'], note: 'letzte 400',
+    load: async () => (await api('/api/admin/audit')).map(a => ({ ...a, t: a.t, ev: a.ev })),
+    cols: [{ k: 't', l: 'Zeit', t: 'date' }, { k: 'ev', l: 'Ereignis' }, { k: 'user', l: 'Konto' }, { k: 'detail', l: 'Einzelheiten', long: true }, { k: 'ip', l: 'IP' }] },
+  { id: 'tickets', label: 'Tickets', sort: { k: 'updated', d: 'desc' }, filters: ['status', 'bereich', 'schwere'],
+    load: async () => (await api('/api/ticketadmin')).tickets,
+    chips: [{ id: 'o', l: 'nicht erledigt', f: r => r.status !== 'erledigt' }, { id: 'n', l: 'ungelesen', f: r => r.neu > 0 }],
+    cols: [{ k: 'nr', l: 'Nr.', t: 'num' }, { k: 'titel', l: 'Titel', long: true }, { k: 'status', l: 'Status', t: 'badge', b: v => v === 'erledigt' ? 'ok' : 'warn' }, { k: 'bereich', l: 'Bereich' }, { k: 'schwere', l: 'Schwere', t: 'badge', b: v => /kritisch|hoch|schwer/i.test(v) ? 'bad' : '' }, { k: 'von', l: 'Von' }, { k: 'antworten', l: 'Antworten', t: 'num' }, { k: 'created', l: 'Erstellt', t: 'date' }, { k: 'updated', l: 'Letzte Änderung', t: 'ago' }] }
+] });
+</script>
+</body></html>
