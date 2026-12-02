@@ -9,6 +9,7 @@
   .srv { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; }
   .sv { display:flex; flex-direction: column; gap: 12px; min-width: 0; }
   .sv.off { opacity: .75; }
+  .watch { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mute); cursor:pointer; } .watch input { width:auto; margin:0; }
   .sv h3 { font-size: 17px; overflow-wrap: anywhere; } .sv h3 a { text-decoration: none; } .sv h3 a:hover { color: var(--acc); }
   .sv small { color: var(--mute); font-size: 12px; }
   .state { flex: none; } .state.up { color: var(--good); border-color: var(--good); } .state.mid { color: var(--warn); border-color: var(--warn); } .state.err { color: var(--bad); border-color: var(--bad); }
@@ -57,7 +58,8 @@ function actions(x) {
 }
 const head = (x, link) => `<div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><h3 translate="no">${link ? `<a href="#/i/${x.id}">${esc(x.title)}</a>` : esc(x.title)}</h3><small translate="no">${esc(x.game)}</small></div><span class="chip state ${kind(x)}">${esc(x.zustand)}</span></div>`;
 const address = x => x.endpoint ? `<div class="addr"><code translate="no">${esc(x.endpoint)}</code><button type="button" class="ghost sm" data-copy="${esc(x.endpoint)}">Kopieren</button></div>` : '';
-const card = x => `<div class="panel sv${x.running ? '' : ' off'}">${head(x, true)}${meters(x)}${address(x)}<div class="acts">${actions(x)}</div></div>`;
+const watchBox = x => `<label class="watch" title="Wenn dieser Server nicht online ist, erscheint ein Hinweis auf der Startseite"><input type="checkbox" data-watch="${x.id}"${x.watch ? ' checked' : ''}>Auf der Startseite melden, wenn offline</label>`;
+const card = x => `<div class="panel sv${x.running ? '' : ' off'}">${head(x, true)}${meters(x)}${address(x)}${watchBox(x)}<div class="acts">${actions(x)}</div></div>`;
 
 // ---------- Übersicht ----------
 function paintList() {
@@ -81,7 +83,7 @@ async function detail(id) {
   const load = async () => {
     const r = await api('/api/amp/instance/' + id); if (my !== run) return; const x = r.instance;
     LIST = [x]; $('#err').classList.add('hide');
-    draw($('#info'), `${head(x)}${meters(x)}${address(x)}${r.players.length ? `<div><div class="label">Spieler online</div><div class="players" style="margin-top:8px">${r.players.map(p => `<span class="chip" translate="no">${esc(p)}</span>`).join('')}</div></div>` : ''}<div class="acts">${actions(x)}</div>`);
+    draw($('#info'), `${head(x)}${meters(x)}${address(x)}${watchBox(x)}${r.players.length ? `<div><div class="label">Spieler online</div><div class="players" style="margin-top:8px">${r.players.map(p => `<span class="chip" translate="no">${esc(p)}</span>`).join('')}</div></div>` : ''}<div class="acts">${actions(x)}</div>`);
     const con = $('#con'), low = con.scrollHeight - con.scrollTop - con.clientHeight < 40;
     if (draw(con, r.lines.map(l => `<div><i>${esc(l.source)}:</i> ${esc(l.text)}</div>`).join('') || `<i>${x.running ? 'Noch keine neuen Zeilen.' : 'Die Instanz ist aus.'}</i>`) && low) con.scrollTop = con.scrollHeight;
     $('#cmd').disabled = !x.running;
@@ -109,6 +111,11 @@ function poll(my, load, ms) {
 const view = html => { const v = $('#view'); v.innerHTML = html; };
 
 const ASK = { stop: 'Spielserver „{0}“ stoppen?', neustart: 'Spielserver „{0}“ neu starten?', 'instanz-stop': 'Instanz „{0}“ ausschalten? Der Spielserver darin wird beendet.', 'instanz-neustart': 'Instanz „{0}“ neu starten? Der Spielserver darin wird dabei beendet.' };
+$('#view').addEventListener('change', async e => {
+  const c = e.target.closest('[data-watch]'); if (!c) return;
+  try { await post('/api/amp/watch', { id: c.dataset.watch, on: c.checked }); const x = LIST.find(i => i.id === c.dataset.watch); if (x) x.watch = c.checked; toast(c.checked ? 'Wird auf der Startseite gemeldet, wenn offline' : 'Keine Meldung mehr'); }
+  catch (err) { c.checked = !c.checked; toast(err.message); }
+});
 $('#view').addEventListener('click', async e => {
   const c = e.target.closest('[data-copy]');
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Adresse kopiert'); } catch { toast('Kopieren ging nicht. Markiere den Text und drück Strg + C.'); } return; }

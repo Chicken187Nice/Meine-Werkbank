@@ -148,6 +148,7 @@ Die Kachel **AMP** (Bereich Server) steuert die Spielserver von CubeCoders AMP a
 - Nur für Admins (Bereich Freizeit, neben Jellyfin). Der Besitzer sieht sie automatisch, andere Admins bekommen sie wie die übrigen Server-Kacheln unter **Admin** freigegeben.
 - Jeder Admin verbindet sich einmal mit seinem **eigenen AMP-Konto** (bei Zwei-Faktor in AMP auch mit dem Code). Das Passwort wird nicht gespeichert, nur das „Angemeldet bleiben“-Token von AMP (`/data/amp.json`, nur für den Dienst lesbar). Es verlässt den Server nie. Wer die Freigabe verliert oder gelöscht wird, dessen Token wird verworfen.
 - Die Werkbank bietet nur Ansehen, Starten, Stoppen, Neustarten (Server in der Instanz und die Instanz selbst) und Konsolenbefehle an. Anlegen, Löschen, Dateien, Konten und Einstellungen bleiben in AMP. Was dein AMP-Konto dort nicht darf, geht auch hier nicht. Jede Aktion steht im Protokoll.
+- **Server überwachen:** Bei jedem Server gibt es ein Kästchen „Auf der Startseite melden, wenn offline“. Ist ein angehakter Server nicht online (Instanz aus, gestoppt, Fehler), steht er in der Liste „Heute“ auf der Startseite, rot als „offline“. Startet er gerade, steht dort nur „…“. Ist AMP selbst nicht erreichbar, meldet das ebenfalls. Die Häkchen gelten pro Admin und werden auf dem Server gespeichert. Mit der Glocke an der Kachel stellst du die Meldung ab.
 - Fünf Fehlversuche beim Verbinden sperren kurz, wie bei Jellyfin (Aufheben im Protokoll).
 - Adresse ändern: `WB_AMP_URL` in `.env` (Standard `http://host.docker.internal:8080`).
 

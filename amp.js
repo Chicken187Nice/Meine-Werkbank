@@ -140,7 +140,7 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, lockLeft, recordFail, 
       return err(res, 400, code ? 'AMP lehnt die Anmeldung ab. Stimmt der Code?' : 'AMP lehnt Name oder Passwort ab');
     }
     if (!r.sessionID || !r.rememberMeToken) return err(res, 502, 'AMP hat kein dauerhaftes Zugangs-Token geliefert');
-    links[q.u.id] = { user: str(r.userInfo?.Username || name, 100), token: String(r.rememberMeToken), since: new Date().toISOString() }; save();
+    links[q.u.id] = { user: str(r.userInfo?.Username || name, 100), token: String(r.rememberMeToken), since: new Date().toISOString(), ...(links[q.u.id]?.watch ? { watch: links[q.u.id].watch } : {}) }; save();
     sessions.set(q.u.id, { id: String(r.sessionID), inst: new Map(), con: new Map() });
     clearFails(...keys); log('amp-verbunden', q.u.name, ip, links[q.u.id].user);
     send(res, 200, { ok: true, user: links[q.u.id].user });
@@ -155,10 +155,27 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, lockLeft, recordFail, 
   route('POST', /^\/api\/amp\/logout$/, async (q, res) => { await forget(q.u.id); log('amp-getrennt', q.u.name, ipOf(q.req)); send(res, 200, { ok: true }); });
 
   // ---------- Ansehen ----------
-  route('GET', /^\/api\/amp\/instances$/, async (q, res) => send(res, 200, { instances: await instances(q.u.id) }));
+  route('GET', /^\/api\/amp\/instances$/, async (q, res) => { const w = links[q.u.id]?.watch || []; send(res, 200, { instances: (await instances(q.u.id)).map(x => ({ ...x, watch: w.includes(x.id) })) }); });
+  // Überwachung: angehakte Server melden sich auf der Startseite, wenn sie nicht online sind
+  route('POST', /^\/api\/amp\/watch$/, async (q, res) => {
+    const b = await json(q.req), l = links[q.u.id]; if (!l) throw relogin('Noch nicht mit AMP verbunden');
+    if (typeof b.id !== 'string' || !UUID.test(b.id) || typeof b.on !== 'boolean') throw new AmpError(400, 'Ungültige Angabe');
+    const w = new Set(l.watch || []); if (b.on) { await find(q.u.id, b.id); w.add(b.id); } else w.delete(b.id);
+    l.watch = [...w].slice(0, 100); save(); alerts.delete(q.u.id); send(res, 200, { ok: true });
+  });
+  const alerts = new Map(); // uid -> { t, list }, kurz zwischengespeichert, damit die Startseite AMP nicht ständig fragt
+  route('GET', /^\/api\/amp\/alerts$/, async (q, res) => {
+    const w = links[q.u.id]?.watch || [], c = alerts.get(q.u.id);
+    if (!w.length) return send(res, 200, { watching: 0, down: [] });
+    if (c && Date.now() - c.t < 20000) return send(res, 200, c.out);
+    let out; try { const all = await instances(q.u.id), mine = all.filter(x => w.includes(x.id));
+      out = { watching: mine.length, down: mine.filter(x => !(x.running && x.state === 20)).map(x => ({ id: x.id, title: x.title, zustand: x.zustand, mid: x.running && [5, 7, 10, 30, 70, 75].includes(x.state) })) }; }
+    catch (e) { if (!(e instanceof AmpError)) throw e; if (e.status === 409) return send(res, 409, { error: e.message }); out = { watching: w.length, down: [{ id: '', title: 'AMP', zustand: 'nicht erreichbar', mid: false }] }; }
+    alerts.set(q.u.id, { t: Date.now(), out }); send(res, 200, out);
+  });
   // Konsole und Spieler einer Instanz. AMP liefert nur Neues seit der letzten Frage, deshalb merkt sich die Werkbank die letzten Zeilen.
   route('GET', /^\/api\/amp\/instance\/([0-9a-fA-F-]{36})$/, async (q, res, m) => {
-    const x = await find(q.u.id, m[1]), out = { instance: x, lines: [], players: [] };
+    const x = await find(q.u.id, m[1]); x.watch = (links[q.u.id]?.watch || []).includes(x.id); const out = { instance: x, lines: [], players: [] };
     if (!x.running || x.suspended) return send(res, 200, out);
     const up = await instance(q.u.id, x.id, 'Core/GetUpdates');
     const s = await session(q.u.id), lines = s.con.get(x.id) || [];

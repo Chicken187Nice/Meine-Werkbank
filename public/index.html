@@ -482,6 +482,7 @@ const NOTIFY = {
   docker: { l: 'Abgestürzte, neu gestartete oder „unhealthy“ Container', def: true },
   wartung: { l: 'Sicherung älter als 7 Tage, Platte voll, Updates, Neustart nötig', def: true },
   geraete: { l: 'Neue, unbekannte Geräte im Heimnetz', def: true },
+  amp: { l: 'Angehakte Spielserver, die nicht online sind', def: true },
   pakete: { l: 'Pakete in Zustellung, abholbereit, zugestellt oder mit Problem', def: true }
 };
 const notifyOn = id => (hub.notify && id in hub.notify) ? hub.notify[id] : !!(NOTIFY[id] && NOTIFY[id].def);
@@ -559,6 +560,7 @@ const PRODUCERS = {
       if (!c?.code && p.stand === 'abholbereit') return { text: `Abholen: ${name}`, sub: 'liegt bereit', val: '!' };
       if (c?.code && /zustellfahrzeug|in zustellung|abhol|filiale|packstation/i.test(c.text)) return { text: name, sub: c.text, val: '→' };
       return null; }).filter(Boolean).slice(0, 4); },
+  amp: async () => { const r = await api('/api/amp/alerts'); return r.down.map(x => ({ text: x.title, sub: `Spielserver: ${x.zustand}`, val: x.mid ? '…' : 'offline', bad: !x.mid, href: '/apps/amp' + (x.id ? '#/i/' + x.id : '') })); },
   system: async () => { const s = await api('/api/system').catch(() => null); return s ? s.warnings.map(w => ({ text: 'System', sub: w, val: '!', bad: true })) : []; }
 };
 let todayItems = [], showAll = false;

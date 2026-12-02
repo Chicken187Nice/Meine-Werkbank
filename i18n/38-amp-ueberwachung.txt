@@ -1,0 +1,9 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# AMP: Server überwachen, Hinweis auf der Startseite (02.12.2026)
+Auf der Startseite melden, wenn offline¦Report on the home page when offline¦Signaler sur l'accueil si hors ligne¦Avisar en el inicio si está sin conexión¦オフラインならスタートページで通知¦离线时在首页提醒
+Wenn dieser Server nicht online ist, erscheint ein Hinweis auf der Startseite¦If this server is not online, a notice appears on the home page¦Si ce serveur n'est pas en ligne, un avis apparaît sur l'accueil¦Si este servidor no está en línea, aparece un aviso en el inicio¦このサーバーがオンラインでないとき、スタートページに通知が出ます¦此服务器不在线时，首页会显示提醒
+Wird auf der Startseite gemeldet, wenn offline¦Will be reported on the home page when offline¦Sera signalé sur l'accueil si hors ligne¦Se avisará en el inicio si está sin conexión¦オフライン時にスタートページで通知します¦离线时将在首页提醒
+Keine Meldung mehr¦No more reports¦Plus de signalement¦Sin más avisos¦通知しません¦不再提醒
+Angehakte Spielserver, die nicht online sind¦Ticked game servers that are not online¦Serveurs de jeu cochés qui ne sont pas en ligne¦Servidores de juego marcados que no están en línea¦チェックしたゲームサーバーがオンラインでないとき¦已勾选但不在线的游戏服务器
+Spielserver: {0}¦Game server: {0}¦Serveur de jeu : {0}¦Servidor de juego: {0}¦ゲームサーバー：{0}¦游戏服务器：{0}
+offline¦offline¦hors ligne¦sin conexión¦オフライン¦离线
