@@ -80,7 +80,7 @@ function render() {
     <div class="apps">${u.owner ? '<span class="chip on">alle Seiten</span>' : u.apps.some(a => !AUTO.includes(a)) ? u.apps.filter(a => !AUTO.includes(a)).map(a => `<span class="chip">${esc(appName(a))}</span>`).join('') : '<span class="faint" style="font-size:12px">keine Seiten</span>'}</div>
     <div class="row">${u.block ? `<span class="chip bad" title="${u.block.until ? 'bis ' + esc(new Date(u.block.until).toLocaleString('de-DE')) : 'bis zur Entsperrung'}">gesperrt${u.block.until ? ' bis ' + esc(new Date(u.block.until).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) : ''}</span><button class="sm primary" data-unblock="${u.id}">Entsperren</button>` : !u.owner && u.id !== me.id && (me.owner || !u.admin) ? `<button class="sm" data-block="${u.id}">Konto sperren</button>` : ''}<button class="sm" data-edit="${u.id}">Bearbeiten</button></div></div>`).join('');
 }
-const ADMIN_ONLY = ['protokoll', 'docker', 'wartung', 'geraete', 'amp', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb'];
+const ADMIN_ONLY = ['protokoll', 'docker', 'wartung', 'geraete', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb'];
 const AUTO = ['tickets', 'ticketadmin', 'probleme']; // gibt es ohne Freigabe
 function grid(sel) { $('#appgrid').innerHTML = appIds.map(a => `<label><input type="checkbox" value="${a}" ${sel.includes(a) ? 'checked' : ''}><span>${esc(appName(a))}${ADMIN_ONLY.includes(a) ? ' <span class="faint">· nur Admins</span>' : ''}</span></label>`).join(''); }
 // Server- und Netz-Seiten gibt es nur für Admins; „Alles freigeben“ hakt an, was für dieses Konto möglich ist

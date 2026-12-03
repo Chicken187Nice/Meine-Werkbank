@@ -47,7 +47,7 @@ const FAQ = [
     ['Messenger: Nachrichten oder Mikrofon gehen nicht', 'Der Messenger verschlüsselt mit deinem Passwort. Melde dich neu an, wenn Nachrichten nicht lesbar sind. Für das Mikrofon muss der Browser den Zugriff erlauben (Schloss-Symbol in der Adressleiste) und die Seite über eine sichere Adresse (https) geöffnet sein.'],
     ['Jellyfin oder AMP lässt sich nicht verbinden', 'Du meldest dich dort mit deinem eigenen Konto des jeweiligen Dienstes an, nicht mit dem Werkbank-Passwort. Meldet die Seite, dass der Dienst nicht erreichbar ist, läuft er auf dem Server nicht oder die Adresse stimmt nicht, das prüft der Admin. Ist die Anmeldung abgelaufen, verbinde dich einfach neu.'],
     ['Der KI-Assistent antwortet nicht oder sehr langsam', 'Die KI läuft auf dem eigenen Server. Die erste Antwort nach längerer Pause dauert, weil das Modell erst geladen wird. Kommt gar nichts, muss der Admin prüfen, ob der KI-Dienst läuft.'],
-    ['Eine Seite zeigt Kein Zugriff', 'Diese Kachel ist für dein Konto nicht freigegeben. Bitte den Admin, sie unter Verwaltung für dich einzuschalten. Server-Kacheln (zum Beispiel System, Docker, Pi-hole, Dienste-Monitor, AMP) gibt es nur für Admins.'],
+    ['Eine Seite zeigt Kein Zugriff', 'Diese Kachel ist für dein Konto nicht freigegeben. Bitte den Admin, sie unter Verwaltung für dich einzuschalten. Server-Kacheln (zum Beispiel System, Docker, Pi-hole, Dienste-Monitor) gibt es nur für Admins.'],
   ]],
 ];
 const frag = FAQ.map(([cat, list]) => `<section data-cat><h2>${esc(cat)}</h2>${list.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`).join('')

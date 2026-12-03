@@ -16,7 +16,7 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, f
   const CHOICE = { schwere: ['blockiert', 'stört', 'kleinigkeit'], geraet: ['pc', 'handy', 'tablet'] };
   const ARTEN = ['bug', 'vorschlag', 'wunsch', 'frage', 'sonstiges']; // Kategorie; nur 'bug' braucht das ganze Formular
   const STATUS = ['offen', 'arbeit', 'erledigt'];
-  const MAX_OPEN = 30, PER_HOUR = 10, MAX_MSGS = 300, MAX_ALL = 2000, MSG_LEN = 4000;
+  const MAX_OPEN = 30, PER_HOUR = 10, MAX_MSGS = 300, MAX_ALL = 2000, MSG_LEN = 4000, NOTE_LEN = 2000, MAX_NOTES = 100;
   // Zeilenumbrüche bleiben, übrige Steuerzeichen fliegen raus
   const clean = v => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim();
 
@@ -26,10 +26,15 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, f
   const head = (t, uid) => ({ id: t.id, nr: t.nr, titel: t.titel, art: t.art || 'bug', bereich: t.bereich, schwere: t.schwere, status: t.status, von: who(t.uid), created: t.created, updated: t.updated, antworten: t.msgs.filter(m => !m.status).length, neu: unread(t, uid) });
   const full = (t, uid) => ({ ...head(t, uid), geraet: t.geraet, browser: t.ua, passiert: t.passiert, erwartet: t.erwartet, schritte: t.schritte,
     msgs: t.msgs.map(m => ({ id: m.id, von: who(m.uid), ich: m.uid === uid, admin: !!m.admin, t: m.t, ...(m.status ? { status: m.status } : { text: m.text }) })) });
+  // Interne Notizen stehen nur in den Antworten der Verwaltung, nie in full(): die meldende Person bekommt sie nie
+  const forAdmin = (t, uid) => ({ ...full(t, uid), notizen: (t.notes || []).map(n => ({ id: n.id, von: who(n.uid), t: n.t, text: n.text, fertig: !!n.done })) });
+  const noteError = (t, text) => text.length > NOTE_LEN ? `Notiz: höchstens ${NOTE_LEN} Zeichen` : text && (t.notes || []).length >= MAX_NOTES ? 'Dieses Ticket hat zu viele Notizen' : '';
+  // Notizen ändern weder „updated“ noch den Verlauf, damit die meldende Person nichts davon merkt
+  const addNote = (t, uid, text, done) => (t.notes ||= []).push({ id: crypto.randomBytes(6).toString('hex'), uid, t: Date.now(), text, done: done || undefined });
   const sorted = (list, uid) => list.map(t => head(t, uid)).sort((a, b) => (a.status === 'erledigt') - (b.status === 'erledigt') || b.updated - a.updated);
   // Öffnen merkt sich den Zeitpunkt; gespeichert wird nur, wenn es etwas Neues gab
-  function open(res, t, uid) {
-    const out = full(t, uid);
+  function open(res, t, uid, view = full) {
+    const out = view(t, uid);
     if (!t.seen[uid] || out.neu) { t.seen[uid] = Date.now(); save(); }
     send(res, 200, out);
   }
@@ -43,7 +48,7 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, f
     if (t.msgs.filter(m => m.uid === q.u.id && m.t > Date.now() - 60e3).length >= 20) return err(res, 429, 'Zu viele Anfragen, bitte kurz warten');
     // Schreibt die meldende Person in ein erledigtes Ticket, ist es wieder offen
     if (t.status === 'erledigt' && !admin) { t.status = 'offen'; push(t, { uid: q.u.id, status: 'offen' }); }
-    push(t, { uid: q.u.id, text, admin: admin || undefined }); save(); send(res, 200, full(t, q.u.id));
+    push(t, { uid: q.u.id, text, admin: admin || undefined }); save(); send(res, 200, (admin ? forAdmin : full)(t, q.u.id));
   }
 
   // ---------- Eigene Tickets (jedes Konto) ----------
@@ -78,17 +83,25 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, f
   const adm = { app: 'ticketadmin', admin: true };
   const any = id => db.list.find(t => t.id === id);
   on('GET', /^\/api\/ticketadmin$/, (q, res) => send(res, 200, { tickets: sorted(db.list, q.u.id) }), adm);
-  on('GET', /^\/api\/ticketadmin\/([a-f0-9]{16})$/, (q, res, m) => { const t = any(m[1]); return t ? open(res, t, q.u.id) : gone(res); }, adm);
+  on('GET', /^\/api\/ticketadmin\/([a-f0-9]{16})$/, (q, res, m) => { const t = any(m[1]); return t ? open(res, t, q.u.id, forAdmin) : gone(res); }, adm);
   on('POST', /^\/api\/ticketadmin\/([a-f0-9]{16})\/msg$/, (q, res, m) => { const t = any(m[1]); return t ? message(q, res, t, true) : gone(res); }, adm);
   on('POST', /^\/api\/ticketadmin\/([a-f0-9]{16})\/status$/, async (q, res, m) => {
-    const t = any(m[1]); if (!t) return gone(res); const s = (await json(q.req)).status;
+    const t = any(m[1]); if (!t) return gone(res); const b = await json(q.req), s = b.status;
     if (!STATUS.includes(s)) return err(res, 400, 'Unbekannter Status');
+    const note = s === 'erledigt' ? clean(b.notiz) : '', bad = noteError(t, note); if (bad) return err(res, 400, bad);
     if (s !== t.status) {
+      if (note) addNote(t, q.u.id, note, true);
       t.status = s; const last = t.msgs[t.msgs.length - 1];
       if (last && last.status && last.uid === q.u.id) t.msgs.pop(); // hin und her schalten füllt den Verlauf nicht
       push(t, { uid: q.u.id, status: s, admin: true }); save(); log('ticket-stand', q.u.name, ipOf(q.req), `#${t.nr} ${s}`);
     }
-    send(res, 200, full(t, q.u.id));
+    send(res, 200, forAdmin(t, q.u.id));
+  }, adm);
+  on('POST', /^\/api\/ticketadmin\/([a-f0-9]{16})\/notiz$/, async (q, res, m) => {
+    const t = any(m[1]); if (!t) return gone(res); const text = clean((await json(q.req)).text);
+    if (t.status === 'offen' && !t.notes?.length) return err(res, 400, 'Notizen gibt es bei Tickets in Arbeit oder erledigt');
+    const bad = !text ? 'Die Notiz ist leer' : noteError(t, text); if (bad) return err(res, 400, bad);
+    addNote(t, q.u.id, text); save(); send(res, 200, forAdmin(t, q.u.id));
   }, adm);
   on('DELETE', /^\/api\/ticketadmin\/([a-f0-9]{16})$/, (q, res, m) => {
     const i = db.list.findIndex(t => t.id === m[1]); if (i < 0) return gone(res);

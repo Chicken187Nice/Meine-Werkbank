@@ -36,12 +36,12 @@ The interface is available in **six languages**. The source texts are German, an
 | **Learning & knowledge** | C# trainer · Typing trainer · Interactive explainers · Weekly news report · Bookmarks |
 | **Server** (admins only) | System · Docker · Updates & backups · Uptime monitor · Pi-hole · Home network devices · Log |
 | **Home & money** | Finances · Subscriptions · Kitchen · Household chores · Vehicle · Parcels |
-| **Leisure** | Jellyfin · AMP (admins) · Mini games · Watch & reading list · Travel planner · Weekly outfits · Decision helper |
+| **Leisure** | Jellyfin · AMP · Mini games · Watch & reading list · Travel planner · Weekly outfits · Decision helper |
 | **Planning** | Habits · Focus timer · Countdowns |
 | **Tools** | Clipboard · Password generator · Calculators · Developer tools |
 | **Help** | Common problems (FAQ) · Report a bug · Ticket management (admins) |
 
-New apps are visible only to the owner at first. Admins allow them per user under **Admin**; All server tiles (*System*, *Docker*, *Updates & backups*, *Uptime monitor*, *Pi-hole*, *Home network devices*, *Log*) and *AMP* are for admins only, as is the server cockpit. *Common problems* and *Report a bug* are available to every account and *Ticket management* to every admin without any grant.
+New apps are visible only to the owner at first. Admins allow them per user under **Admin**; All server tiles (*System*, *Docker*, *Updates & backups*, *Uptime monitor*, *Pi-hole*, *Home network devices*, *Log*) are for admins only, as is the server cockpit. *Common problems* and *Report a bug* are available to every account and *Ticket management* to every admin without any grant.
 
 #### Highlights
 - **Kitchen:**
@@ -53,8 +53,8 @@ New apps are visible only to the owner at first. Admins allow them per user unde
 - **Outfits:** 6 new urban looks every Monday (slim top, baggy pants) in black & white or black & red. They come from real shop products with images and direct product links. Old weeks are deleted automatically.
 - **Messenger:** messages, files (up to 8 MB) and voice notes (up to 3 minutes) are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, deleting for both, search, typing and online status, ticks for sent, delivered and read (read receipts can be switched off) and automatic locking.
 - **Jellyfin:** continue watching, favourites, libraries and search, with a player for subtitles, audio tracks, quality and full screen. Everyone signs in with their own Jellyfin account; the token stays on the server.
-- **AMP (admins only):** start, stop and restart the game servers of a CubeCoders AMP installation on the same machine, with CPU/RAM/player meters, address and a live console. Tick "Report on the home page when offline" on a server and the home page's "Today" list warns you as soon as it is not online (switchable with the bell). Each admin signs in once with their own AMP account (including its two-factor code); the password is never stored, only AMP's "remember me" token on the server, which never reaches the browser. Only viewing, start/stop/restart and console commands are offered; creating, deleting, files and settings stay in AMP. Every action is logged.
-- **Tickets:** every account can send a report through a form that starts with a **category** (bug, improvement suggestion, feature request, question / help, other). A bug needs title, area, severity, device, what happened and steps to reproduce (what was expected is optional); the other categories only need title, area and a description and afterwards add more in the ticket chat. Admins get a second tile with all tickets, replies, status (open, in progress, done) and deletion. Users only ever see their own tickets; unread replies show up in the notifications.
+- **AMP:** start, stop and restart the game servers of a CubeCoders AMP installation on the same machine, with CPU/RAM/player meters, address and a live console. Tick "Report on the home page when offline" on a server and the home page's "Today" list warns you as soon as it is not online (switchable with the bell). Each user with access signs in once with their own AMP account (including its two-factor code); the password is never stored, only AMP's "remember me" token on the server, which never reaches the browser. Only viewing, start/stop/restart and console commands are offered; creating, deleting, files and settings stay in AMP. Every action is logged.
+- **Tickets:** every account can send a report through a form that starts with a **category** (bug, improvement suggestion, feature request, question / help, other). A bug needs title, area, severity, device, what happened and steps to reproduce (what was expected is optional); the other categories only need title, area and a description and afterwards add more in the ticket chat. Admins get a second tile with all tickets, replies, status (open, in progress, done) and deletion. Users only ever see their own tickets; unread replies show up in the notifications. Admins can add **internal notes** to tickets that are in progress or done, and are offered an optional note when marking one as done; the reporter never receives them.
 - **Local AI assistant (optional):** a language model running on your own machine via Ollama. Ask it from its own page or from the button in the header of any page. It answers general questions and questions about your entries and your server. The server selects the data **before** the question is asked, using the same permissions as the apps, and only from the asking user's own folder. The model has no tools and cannot read anything else. It can also prepare entries (calendar, tasks, notes, shopping list, expenses and more) from commands in any of the six languages; nothing is saved until you confirm. Voice input: record a question with the microphone button, Whisper (whisper.cpp) transcribes it on your own machine, you check the text and send it. Limited to 75 % of the CPU. Set up with `bash ki-einrichten.sh` (downloads several GB).
 - **Calendar:** month, week and list view; own, multi-day and recurring events, public holidays for all 16 German states, plus due tasks, countdowns, trips, cancellation deadlines, chores and vehicle dates from the other apps. Each source can be shown or hidden. Keyboard shortcuts (arrow keys, `T` for today, `N` for a new event) and swiping on phones. Export as `.ics`.
 - **Weather:** current conditions with drawn icons, hints (ice, wind, UV), the next 24 or 48 hours as a curve with rain probability, 7 days with temperature ranges, sunrise, sunset and moon phase. Data from Open-Meteo, fetched by your browser. The same look in small on the start page.
@@ -98,7 +98,7 @@ Docker, updates and devices come from a small script on the host (`host/sammeln.
 - **Hardening:** CSRF protection, a strict Content Security Policy, COOP/CORP headers, SSRF protection for outgoing requests and rate limits on open routes. First-time setup is only possible from the local network.
 
 - **Container:** runs as a normal user with a read-only file system, no Linux capabilities, `no-new-privileges` and limits for memory and processes.
-- **Messenger attachments:** a warning before downloading risky file types, and storage limits per user and in total.
+- **Messenger attachments:** a warning before downloading risky file types, and storage limits per user and in total. Each chat shows your usage and has a button that deletes the files you sent there (for both sides, texts stay) and frees the space.
 - **AI assistant:** the model gets no tools, its answers are shown as plain text, nothing is saved without a click, and your data is marked as content, not as instructions.
 
 **Known limits:**
@@ -183,7 +183,7 @@ Everything here can be added later. After changing `.env` or `docker-compose.yml
 | [Internet access](#internet-access) | domain and two lines in `.env` |
 | [Local AI assistant](#local-ai-assistant) | `bash ki-einrichten.sh` |
 | [Power consumption](#power-consumption) | separate service on port 5005 |
-| **AMP** | On the same machine it is found at port 8080. Elsewhere, set `WB_AMP_URL` in `.env`. Each admin signs in once on the AMP page with their AMP account. |
+| **AMP** | On the same machine it is found at port 8080. Elsewhere, set `WB_AMP_URL` in `.env`. Each user with access signs in once on the AMP page with their AMP account. |
 | **Jellyfin** | On the same machine it is found at port 8096. Elsewhere, set `WB_JELLYFIN_URL` in `.env`. Each user signs in once on the Jellyfin page with their Jellyfin account. |
 | **Pi-hole** | An admin enters the address and password on the Pi-hole page. |
 | **Parcels** (DHL status) | An admin enters a free DHL API key on the Parcels page. |
@@ -249,7 +249,7 @@ The container starts again by itself after a reboot (on Windows together with Do
 2. Run `bash start.sh`. The backup is imported if there is no data yet.
 3. To **replace** existing data, first run `bash stop.sh` and `docker volume rm werkbank_werkbank-daten`. This permanently deletes the current data.
 
-Backups contain all accounts and entries. Keep them private.
+Backups contain all accounts and entries, but **not the messenger attachments** (they live in their own volume or in `WB_MSG_HOST_DIR`; copy that separately if you need them). Keep backups private.
 
 ### Troubleshooting
 
@@ -289,9 +289,11 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_OLLAMA_URL` | `http://ollama:11434` | Address of Ollama |
 | `WB_STT_URL` | `http://whisper:8080` | Address of the speech recognition |
 | `WB_JELLYFIN_URL` | `http://host.docker.internal:8096` | Your Jellyfin server |
-| `WB_AMP_URL` | `http://host.docker.internal:8080` | Your AMP server (admins only) |
-| `WB_MSG_QUOTA_MB` | `300` | Attachment storage per user in the messenger |
-| `WB_MSG_TOTAL_MB` | `2000` | Attachment storage for all users together |
+| `WB_AMP_URL` | `http://host.docker.internal:8080` | Your AMP server |
+| `WB_MSG_QUOTA_MB` | `10240` | Attachment storage per user in the messenger |
+| `WB_MSG_HOST_DIR` | own Docker volume | Folder on another drive for messenger attachments (must be writable for user 1000) |
+| `WB_MSG_MARKER` | `0` | `1`: only use that folder if it contains a file named `.werkbank-anhaenge` (protects against a missing drive; restart the container after mounting it) |
+| `WB_MSG_TOTAL_MB` | `200000` | Attachment storage for all users together |
 | `WB_RAM` | `1g` | Memory limit of the Werkbank container |
 | `WB_STROM_URL` | `http://host.docker.internal:5005` | Power consumption service, see [Power consumption](#power-consumption) |
 | `WB_AUTO_DIR` | *(Werkbank folder)* | Where the nightly backup goes, ideally a second drive, e.g. `/mnt/disk2/werkbank-backups` |
@@ -316,7 +318,7 @@ All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, setting
 ```
 ├── server.js            # backend (auth, API, HTTPS) – no npm dependencies
 ├── jellyfin.js          # Jellyfin proxy
-├── amp.js               # AMP (game servers) proxy, admins only
+├── amp.js               # AMP (game servers) proxy
 ├── tickets.js           # bug tickets
 ├── ki.js                # AI assistant: permissions, data selection, Ollama
 ├── ki-eintragen.js      # AI assistant: proposes entries, validates and saves them after a click

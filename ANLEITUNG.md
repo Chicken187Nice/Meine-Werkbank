@@ -129,7 +129,7 @@ Klappt es nicht: `docker logs werkbank-caddy` und `docker logs werkbank` ansehen
 - Bilder und Dateien bis 8 MB (Büroklammer, Ablegen oder Einfügen) und Sprachnachrichten bis 3 Minuten. Alles wird vor dem Hochladen im Browser verschlüsselt.
 - Online-Anzeige, „tippt …“, Lesebestätigung (✓ gesendet, ✓✓ gelesen), Ungelesen-Zähler. Unter **Einstellungen** abschaltbar; dort auch automatisches Sperren.
 - Das Mikrofon darf nur die Messenger-Seite benutzen, und der Browser fragt vorher.
-- Speichergrenze für Anhänge: 300 MB je Nutzer (`WB_MSG_QUOTA_MB`). Der Server sieht, wer wem wann wie viel schickt, aber keine Inhalte, Dateinamen oder Reaktionen.
+- Speichergrenze für Anhänge: 10 GB je Nutzer (`WB_MSG_QUOTA_MB`). Im Chat steht der Verbrauch; „Meine Dateien hier löschen“ entfernt die selbst gesendeten Dateien dieses Chats (für beide, Texte bleiben) und gibt den Platz frei. Ablageort: eigenes Volume oder `WB_MSG_HOST_DIR` (anderes Laufwerk, siehe `.env.example`). **Anhänge sind nicht in den Sicherungen.** Der Server sieht, wer wem wann wie viel schickt, aber keine Inhalte, Dateinamen oder Reaktionen.
 
 ## Jellyfin
 
@@ -141,20 +141,20 @@ Die Kachel **Jellyfin** (Bereich Freizeit) zeigt Filme und Serien in der Werkban
 - Von unterwegs (playit) ist die Qualität auf „mittel“ voreingestellt. Umwandeln rechnet ohne Grafikkarte auf dem Prozessor.
 - Adresse ändern: `WB_JELLYFIN_URL` in `.env` (Standard `http://host.docker.internal:8096`).
 
-## AMP (nur Admins)
+## AMP
 
 Die Kachel **AMP** (Bereich Server) steuert die Spielserver von CubeCoders AMP auf demselben Rechner: Übersicht mit Zustand, CPU, Speicher, Spielerzahl und Adresse, dazu Starten, Stoppen, Neustarten und eine Live-Konsole je Server.
 
-- Nur für Admins (Bereich Freizeit, neben Jellyfin). Der Besitzer sieht sie automatisch, andere Admins bekommen sie wie die übrigen Server-Kacheln unter **Admin** freigegeben.
-- Jeder Admin verbindet sich einmal mit seinem **eigenen AMP-Konto** (bei Zwei-Faktor in AMP auch mit dem Code). Das Passwort wird nicht gespeichert, nur das „Angemeldet bleiben“-Token von AMP (`/data/amp.json`, nur für den Dienst lesbar). Es verlässt den Server nie. Wer die Freigabe verliert oder gelöscht wird, dessen Token wird verworfen.
+- Bereich Freizeit, neben Jellyfin. Der Besitzer sieht sie automatisch, alle anderen (auch normale Konten) bekommen sie unter **Admin** freigegeben.
+- Jeder Nutzer mit Freigabe verbindet sich einmal mit seinem **eigenen AMP-Konto** (bei Zwei-Faktor in AMP auch mit dem Code). Das Passwort wird nicht gespeichert, nur das „Angemeldet bleiben“-Token von AMP (`/data/amp.json`, nur für den Dienst lesbar). Es verlässt den Server nie. Wer die Freigabe verliert oder gelöscht wird, dessen Token wird verworfen.
 - Die Werkbank bietet nur Ansehen, Starten, Stoppen, Neustarten (Server in der Instanz und die Instanz selbst) und Konsolenbefehle an. Anlegen, Löschen, Dateien, Konten und Einstellungen bleiben in AMP. Was dein AMP-Konto dort nicht darf, geht auch hier nicht. Jede Aktion steht im Protokoll.
-- **Server überwachen:** Bei jedem Server gibt es ein Kästchen „Auf der Startseite melden, wenn offline“. Ist ein angehakter Server nicht online (Instanz aus, gestoppt, Fehler), steht er in der Liste „Heute“ auf der Startseite, rot als „offline“. Startet er gerade, steht dort nur „…“. Ist AMP selbst nicht erreichbar, meldet das ebenfalls. Die Häkchen gelten pro Admin und werden auf dem Server gespeichert. Mit der Glocke an der Kachel stellst du die Meldung ab.
+- **Server überwachen:** Bei jedem Server gibt es ein Kästchen „Auf der Startseite melden, wenn offline“. Ist ein angehakter Server nicht online (Instanz aus, gestoppt, Fehler), steht er in der Liste „Heute“ auf der Startseite, rot als „offline“. Startet er gerade, steht dort nur „…“. Ist AMP selbst nicht erreichbar, meldet das ebenfalls. Die Häkchen gelten pro Nutzer und werden auf dem Server gespeichert. Mit der Glocke an der Kachel stellst du die Meldung ab.
 - Fünf Fehlversuche beim Verbinden sperren kurz, wie bei Jellyfin (Aufheben im Protokoll).
 - Adresse ändern: `WB_AMP_URL` in `.env` (Standard `http://host.docker.internal:8080`).
 
 ## Server-Kacheln und Cockpit nur für Admins
 
-System, Docker, Updates & Backups, Dienste-Monitor, Pi-hole, Heimnetz-Geräte, Protokoll und AMP sehen nur Admins (der Besitzer automatisch, andere Admins nach Freigabe). Das Cockpit (Server-Anzeigen links und rechts) gibt es ebenfalls nur für Admins; bei normalen Konten ist es aus, auch wenn es früher angehakt war. Wer vorher eine dieser Kacheln als normales Konto hatte, sieht sie nicht mehr.
+System, Docker, Updates & Backups, Dienste-Monitor, Pi-hole, Heimnetz-Geräte und Protokoll sehen nur Admins (der Besitzer automatisch, andere Admins nach Freigabe). Das Cockpit (Server-Anzeigen links und rechts) gibt es ebenfalls nur für Admins; bei normalen Konten ist es aus, auch wenn es früher angehakt war. Wer vorher eine dieser Kacheln als normales Konto hatte, sieht sie nicht mehr.
 
 ## Häufige Probleme (Hilfe)
 
@@ -164,7 +164,7 @@ Die Kachel **Häufige Probleme** (Bereich Hilfe, für jedes Konto) listet typisc
 
 Jedes Konto hat die Kachel **Bug melden** (Bereich Hilfe, auch als Link unten auf der Startseite). Ein Ticket beginnt mit der **Kategorie**: Bug / Fehler, Verbesserungsvorschlag, Neue Funktion wünschen, Frage / Hilfe oder Sonstiges. Bei einem Bug sind diese Felder Pflicht: Titel, Bereich, Schweregrad, Gerät, Was ist passiert, Schritte zum Nachstellen. „Was hättest du erwartet?“ ist optional. Bei den anderen Kategorien genügen Titel, Bereich und Beschreibung. Ältere Tickets gelten als Bug. Dein Browser wird automatisch mitgeschickt. Danach kannst du im Ticket jederzeit etwas nachtragen; schreibst du in ein erledigtes Ticket, wird es wieder offen. Du siehst nur deine eigenen Tickets.
 
-Admins haben zusätzlich **Ticket-Verwaltung** (ohne Freigabe): alle Tickets, Filter Offen/Erledigt/Alle, antworten, Stand setzen (Offen, In Arbeit, Erledigt) und löschen. Neue Tickets und Antworten erscheinen als Hinweis auf der Startseite (abschaltbar). Wird ein Konto gelöscht, verschwinden auch seine Tickets. Grenzen: 10 neue Tickets pro Stunde und 30 offene je Konto.
+Admins haben zusätzlich **Ticket-Verwaltung** (ohne Freigabe): alle Tickets, Filter Offen/Erledigt/Alle, antworten, Stand setzen (Offen, In Arbeit, Erledigt) und löschen. Neue Tickets und Antworten erscheinen als Hinweis auf der Startseite (abschaltbar). Wird ein Konto gelöscht, verschwinden auch seine Tickets. Grenzen: 10 neue Tickets pro Stunde und 30 offene je Konto. Bei Tickets in Arbeit oder erledigt können Admins **interne Notizen** schreiben; beim Markieren als erledigt wird zusätzlich nach einer Notiz gefragt (freiwillig). Notizen sehen nur Admins, nie die meldende Person.
 
 ## Sprache
 

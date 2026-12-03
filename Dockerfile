@@ -5,7 +5,7 @@ COPY server.js jellyfin.js amp.js tickets.js geoip.js weltkarte.js bericht.js ki
 COPY i18n ./i18n
 COPY public ./public
 ENV PORT=8080 HTTPS_PORT=8443 DATA_DIR=/data TZ=Europe/Berlin NODE_ENV=production
-RUN mkdir -p /data && chown -R node:node /data /app
+RUN mkdir -p /data /anhaenge && chown -R node:node /data /anhaenge /app
 VOLUME /data
 EXPOSE 8080 8443
 USER node

@@ -22,7 +22,7 @@ for (const d of ['u', 'msg/keys', 'msg/conv', 'tls', 'outfits']) fs.mkdirSync(pa
 const APPS = ['finanzen', 'abos', 'kueche', 'gewohnheiten', 'aufgaben', 'notizen', 'countdown', 'fokus', 'lesezeichen', 'wochenbericht',
   'berichtsheft', 'schule', 'lernen', 'tippen', 'erklaert', 'bewerbung', 'outfits', 'messenger', 'spiele', 'entscheiden', 'rechner', 'reisen', 'passwort', 'pihole', 'monitor', 'system', 'protokoll', 'docker', 'wartung', 'geraete', 'pakete', 'jellyfin',
   'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki', 'haushalt', 'fahrzeug', 'wetter', 'amp', 'tickets', 'ticketadmin', 'probleme', 'karte', 'serverdb', 'aktivdb'];
-const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete', 'amp', 'ticketadmin', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb']; // Server- und Netzdaten, fremde IPs, Spielserver: nie für normale Nutzer
+const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete', 'ticketadmin', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb']; // Server- und Netzdaten, fremde IPs: nie für normale Nutzer
 // Ohne Freigabe in der Verwaltung: „Bug melden“ hat jedes Konto, die Ticket-Übersicht jeder Admin
 const AUTO_APPS = { tickets: () => true, probleme: () => true, ticketadmin: u => !!(u.admin || u.owner) };
 
@@ -995,12 +995,26 @@ on('GET', /^\/api\/msg\/users$/, (q, res) => { const now = Date.now(), seen = ms
 on('GET', /^\/api\/msg\/conv\/([a-f0-9]+)$/, (q, res, m) => { const now = Date.now(); send(res, 200, readJSON(convFile(q.u.id, m[1]), []).filter(x => !x.ttl || x.ts + x.ttl > now)); }, ms);
 
 // Anhänge: der Browser verschlüsselt die Datei, der Server speichert nur Geheimtext. Den Schlüssel enthält nur die Nachricht.
-const FILE_DIR = path.join(DATA, 'msg/files'); fs.mkdirSync(FILE_DIR, { recursive: true });
+// WB_MSG_DIR legt die Anhänge auf ein anderes Laufwerk. Mit WB_MSG_MARKER=1 gilt der Ordner nur, wenn darin die Datei
+// „.werkbank-anhaenge“ liegt: Ist das Laufwerk nicht eingehängt, wird nichts ersatzweise auf die Systemplatte geschrieben.
+const OLD_FILE_DIR = path.join(DATA, 'msg/files'), FILE_DIR = process.env.WB_MSG_DIR || OLD_FILE_DIR;
+const filesReady = () => process.env.WB_MSG_MARKER !== '1' || fs.existsSync(path.join(FILE_DIR, '.werkbank-anhaenge'));
+if (filesReady()) fs.mkdirSync(FILE_DIR, { recursive: true }); else console.error('Anhänge: Laufwerk nicht eingehängt (' + FILE_DIR + ')');
+// Einmaliger Umzug vorhandener Anhänge. Das Original wird erst gelöscht, wenn die Kopie bytegleich ist.
+if (FILE_DIR !== OLD_FILE_DIR && filesReady() && fs.existsSync(OLD_FILE_DIR)) {
+  let n = 0;
+  for (const id of fs.readdirSync(OLD_FILE_DIR).filter(x => /^[a-f0-9]{32}$/.test(x))) {
+    try { const from = path.join(OLD_FILE_DIR, id), to = path.join(FILE_DIR, id), data = fs.readFileSync(from);
+      fs.writeFileSync(to, data); if (!fs.readFileSync(to).equals(data)) throw new Error('Kopie weicht ab'); fs.rmSync(from); n++;
+    } catch (e) { console.error('Anhang nicht umgezogen:', id, e.message); }
+  }
+  if (n) console.log('Anhänge umgezogen:', n);
+}
 const FILE_INDEX = path.join(DATA, 'msg/files.json'); let files = readJSON(FILE_INDEX, {});
 const saveFiles = () => writeJSON(FILE_INDEX, files);
-const FILE_MAX = 8 * 1024 * 1024 + 64, QUOTA = (+process.env.WB_MSG_QUOTA_MB || 300) * 1024 * 1024;
+const FILE_MAX = 8 * 1024 * 1024 + 64, QUOTA = (+process.env.WB_MSG_QUOTA_MB || 10240) * 1024 * 1024;
 // Damit Anhänge nie die Platte des Servers füllen: Grenze für alle zusammen und ein Rest, der immer frei bleibt
-const QUOTA_ALL = (+process.env.WB_MSG_TOTAL_MB || 2000) * 1024 * 1024, KEEP_FREE = (+process.env.WB_MSG_MIN_FREE_MB || 2048) * 1024 * 1024;
+const QUOTA_ALL = (+process.env.WB_MSG_TOTAL_MB || 200000) * 1024 * 1024, KEEP_FREE = (+process.env.WB_MSG_MIN_FREE_MB || 2048) * 1024 * 1024;
 const noRoom = size => { if (Object.values(files).reduce((n, f) => n + f.size, 0) + size > QUOTA_ALL) return true;
   try { const d = fs.statfsSync(FILE_DIR); return d.bavail * d.bsize - size < KEEP_FREE; } catch { return false; } };
 const uploading = new Map(); // Nutzer -> laufende Uploads (jeder belegt bis zum Ende Arbeitsspeicher)
@@ -1014,13 +1028,14 @@ on('POST', /^\/api\/msg\/file\/([a-f0-9]+)$/, async (q, res, m) => {
   const running = uploading.get(q.u.id) || 0;
   if (!msgRate('file:' + q.u.id, 30) || running >= 2 || Object.values(files).filter(f => f.from === q.u.id && !f.msg).length + running >= 5) return err(res, 429, 'Zu viele Uploads, bitte kurz warten');
   const full = () => err(res, 507, 'Auf dem Server ist kein Platz für Anhänge. Sag dem Admin Bescheid.');
+  if (!filesReady()) return err(res, 507, 'Der Speicher für Anhänge ist gerade nicht verfügbar. Sag dem Admin Bescheid.');
   if (noRoom(declared)) return full();
   uploading.set(q.u.id, running + 1);
   try {
     const chunks = []; let size = 0;
     for await (const c of q.req) { size += c.length; if (size > FILE_MAX) { q.req.destroy(); return; } chunks.push(c); }
     if (size < 17) return err(res, 400, 'Leere Datei');
-    if (used() + size > QUOTA) return err(res, 413, 'Dein Speicher für Anhänge ist voll. Lösch alte Nachrichten mit Dateien.');
+    if (used() + size > QUOTA) return err(res, 413, 'Dein Speicher für Anhänge ist voll. Gib in einem Chat Speicher frei.');
     if (noRoom(size)) return full();
     // Zufälliger Name ohne Endung, nicht ausführbar: Der Server öffnet den Inhalt nie, er reicht ihn nur weiter
     const id = crypto.randomBytes(16).toString('hex'); fs.writeFileSync(path.join(FILE_DIR, id), Buffer.concat(chunks), { mode: 0o600, flag: 'wx' });
@@ -1030,6 +1045,21 @@ on('POST', /^\/api\/msg\/file\/([a-f0-9]+)$/, async (q, res, m) => {
 on('GET', /^\/api\/msg\/file\/([a-f0-9]{32})$/, (q, res, m) => { const f = Object.hasOwn(files, m[1]) && files[m[1]]; const p = path.join(FILE_DIR, m[1]);
   if (!f || (f.from !== q.u.id && f.to !== q.u.id) || !fs.existsSync(p)) return err(res, 404, 'Datei nicht gefunden');
   res.writeHead(200, { ...SEC, 'Content-Type': 'application/octet-stream', 'Content-Length': f.size, 'Content-Disposition': 'attachment', 'Cache-Control': 'private, no-store' }); fs.createReadStream(p).pipe(res); }, ms);
+// Eigener Speicher: Verbrauch gesamt und in diesem Chat
+const mine = (uid, other) => Object.entries(files).filter(([, f]) => f.from === uid && (!other || f.to === other));
+const sum = list => list.reduce((n, [, f]) => n + f.size, 0);
+on('GET', /^\/api\/msg\/storage\/([a-f0-9]+)$/, (q, res, m) => { const here = mine(q.u.id, m[1]);
+  send(res, 200, { used: sum(mine(q.u.id)), quota: QUOTA, n: here.length, bytes: sum(here) }); }, ms);
+// Speicher freigeben: löscht nur die selbst gesendeten Dateien dieses Chats. Die Nachrichten (samt Text) bleiben, markiert als „gone“.
+on('DELETE', /^\/api\/msg\/storage\/([a-f0-9]+)$/, (q, res, m) => {
+  if (!filesReady()) return err(res, 503, 'Der Speicher für Anhänge ist gerade nicht verfügbar. Sag dem Admin Bescheid.');
+  const here = mine(q.u.id, m[1]), freed = sum(here), ids = new Set(here.map(([id]) => id));
+  if (!ids.size) return send(res, 200, { ok: true, n: 0, freed: 0 });
+  const p = convFile(q.u.id, m[1]), l = readJSON(p, []), hit = l.filter(x => x.from === q.u.id && ids.has(x.file));
+  for (const x of hit) { x.gone = true; if (heard[x.id]) delete heard[x.id]; }
+  dropFiles((_, id) => ids.has(id)); if (hit.length) { writeJSON(p, l); writeJSON(HEARD_FILE, heard); }
+  const msgs = hit.map(x => x.id); push(m[1], { type: 'gone', with: q.u.id, ids: msgs }); push(q.u.id, { type: 'gone', with: m[1], ids: msgs });
+  send(res, 200, { ok: true, n: ids.size, freed }); }, ms);
 // Verwaiste Uploads nach einer Stunde, abgelaufene Nachrichten samt Anhang jede Minute entfernen
 setInterval(() => { const now = Date.now(); const gone = new Set();
   for (const f of fs.readdirSync(path.join(DATA, 'msg/conv'))) { if (!f.endsWith('.json')) continue; const p = path.join(DATA, 'msg/conv', f); const l = readJSON(p, []);

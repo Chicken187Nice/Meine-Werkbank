@@ -9,7 +9,7 @@
     const SCHWERE = { blockiert: 'Geht gar nicht', 'stört': 'Stört', kleinigkeit: 'Kleinigkeit' };
     const ART = { bug: 'Bug / Fehler', vorschlag: 'Verbesserungsvorschlag', wunsch: 'Neue Funktion wünschen', frage: 'Frage / Hilfe', sonstiges: 'Sonstiges' };
     const GERAET = { pc: 'PC oder Laptop', handy: 'Handy', tablet: 'Tablet' };
-    let filter = 'aktiv', timer = 0, shown = '', run = 0; // run: veraltete Antworten nach einem Seitenwechsel verwerfen
+    let filter = 'aktiv', timer = 0, shown = '', shownNotes = null, run = 0; // run: veraltete Antworten nach einem Seitenwechsel verwerfen
     const when = t => new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     const chip = s => `<span class="chip tk-s ${s}">${STATUS[s]}</span>`;
     // Neu zeichnen nur bei Änderungen, sonst springt beim Nachladen die Auswahl weg
@@ -70,7 +70,7 @@
 
     // ---------- Ein Ticket mit Chat ----------
     async function ticket(id) {
-      const my = ++run; shown = ''; view.innerHTML = '<div class="faint">Lädt …</div>';
+      const my = ++run; shown = ''; shownNotes = null; view.innerHTML = '<div class="faint">Lädt …</div>';
       let t; try { t = await api(`${base}/${id}`); } catch (e) { if (my === run) fail(e); return; }
       if (my !== run) return;
       const bug = (t.art || 'bug') === 'bug', qa = (l, v) => !v ? '' : `<div><div class="label">${l}</div><p translate="no">${esc(v)}</p></div>`;
@@ -81,13 +81,23 @@
           ${qa(bug ? 'Was ist passiert?' : 'Beschreibung', t.passiert)}${qa('Was hättest du erwartet?', t.erwartet)}${qa('So kann man es nachstellen', t.schritte)}
           ${admin ? `<div><div class="label">Browser</div><p class="faint mono" style="font-size:11px" translate="no">${esc(t.browser)}</p></div>
             <div><div class="label">Status</div><div class="tabs" id="setState">${Object.entries(STATUS).map(([k, l]) => `<button type="button" data-st="${k}">${l}</button>`).join('')}</div></div>
-            <div class="row end"><button type="button" class="ghost sm danger" id="del">Ticket löschen</button></div>` : ''}</section>
+            <div class="stack hide" id="notebox"><div class="label">Interne Notizen (nur für Admins)</div><div class="tk-notes" id="notes"></div>
+              <form id="nof" class="tk-write"><textarea id="not" rows="2" maxlength="2000" required placeholder="Notiz für die Admins …"></textarea><button id="nos">Notiz speichern</button></form></div>
+            <div class="row end"><button type="button" class="ghost sm danger" id="del">Ticket löschen</button></div>
+            <dialog id="doneDlg"><form class="stack" id="df"><h3>Als erledigt markieren</h3><label class="field"><span>Interne Notiz (optional, nur für Admins)</span><textarea id="dn" rows="4" maxlength="2000" placeholder="Zum Beispiel: Woran lag es, was wurde geändert?"></textarea></label>
+              <div class="row end"><button type="button" id="dc">Abbrechen</button><button class="primary" id="dok">Erledigt</button></div></form></dialog>` : ''}</section>
         <section class="panel tk-chat"><div class="label">Nachrichten</div><div class="tk-msgs" id="msgs"></div>
           <form id="mf" class="tk-write"><textarea id="mt" rows="2" maxlength="4000" required placeholder="${admin ? 'Antwort schreiben …' : 'Etwas vergessen? Schreib es hier dazu …'}"></textarea><button class="primary" id="ms">Senden</button></form>
           <p class="faint" style="font-size:12px" id="reopen"></p></section></div>`;
       const paint = x => {
         t = x; $('#state').innerHTML = chip(t.status);
-        if (admin) $$('#setState [data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === t.status));
+        if (admin) {
+          $$('#setState [data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === t.status));
+          const notes = t.notizen || [];
+          $('#notebox').classList.toggle('hide', t.status === 'offen' && !notes.length);
+          const nh = notes.length ? notes.map(n => `<div class="tk-note"><small><b translate="no">${esc(n.von)}</b> <span>${when(n.t)}</span>${n.fertig ? ' <span class="chip">beim Erledigen</span>' : ''}</small><p translate="no">${esc(n.text)}</p></div>`).join('') : '<div class="faint" style="font-size:13px">Noch keine Notizen.</div>';
+          if (nh !== shownNotes) $('#notes').innerHTML = shownNotes = nh;
+        }
         $('#reopen').textContent = !admin && t.status === 'erledigt' ? 'Dieses Ticket ist erledigt. Eine neue Nachricht öffnet es wieder.' : '';
         const box = $('#msgs'), low = box.scrollHeight - box.scrollTop - box.clientHeight < 60, first = !shown;
         const html = t.msgs.length ? t.msgs.map(m => m.status ? `<div class="tk-sys"><span translate="no">${esc(m.von)}</span> · <span>Status: ${STATUS[m.status]}</span> · <span>${when(m.t)}</span></div>`
@@ -104,7 +114,17 @@
       };
       $('#mt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); $('#mf').requestSubmit(); } };
       if (admin) {
-        $('#setState').onclick = async e => { const b = e.target.closest('[data-st]'); if (!b) return; try { const x = await api(`${base}/${id}/status`, { method: 'POST', body: { status: b.dataset.st } }); if (my === run) paint(x); } catch (err) { toast(err.message); } };
+        const setStatus = async body => { try { const x = await api(`${base}/${id}/status`, { method: 'POST', body }); if (my === run) paint(x); return true; } catch (err) { toast(err.message); return false; } };
+        // Vor „Erledigt“ kommt die Frage nach einer Notiz; Abbrechen ändert nichts
+        $('#setState').onclick = e => { const b = e.target.closest('[data-st]'); if (!b || b.dataset.st === t.status) return; if (b.dataset.st !== 'erledigt') return setStatus({ status: b.dataset.st }); $('#dn').value = ''; $('#doneDlg').showModal(); };
+        $('#dc').onclick = () => $('#doneDlg').close();
+        $('#df').onsubmit = async e => { e.preventDefault(); $('#dok').disabled = true; const ok = await setStatus({ status: 'erledigt', notiz: $('#dn').value.trim() }); if (my !== run) return; $('#dok').disabled = false; if (ok) $('#doneDlg').close(); };
+        $('#nof').onsubmit = async e => {
+          e.preventDefault(); const text = $('#not').value.trim(); if (!text) return; $('#nos').disabled = true;
+          try { const x = await api(`${base}/${id}/notiz`, { method: 'POST', body: { text } }); if (my === run) { $('#not').value = ''; paint(x); } }
+          catch (err) { toast('Nicht gespeichert: ' + err.message); }
+          finally { if (my === run) $('#nos').disabled = false; }
+        };
         $('#del').onclick = async () => { if (!confirm('Dieses Ticket mit allen Nachrichten löschen?')) return; try { await api(`${base}/${id}`, { method: 'DELETE' }); location.hash = '#/'; } catch (err) { toast(err.message); } };
       }
       every(5000, async () => { try { const x = await api(`${base}/${id}`); if (my === run) paint(x); } catch (e) { if (my === run && e.status === 404) fail(e); } });
@@ -131,6 +151,9 @@
       .tk-msg.me { align-self: flex-end; background: color-mix(in srgb, var(--acc) 16%, var(--bg2)); border-color: color-mix(in srgb, var(--acc) 40%, transparent); }
       .tk-msg small { color: var(--mute); font-size: 11.5px; } .tk-msg small .chip { font-size: 10px; padding: 0 6px; } .tk-msg p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 3px; font-size: 14px; }
       .tk-sys { align-self: center; color: var(--faint); font-size: 12px; text-align:center; }
+      .tk-notes { display:flex; flex-direction: column; gap: 8px; max-height: 40vh; overflow: auto; }
+      .tk-note { padding: 8px 12px; border-radius: var(--r-sm); border: 1px dashed var(--warn); } .tk-note small { color: var(--mute); font-size: 11.5px; } .tk-note small .chip { font-size: 10px; padding: 0 6px; }
+      #doneDlg { width: min(480px, 94vw); } #doneDlg textarea { width: 100%; }
       .tk-write { display:flex; gap: 8px; align-items: flex-end; } .tk-write textarea { flex: 1; min-height: 56px; }
       @media (max-width: 800px) { .tk-detail { grid-template-columns: minmax(0,1fr); } .tk { flex-wrap: wrap; gap: 8px 12px; } .tk-main { flex-basis: calc(100% - 50px); } }`;
     route();

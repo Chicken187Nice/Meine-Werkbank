@@ -81,7 +81,6 @@ Empfänger nicht erreichbar¦Recipient not reachable¦Destinataire injoignable¦
 Datei zu groß (höchstens 8 MB)¦File too large (8 MB at most)¦Fichier trop volumineux (8 Mo max.)¦Archivo demasiado grande (máx. 8 MB)¦ファイルが大きすぎます（最大8MB）¦文件过大（最大 8 MB）
 Zu viele Uploads, bitte kurz warten¦Too many uploads, please wait a moment¦Trop d'envois, patiente un instant¦Demasiadas subidas, espera un momento¦アップロードが多すぎます。少し待ってください¦上传过于频繁，请稍候
 Leere Datei¦Empty file¦Fichier vide¦Archivo vacío¦空のファイルです¦空文件
-Dein Speicher für Anhänge ist voll. Lösch alte Nachrichten mit Dateien.¦Your attachment storage is full. Delete old messages with files.¦Ton espace pour les pièces jointes est plein. Supprime d'anciens messages avec fichiers.¦Tu espacio para adjuntos está lleno. Borra mensajes antiguos con archivos.¦添付ファイルの容量がいっぱいです。ファイル付きの古いメッセージを削除してください。¦附件存储已满。请删除带文件的旧消息。
 Datei nicht gefunden¦File not found¦Fichier introuvable¦Archivo no encontrado¦ファイルが見つかりません¦未找到文件
 Ungültige Nachricht¦Invalid message¦Message non valide¦Mensaje no válido¦メッセージが無効です¦消息无效
 Anhang ungültig¦Invalid attachment¦Pièce jointe non valide¦Adjunto no válido¦添付ファイルが無効です¦附件无效

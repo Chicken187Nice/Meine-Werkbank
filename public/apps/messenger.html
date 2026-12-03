@@ -42,6 +42,7 @@
   .me .heard { background: rgba(255,255,255,.88); box-shadow: 0 0 0 1px rgba(0,0,0,.12); } /* auf der eigenen Blase hat sie dieselbe Farbe wie der Balken */
   .heard i { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 3px; transition: width .4s linear; }
   .att audio { display:block; width: 260px; max-width: 100%; margin-bottom: 4px; }
+  .storage { display:flex; flex-wrap:wrap; gap: 8px; align-items:center; padding: 4px 12px; font-size: 12px; } .storage.hide { display:none; }
   .att .file { display:inline-flex; gap: 8px; align-items:center; border: 1px solid currentColor; background: transparent; color: inherit; margin-bottom: 4px; max-width: 100%; } .att .file span { overflow:hidden; text-overflow: ellipsis; }
   .reacts { display:flex; gap: 4px; margin-top: -4px; padding: 0 6px; flex-wrap: wrap; position: relative; } .reacts button { padding: 1px 7px; border-radius: 99px; font-size: 13px; background: var(--bg2); } .reacts button.mine { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, var(--bg2)); }
   .tools { position:absolute; top: -16px; right: 4px; display:none; gap: 2px; padding: 3px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 10px; z-index: 3; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6); white-space: nowrap; }
@@ -184,7 +185,7 @@ const safeName = n => String(n || 'datei').replace(/[\x00-\x1f\x7f-\x9f\/\\:*?"<
 const RISKY = new Set(('exe msi msix msp appx bat cmd com scr pif cpl ps1 psm1 vbs vbe js jse mjs wsf wsh hta jar class sh bash zsh run bin appimage deb rpm flatpakref snap apk aab ipa dmg pkg app command desktop py pyw rb pl php lnk url reg inf scf gadget msc dll sys iso img vhd vhdx ' +
   'docm dotm xlsm xltm xlam xlsb xll pptm potm ppam ppsm one html htm xhtml shtml mht mhtml svg chm zip rar 7z tar gz tgz bz2 xz cab').split(' '));
 const risky = name => { const parts = safeName(name).toLowerCase().split('.'); return parts.length < 2 || RISKY.has(parts.pop().trim()); };
-const sizeText = n => n >= 1048576 ? (n / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB';
+const sizeText = n => n >= 1073741824 ? (n / 1073741824).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' GB' : n >= 1048576 ? (n / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB';
 const mimeOf = f => String(f.mime || '').split(';')[0].toLowerCase();
 async function upload(file, to) {
   const bytes = await file.blob.arrayBuffer(), key = await S.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']), iv = rand(12);
@@ -260,13 +261,14 @@ async function openConv(id) {
   $('#pane').innerHTML = `<div class="pane-h"><button class="ghost icon back" data-act="back" aria-label="Zurück">←</button><span class="av">${esc(sel.name[0].toUpperCase())}</span><div class="grow"><b>${esc(sel.name)}</b><div id="sub" class="mute" style="font-size:12px"></div></div>
     <button class="sm ghost" data-act="find" title="Im Chat suchen" aria-label="Im Chat suchen">${IC.find}</button>${sel.pub ? `<button class="sm ${sel.changed ? 'danger' : ''}" id="fp" title="Sicherheitsnummer prüfen">${IC.shield}<span class="${sel.changed ? '' : 'long'}">${sel.changed ? '⚠ Schlüssel prüfen' : 'Sicherheitsnummer'}</span></button>` : ''}
     <select id="ttl" class="sm" style="width:auto" title="Selbstzerstörung"><option value="0">∞ bleibt</option><option value="3600000">1 Stunde</option><option value="86400000">24 Stunden</option><option value="604800000">7 Tage</option></select></div>
+    <div class="storage hide" id="storage"><span class="grow mute" id="storageText"></span><button type="button" class="sm ghost" data-act="free" id="freeBtn">Meine Dateien hier löschen</button></div>
     <div class="findbar hide" id="findbar"><input id="findIn" type="search" placeholder="In diesem Chat suchen"><span class="faint mono" style="font-size:12px;white-space:nowrap" id="findN"></span></div>
     <div class="msgs" id="msgs"><div class="faint" style="margin:auto">Entschlüssle …</div></div><div id="banners"></div>
     <form class="composer" id="cf"><div class="emoji hide" id="emoji">${EMOJI.map(e => `<button type="button" data-emo="${e}">${e}</button>`).join('')}</div>
       <button type="button" class="ghost icon" data-act="attach" title="Datei oder Bild anhängen" aria-label="Anhängen" ${dis}>${IC.clip}</button><button type="button" class="ghost icon" data-act="emoji" title="Emoji" aria-label="Emoji" ${dis}>${IC.smile}</button>
       <textarea id="txt" rows="1" placeholder="${sel.pub ? 'Nachricht …' : 'Noch nicht möglich'}" ${dis} maxlength="8000"></textarea>
       <button type="button" class="ghost icon" data-act="mic" title="Sprachnachricht aufnehmen" aria-label="Sprachnachricht" ${dis}>${IC.mic}</button><button class="primary" ${dis}>Senden</button></form>`;
-  headline();
+  headline(); loadStorage();
   $('#ttl').value = prefs.ttl?.[id] || '0'; $('#ttl').onchange = e => { prefs.ttl = { ...(prefs.ttl || {}), [id]: e.target.value }; Store.set('messenger', prefs); };
   if ($('#fp')) $('#fp').onclick = showFp;
   $('#txt').value = drafts[id] || ''; grow();
@@ -283,6 +285,20 @@ async function openConv(id) {
 function grow() { const t = $('#txt'); if (!t) return; t.style.height = '42px'; t.style.height = Math.min(160, t.scrollHeight + 2) + 'px'; }
 
 // Aus allen Nachrichten die sichtbare Ansicht bauen: Bearbeitungen und Reaktionen gehören zu ihrer Zielnachricht
+// Eigener Speicher für Anhänge: Anzeige und Freigeben (nur die selbst gesendeten Dateien dieses Chats)
+let storage = null;
+async function loadStorage() {
+  const id = sel?.id; if (!id) return; const s = await api('/api/msg/storage/' + id).catch(() => null); if (!s || sel?.id !== id || !$('#storage')) return;
+  storage = s; $('#storage').classList.remove('hide');
+  $('#storageText').textContent = `${tr('Dein Speicher')}: ${s.used ? sizeText(s.used) : '0 kB'} / ${sizeText(s.quota)} · ${tr('in diesem Chat')}: ${s.bytes ? sizeText(s.bytes) : '0 kB'}`;
+  $('#freeBtn').disabled = !s.n;
+}
+async function freeStorage() {
+  const id = sel?.id; if (!id || !storage?.n) return;
+  if (!confirm(`${tr('Alle Dateien löschen, die du in diesem Chat gesendet hast?')}\n${storage.n} × · ${sizeText(storage.bytes)}\n${tr('Sie verschwinden für beide. Texte bleiben. Das lässt sich nicht rückgängig machen.')}`)) return;
+  try { const r = await api('/api/msg/storage/' + id, { method: 'DELETE' }); toast(`${tr('Freigegeben')}: ${sizeText(r.freed)}`); } catch (err) { toast(err.message); }
+  loadStorage();
+}
 function build() {
   const now = Date.now(), alive = conv.filter(m => !m.ttl || m.ts + m.ttl > now).sort((a, b) => a.ts - b.ts), map = new Map();
   for (const m of alive) { const p = m.dec.p; if (m.dec.ok && (p.edit || p.react)) continue; map.set(ref(m), { m, p, text: String(p.t || ''), edited: false, reacts: new Map() }); }
@@ -326,7 +342,7 @@ function drawMsgs(stick = true) {
     const quote = v.p.re ? `<button type="button" class="quote" data-jump="${esc(v.p.re)}"><b>${view.has(v.p.re) ? esc(who(view.get(v.p.re).m.from)) : ''}</b><span ${view.get(v.p.re)?.p.file ? '' : 'translate="no"'}>${esc(preview(view.get(v.p.re)).slice(0, 120))}</span></button>` : '';
     return sep + `<div class="mw ${mine ? 'me' : 'them'} ${hit ? 'hit' : ''} ${open === key ? 'act' : ''}" data-ref="${esc(key)}">
       <div class="tools">${m.dec.ok ? QUICK.slice(0, 4).map(e => `<button type="button" data-react="${e}" title="Reagieren">${e}</button>`).join('') + `<button type="button" data-act="more" title="Weitere Reaktionen">＋</button><button type="button" data-act="reply" title="Antworten">↩</button>${v.text ? '<button type="button" data-act="copy" title="Kopieren">⧉</button>' : ''}${mine && !v.p.file ? '<button type="button" data-act="edit" title="Bearbeiten">✎</button>' : ''}` : ''}${mine ? '<button type="button" data-act="del" title="Für beide löschen">✕</button>' : ''}</div>
-      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? attachment(v.p.file) + (v.p.file.voice ? heardBar(m.id) : '') : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? ticks(m.ts) : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
+      <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? m.gone ? `<div class="att" style="font-size:12px;opacity:.7">${IC.file} <span>Datei gelöscht</span></div>` : attachment(v.p.file) + (v.p.file.voice ? heardBar(m.id) : '') : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? ticks(m.ts) : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
       ${Object.keys(counts).length ? `<div class="reacts">${Object.entries(counts).map(([e, c]) => `<button type="button" data-react="${esc(e)}" class="${c.mine ? 'mine' : ''}">${esc(e)}${c.n > 1 ? ' ' + c.n : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('') || '<div class="empty" style="margin:auto;border:0">Noch keine Nachrichten. Sag Hallo.</div>';
   for (const el of $$('[data-media]', box)) { const old = media.get(el.dataset.media); if (old) { el.replaceWith(old); continue; } loadMedia(el); }
   if ($('#findN')) $('#findN').textContent = findTerm ? hits + ' Treffer' : '';
@@ -407,9 +423,11 @@ function connect() {
       const c = contacts.find(x => x.id === other);
       if (sel && other === sel.id) { const my = convSeq, dec = await decryptMsg(m, sel); if (my !== convSeq || !keys || conv.some(x => x.id === m.id)) return; conv.push({ ...m, dec }); drawMsgs(m.from === me.id); headline(); }
       if (c && !m.quiet) { c.last = m.ts; c.lastFrom = m.from; if (m.from === other && !(sel?.id === other && !document.hidden && document.hasFocus())) c.unread++; }
+      if (sel?.id === other && m.file) loadStorage();
       if (sel?.id === other && document.hasFocus()) markRead(); drawContacts(); if (!c) loadContacts();
       if (m.from !== me.id && !m.quiet && document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(tr('Neue Nachricht'), { body: tr('Von ' + (c?.name || '…') + ' (Inhalt verschlüsselt)') }); }
-    if (ev.type === 'del') { const gone = conv.find(m => m.id === ev.id); if (gone) { conv = conv.filter(m => m !== gone); if (reply === ref(gone) || editing === ref(gone)) cancelBanner(); drawMsgs(false); } loadContacts(); }
+    if (ev.type === 'del') { const gone = conv.find(m => m.id === ev.id); if (gone) { conv = conv.filter(m => m !== gone); if (reply === ref(gone) || editing === ref(gone)) cancelBanner(); drawMsgs(false); } loadContacts(); loadStorage(); }
+    if (ev.type === 'gone' && sel?.id === ev.with) { for (const m of conv) if (ev.ids.includes(m.id)) { m.gone = true; const f = m.dec.p.file, u = f && blobs.get(f.id); if (u) { u.then(x => URL.revokeObjectURL(x)).catch(() => {}); blobs.delete(f.id); } } $('#zoomImg').removeAttribute('src'); $('#zoomDlg').close(); drawMsgs(false); loadStorage(); }
     if (ev.type === 'typing') { typingFrom[ev.from] = Date.now() + 5000; drawContacts(); headline(); setTimeout(() => { drawContacts(); headline(); }, 5100); }
     if (ev.type === 'read' && sel?.id === ev.from) { peerRead = Math.max(peerRead, ev.ts); drawMsgs(false); }
     if (ev.type === 'heard' && sel?.id === ev.from) setHeard(ev.msg, ev.f);
@@ -442,6 +460,7 @@ document.addEventListener('click', async e => {
   else if (act === 'more') { const box = $('#emoji'); box.dataset.for = key; box.classList.remove('hide'); }
   else if (act === 'mic') startRec(); else if (act === 'recStop') stopRec(false); else if (act === 'recSend') stopRec(true);
   else if (act === 'cancel') cancelBanner();
+  else if (act === 'free') freeStorage();
   else if (act === 'reply' && v) { reply = key; if (editing) { editing = null; $('#txt').value = ''; } banners(); $('#txt').focus(); }
   else if (act === 'edit' && v) { editing = key; reply = pending = null; $('#txt').value = v.text; grow(); banners(); $('#txt').focus(); }
   else if (act === 'copy' && v) navigator.clipboard.writeText(v.text).then(() => toast('Kopiert'), () => toast('Kopieren nicht erlaubt'));

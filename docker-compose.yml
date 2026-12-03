@@ -10,6 +10,8 @@ services:
       - "${WB_HTTPS_BIND:-0.0.0.0}:${WB_HTTPS_PORT:-8443}:8443"   # verschlüsselt (HTTPS) für Handy/anderen PC im Heimnetz (nur IPv4, damit die echte IP ankommt)
     volumes:
       - werkbank-daten:/data    # Nutzer, Einstellungen, verschlüsselte Nachrichten
+      # Messenger-Anhänge: ohne Angabe ein eigenes Volume, mit WB_MSG_HOST_DIR in .env ein Ordner auf einem anderen Laufwerk
+      - ${WB_MSG_HOST_DIR:-werkbank-anhaenge}:/anhaenge
       - ./geo:/geo:ro             # Weltkarte: lokale IP-Ortsdatenbank (optional, siehe README)
       - ./status:/hoststatus:ro # Serverdaten vom Sammler (host/sammeln.py), nur lesend. Kein Docker-Socket im Container.
     environment:
@@ -40,8 +42,11 @@ services:
       # Spracheingabe beim KI-Assistenten (Dienst "whisper" unten)
       - WB_STT_URL=${WB_STT_URL:-http://whisper:8080}
       # Messenger-Anhänge: Grenze je Konto und für alle zusammen (MB). Unter 2 GB freiem Platz wird nichts mehr angenommen.
-      - WB_MSG_QUOTA_MB=${WB_MSG_QUOTA_MB:-300}
-      - WB_MSG_TOTAL_MB=${WB_MSG_TOTAL_MB:-2000}
+      - WB_MSG_QUOTA_MB=${WB_MSG_QUOTA_MB:-10240}
+      - WB_MSG_TOTAL_MB=${WB_MSG_TOTAL_MB:-200000}
+      - WB_MSG_DIR=/anhaenge
+      # 1 = nur schreiben, wenn im Ordner die Datei .werkbank-anhaenge liegt (Schutz, falls das Laufwerk fehlt)
+      - WB_MSG_MARKER=${WB_MSG_MARKER:-0}
     networks: [default, sprache]
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -125,6 +130,7 @@ networks:
 
 volumes:
   werkbank-daten:
+  werkbank-anhaenge:
   caddy-daten:
   ollama-modelle:
   whisper-modelle:

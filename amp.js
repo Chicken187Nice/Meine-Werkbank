@@ -1,5 +1,5 @@
-// AMP (CubeCoders, Spielserver) in der Werkbank, nur für Admins. Der Browser spricht nur mit der Werkbank:
-// - Jeder Admin meldet sich einmal mit seinem eigenen AMP-Konto an. Gespeichert wird nur das „Angemeldet bleiben“-Token,
+// AMP (CubeCoders, Spielserver) in der Werkbank, nur mit Freigabe. Der Browser spricht nur mit der Werkbank:
+// - Jeder Nutzer meldet sich einmal mit seinem eigenen AMP-Konto an. Gespeichert wird nur das „Angemeldet bleiben“-Token,
 //   auf dem Server, außerhalb der Nutzerdaten. Es wird nie an den Browser geschickt. Passwort und Code werden nicht gespeichert.
 // - Erreichbar sind nur die hier aufgezählten Funktionen: Instanzen ansehen, starten, stoppen, neu starten, Konsole.
 //   Anlegen, Löschen, Dateien, Konten und Einstellungen bleiben in AMP selbst.
@@ -112,11 +112,11 @@ module.exports = ({ on, send, err, json, DATA, log, ipOf, lockLeft, recordFail, 
   // Nur Instanzen, die AMP diesem Konto selbst nennt
   async function find(uid, iid) { const x = (await instances(uid)).find(i => i.id === iid); if (!x) throw new AmpError(404, 'Diese Instanz gibt es nicht'); return x; }
 
-  // Alle Routen: nur Admins mit der Kachel, Fehler einheitlich melden
+  // Alle Routen: nur Konten mit der Kachel, Fehler einheitlich melden
   const route = (method, re, fn) => on(method, re, async (q, res, m) => {
     try { await fn(q, res, m); }
     catch (e) { if (!(e instanceof AmpError)) throw e; if (!res.headersSent) send(res, e.status, { error: e.message, ...e.extra }); }
-  }, { app: 'amp', admin: true });
+  }, { app: 'amp' });
 
   // ---------- Verbinden ----------
   route('GET', /^\/api\/amp\/status$/, async (q, res) => {

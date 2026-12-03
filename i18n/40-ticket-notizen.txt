@@ -1,0 +1,11 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Tickets: interne Notizen (03.12.2026)
+Interne Notizen (nur für Admins)¦Internal notes (admins only)¦Notes internes (administrateurs uniquement)¦Notas internas (solo administradores)¦内部メモ（管理者のみ）¦内部备注（仅管理员）
+Notiz für die Admins …¦Note for the admins …¦Note pour les administrateurs …¦Nota para los administradores …¦管理者向けのメモ…¦给管理员的备注…
+Notiz speichern¦Save note¦Enregistrer la note¦Guardar nota¦メモを保存¦保存备注
+Als erledigt markieren¦Mark as done¦Marquer comme terminé¦Marcar como resuelto¦完了にする¦标记为已完成
+Interne Notiz (optional, nur für Admins)¦Internal note (optional, admins only)¦Note interne (facultative, administrateurs uniquement)¦Nota interna (opcional, solo administradores)¦内部メモ（任意、管理者のみ）¦内部备注（可选，仅管理员）
+Zum Beispiel: Woran lag es, was wurde geändert?¦For example: What was the cause, what was changed?¦Par exemple : quelle était la cause, qu’est-ce qui a changé ?¦Por ejemplo: ¿cuál fue la causa, qué se cambió?¦例：原因は何で、何を変更したか¦例如：原因是什么，改了什么？
+beim Erledigen¦on completion¦à la clôture¦al resolver¦完了時¦完成时
+Noch keine Notizen.¦No notes yet.¦Pas encore de notes.¦Aún no hay notas.¦メモはまだありません。¦还没有备注。
+Die Notiz ist leer¦The note is empty¦La note est vide¦La nota está vacía¦メモが空です¦备注为空
