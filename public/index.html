@@ -408,6 +408,7 @@ function tiles() {
     const blocks = names.map((n, i) => [n, l.filter(a => a.s === n || (!i && !names.includes(a.s)))]); // Kacheln ohne passende Unterkategorie landen in der ersten
     return `<div class="subs">${blocks.filter(([, x]) => x.length || arranging).map(([n, x]) => box(n, x)).join('')}</div>`; };
   const section = (g, label, desc, color, l, fold) => `<section class="sec${fold ? ' foldable' : ''}${fold && p.closed.includes(g) ? ' closed' : ''}" data-g="${esc(g)}" style="--g:${color}"><div class="sec-h"${fold ? ` role="button" tabindex="0" aria-expanded="${!p.closed.includes(g)}"` : ''}><h2 style="--g:${color}"><i></i>${esc(label)}</h2><span>${esc(desc)}</span></div>${subs(g, l)}</section>`;
+  $('#groups').style.paddingBottom = '';
   $('#groups').innerHTML = (p.groupMode === 'eins'
     ? (all.length ? section('*', 'Alle Kacheln', '', 'var(--acc)', sortTiles(groupList().flatMap(inGroup)), false) : '')
     : groupList().map(g => { const l = inGroup(g); return l.length || (arranging && GROUPS[g]) ? section(g, WB.groupLabel(g), GROUPS[g]?.d || '', gc(g), sortTiles(l), p.foldable && !arranging) : ''; }).join(''))
@@ -456,10 +457,21 @@ document.addEventListener('click', e => { const mu = e.target.closest('[data-mut
   const sh = e.target.closest('[data-shift]'); if (sh) { e.preventDefault(); e.stopPropagation(); const t = sh.closest('.tile'), box = t.parentElement, step = +sh.dataset.shift;
     const others = [...box.children].filter(x => !x.classList.contains('off')), other = others[others.indexOf(t) + step]; if (!other) return;
     box.insertBefore(t, step < 0 ? other : other.nextSibling); saveArrangement(box); return; }
-  const head = e.target.closest('.sec.foldable .sec-h'); if (head && !arranging) { const g = head.parentElement.dataset.g, c = P().closed; WB.setPrefs({ closed: c.includes(g) ? c.filter(x => x !== g) : [...c, g] }); return; }
+  const head = e.target.closest('.sec.foldable .sec-h'); if (head && !arranging) { fold(head); return; }
   const t = e.target.closest('a.tile'); if (t) { if (arranging) { e.preventDefault(); return; } used(t.dataset.id); }
 });
 document.addEventListener('keydown', e => { const h = e.target.closest?.('.sec.foldable .sec-h'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); h.click(); } });
+// Ein- und ausklappen, ohne die Kacheln neu aufzubauen: Die angeklickte Überschrift bleibt, wo sie ist
+function fold(head) {
+  const sec = head.parentElement, g = sec.dataset.g, top = head.getBoundingClientRect().top, closed = sec.classList.toggle('closed'), rest = P().closed.filter(x => x !== g), box = $('#groups');
+  head.setAttribute('aria-expanded', !closed);
+  WB.setPrefs({ closed: closed ? [...rest, g] : rest }); tileLook = lookOf();
+  box.style.paddingBottom = '';
+  const moved = head.getBoundingClientRect().top - top; if (Math.abs(moved) < 1) return;
+  // Wird die Seite dabei zu kurz, um stehen zu bleiben: unten so lange Platz lassen
+  if (moved > 0) box.style.paddingBottom = Math.ceil(moved / (+document.documentElement.style.getPropertyValue('--wb-z') || 1)) + 'px';
+  scrollBy({ top: moved, behavior: 'instant' });
+}
 // Nutzung merken (für „Zuletzt benutzt“ und „Meistgenutzt“)
 function used(id) { const u = hub.usage?.[id] || { n: 0 }; hub.usage = { ...(hub.usage || {}), [id]: { n: u.n + 1, t: Date.now() } }; Store.set('hub', hub); }
 
