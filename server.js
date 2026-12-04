@@ -823,7 +823,10 @@ on('GET', /^\/api\/data\/([a-z0-9_-]{1,40})$/, (q, res, m) => { const a = keyApp
 on('PUT', /^\/api\/data\/([a-z0-9_-]{1,40})$/, async (q, res, m) => { const a = keyApp(m[1]); if (!a || (a !== true && !canApp(q.u, a))) return err(res, 403, 'Kein Zugriff');
   const v = await json(q.req), seen = q.req.headers['x-wb-stand'];
   if (seen !== undefined && !(Number(seen) >= standOf(q.u.id, m[1]))) return err(res, 409, 'Diese Seite war nicht mehr aktuell', { hint: 'Inzwischen wurde über den KI-Assistenten etwas eingetragen.' });
-  writeJSON(path.join(userDir(q.u.id), m[1] + '.json'), v); send(res, 200, { ok: true }); });
+  const before = m[1] === 'messenger' ? msgPrefs(q.u.id).lastRead || {} : null;
+  writeJSON(path.join(userDir(q.u.id), m[1] + '.json'), v); send(res, 200, { ok: true });
+  // Auf einem Gerät gelesen: den eigenen anderen Geräten melden, damit deren Meldung verschwindet (unabhängig von Lesebestätigungen)
+  if (before) for (const [from, ts] of Object.entries(v?.lastRead || {})) if (+ts > (+before[from] || 0)) push(q.u.id, { type: 'seen', with: from, ts: +ts }); });
 on('GET', /^\/api\/backup$/, (q, res) => { const out = {}; const d = userDir(q.u.id); if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) if (f.endsWith('.json')) out[f.slice(0, -5)] = readJSON(path.join(d, f), null);
   res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="werkbank-${q.u.name}.json"`, ...SEC }); res.end(JSON.stringify(out, null, 1)); });
 on('POST', /^\/api\/backup$/, async (q, res) => { const o = await json(q.req); let n = 0; for (const [k, v] of Object.entries(o)) { const a = keyApp(k); if (a && (a === true || canApp(q.u, a))) { writeJSON(path.join(userDir(q.u.id), k + '.json'), v); n++; } } send(res, 200, { ok: true, restored: n }); });
@@ -1179,10 +1182,12 @@ on('GET', /^\/api\/msg\/stream$/, (q, res) => {
 // wird einmal je Absender nachgemeldet – nur Absender und Zeit, kein Inhalt
 function catchUp(me, res, since) {
   const now = Date.now(), seen = msgPrefs(me.id).lastRead || {}, send1 = ev => res.write('data: ' + JSON.stringify(ev) + '\n\n');
+  // erst, was inzwischen anderswo gelesen wurde, dann das noch Ungelesene
+  for (const [from, ts] of Object.entries(seen)) if (+ts > 0) send1({ type: 'seen', with: from, ts: +ts });
   if (since > 0) for (const u of users) {
     if (u.id === me.id || !reachable(u)) continue;
     const m = readJSON(convFile(me.id, u.id), []).filter(x => x.from === u.id && !x.quiet && x.at > since && x.ts > (+seen[u.id] || 0) && (!x.ttl || x.ts + x.ttl > now)).pop();
-    if (m) send1({ type: 'msg', msg: { from: u.id, to: me.id, at: m.at }, von: shownName(u) });
+    if (m) send1({ type: 'msg', msg: { from: u.id, to: me.id, ts: m.ts, at: m.at }, von: shownName(u) });
   }
   send1({ type: 'stand', at: now });
 }

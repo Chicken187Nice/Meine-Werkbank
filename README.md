@@ -43,7 +43,7 @@ A standalone desktop program with its own built-in browser (Electron) that shows
 
 ### Android app
 
-A small native app (Java, no Google services) with a built-in browser showing your Werkbank. A foreground service keeps a connection to your server and shows notifications for new messages, also after a reboot; messages that arrived while the phone was offline are reported on reconnect. Notifications work while you are signed in (choose “Stay signed in”). Decrypted attachments are saved to *Downloads*. Requires Android 10 or newer.
+A small native app (Java, no Google services) with a built-in browser showing your Werkbank. A foreground service keeps a connection to your server and shows notifications for new messages, also after a reboot; messages that arrived while the phone was offline are reported on reconnect. A dead connection is replaced when the app is opened and by a periodic alarm in standby (about every 9 minutes at most), notifications disappear once the message has been read on another device, and the app points to the right Android setting if battery or data saving would delay notifications. Notifications work while you are signed in (choose “Stay signed in”). Decrypted attachments are saved to *Downloads*. Requires Android 10 or newer.
 
 Build: Android SDK (`platforms;android-35`, `build-tools;35.0.0`) in `ANDROID_SDK`, then `bash android/bauen.sh [https://your-address]`. No Gradle. The signing key is created in `~/.config/werkbank/` on the first build: **keep a copy**, updates can only be installed over the app if signed with the same key.
 

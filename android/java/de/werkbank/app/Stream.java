@@ -11,7 +11,11 @@ import org.json.JSONObject;
 public class Stream {
     public interface Listener {
         void connected();
-        void message(String fromId, String fromName);
+        void message(String fromId, String fromName, long ts);
+        /** Auf einem eigenen Gerät gelesen: alles von diesem Absender bis zum Zeitstempel. */
+        void read(String fromId, long ts);
+        /** Irgendetwas kam an: die Verbindung lebt (der Server meldet sich alle 25 Sekunden). */
+        void alive();
         /** Serverzeit, bis zu der alles gemeldet ist (zum Nachholen nach einer Unterbrechung). */
         void seen(long at);
     }
@@ -35,6 +39,7 @@ public class Stream {
             listener.connected();
             BufferedReader in = new BufferedReader(new InputStreamReader(c.getInputStream(), "UTF-8"));
             for (String line = in.readLine(); line != null; line = in.readLine()) {
+                listener.alive();
                 if (line.startsWith("data: ")) handle(line.substring(6), listener);
             }
             return 200;
@@ -48,9 +53,10 @@ public class Stream {
         try {
             JSONObject event = new JSONObject(json);
             if ("stand".equals(event.optString("type"))) listener.seen(event.getLong("at"));
+            if ("seen".equals(event.optString("type"))) listener.read(event.getString("with"), event.getLong("ts"));
             if (!"msg".equals(event.optString("type")) || !event.has("von")) return; // „von“ steht nur beim Empfänger
             JSONObject message = event.getJSONObject("msg");
-            if (!message.optBoolean("quiet")) listener.message(message.getString("from"), event.getString("von")); // quiet: Reaktionen, Bearbeitungen
+            if (!message.optBoolean("quiet")) listener.message(message.getString("from"), event.getString("von"), message.optLong("ts")); // quiet: Reaktionen, Bearbeitungen
             if (message.has("at")) listener.seen(message.getLong("at"));
         } catch (Exception ignored) {
             // unbekannte oder kaputte Zeile

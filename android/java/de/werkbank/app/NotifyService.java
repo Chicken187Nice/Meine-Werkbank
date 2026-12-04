@@ -1,5 +1,6 @@
 package de.werkbank.app;
 
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -7,6 +8,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -14,6 +16,8 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
+import android.os.PowerManager;
+import android.os.SystemClock;
 import android.util.Log;
 import android.webkit.CookieManager;
 import java.io.IOException;
@@ -28,9 +32,15 @@ import org.json.JSONObject;
 /** Läuft im Hintergrund, hält die Verbindung zur Werkbank und zeigt neue Nachrichten an. Ohne Dienste von Google. */
 public class NotifyService extends Service {
     private static final String TAG = "Werkbank";
-    private final Stream stream = new Stream();
+    // Neu verbinden ersetzt den Arbeits-Thread: So hängt nichts an einer toten Verbindung fest.
+    private static volatile NotifyService instance;
+    private static final long STALE_OPEN = 35000, STALE_ALARM = 60000, ALARM_EVERY = 9 * 60000L;
     private final Object pause = new Object();
     private volatile boolean running;
+    private volatile int waitingGen = -1; // dieser Arbeits-Thread wartet auf den nächsten Versuch
+    private volatile int generation;
+    private volatile long heardAt; // elapsedRealtime: zählt auch den Schlaf mit
+    private Stream stream;
     private Thread worker;
     private ConnectivityManager.NetworkCallback network;
 
@@ -109,8 +119,21 @@ public class NotifyService extends Service {
         return PendingIntent.getActivity(context, code, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
-    static void show(Context context, String fromId, String fromName) {
+    private static SharedPreferences shown(Context context) { // Absender -> Zeitstempel der gemeldeten Nachricht
+        return context.getSharedPreferences("gemeldet", Context.MODE_PRIVATE);
+    }
+
+    /** Anderswo gelesen: die Meldung verschwindet, sofern nichts Neueres darin steht. */
+    static void read(Context context, String fromId, long ts) {
+        long at = shown(context).getLong(fromId, -1);
+        if (at < 0 || ts < at) return;
+        shown(context).edit().remove(fromId).apply();
+        context.getSystemService(NotificationManager.class).cancel("msg-" + fromId, 2);
+    }
+
+    static void show(Context context, String fromId, String fromName, long ts) {
         channels(context);
+        shown(context).edit().putLong(fromId, Math.max(ts, shown(context).getLong(fromId, 0))).apply();
         String title = App.prefs(context).getString("title", "Neue Nachricht");
         String hint = App.prefs(context).getString("hint", "Inhalt verschlüsselt");
         Notification n = new Notification.Builder(context, "nachrichten").setSmallIcon(R.drawable.ic_stat).setContentTitle(title)
@@ -146,39 +169,84 @@ public class NotifyService extends Service {
         }
         if (worker == null) {
             running = true;
-            worker = new Thread(this::run, "werkbank-stream");
-            worker.start();
+            instance = this;
+            restart();
             network = new ConnectivityManager.NetworkCallback() {
                 @Override
                 public void onAvailable(Network net) {
-                    wake();
+                    check(STALE_OPEN);
                 }
             };
             getSystemService(ConnectivityManager.class).registerDefaultNetworkCallback(network);
         } else {
-            wake(); // z. B. nach dem Anmelden sofort neu versuchen
+            check(STALE_OPEN); // App geöffnet oder angemeldet: tote Verbindung ersetzen, Wartezeit abbrechen
         }
+        schedule(this);
         return START_STICKY;
     }
 
-    private void wake() {
-        synchronized (pause) {
-            pause.notifyAll();
+    private static PendingIntent alarm(Context context) {
+        return PendingIntent.getBroadcast(context, 5, new Intent(context, AlarmReceiver.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    /** Wecker, der auch im Tiefschlaf kommt (Android lässt dann höchstens etwa alle 9 Minuten einen zu). */
+    static void schedule(Context context) {
+        context.getSystemService(AlarmManager.class).setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + ALARM_EVERY, alarm(context));
+    }
+
+    static void alarmed(Context context) {
+        if (!App.prefs(context).getBoolean("notify", false)) return;
+        schedule(context);
+        NotifyService service = instance;
+        if (service != null) service.check(STALE_ALARM);
+        else App.startService(context); // von Android beendet: neu starten
+    }
+
+    /** Verbindung zu lange still: ersetzen. Wartet der Dienst gerade auf den nächsten Versuch: sofort versuchen. */
+    private synchronized void check(long stale) {
+        if (!running) return;
+        timer.post(updates);
+        boolean waiting = waitingGen == generation;
+        if (waiting || SystemClock.elapsedRealtime() - heardAt > stale) {
+            Log.i(TAG, waiting ? "sofort neu versuchen" : "Verbindung still, neu verbinden");
+            restart();
         }
     }
 
-    private void run() {
+    private synchronized void restart() {
+        final Stream old = stream;
+        if (worker != null) worker.interrupt();
+        if (old != null) new Thread(old::close).start();
+        final int mine = ++generation;
+        final Stream next = new Stream();
+        stream = next;
+        heardAt = SystemClock.elapsedRealtime();
+        worker = new Thread(() -> run(next, mine), "werkbank-stream");
+        worker.start();
+    }
+
+    private boolean current(int mine) {
+        return running && mine == generation;
+    }
+
+    private void run(Stream stream, int mine) {
+        // kurz wach bleiben, bis die Verbindung steht
+        PowerManager.WakeLock awake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "werkbank:verbinden");
+        awake.setReferenceCounted(false);
         long delay = 5000;
-        while (running) {
+        while (current(mine)) {
             final boolean[] connected = {false};
             int status = 0;
             try {
+                awake.acquire(20000);
+                heardAt = SystemClock.elapsedRealtime();
                 String base = App.base(this);
                 String cookie = CookieManager.getInstance().getCookie(base);
                 if (cookie == null || !cookie.contains("wb_s=")) status = 401;
                 else status = stream.listen(base, cookie, App.prefs(this).getLong("since", 0), new Stream.Listener() {
                     @Override
                     public void connected() {
+                        if (!current(mine)) return;
                         connected[0] = true;
                         Log.i(TAG, "verbunden");
                         App.prefs(NotifyService.this).edit().putBoolean("signedIn", true).apply();
@@ -187,19 +255,31 @@ public class NotifyService extends Service {
                     }
 
                     @Override
-                    public void seen(long at) {
-                        if (at > App.prefs(NotifyService.this).getLong("since", 0)) App.prefs(NotifyService.this).edit().putLong("since", at).apply();
+                    public void alive() {
+                        if (current(mine)) heardAt = SystemClock.elapsedRealtime();
                     }
 
                     @Override
-                    public void message(String fromId, String fromName) {
-                        if (!MainActivity.messengerVisible) show(NotifyService.this, fromId, fromName);
+                    public void seen(long at) {
+                        if (current(mine) && at > App.prefs(NotifyService.this).getLong("since", 0)) App.prefs(NotifyService.this).edit().putLong("since", at).apply();
+                    }
+
+                    @Override
+                    public void message(String fromId, String fromName, long ts) {
+                        if (current(mine) && !MainActivity.messengerVisible) show(NotifyService.this, fromId, fromName, ts);
+                    }
+
+                    @Override
+                    public void read(String fromId, long ts) {
+                        if (current(mine)) NotifyService.read(NotifyService.this, fromId, ts);
                     }
                 });
             } catch (Exception e) {
                 Log.i(TAG, "Verbindung unterbrochen: " + e.getMessage());
+            } finally {
+                if (awake.isHeld()) awake.release();
             }
-            if (!running) break;
+            if (!current(mine)) break;
             if (status == 401 && App.prefs(this).getBoolean("signedIn", false)) { // einmal Bescheid geben
                 App.prefs(this).edit().putBoolean("signedIn", false).apply();
                 expired();
@@ -210,9 +290,12 @@ public class NotifyService extends Service {
             delay = Math.min(delay * 2, 120000);
             synchronized (pause) {
                 try {
+                    waitingGen = mine;
                     pause.wait(wait);
                 } catch (InterruptedException e) {
                     break;
+                } finally {
+                    if (waitingGen == mine) waitingGen = -1;
                 }
             }
         }
@@ -220,10 +303,15 @@ public class NotifyService extends Service {
 
     @Override
     public void onDestroy() {
-        running = false;
+        synchronized (this) {
+            running = false;
+            instance = null;
+            generation++;
+            if (worker != null) worker.interrupt();
+        }
         timer.removeCallbacks(updates);
-        if (worker != null) worker.interrupt();
-        new Thread(stream::close).start();
+        if (stream != null) new Thread(stream::close).start();
+        if (!App.prefs(this).getBoolean("notify", false)) getSystemService(AlarmManager.class).cancel(alarm(this));
         if (network != null) getSystemService(ConnectivityManager.class).unregisterNetworkCallback(network);
         super.onDestroy();
     }

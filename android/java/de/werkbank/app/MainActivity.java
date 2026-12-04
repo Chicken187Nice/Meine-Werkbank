@@ -3,6 +3,7 @@ package de.werkbank.app;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.AlertDialog;
 import android.app.DownloadManager;
 import android.app.NotificationManager;
@@ -12,6 +13,7 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -71,6 +73,9 @@ public class MainActivity extends Activity {
     private boolean resumed;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable retry = () -> web.loadUrl(base);
+    private static final long[] WAITS = {1000, 3000, 8000, 20000}; // erst schnell, dann alle 20 Sekunden
+    private int attempts;
+    private boolean failed;
 
     @Override
     @SuppressLint("SetJavaScriptEnabled")
@@ -205,6 +210,12 @@ public class MainActivity extends Activity {
         resumed = true;
         web.onResume();
         track(web.getUrl());
+        App.startService(this); // ersetzt eine inzwischen tote Verbindung sofort
+        if ((web.getUrl() + "").startsWith(OFFLINE)) {
+            handler.removeCallbacks(retry);
+            handler.post(retry);
+        }
+        warnRestricted();
     }
 
     @Override
@@ -272,7 +283,10 @@ public class MainActivity extends Activity {
 
         @Override
         public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
-            if (!OFFLINE.equals(url)) handler.removeCallbacks(retry);
+            if (!url.startsWith(OFFLINE)) {
+                handler.removeCallbacks(retry);
+                failed = false;
+            }
             // Anmeldeseite ist sichtbar: selbst abgemeldet oder schon bemerkt – keine zusätzliche Meldung
             if (url.startsWith(base + "login") && resumed) App.prefs(MainActivity.this).edit().putBoolean("signedIn", false).apply();
             if (url.startsWith(base + "login")) Widget.clear(MainActivity.this);
@@ -287,23 +301,25 @@ public class MainActivity extends Activity {
         @Override
         public void onPageFinished(WebView view, String url) {
             CookieManager.getInstance().flush();
+            if (url.startsWith(base) && !failed) attempts = 0;
             if (url.startsWith(base) && !url.startsWith(base + "login")) App.startService(MainActivity.this);
         }
 
-        private void offline(WebView view) {
+        private void offline(WebView view, String code) {
             handler.removeCallbacks(retry);
-            view.loadUrl(OFFLINE);
-            handler.postDelayed(retry, 20000);
+            failed = true;
+            view.loadUrl(OFFLINE + "#" + code.replaceAll("[^A-Za-z0-9_:. -]", ""));
+            handler.postDelayed(retry, WAITS[Math.min(attempts++, WAITS.length - 1)]);
         }
 
         @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-            if (request.isForMainFrame()) offline(view);
+            if (request.isForMainFrame()) offline(view, String.valueOf(error.getDescription()));
         }
 
         @Override
         public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
-            if (request.isForMainFrame() && response.getStatusCode() >= 500) offline(view);
+            if (request.isForMainFrame() && response.getStatusCode() >= 500) offline(view, "HTTP " + response.getStatusCode());
         }
 
         @Override
@@ -393,7 +409,7 @@ public class MainActivity extends Activity {
             askNote();
             return;
         }
-        App.prefs(this).edit().putBoolean("askedBattery", true).apply();
+        App.prefs(this).edit().putBoolean("askedBattery", true).putLong("warned", System.currentTimeMillis()).apply();
         new AlertDialog.Builder(this).setTitle("Nachrichten auch im Standby")
                 .setMessage("Damit Benachrichtigungen pünktlich kommen, darf die Werkbank im Hintergrund nicht vom Stromsparen angehalten werden. Das kostet etwas Akku.")
                 .setPositiveButton("Erlauben", (d, w) -> {
@@ -422,6 +438,40 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException e) {
             toast("Android-Einstellungen → Apps → Werkbank → Benachrichtigungen → „Verbindung im Hintergrund“ ausschalten.");
         }
+    }
+
+    // Bremst Android die Verbindung? Dann höchstens einmal am Tag darauf hinweisen, mit dem Weg zur Einstellung.
+    private AlertDialog warning;
+
+    private void warnRestricted() {
+        if (!App.prefs(this).getBoolean("notify", false) || !App.prefs(this).getBoolean("askedBattery", false) || locked() || isFinishing()) return;
+        if (App.prefs(this).getBoolean("noWarn", false) || System.currentTimeMillis() - App.prefs(this).getLong("warned", 0) < 86400000L) return;
+        if (warning != null && warning.isShowing()) return;
+        Uri own = Uri.parse("package:" + getPackageName());
+        String why;
+        Intent fix;
+        if (getSystemService(ActivityManager.class).isBackgroundRestricted()) {
+            why = "Android hat die Hintergrundnutzung der Werkbank eingeschränkt. Stelle unter „Akku“ auf „Nicht eingeschränkt“.";
+            fix = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, own);
+        } else if (!getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName())) {
+            why = "Das Stromsparen darf die Werkbank anhalten. Erlaube die Ausnahme, sonst kommen Nachrichten verspätet.";
+            fix = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, own);
+        } else if (getSystemService(ConnectivityManager.class).getRestrictBackgroundStatus() == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED) {
+            why = "Der Datensparmodus sperrt mobile Daten im Hintergrund. Erlaube der Werkbank uneingeschränkte Daten.";
+            fix = new Intent(Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS, own);
+        } else {
+            return;
+        }
+        App.prefs(this).edit().putLong("warned", System.currentTimeMillis()).apply();
+        warning = new AlertDialog.Builder(this).setTitle("Benachrichtigungen können ausbleiben").setMessage(why)
+                .setPositiveButton("Einstellung öffnen", (d, w) -> {
+                    try {
+                        startActivity(fix);
+                    } catch (ActivityNotFoundException e) {
+                        toast("Android-Einstellungen → Apps → Werkbank → Akku");
+                    }
+                }).setNegativeButton("Später", null)
+                .setNeutralButton("Nicht mehr fragen", (d, w) -> App.prefs(this).edit().putBoolean("noWarn", true).apply()).show();
     }
 
     private boolean onMessenger() {
@@ -486,7 +536,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean test() {
             if (!getSystemService(NotificationManager.class).areNotificationsEnabled()) return false;
-            NotifyService.show(MainActivity.this, "test", "Werkbank");
+            NotifyService.show(MainActivity.this, "test", "Werkbank", 0);
             return true;
         }
 
@@ -494,6 +544,16 @@ public class MainActivity extends Activity {
         public void seen(String fromId) {
             NotificationManager manager = getSystemService(NotificationManager.class);
             for (StatusBarNotification n : manager.getActiveNotifications()) if (("msg-" + fromId).equals(n.getTag())) manager.cancel(n.getTag(), n.getId());
+        }
+
+        /** Knopf „Jetzt versuchen“ auf der Seite ohne Verbindung. */
+        @JavascriptInterface
+        public void retry() {
+            runOnUiThread(() -> {
+                if (!(web.getUrl() + "").startsWith(OFFLINE)) return;
+                handler.removeCallbacks(retry);
+                handler.post(retry);
+            });
         }
 
         @JavascriptInterface

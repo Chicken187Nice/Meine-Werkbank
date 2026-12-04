@@ -151,7 +151,10 @@
   @container (min-width: 480px) { :root:not([data-tiles="liste"]) .tile.breit { grid-column: span 2; } :root:not([data-tiles="liste"]) .tile.gross { grid-column: span 2; grid-row: span 2; align-content: center; } }
   @container (min-width: 240px) { :root[data-tiles="symbole"] .tile:is(.breit, .gross) { grid-column: span 2; } }
   .sec.foldable .sec-h { cursor: pointer; user-select: none; } .sec.foldable .sec-h::after { content: '▾'; margin-left: auto; color: var(--faint); } .sec.closed .sec-h::after { content: '▸'; }
-  .sec.closed .tiles { display: none; } .searching .sec.closed .tiles, .arranging .sec.closed .tiles { display: grid; }
+  /* Eingeklappt: nur die Überschrift – auch keine Unterkategorien. Beim Suchen und Anordnen ist alles zu sehen.
+     Die ID sorgt dafür, dass keine Stil- oder Spaltenregel die Kacheln wieder einblendet. */
+  body:not(.arranging) #groups:not(.searching) .sec.closed > .subs { display: none; }
+  body:not(.arranging) #groups:not(.searching) .sec.foldable.closed > .sec-h { margin-bottom: 0; }
   /* Übersicht */
   .hero[data-stack="1"] { grid-template-columns: minmax(0,1fr); } .hero[data-stack="1"] .wx { grid-column: auto; }
   .face { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative; } .clock-card.mitte .face { justify-content: center; }
