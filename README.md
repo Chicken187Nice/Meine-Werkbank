@@ -27,6 +27,38 @@ The interface is available in **six languages**. The source texts are German, an
 - **Server cockpit:** car-style gauges and warning lamps at both sides (CPU, RAM, temperature, storage, network, uptime). Configurable per user.
 - **Edit everywhere:** every entry in every app can be edited, not just added or deleted.
 
+### Installable app (PWA)
+
+The website stays as it is; on top of it Werkbank can be installed as an app (Chrome or Edge: *Install app* in the browser menu or under *My account*; iPhone: *Add to Home Screen*). This needs a valid HTTPS address. Only the installed app offers **push notifications for new messages**, also while it is in the background or closed (on a PC the browser may need to be allowed to run in the background). Notifications are delivered by the browser vendor's push service; they are encrypted and contain only the sender name, never message content. Logging out stops them. Optional: `WB_PUSH_SUBJECT` (contact address sent to the push service).
+
+### Settings
+
+The gear opens a two-pane settings panel (a menu with drill-down on phones) with search across all pages. *General* collects language, light/dark, overall size, start app, message duration and position, larger controls, focus outline, back-to-top button and tap vibration. *Tiles* has its own submenu: look, size (small/normal/large presets), arrangement, categories, individual tiles and own links.
+
+### Windows program
+
+A standalone desktop program with its own built-in browser (Electron) that shows your Werkbank, keeps running in the tray, shows notifications for new messages and can start with Windows. Build it with an official Electron `win32-x64` zip (verify it against `SHASUMS256.txt`): `python3 desktop/bauen.py electron-vX-win32-x64.zip [https://your-address]`. The result in `downloads/` is offered to signed-in users via the **App** button in the top bar. The program is unsigned; rebuild it to update the built-in browser.
+
+**If Windows rejects the program:** before extracting, right-click the ZIP → *Properties* → tick **Unblock** → *OK*, then *Extract all* and start `Werkbank.exe`. If SmartScreen still appears, choose *More info → Run anyway*. Already extracted without unblocking: delete the folder, unblock the ZIP and extract again.
+
+### Android app
+
+A small native app (Java, no Google services) with a built-in browser showing your Werkbank. A foreground service keeps a connection to your server and shows notifications for new messages, also after a reboot; messages that arrived while the phone was offline are reported on reconnect. Notifications work while you are signed in (choose “Stay signed in”). Decrypted attachments are saved to *Downloads*. Requires Android 10 or newer.
+
+Build: Android SDK (`platforms;android-35`, `build-tools;35.0.0`) in `ANDROID_SDK`, then `bash android/bauen.sh [https://your-address]`. No Gradle. The signing key is created in `~/.config/werkbank/` on the first build: **keep a copy**, updates can only be installed over the app if signed with the same key.
+
+### Extras
+
+Windows program: a small always-on-top **mini window** for the focus timer and time clock (button on those pages or tray menu). Android app: optional **fingerprint / device-PIN lock**, a **home screen widget** with weather and today's items (items as of the last time the start page was opened; hidden while the lock is on), and **app shortcuts** for messenger, tasks, notes and time clock.
+
+The app notifies for new messages and once per new app version. The permanent notice Android requires for the background service can be switched off by the user (offered in the app); delivery is unaffected.
+
+On Android the messenger vault can be unlocked by **fingerprint**: tick the box on the unlock screen once. Not the password but only the derived vault key is stored, encrypted with an Android Keystore key that requires a strong biometric and is invalidated when a new finger is enrolled.
+
+### Updating the programs
+
+Website changes reach both programs automatically. When a newer build of a program is offered for download, the installed one shows an **Update** button in the top bar. The Windows program downloads the new package, verifies its SHA-256, replaces its own files (restoring them if copying fails) and restarts. The Android app downloads the new APK, verifies it and hands it to the system installer, which checks the signature and asks for confirmation (the first time Android also asks to allow installs from Werkbank). The build scripts write a `.json` file with build number and checksum next to each download; without it no update is offered. Builds from before this feature need one manual update.
+
 ### Apps
 
 | Group | Apps |
@@ -51,7 +83,7 @@ New apps are visible only to the owner at first. Admins allow them per user unde
   - Recipe search online via TheMealDB, translated into your language by the local AI model.
 - **Weekly report:** the most important events of the week, grouped and summarised on your own server from your RSS feeds (no AI service). Reports in another language are translated by your local AI model in the background.
 - **Outfits:** 6 new urban looks every Monday (slim top, baggy pants) in black & white or black & red. They come from real shop products with images and direct product links. Old weeks are deleted automatically.
-- **Messenger:** messages, files (up to 8 MB) and voice notes (up to 3 minutes) are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, deleting for both, search, typing and online status, ticks for sent, delivered and read (read receipts can be switched off) and automatic locking.
+- **Messenger:** messages, files and folders (up to 1 GB each, folders are zipped in the browser; large files are encrypted in blocks; a placeholder with spinner and progress bar shows the upload). Voice notes have an optional noise filter (browser noise/echo suppression and gain control, rumble filter, level compressor) and voice notes (up to 3 minutes) are encrypted in the browser (ECDH P-256 + HKDF + AES-GCM, signed with ECDSA). The server only ever stores ciphertext. Replies, reactions, editing, deleting for both, search, typing and online status, ticks for sent, delivered and read (read receipts can be switched off) and automatic locking.
 - **Jellyfin:** continue watching, favourites, libraries and search, with a player for subtitles, audio tracks, quality and full screen. Everyone signs in with their own Jellyfin account; the token stays on the server.
 - **AMP:** start, stop and restart the game servers of a CubeCoders AMP installation on the same machine, with CPU/RAM/player meters, address and a live console. Tick "Report on the home page when offline" on a server and the home page's "Today" list warns you as soon as it is not online (switchable with the bell). Each user with access signs in once with their own AMP account (including its two-factor code); the password is never stored, only AMP's "remember me" token on the server, which never reaches the browser. Only viewing, start/stop/restart and console commands are offered; creating, deleting, files and settings stay in AMP. Every action is logged.
 - **Tickets:** every account can send a report through a form that starts with a **category** (bug, improvement suggestion, feature request, question / help, other). A bug needs title, area, severity, device, what happened and steps to reproduce (what was expected is optional); the other categories only need title, area and a description and afterwards add more in the ticket chat. Admins get a second tile with all tickets, replies, status (open, in progress, done) and deletion. Users only ever see their own tickets; unread replies show up in the notifications. Admins can add **internal notes** to tickets that are in progress or done, and are offered an optional note when marking one as done; the reporter never receives them.
@@ -89,6 +121,7 @@ Docker, updates and devices come from a small script on the host (`host/sammeln.
 - **2FA:**
   - TOTP (RFC 6238) with replay protection and 10 one-time recovery codes.
   - Users can reset their own password, but only with 2FA.
+  - On first sign-in, after the forced password change the 2FA key is shown directly without asking for the new password again (same session, 30 minutes).
 - **Brute-force protection:**
   - Lockouts per IP + account, per account and per IP.
   - Lock times grow exponentially and survive restarts.
@@ -290,9 +323,10 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_STT_URL` | `http://whisper:8080` | Address of the speech recognition |
 | `WB_JELLYFIN_URL` | `http://host.docker.internal:8096` | Your Jellyfin server |
 | `WB_AMP_URL` | `http://host.docker.internal:8080` | Your AMP server |
+| `WB_MSG_FILE_MB` | `1024` | Largest single attachment or zipped folder |
 | `WB_MSG_QUOTA_MB` | `10240` | Attachment storage per user in the messenger |
 | `WB_MSG_HOST_DIR` | own Docker volume | Folder on another drive for messenger attachments (must be writable for user 1000) |
-| `WB_MSG_MARKER` | `0` | `1`: only use that folder if it contains a file named `.werkbank-anhaenge` (protects against a missing drive; restart the container after mounting it) |
+| `WB_MSG_MARKER` | `0` | `1`: only use that folder if it contains a file named `.werkbank-anhaenge` (if the drive is missing, only files, folders and voice notes are disabled; nothing is stored elsewhere. Restart the container after mounting it again) |
 | `WB_MSG_TOTAL_MB` | `200000` | Attachment storage for all users together |
 | `WB_RAM` | `1g` | Memory limit of the Werkbank container |
 | `WB_STROM_URL` | `http://host.docker.internal:5005` | Power consumption service, see [Power consumption](#power-consumption) |

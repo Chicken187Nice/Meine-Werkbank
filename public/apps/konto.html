@@ -33,6 +33,7 @@
       <div class="panel"><div class="panel-h"><span class="label">Angemeldete Geräte</span><button class="sm danger" id="all">Überall abmelden</button></div><div class="list" id="sess"></div></div>
       <div class="panel stack"><div class="label">Aussehen und Verhalten</div><p class="mute" style="font-size:13px">Designs, Farben, Schrift, Startseite, Cockpit und Bedienung. Gilt nur für dein Konto. Du erreichst das auch überall über das Zahnrad oben rechts.</p><div><button class="primary" id="openSet">Einstellungen öffnen</button></div></div>
       <div class="panel stack hide" id="ckBox"><div class="label">Cockpit auf der Startseite</div><p class="mute" style="font-size:13px">Welche Anzeigen links und rechts neben deinen Kacheln stehen. Änderungen werden sofort gespeichert.</p><div id="ckSet"></div></div>
+      <div class="panel stack hide" id="appBox"></div>
       <div class="panel stack" id="dataBox"><div class="label">Meine Daten</div><p class="mute" style="font-size:13px">Sicherung aller deiner Einträge als JSON-Datei (ohne Messenger, der ist verschlüsselt).</p>
         <div class="row"><a class="btn" href="/api/backup">Sicherung herunterladen</a><label class="btn" style="cursor:pointer">Sicherung einspielen<input type="file" id="imp" accept="application/json" hidden></label></div></div>
     </div>
@@ -103,13 +104,16 @@ async function tfa() {
   }
   $('#tfa').innerHTML = `<div class="label">Zwei-Faktor-Anmeldung</div><p class="mute" style="font-size:14px">Dringend empfohlen, vor allem wenn die Werkbank aus dem Internet erreichbar ist: Ohne dein Handy kommt niemand rein, selbst mit Passwort. Und du kannst dein Passwort dann selbst zurücksetzen. Funktioniert mit Google Authenticator, Microsoft Authenticator, Aegis, 2FAS …</p>
     <form class="row" id="onF" style="flex-wrap:nowrap"><input id="onP" type="password" placeholder="Dein Passwort zur Bestätigung" autocomplete="current-password"><button class="primary">Einrichten</button></form><div id="tfaSet"></div>`;
-  $('#onF').onsubmit = e => { e.preventDefault(); busy(e.target, 'Prüfe …', async () => { const r = await api('/api/auth/totp/begin', { method: 'POST', body: { pass: $('#onP').value } });
-    $('#tfaSet').innerHTML = `<div class="sunk stack" style="margin-top:10px"><span class="mute" style="font-size:13px"><b>Passwort bestätigt. So geht es weiter:</b><br>1. Authenticator-App öffnen, „Konto hinzufügen“ → „Schlüssel manuell eingeben“.<br>2. Name „Werkbank“, Typ zeitbasiert, Schlüssel von hier:</span>
+  const begin = async body => { const r = await api('/api/auth/totp/begin', { method: 'POST', body });
+    $('#tfaSet').innerHTML = `<div class="sunk stack" style="margin-top:10px"><span class="mute" style="font-size:13px"><b>${body.pass === undefined ? 'So richtest du Zwei-Faktor ein:' : 'Passwort bestätigt. So geht es weiter:'}</b><br>1. Authenticator-App öffnen, „Konto hinzufügen“ → „Schlüssel manuell eingeben“.<br>2. Name „Werkbank“, Typ zeitbasiert, Schlüssel von hier:</span>
       <div class="secret">${r.secret.match(/.{1,4}/g).join(' ')}</div><button class="sm" type="button" id="cp">Schlüssel kopieren</button>
       <span class="mute" style="font-size:13px">3. Den 6-stelligen Code eingeben, den die App jetzt anzeigt. Danach bekommst du Wiederherstellungscodes.</span>
       <form class="row" id="enF" style="flex-wrap:nowrap"><input id="enC" placeholder="6-stelliger Code aus der App" inputmode="numeric"><button class="primary">Aktivieren</button></form></div>`;
     $('#cp').onclick = () => navigator.clipboard.writeText(r.secret).then(() => toast('Schlüssel kopiert'), () => toast('Kopieren ging nicht. Tipp den Schlüssel ab.'));
-    $('#enF').onsubmit = e => { e.preventDefault(); busy(e.target, 'Prüfe …', async () => { const x = await api('/api/auth/totp/enable', { method: 'POST', body: { code: $('#enC').value } }); me.totp = true; toast('2FA ist aktiv. Sichere jetzt die Wiederherstellungscodes.'); showCodes(x.recovery); steps(); }); }; }); };
+    $('#enF').onsubmit = e => { e.preventDefault(); busy(e.target, 'Prüfe …', async () => { const x = await api('/api/auth/totp/enable', { method: 'POST', body: { code: $('#enC').value } }); me.totp = true; toast('2FA ist aktiv. Sichere jetzt die Wiederherstellungscodes.'); showCodes(x.recovery); steps(); }); }; };
+  $('#onF').onsubmit = e => { e.preventDefault(); busy(e.target, 'Prüfe …', () => begin({ pass: $('#onP').value })); };
+  // Direkt nach dem Pflicht-Passwort: Schlüssel gleich zeigen, ohne das Passwort noch einmal zu verlangen
+  if (me.tfaFree) { me.tfaFree = false; $('#onF').classList.add('hide'); begin({}).catch(() => $('#onF').classList.remove('hide')); }
 }
 async function sess() { const l = await api('/api/auth/sessions');
   $('#sess').innerHTML = l.sort((a,b) => b.last - a.last).map(s => `<div class="it"><div class="grow"><div style="font-size:14px">${esc(ua(s.ua))} ${s.current ? '<span class="chip on">dieses Gerät</span>' : ''}</div><div class="faint mono" style="font-size:11px">${esc(s.ip)} · aktiv ${new Date(s.last).toLocaleString('de-DE')}</div></div>${s.current ? '' : `<button class="sm ghost danger" data-s="${s.id}">Abmelden</button>`}</div>`).join(''); }
@@ -140,7 +144,7 @@ function steps() {
   $('#sub').textContent = `${me.owner ? 'Owner' : me.admin ? 'Admin' : 'Nutzer'} · Zugriff auf ${me.apps.length} Apps${me.expires ? ' · Zugang bis ' + new Date(me.expires).toLocaleDateString('de-DE') : ''}`;
   steps(); oldField();
   if (me.mustChange) $('#oldHint').textContent = 'Das Passwort, mit dem du dich gerade angemeldet hast, zum Beispiel das vom Admin.';
-  if (sessionStorage.getItem('wb-konto-pw')) { sessionStorage.removeItem('wb-konto-pw'); if (me.setup2fa) note($('#pwF'), 'Passwort geändert.', 'ok', 'Ab jetzt gilt nur noch das neue Passwort. Beim Bestätigen von Zwei-Faktor gibst du das neue ein.'); }
+  if (sessionStorage.getItem('wb-konto-pw')) { sessionStorage.removeItem('wb-konto-pw'); if (me.setup2fa) note($('#pwF'), 'Passwort geändert.', 'ok', me.tfaFree ? 'Ab jetzt gilt nur noch das neue Passwort. Unten steht schon dein Zwei-Faktor-Schlüssel.' : 'Ab jetzt gilt nur noch das neue Passwort. Beim Bestätigen von Zwei-Faktor gibst du das neue ein.'); }
   tfa(); sess(); })();
 </script>
 </body></html>

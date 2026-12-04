@@ -78,7 +78,6 @@ Vegetarian¦Vegetarian¦Végétarien¦Vegetariano¦ベジタリアン¦素食
 Rezept-Dienst gerade nicht erreichbar¦Recipe service not reachable right now¦Service de recettes injoignable pour le moment¦El servicio de recetas no responde ahora¦レシピサービスに接続できません¦食谱服务暂时无法连接
 Ungültige Schlüssel¦Invalid keys¦Clés non valides¦Claves no válidas¦鍵が無効です¦密钥无效
 Empfänger nicht erreichbar¦Recipient not reachable¦Destinataire injoignable¦No se puede contactar con el destinatario¦相手に届きません¦无法发送给接收方
-Datei zu groß (höchstens 8 MB)¦File too large (8 MB at most)¦Fichier trop volumineux (8 Mo max.)¦Archivo demasiado grande (máx. 8 MB)¦ファイルが大きすぎます（最大8MB）¦文件过大（最大 8 MB）
 Zu viele Uploads, bitte kurz warten¦Too many uploads, please wait a moment¦Trop d'envois, patiente un instant¦Demasiadas subidas, espera un momento¦アップロードが多すぎます。少し待ってください¦上传过于频繁，请稍候
 Leere Datei¦Empty file¦Fichier vide¦Archivo vacío¦空のファイルです¦空文件
 Datei nicht gefunden¦File not found¦Fichier introuvable¦Archivo no encontrado¦ファイルが見つかりません¦未找到文件

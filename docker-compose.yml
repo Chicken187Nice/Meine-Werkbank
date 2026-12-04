@@ -12,6 +12,7 @@ services:
       - werkbank-daten:/data    # Nutzer, Einstellungen, verschlüsselte Nachrichten
       # Messenger-Anhänge: ohne Angabe ein eigenes Volume, mit WB_MSG_HOST_DIR in .env ein Ordner auf einem anderen Laufwerk
       - ${WB_MSG_HOST_DIR:-werkbank-anhaenge}:/anhaenge
+      - ./downloads:/downloads:ro   # Programme zum Herunterladen (Windows: python3 desktop/bauen.py …)
       - ./geo:/geo:ro             # Weltkarte: lokale IP-Ortsdatenbank (optional, siehe README)
       - ./status:/hoststatus:ro # Serverdaten vom Sammler (host/sammeln.py), nur lesend. Kein Docker-Socket im Container.
     environment:
@@ -45,6 +46,9 @@ services:
       - WB_MSG_QUOTA_MB=${WB_MSG_QUOTA_MB:-10240}
       - WB_MSG_TOTAL_MB=${WB_MSG_TOTAL_MB:-200000}
       - WB_MSG_DIR=/anhaenge
+      - WB_DOWNLOAD_DIR=/downloads
+      # Größte einzelne Datei bzw. gepackter Ordner (MB)
+      - WB_MSG_FILE_MB=${WB_MSG_FILE_MB:-1024}
       # 1 = nur schreiben, wenn im Ordner die Datei .werkbank-anhaenge liegt (Schutz, falls das Laufwerk fehlt)
       - WB_MSG_MARKER=${WB_MSG_MARKER:-0}
     networks: [default, sprache]

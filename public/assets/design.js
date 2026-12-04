@@ -112,6 +112,8 @@
       // Bedienung
       newTab: [false, 'bool'], focusSearch: [false, 'bool'], hotkeys: [true, 'bool'], numberKeys: [false, 'bool'], startApp: ['', ['', ...APPS.map(a => a.id)]],
       confirmLogout: [false, 'bool'], idleLogout: [0, [0, 480]],
+      // Allgemein
+      toastTime: ['normal', ['kurz', 'normal', 'lang', 'sehrlang']], toastPos: ['unten', ['unten', 'oben']], bigTouch: [false, 'bool'], focusRing: [false, 'bool'], toTop: [false, 'bool'], haptik: [false, 'bool'],
       css: ['', 6000]
     };
     const BUILTIN = Object.keys(GROUPS), BASE = Object.fromEntries(BUILTIN.map(g => [g, GROUPS[g]]));
@@ -275,7 +277,7 @@
       if (p.cLine) set('--line2', mix(p.cLine, inkOn(curBg()), .12));
       if (p.cMute) set('--faint', mix(p.cMute, curBg(), .3));
       const attr = (k, v) => v === null ? delete r.dataset[k] : r.dataset[k] = v;
-      for (const [k, v] of Object.entries({ bg: p.img ? 'schlicht' : p.bg, card: p.card, density: p.density, tiles: p.tiles, glow: +p.glow, tint: +p.tint, contrast: +p.contrast, motion: +p.motion, hover: p.hover, icons: p.icons, bar: p.tileBar, align: p.tileAlign, scrollbar: p.scrollbar, weight: p.weight, headfix: +p.headFix, cklines: +p.ckLines })) attr(k, v);
+      for (const [k, v] of Object.entries({ bg: p.img ? 'schlicht' : p.bg, card: p.card, density: p.density, tiles: p.tiles, glow: +p.glow, tint: +p.tint, contrast: +p.contrast, motion: +p.motion, hover: p.hover, icons: p.icons, bar: p.tileBar, align: p.tileAlign, scrollbar: p.scrollbar, weight: p.weight, headfix: +p.headFix, cklines: +p.ckLines, toastpos: p.toastPos, bigtouch: +p.bigTouch, focusring: +p.focusRing })) attr(k, v);
       attr('stil', p.stil); if (p.stil === 'neu') need('link', '/assets/neu.css');
       attr('skin', skin && p.skinDeko ? id : null); attr('skinbg', skin && p.skinBg && !(p.img && imgData) ? id : null);
       if (skin) needSkins();

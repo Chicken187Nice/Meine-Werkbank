@@ -114,6 +114,7 @@ Klappt es nicht: `docker logs werkbank-caddy` und `docker logs werkbank` ansehen
 - **Single Sign-on:** Ein Login gilt für alle freigegebenen Seiten. **Single Logout:** Abmelden beendet die Sitzung überall. „Überall abmelden“ beendet auch die Sitzungen auf anderen Geräten.
 - Jede Seite und jede API prüft die Rechte auf dem Server. Wer keine Freigabe hat, kommt auch per Direktlink nicht hinein.
 - Jeder Nutzer hat seine eigenen Daten.
+- **Erste Anmeldung:** Wer ein eigenes Passwort festlegen muss und 2FA-Pflicht hat, sieht danach direkt den Zwei-Faktor-Schlüssel, ohne das neue Passwort noch einmal einzugeben (30 Minuten lang, nur in dieser Anmeldung).
 - Unter **Mein Konto**: Passwort ändern, **Zwei-Faktor-Anmeldung** (Authenticator-App), angemeldete Geräte, Datensicherung.
 
 ## Details zur Verschlüsselung
@@ -126,10 +127,10 @@ Klappt es nicht: `docker logs werkbank-caddy` und `docker logs werkbank` ansehen
 ## Messenger
 
 - Antworten, Reaktionen, Bearbeiten, Kopieren, Löschen für beide, Suche im Chat, Emoji-Auswahl.
-- Bilder und Dateien bis 8 MB (Büroklammer, Ablegen oder Einfügen) und Sprachnachrichten bis 3 Minuten. Alles wird vor dem Hochladen im Browser verschlüsselt.
+- Bilder, Dateien und Ordner bis 1 GB (`WB_MSG_FILE_MB`; Büroklammer, Ablegen oder Einfügen). Beim Hochladen zeigt ein Platzhalter mit Ladekreis und Balken den Fortschritt. Sprachnachrichten haben einen abschaltbaren Geräuschfilter (Messenger-Einstellungen). Ordner werden im Browser als ZIP gepackt (höchstens 2000 Dateien, leere Ordner fehlen; Auswählen geht meist nur am PC) und Sprachnachrichten bis 3 Minuten. Alles wird vor dem Hochladen im Browser verschlüsselt.
 - Online-Anzeige, „tippt …“, Lesebestätigung (✓ gesendet, ✓✓ gelesen), Ungelesen-Zähler. Unter **Einstellungen** abschaltbar; dort auch automatisches Sperren.
 - Das Mikrofon darf nur die Messenger-Seite benutzen, und der Browser fragt vorher.
-- Speichergrenze für Anhänge: 10 GB je Nutzer (`WB_MSG_QUOTA_MB`). Im Chat steht der Verbrauch; „Meine Dateien hier löschen“ entfernt die selbst gesendeten Dateien dieses Chats (für beide, Texte bleiben) und gibt den Platz frei. Ablageort: eigenes Volume oder `WB_MSG_HOST_DIR` (anderes Laufwerk, siehe `.env.example`). **Anhänge sind nicht in den Sicherungen.** Der Server sieht, wer wem wann wie viel schickt, aber keine Inhalte, Dateinamen oder Reaktionen.
+- Speichergrenze für Anhänge: 10 GB je Nutzer (`WB_MSG_QUOTA_MB`). Im Chat steht der Verbrauch; „Meine Dateien hier löschen“ entfernt die selbst gesendeten Dateien dieses Chats (für beide, Texte bleiben) und gibt den Platz frei. Ablageort: eigenes Volume oder `WB_MSG_HOST_DIR` (anderes Laufwerk, siehe `.env.example`). **Anhänge sind nicht in den Sicherungen.** Fehlt das Laufwerk, sind nur Dateien, Ordner und Sprachnachrichten abgeschaltet (kein Ersatzort); nach dem Wiedereinhängen `docker restart werkbank`. Was währenddessen gelöscht wird, wird danach auch vom Laufwerk entfernt. Gelöschtes bleibt in älteren Sicherungen, bis diese gelöscht werden. Der Server sieht, wer wem wann wie viel schickt, aber keine Inhalte, Dateinamen oder Reaktionen.
 
 ## Jellyfin
 
@@ -159,6 +160,67 @@ System, Docker, Updates & Backups, Dienste-Monitor, Pi-hole, Heimnetz-Geräte un
 ## Häufige Probleme (Hilfe)
 
 Die Kachel **Häufige Probleme** (Bereich Hilfe, für jedes Konto) listet typische Fragen mit Lösung: Einstellungen und Startseite, Anmeldung und Konto, Apps. Mit Suchfeld; hilft nichts davon, führt ein Knopf direkt zum Bug-Formular. Die Texte stehen in `public/apps/probleme.html` und die Übersetzungen in `i18n/32-hilfe.txt`.
+
+## Als App installieren
+
+Die Website bleibt, wie sie ist; die App ist ein Zusatz (gleiche Anmeldung, gleiche Daten). Über die https-Adresse öffnen, dann:
+
+- **PC (Chrome/Edge):** *Mein Konto* → **App installieren** oder das Installieren-Symbol in der Adresszeile.
+- **Android (Chrome):** Menü → **App installieren**.
+- **iPhone:** Safari → Teilen → **Zum Home-Bildschirm**.
+
+Beim ersten Start fragt die App nach **Benachrichtigungen**. Danach kommen Hinweise auf neue Nachrichten auch, wenn die App im Hintergrund oder (am Android-Handy) geschlossen ist. Am PC muss der Browser im Hintergrund laufen dürfen. Die Meldung läuft verschlüsselt über den Push-Dienst des Browser-Herstellers und nennt nur den Absender. Abmelden beendet sie. Test und Ausschalten: *Mein Konto* → App.
+
+## Einstellungen (Zahnrad)
+
+Links (am Handy als erste Seite) steht das Menü: **Grundlagen** (Allgemein, Bedienung & Sicherheit), **Aussehen**, **Startseite** und **Daten & Konto**. Oben sucht ein Feld über alle Seiten. Die Zurück-Taste (Handy oder Browser) geht eine Ebene hoch und schließt ganz oben das Fenster.
+
+- **Allgemein:** Sprache, Hell/Dunkel, Größe von allem, Neu/Klassisch, Animationen, Startseite nach dem Anmelden, Dauer und Position der Meldungen, größere Knöpfe, deutlicher Auswahlrahmen, Knopf „Nach oben“, Vibration beim Antippen (in der Handy-App ab der nächsten Version).
+- **Kacheln (Untermenü):** Darstellung, Größe & Abstände (mit Vorgaben Klein/Normal/Groß), Anordnung & Reihenfolge, Bereiche, Einzelne Kacheln, Eigene Links.
+
+## Windows-Programm
+
+Oben in der Leiste **App** (oder *Mein Konto → App*) → ZIP herunterladen. Da das Programm nicht signiert ist, kann Windows es ablehnen. Deshalb so vorgehen:
+
+1. **Vor dem Entpacken freischalten:** Rechtsklick auf die ZIP → *Eigenschaften* → unten bei „Sicherheit“ den Haken **Zulassen** setzen → *OK*.
+2. **Dann entpacken:** Rechtsklick → *Alle extrahieren*, an einen festen Platz (z. B. Dokumente).
+3. `Werkbank.exe` starten. Erscheint „Der Computer wurde durch Windows geschützt“: *Weitere Informationen → Trotzdem ausführen*.
+
+Schon ohne Freischalten entpackt und abgelehnt? Den entpackten Ordner löschen, die ZIP freischalten und neu entpacken. Fehlt der Haken *Zulassen*, ist die Datei nicht gesperrt.
+
+Beim Schließen läuft es neben der Uhr weiter und meldet neue Nachrichten; Rechtsklick auf das Symbol: Autostart, **Werkbank komplett beenden** (Windows 11 versteckt das Symbol oft hinter dem Pfeil **^** neben der Uhr; von dort lässt es sich auf die Leiste ziehen). Neu bauen (z. B. neuer Browserkern oder neue Adresse): `python3 desktop/bauen.py <electron-win32-x64.zip>`.
+
+## Android-App
+
+Am Handy die Werkbank im Browser öffnen, anmelden, oben auf **App** tippen → `Werkbank-Android.apk` herunterladen und öffnen. Android fragt, ob der Browser Apps installieren darf: erlauben (nur dafür; danach wieder abschaltbar). Meldet Play Protect eine unbekannte App: *Trotzdem installieren*.
+
+In der App anmelden, Benachrichtigungen erlauben und beim Stromsparen **Erlauben** wählen. Unter *Mein Konto* **Angemeldet bleiben** wählen, sonst läuft die Anmeldung nach einiger Zeit ab und es kommen keine Meldungen mehr (die App sagt dann Bescheid). Dauerhaft sichtbar ist ein kleiner Eintrag „Wartet auf neue Nachrichten“; das verlangt Android. Manche Hersteller (Xiaomi, Huawei, Samsung) beenden Apps trotzdem: dann in den Akku-Einstellungen die Werkbank ausnehmen.
+
+Neu bauen: `bash android/bauen.sh`. Der Signierschlüssel liegt in `~/.config/werkbank/` (`android.keystore` und `android.pass`). **Beides sichern**: Ohne ihn lässt sich die App nicht mehr aktualisieren. Ein iPhone-Programm gibt es nicht; dort bleibt die Web-App.
+
+## Zusatzfunktionen der Programme
+
+- **Mini-Fenster (Windows):** Auf *Fokus-Timer* oder *Arbeitszeit* oben **Mini-Fenster** anklicken, oder per Rechtsklick auf das Symbol neben der Uhr. Das Fenster wird klein und bleibt im Vordergrund; **Groß** stellt es zurück. Ein laufender Timer läuft weiter. Wechselst du die Seite, wird das Fenster wieder groß.
+- **Fingerabdruck-Sperre (Android):** *Mein Konto → App → Sperre einschalten*. Entsperren mit Fingerabdruck oder ersatzweise der Handy-PIN. Gesperrt wird nach dem Schließen der App und wenn sie länger als 30 Sekunden im Hintergrund war. Voraussetzung ist eine Bildschirmsperre am Handy. Benachrichtigungen kommen weiter (nur Absender).
+- **Widget (Android):** *Mein Konto → App → Widget zum Startbildschirm hinzufügen*. Es zeigt Wetter und die ersten Einträge aus „Heute“. Das Wetter holt es selbst etwa halbstündlich; „Heute“ ist der Stand vom letzten Öffnen der Startseite (mit Uhrzeit). Ist die App-Sperre an, zeigt es nur die Anzahl. Beim Abmelden wird es geleert.
+- **Schnellzugriffe (Android):** App-Symbol lange drücken: Messenger, Aufgaben, Notizen, Arbeitszeit.
+
+- **Benachrichtigungen (Android):** Gemeldet werden neue Nachrichten und, höchstens einmal je Version, ein neues App-Update (Prüfung etwa alle 6 Stunden). Den von Android verlangten Dauerhinweis „Wartet auf neue Nachrichten“ schaltest du aus über *Mein Konto → App → Dauerhinweis ausblenden*; die App bietet das auch einmal von selbst an. Nachrichten kommen trotzdem.
+
+- **Messenger per Fingerabdruck (Android):** Im Messenger beim Entsperren den Haken **Künftig mit Fingerabdruck entsperren** setzen, Passwort eingeben, Finger auflegen. Danach fragt der Messenger nur noch nach dem Finger; das Passwort geht weiterhin. Gespeichert wird nicht das Passwort, sondern nur der Tresorschlüssel, gesichert im Sicherheitsbereich des Handys. **Fingerabdruck ausschalten** steht unter dem Knopf. Nach einem neu angelernten Finger oder neuem Passwort einmal neu einrichten. Braucht einen am Handy angelernten Fingerabdruck.
+
+## Programme aktualisieren
+
+Änderungen an der Website kommen **von selbst** an: Programm bzw. App einmal ganz beenden und neu öffnen. Eine neue Version braucht es nur, wenn sich das Programm selbst geändert hat (neu gebaut, siehe oben). Das Programm bzw. die App merkt das selbst und zeigt oben den Knopf **Update** (Prüfung beim Öffnen und alle 30 Minuten).
+
+- **Windows:** *Update* anklicken und bestätigen. Die neue ZIP wird geladen und geprüft, das Programm beendet sich, überschreibt seinen Ordner und startet neu. Geht etwas schief, bleibt bzw. kommt der alte Stand zurück.
+- **Android:** *Update* antippen. Beim ersten Mal der Werkbank das Installieren erlauben, zurückgehen und noch einmal antippen. Android fragt vor dem Installieren nach.
+- **Beenden:** Rechtsklick auf das Symbol → *Werkbank komplett beenden*. Läuft gerade ein Upload, fragt das Programm vorher.
+- **Versionen von vor dem Update-Knopf** zeigen den Knopf auch, laden aber nur die Datei herunter: Windows beenden und die ZIP über den alten Ordner entpacken; Android die APK öffnen und *Aktualisieren* wählen (nicht vorher deinstallieren).
+
+Neue Version bereitstellen: bauen (`python3 desktop/bauen.py …` bzw. `bash android/bauen.sh`). Die Skripte legen neben die Datei in `downloads/` eine `.json` mit Baunummer und Prüfsumme; ohne sie wird kein Update angeboten.
+
+Die Programme verlängern die Anmeldung nur, wenn du sie benutzt (Eingabe in den letzten 5 Minuten), nicht durch das Mithören im Hintergrund.
 
 ## Fehler melden (Tickets)
 

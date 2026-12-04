@@ -132,17 +132,24 @@ function parseCookies(req) { const o = {}; (req.headers.cookie || '').split(';')
 // sessionHours 0 = angemeldet bleiben (läuft erst nach 400 Tagen ohne Besuch ab, länger speichern Browser keine Cookies)
 const STAY_MS = 400 * 864e5;
 const idleMs = u => u.sessionHours === 0 ? STAY_MS : (u.sessionHours || 12) * 3600e3;
+// Was die Programme von selbst abrufen, ist keine Nutzung und verlängert die Anmeldung nicht: das Mithören im Hintergrund,
+// in den Programmen außerdem Seitenaufrufe, die Messenger-Verbindung und alles, was core.js ohne kürzliche Eingabe abruft
+function passive(req) {
+  if (/^\/api\/msg\/stream\?(.*&)?hintergrund=1(&|$)/.test(req.url)) return true;
+  if (!/ Werkbank(Desktop|Android)\//.test(req.headers['user-agent'] || '')) return false;
+  return req.headers['x-wb-ruhe'] === '1' || !req.url.startsWith('/api/') || req.url.startsWith('/api/msg/stream');
+}
 function getSession(req, res) {
   const tok = parseCookies(req).wb_s; if (!tok) return null; const key = sha(tok); const s = sessions[key]; if (!s) return null;
   const u = findUser(s.uid); const now = Date.now();
   if (!u || !u.active || expired(u) || now > s.exp || now - s.last > idleMs(u) || (u.sessionHours !== 0 && now - s.created > 30 * 864e5)) { delete sessions[key]; saveSessions(); closeStreams(key); return null; }
-  if (now - s.last > 60000) { s.last = now; s.exp = now + idleMs(u); saveSessions(); if (res) setCookie(res, req, tok, idleMs(u) / 1000); } // Cookie mitverlängern
+  if (now - s.last > 60000 && !passive(req)) { s.last = now; s.exp = now + idleMs(u); saveSessions(); if (res) setCookie(res, req, tok, idleMs(u) / 1000); } // Cookie mitverlängern
   req.wbUser = u.name;
   return { key, s, u };
 }
 function newSession(res, req, u) {
   const tok = crypto.randomBytes(32).toString('base64url'); const now = Date.now();
-  const prev = parseCookies(req).wb_s; if (prev) delete sessions[sha(prev)]; // alte Sitzung dieses Browsers ersetzen
+  const prev = parseCookies(req).wb_s; if (prev) { delete sessions[sha(prev)]; closeStreams(sha(prev)); } // alte Sitzung dieses Browsers ersetzen
   sessions[sha(tok)] = { id: crypto.randomBytes(6).toString('hex'), uid: u.id, created: now, last: now, exp: now + idleMs(u), ip: ipOf(req), ua: String(req.headers['user-agent'] || '').slice(0, 160) };
   saveSessions(); setCookie(res, req, tok, idleMs(u) / 1000);
 }
@@ -676,7 +683,7 @@ on('POST', /^\/api\/auth\/reset$/, async (q, res) => {
 
 on('POST', /^\/api\/auth\/logout$/, (q, res) => { delete sessions[q.sess.key]; saveSessions(); closeStreams(q.sess.key); log('logout', q.u.name, ipOf(q.req)); setCookie(res, q.req, '', 0); send(res, 200, { ok: true }); }, { anyState: true });
 on('POST', /^\/api\/auth\/logout-all$/, (q, res) => { killSessions(q.u.id); q.u.devices = []; saveUsers(); log('logout-überall', q.u.name, ipOf(q.req)); setCookie(res, q.req, '', 0); send(res, 200, { ok: true }); }, { anyState: true });
-on('GET', /^\/api\/auth\/me$/, (q, res) => send(res, 200, { user: { ...pub(q.u), oldFree: oldFree(q), recoveryLeft: q.u.totp && q.u.totp.enabled ? (q.u.recovery || []).length : null } }), { anyState: true });
+on('GET', /^\/api\/auth\/me$/, (q, res) => send(res, 200, { user: { ...pub(q.u), oldFree: oldFree(q), tfaFree: tfaFree(q), recoveryLeft: q.u.totp && q.u.totp.enabled ? (q.u.recovery || []).length : null } }), { anyState: true });
 const reauth = async (q, res, pass) => { const k = q.u.name + '|' + ipOf(q.req);
   const lk = lockLeft(['ipacct:' + k, 'acct:' + q.u.name]); if (lk) { await slow(); errLocked(res, lk); return false; }
   if (!await matchPw(String(pass || ''), q.u.hash)) { recordFail('ipacct', k); recordFail('acct', q.u.name); const now = lockLeft(['ipacct:' + k, 'acct:' + q.u.name]); await slow();
@@ -701,12 +708,16 @@ on('POST', /^\/api\/auth\/verify$/, async (q, res) => { const b = await json(q.r
 // und wenn es einen Messenger-Tresor gibt, denn der lässt sich nur mit dem alten Passwort neu verschlüsseln.
 const FRESH_LOGIN = 30 * 60e3;
 const oldFree = q => !!q.u.mustChange && Date.now() - q.sess.s.created < FRESH_LOGIN && !fs.existsSync(path.join(DATA, 'msg/keys', q.u.id + '.json'));
+// Gerade erst in dieser Sitzung das Pflicht-Passwort gesetzt: Für die folgende Zwei-Faktor-Einrichtung wird es nicht gleich noch einmal verlangt
+const tfaFree = q => setup2fa(q.u) && !q.u.mustChange && Date.now() - (q.sess.s.pwSet || 0) < FRESH_LOGIN;
 on('POST', /^\/api\/auth\/password$/, async (q, res) => {
   const b = await json(q.req);
   if (b.old === undefined) { if (!oldFree(q)) return err(res, 403, 'Bitte gib dein aktuelles Passwort ein'); }
   else if (!await reauth(q, res, b.old)) return;
   const pe = pwPolicy(b.pass, q.u.name); if (pe) return err(res, 400, pe); if (await matchPw(b.pass, q.u.hash)) return err(res, 400, 'Neues Passwort muss anders sein', { hint: 'Wähle eines, das du noch nicht benutzt, nicht das bisherige.' });
+  const forced = !!q.u.mustChange;
   q.u.hash = await hashPw(b.pass); q.u.mustChange = false; q.u.pwAt = new Date().toISOString(); q.u.pwBy = q.u.name; saveUsers();
+  if (forced) { q.sess.s.pwSet = Date.now(); saveSessions(); }
   const kf = path.join(DATA, 'msg/keys', q.u.id + '.json');
   if (b.vault && fs.existsSync(kf)) { const rec = readJSON(kf, null); if (rec && b64ok(b.vault.ct, 20000)) { rec.blob = b.vault; writeJSON(kf, rec); } }
   killSessions(q.u.id, q.sess.key); log('passwort-geändert', q.u.name, ipOf(q.req)); send(res, 200, { ok: true });
@@ -714,8 +725,11 @@ on('POST', /^\/api\/auth\/password$/, async (q, res) => {
 on('GET', /^\/api\/auth\/sessions$/, (q, res) => send(res, 200, Object.entries(sessions).filter(([, s]) => s.uid === q.u.id).map(([k, s]) => ({ id: s.id, created: s.created, last: s.last, ip: s.ip, ua: s.ua, current: k === q.sess.key }))), { anyState: true });
 on('DELETE', /^\/api\/auth\/sessions\/([a-f0-9]+)$/, (q, res, m) => { for (const [k, s] of Object.entries(sessions)) if (s.uid === q.u.id && s.id === m[1]) { delete sessions[k]; closeStreams(k); } saveSessions(); send(res, 200, { ok: true }); }, { anyState: true });
 on('POST', /^\/api\/auth\/totp\/begin$/, async (q, res) => { const b = await json(q.req); if (q.u.totp && q.u.totp.enabled) return err(res, 400, '2FA ist schon aktiv');
-  if (!await reauth(q, res, b.pass)) return;
-  const secret = b32enc(crypto.randomBytes(20)); q.u.totp = { secret, enabled: false }; saveUsers();
+  const free = b.pass === undefined;
+  if (free) { if (!tfaFree(q)) return err(res, 403, 'Bitte gib dein aktuelles Passwort ein'); }
+  else if (!await reauth(q, res, b.pass)) return;
+  // Ohne Passwort (Pflicht-Einrichtung): ein schon gezeigter Schlüssel bleibt beim Neuladen derselbe
+  const secret = free && q.u.totp?.secret ? q.u.totp.secret : b32enc(crypto.randomBytes(20)); q.u.totp = { secret, enabled: false }; saveUsers();
   send(res, 200, { secret, uri: `otpauth://totp/Werkbank:${encodeURIComponent(q.u.name)}?secret=${secret}&issuer=Werkbank&digits=6&period=30` }); }, { anyState: true });
 on('POST', /^\/api\/auth\/totp\/enable$/, async (q, res) => { const b = await json(q.req); if (!q.u.totp || q.u.totp.enabled || !totpUse(q.u, b.code)) { recordFail('ipacct', q.u.name + '|' + ipOf(q.req)); return err(res, 400, 'Code passt nicht, Uhrzeit am Handy prüfen', { hint: 'Nimm den aktuellen 6-stelligen Code zum Eintrag „Werkbank“. Hast du mehrere solche Einträge, gilt nur der mit dem Schlüssel, der gerade angezeigt wird.' }); }
   q.u.totp.enabled = true; const codes = newRecovery(q.u); saveUsers(); log('2fa-aktiviert', q.u.name, ipOf(q.req)); send(res, 200, { ok: true, recovery: codes }); }, { anyState: true });
@@ -788,7 +802,7 @@ on('PUT', /^\/api\/admin\/users\/([a-f0-9]+)$/, async (q, res, m) => {
 on('DELETE', /^\/api\/admin\/users\/([a-f0-9]+)$/, async (q, res, m) => {
   const t = findUser(m[1]); if (!t) return err(res, 404, 'Nicht gefunden'); if (t.owner) return err(res, 403, 'Der Owner kann nicht gelöscht werden');
   if (t.id === q.u.id) return err(res, 403, 'Du kannst dich nicht selbst löschen'); if (t.admin && !q.u.owner) return err(res, 403, 'Nur der Owner löscht Admins');
-  await jf.forget(t.id); await amp.forget(t.id); tickets.forget(t.id); killSessions(t.id); users = users.filter(u => u !== t); saveUsers(); dropFiles(f => f.from === t.id || f.to === t.id);
+  await jf.forget(t.id); await amp.forget(t.id); tickets.forget(t.id); killSessions(t.id); users = users.filter(u => u !== t); saveUsers(); webPush.forget(t.id); dropFiles(f => f.from === t.id || f.to === t.id);
   fs.rmSync(userDir(t.id), { recursive: true, force: true }); fs.rmSync(path.join(DATA, 'msg/keys', t.id + '.json'), { force: true });
   for (const f of fs.readdirSync(path.join(DATA, 'msg/conv'))) if (f.includes(t.id)) fs.rmSync(path.join(DATA, 'msg/conv', f), { force: true });
   pushAll({ type: 'keys' }); log('nutzer-gelöscht', q.u.name, ipOf(q.req), t.name); send(res, 200, { ok: true });
@@ -977,7 +991,9 @@ const ms = { app: 'messenger' };
 const keyFile = uid => path.join(DATA, 'msg/keys', uid + '.json');
 const reachable = u => u && u.active && !expired(u) && !locked(u) && canApp(u, 'messenger');
 const msgPrefs = uid => readJSON(path.join(userDir(uid), 'messenger.json'), null) || {};
-const online = u => !!streams.get(u.id)?.size && msgPrefs(u.id).showOnline !== false;
+// Verbindungen des Programms im Hintergrund (quiet) zählen nicht als „online“
+const visible = uid => [...streams.get(uid) || []].filter(c => !c.quiet).length;
+const online = u => visible(u.id) > 0 && msgPrefs(u.id).showOnline !== false;
 on('GET', /^\/api\/msg\/keys$/, (q, res) => { const f = keyFile(q.u.id); send(res, 200, fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : 'null'); }, { ...ms, anyState: true }); // null = noch kein Tresor
 on('PUT', /^\/api\/msg\/keys$/, async (q, res) => { const b = await json(q.req);
   if (!b.pub || !b64ok(b.pub.ecdh, 400) || !b64ok(b.pub.ecdsa, 400) || !b.blob || !b64ok(b.blob.ct, 20000) || !b64ok(b.blob.salt, 64) || !b64ok(b.blob.iv, 64) || !(b.blob.iter >= 100000)) return err(res, 400, 'Ungültige Schlüssel');
@@ -994,11 +1010,28 @@ on('GET', /^\/api\/msg\/users$/, (q, res) => { const now = Date.now(), seen = ms
       unread: l.filter(x => x.from === u.id && x.ts > (+seen[u.id] || 0)).length }; })); }, ms);
 on('GET', /^\/api\/msg\/conv\/([a-f0-9]+)$/, (q, res, m) => { const now = Date.now(); send(res, 200, readJSON(convFile(q.u.id, m[1]), []).filter(x => !x.ttl || x.ts + x.ttl > now)); }, ms);
 
+// Benachrichtigungen für die installierte App; gilt nur, solange die Anmeldung gilt, an der das Gerät hängt
+const sessionAlive = (key, uid) => { const s = sessions[key], u = s && s.uid === uid && findUser(uid), now = Date.now();
+  return !!u && reachable(u) && now <= s.exp && now - s.last <= idleMs(u) && (u.sessionHours === 0 || now - s.created <= 30 * 864e5); };
+const webPush = require('./push.js')({ on, send, err, json, DATA, readJSON, writeJSON, sessionAlive });
+
 // Anhänge: der Browser verschlüsselt die Datei, der Server speichert nur Geheimtext. Den Schlüssel enthält nur die Nachricht.
 // WB_MSG_DIR legt die Anhänge auf ein anderes Laufwerk. Mit WB_MSG_MARKER=1 gilt der Ordner nur, wenn darin die Datei
 // „.werkbank-anhaenge“ liegt: Ist das Laufwerk nicht eingehängt, wird nichts ersatzweise auf die Systemplatte geschrieben.
 const OLD_FILE_DIR = path.join(DATA, 'msg/files'), FILE_DIR = process.env.WB_MSG_DIR || OLD_FILE_DIR;
-const filesReady = () => process.env.WB_MSG_MARKER !== '1' || fs.existsSync(path.join(FILE_DIR, '.werkbank-anhaenge'));
+// Zusätzlich eine echte Schreibprobe (höchstens alle 10 s): Ein ausgefallenes oder nur noch lesbares Laufwerk zählt als fehlend.
+// Es gibt bewusst keinen Ersatzort: Ohne Laufwerk fallen nur die Anhänge weg.
+let probe = { t: 0, ok: false };
+function filesReady() {
+  if (process.env.WB_MSG_MARKER !== '1') return true;
+  try { fs.statSync(path.join(FILE_DIR, '.werkbank-anhaenge')); } catch { probe.t = 0; return false; }
+  if (Date.now() - probe.t < 10e3) return probe.ok;
+  const p = path.join(FILE_DIR, '.schreibprobe');
+  try { const h = fs.openSync(p, 'w'); try { fs.writeSync(h, 'x'); fs.fsyncSync(h); } finally { fs.closeSync(h); } fs.rmSync(p, { force: true }); probe = { t: Date.now(), ok: true }; }
+  catch { probe = { t: Date.now(), ok: false }; }
+  return probe.ok;
+}
+const NO_DRIVE = 'Das Speicherlaufwerk fehlt: Dateien und Sprachnachrichten sind gerade nicht verfügbar';
 if (filesReady()) fs.mkdirSync(FILE_DIR, { recursive: true }); else console.error('Anhänge: Laufwerk nicht eingehängt (' + FILE_DIR + ')');
 // Einmaliger Umzug vorhandener Anhänge. Das Original wird erst gelöscht, wenn die Kopie bytegleich ist.
 if (FILE_DIR !== OLD_FILE_DIR && filesReady() && fs.existsSync(OLD_FILE_DIR)) {
@@ -1012,47 +1045,66 @@ if (FILE_DIR !== OLD_FILE_DIR && filesReady() && fs.existsSync(OLD_FILE_DIR)) {
 }
 const FILE_INDEX = path.join(DATA, 'msg/files.json'); let files = readJSON(FILE_INDEX, {});
 const saveFiles = () => writeJSON(FILE_INDEX, files);
-const FILE_MAX = 8 * 1024 * 1024 + 64, QUOTA = (+process.env.WB_MSG_QUOTA_MB || 10240) * 1024 * 1024;
+const FILE_MB = +process.env.WB_MSG_FILE_MB || 1024, FILE_MAX = FILE_MB * 1024 * 1024 + 16 * (Math.ceil(FILE_MB / 8) + 4), /* je 8-MB-Block 16 Byte Prüfwert */ QUOTA = (+process.env.WB_MSG_QUOTA_MB || 10240) * 1024 * 1024;
 // Damit Anhänge nie die Platte des Servers füllen: Grenze für alle zusammen und ein Rest, der immer frei bleibt
 const QUOTA_ALL = (+process.env.WB_MSG_TOTAL_MB || 200000) * 1024 * 1024, KEEP_FREE = (+process.env.WB_MSG_MIN_FREE_MB || 2048) * 1024 * 1024;
 const noRoom = size => { if (Object.values(files).reduce((n, f) => n + f.size, 0) + size > QUOTA_ALL) return true;
   try { const d = fs.statfsSync(FILE_DIR); return d.bavail * d.bsize - size < KEEP_FREE; } catch { return false; } };
+// Reste abgebrochener Uploads (etwa nach einem Neustart)
+if (filesReady()) for (const x of fs.readdirSync(FILE_DIR)) if (/^[a-f0-9]{32}\.part$/.test(x)) fs.rmSync(path.join(FILE_DIR, x), { force: true });
 const uploading = new Map(); // Nutzer -> laufende Uploads (jeder belegt bis zum Ende Arbeitsspeicher)
-function dropFiles(test) { let n = 0; for (const [id, f] of Object.entries(files)) if (test(f, id)) { fs.rmSync(path.join(FILE_DIR, id), { force: true }); delete files[id]; n++; } if (n) saveFiles(); }
+// Fehlt das Laufwerk gerade, wird die Löschung vorgemerkt und nachgeholt, sobald es wieder da ist. Nur ausdrücklich
+// Gelöschtes steht auf dieser Liste: Ein beschädigtes Verzeichnis kann so nie dazu führen, dass Anhänge verschwinden.
+const LATER_FILE = path.join(DATA, 'msg/files-loeschen.json'); let later = readJSON(LATER_FILE, []);
+function erase(id) { if (!filesReady()) return false; try { fs.rmSync(path.join(FILE_DIR, id), { force: true }); return true; } catch (e) { console.error('Anhang nicht gelöscht:', id, e.message); return false; } }
+function eraseLater() { if (!later.length) return; const rest = later.filter(id => !erase(id)); if (rest.length !== later.length) { later = rest; writeJSON(LATER_FILE, later); } }
+eraseLater(); setInterval(eraseLater, 60e3);
+function dropFiles(test) { let n = 0, missed = 0; for (const [id, f] of Object.entries(files)) if (test(f, id)) { if (!erase(id)) { later.push(id); missed++; } delete files[id]; n++; } if (missed) writeJSON(LATER_FILE, later); if (n) saveFiles(); }
 const sendRate = new Map(); // Nutzer -> { n, t }: Schutz gegen Fluten
 function msgRate(uid, limit = 120) { const now = Date.now(), r = sendRate.get(uid) || { n: 0, t: now }; if (now - r.t > 60e3) { r.n = 0; r.t = now; } r.n++; sendRate.set(uid, r); return r.n <= limit; }
 on('POST', /^\/api\/msg\/file\/([a-f0-9]+)$/, async (q, res, m) => {
   const to = findUser(m[1]); if (!to || to.id === q.u.id || !to.active || expired(to) || !canApp(to, 'messenger')) return err(res, 400, 'Empfänger nicht erreichbar');
-  const declared = +q.req.headers['content-length'] || 0; if (declared > FILE_MAX) return err(res, 413, 'Datei zu groß (höchstens 8 MB)');
+  const declared = +q.req.headers['content-length'] || 0; if (declared > FILE_MAX) return err(res, 413, `Datei zu groß (höchstens ${FILE_MB >= 1024 ? +(FILE_MB / 1024).toFixed(1) + ' GB' : FILE_MB + ' MB'})`);
   const used = () => Object.values(files).filter(f => f.from === q.u.id).reduce((n, f) => n + f.size, 0);
   const running = uploading.get(q.u.id) || 0;
   if (!msgRate('file:' + q.u.id, 30) || running >= 2 || Object.values(files).filter(f => f.from === q.u.id && !f.msg).length + running >= 5) return err(res, 429, 'Zu viele Uploads, bitte kurz warten');
   const full = () => err(res, 507, 'Auf dem Server ist kein Platz für Anhänge. Sag dem Admin Bescheid.');
-  if (!filesReady()) return err(res, 507, 'Der Speicher für Anhänge ist gerade nicht verfügbar. Sag dem Admin Bescheid.');
+  if (!filesReady()) return err(res, 503, NO_DRIVE);
+  const quota = () => err(res, 413, 'Dein Speicher für Anhänge ist voll. Gib in einem Chat Speicher frei.');
+  if (used() + declared > QUOTA) return quota();
   if (noRoom(declared)) return full();
   uploading.set(q.u.id, running + 1);
+  // Zufälliger Name ohne Endung, nicht ausführbar: Der Server öffnet den Inhalt nie, er reicht ihn nur weiter.
+  // Geschrieben wird direkt auf das Laufwerk, damit große Dateien nicht im Arbeitsspeicher liegen.
+  const id = crypto.randomBytes(16).toString('hex'), target = path.join(FILE_DIR, id), part = target + '.part';
+  let out = null;
   try {
-    const chunks = []; let size = 0;
-    for await (const c of q.req) { size += c.length; if (size > FILE_MAX) { q.req.destroy(); return; } chunks.push(c); }
+    out = await fs.promises.open(part, 'wx', 0o600); let size = 0;
+    for await (const c of q.req) { size += c.length; if (size > FILE_MAX) { q.req.destroy(); return; } await out.writeFile(c); }
+    await out.close(); out = null;
+    if (!q.req.complete) return;
     if (size < 17) return err(res, 400, 'Leere Datei');
-    if (used() + size > QUOTA) return err(res, 413, 'Dein Speicher für Anhänge ist voll. Gib in einem Chat Speicher frei.');
+    if (used() + size > QUOTA) return quota();
     if (noRoom(size)) return full();
-    // Zufälliger Name ohne Endung, nicht ausführbar: Der Server öffnet den Inhalt nie, er reicht ihn nur weiter
-    const id = crypto.randomBytes(16).toString('hex'); fs.writeFileSync(path.join(FILE_DIR, id), Buffer.concat(chunks), { mode: 0o600, flag: 'wx' });
+    fs.renameSync(part, target);
     files[id] = { from: q.u.id, to: to.id, size, t: Date.now(), msg: null }; saveFiles(); send(res, 200, { id });
-  } finally { const n = uploading.get(q.u.id) - 1; if (n) uploading.set(q.u.id, n); else uploading.delete(q.u.id); }
+  } finally {
+    if (out) await out.close().catch(() => {}); try { fs.rmSync(part, { force: true }); } catch {} // Laufwerk mitten im Upload weg: Rest räumt der nächste Start auf
+    const n = uploading.get(q.u.id) - 1; if (n) uploading.set(q.u.id, n); else uploading.delete(q.u.id); }
 }, ms);
 on('GET', /^\/api\/msg\/file\/([a-f0-9]{32})$/, (q, res, m) => { const f = Object.hasOwn(files, m[1]) && files[m[1]]; const p = path.join(FILE_DIR, m[1]);
-  if (!f || (f.from !== q.u.id && f.to !== q.u.id) || !fs.existsSync(p)) return err(res, 404, 'Datei nicht gefunden');
-  res.writeHead(200, { ...SEC, 'Content-Type': 'application/octet-stream', 'Content-Length': f.size, 'Content-Disposition': 'attachment', 'Cache-Control': 'private, no-store' }); fs.createReadStream(p).pipe(res); }, ms);
+  if (!f || (f.from !== q.u.id && f.to !== q.u.id)) return err(res, 404, 'Datei nicht gefunden');
+  if (!filesReady()) return err(res, 503, NO_DRIVE);
+  if (!fs.existsSync(p)) return err(res, 404, 'Datei nicht gefunden');
+  res.writeHead(200, { ...SEC, 'Content-Type': 'application/octet-stream', 'Content-Length': f.size, 'Content-Disposition': 'attachment', 'Cache-Control': 'private, no-store' }); fs.createReadStream(p).on('error', e => { console.error('Anhang nicht lesbar:', e.message); res.destroy(); }).pipe(res); }, ms); // ohne Fehlerbehandlung fiele der ganze Server aus
 // Eigener Speicher: Verbrauch gesamt und in diesem Chat
 const mine = (uid, other) => Object.entries(files).filter(([, f]) => f.from === uid && (!other || f.to === other));
 const sum = list => list.reduce((n, [, f]) => n + f.size, 0);
 on('GET', /^\/api\/msg\/storage\/([a-f0-9]+)$/, (q, res, m) => { const here = mine(q.u.id, m[1]);
-  send(res, 200, { used: sum(mine(q.u.id)), quota: QUOTA, n: here.length, bytes: sum(here) }); }, ms);
+  send(res, 200, { ready: filesReady(), used: sum(mine(q.u.id)), quota: QUOTA, max: FILE_MB, n: here.length, bytes: sum(here) }); }, ms);
 // Speicher freigeben: löscht nur die selbst gesendeten Dateien dieses Chats. Die Nachrichten (samt Text) bleiben, markiert als „gone“.
 on('DELETE', /^\/api\/msg\/storage\/([a-f0-9]+)$/, (q, res, m) => {
-  if (!filesReady()) return err(res, 503, 'Der Speicher für Anhänge ist gerade nicht verfügbar. Sag dem Admin Bescheid.');
+  if (!filesReady()) return err(res, 503, NO_DRIVE);
   const here = mine(q.u.id, m[1]), freed = sum(here), ids = new Set(here.map(([id]) => id));
   if (!ids.size) return send(res, 200, { ok: true, n: 0, freed: 0 });
   const p = convFile(q.u.id, m[1]), l = readJSON(p, []), hit = l.filter(x => x.from === q.u.id && ids.has(x.file));
@@ -1076,11 +1128,13 @@ on('POST', /^\/api\/msg\/send$/, async (q, res) => {
   if (!msgRate(q.u.id)) return err(res, 429, 'Zu viele Nachrichten, bitte kurz warten');
   const ttl = [0, 3600e3, 86400e3, 604800e3].includes(+b.ttl) ? +b.ttl : 0;
   // quiet: Reaktion oder Bearbeitung, zählt nicht als neue Nachricht
-  const msg = { id: crypto.randomBytes(8).toString('hex'), from: q.u.id, to: to.id, ts: b.ts, ttl, iv: b.iv, ct: b.ct, keys: b.keys, sig: b.sig, ...(file ? { file } : {}), ...(b.quiet ? { quiet: true } : {}) };
+  const msg = { id: crypto.randomBytes(8).toString('hex'), from: q.u.id, to: to.id, ts: b.ts, at: Date.now(), ttl, iv: b.iv, ct: b.ct, keys: b.keys, sig: b.sig, ...(file ? { file } : {}), ...(b.quiet ? { quiet: true } : {}) };
   const f = convFile(q.u.id, to.id); const l = readJSON(f, []); l.push(msg);
   const cut = new Set(l.slice(0, -5000).map(x => x.file).filter(Boolean)); writeJSON(f, l.slice(-5000));
   if (file) { files[file].msg = msg.id; saveFiles(); } if (cut.size) dropFiles((_, id) => cut.has(id));
-  push(to.id, { type: 'msg', msg }); push(q.u.id, { type: 'msg', msg }); send(res, 200, { ok: true, id: msg.id });
+  push(to.id, { type: 'msg', msg, von: shownName(q.u) }); push(q.u.id, { type: 'msg', msg }); send(res, 200, { ok: true, id: msg.id });
+  // Installierte App: Meldung auch bei geschlossener App (ohne Inhalt; Reaktionen und Bearbeitungen zählen nicht)
+  if (!msg.quiet && reachable(to)) webPush.notify(to.id, { from: shownName(q.u), tag: 'msg-' + q.u.id, url: '/apps/messenger' }).catch(e => console.error('Push:', e.message));
 }, ms);
 on('DELETE', /^\/api\/msg\/conv\/([a-f0-9]+)\/([a-f0-9]+)$/, (q, res, m) => { const f = convFile(q.u.id, m[1]); const l = readJSON(f, []); const x = l.find(y => y.id === m[2]);
   if (!x || x.from !== q.u.id) return err(res, 403, 'Nur eigene Nachrichten'); writeJSON(f, l.filter(y => y !== x)); if (x.file) dropFiles((_, id) => id === x.file);
@@ -1116,9 +1170,30 @@ on('POST', /^\/api\/msg\/presence$/, (q, res) => { presence(q.u.id); send(res, 2
 on('GET', /^\/api\/msg\/stream$/, (q, res) => {
   const mine = streams.get(q.u.id) || new Set(); if (mine.size >= 20) return err(res, 429, 'Zu viele offene Verbindungen');
   res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', ...SEC }); res.write(': ok\n\n');
-  const c = { res, key: q.sess.key }; streams.set(q.u.id, mine.add(c)); if (mine.size === 1) presence(q.u.id);
-  q.req.on('close', () => { if (mine.delete(c) && !mine.size) presence(q.u.id); });
+  const c = { res, key: q.sess.key, quiet: q.url.searchParams.get('hintergrund') === '1' }; streams.set(q.u.id, mine.add(c)); if (!c.quiet && visible(q.u.id) === 1) presence(q.u.id);
+  q.req.on('close', () => { if (mine.delete(c) && !c.quiet && !visible(q.u.id)) presence(q.u.id); });
+  if (c.quiet) catchUp(q.u, res, +q.url.searchParams.get('seit') || 0);
 }, ms);
+
+// Die eigenen Programme nennen beim Verbinden den letzten Stand (seit): Was in der Zwischenzeit kam und ungelesen ist,
+// wird einmal je Absender nachgemeldet – nur Absender und Zeit, kein Inhalt
+function catchUp(me, res, since) {
+  const now = Date.now(), seen = msgPrefs(me.id).lastRead || {}, send1 = ev => res.write('data: ' + JSON.stringify(ev) + '\n\n');
+  if (since > 0) for (const u of users) {
+    if (u.id === me.id || !reachable(u)) continue;
+    const m = readJSON(convFile(me.id, u.id), []).filter(x => x.from === u.id && !x.quiet && x.at > since && x.ts > (+seen[u.id] || 0) && (!x.ttl || x.ts + x.ttl > now)).pop();
+    if (m) send1({ type: 'msg', msg: { from: u.id, to: me.id, at: m.at }, von: shownName(u) });
+  }
+  send1({ type: 'stand', at: now });
+}
+
+// ---------- Programme zum Herunterladen (nur angemeldet) ----------
+const DL_DIR = process.env.WB_DOWNLOAD_DIR || path.join(DATA, 'downloads');
+const DOWNLOADS = { 'Werkbank-Windows.zip': 'windows', 'Werkbank-Android.apk': 'android' };
+const dlStat = name => { try { const s = fs.statSync(path.join(DL_DIR, name)); return s.isFile() ? s : null; } catch { return null; } };
+// Baunummer und Prüfsumme legen die Bauskripte daneben; passt die Größe nicht zur Datei, gilt die Angabe nicht
+const dlInfo = (name, size) => { try { const j = JSON.parse(fs.readFileSync(path.join(DL_DIR, name.replace(/\.\w+$/, '.json')), 'utf8')); return j.size === size && Number.isInteger(j.build) && /^[0-9a-f]{64}$/.test(j.sha256) ? { build: j.build, sha256: j.sha256 } : {}; } catch { return {}; } };
+on('GET', /^\/api\/apps\/downloads$/, (q, res) => send(res, 200, Object.entries(DOWNLOADS).map(([name, os]) => ({ name, os, s: dlStat(name) })).filter(x => x.s).map(x => ({ name: x.name, os: x.os, mb: Math.round(x.s.size / 1048576), ...dlInfo(x.name, x.s.size) }))));
 
 // ---------- Protokoll-Schnittstellen (nur Admins mit der Kachel) ----------
 const logAdmin = { app: 'protokoll', admin: true };
@@ -1391,7 +1466,7 @@ async function handle(req, res) {
     if (words) { const js = L.script(words[1]); if (!js) return send(res, 404, 'nicht gefunden', 'text/plain');
       // Die Adresse trägt eine Versionsnummer (?v=…), deshalb darf der Browser die Wörterliste behalten
       return deliver(req, res, 'woerter:' + words[1], __filename, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': url.searchParams.get('v') === L.version ? 'private, max-age=31536000, immutable' : 'no-cache', ...SEC }, () => Buffer.from(js)); }
-    if (p.startsWith('/assets/') || p === '/favicon.ico' || p === '/manifest.webmanifest') {
+    if (p.startsWith('/assets/') || p === '/favicon.ico' || p === '/manifest.webmanifest' || p === '/sw.js') {
       const fp = path.normalize(path.join(PUB, p)); if (!fp.startsWith(PUB + path.sep) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) return send(res, 404, 'nicht gefunden', 'text/plain');
       return deliver(req, res, fp, fp, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...SEC });
     }
@@ -1399,6 +1474,12 @@ async function handle(req, res) {
     const s = getSession(req, res);
     if (!s) { res.writeHead(302, { Location: '/login?next=' + encodeURIComponent(p) }); return res.end(); }
     res.wbLang = langOf(req, s.u);
+    const dl = p.startsWith('/download/') && p.slice(10);
+    if (dl && Object.hasOwn(DOWNLOADS, dl)) {
+      const st = dlStat(dl); if (!st) return page(res, 404, 'Nicht gefunden', 'Diese Seite gibt es nicht.');
+      res.writeHead(200, { ...SEC, 'Content-Type': 'application/octet-stream', 'Content-Length': st.size, 'Content-Disposition': `attachment; filename="${dl}"`, 'Cache-Control': 'private, no-store' });
+      return fs.createReadStream(path.join(DL_DIR, dl)).on('error', () => res.destroy()).pipe(res);
+    }
     if (p === '/' || p === '/index.html') { if (locked(s.u)) { res.writeHead(302, { Location: '/apps/konto' }); return res.end(); } return servePage(q, res, 'index.html', s.u); }
     const m = p.match(/^\/apps\/([a-z]+)(\.html)?$/);
     if (m) {
@@ -1412,8 +1493,15 @@ async function handle(req, res) {
   } catch (e) { console.error(e); if (!res.headersSent) err(res, 500, e.message); }
 }
 
-http.createServer(handle).listen(PORT, '0.0.0.0', () => console.log(`Werkbank: http://localhost:${PORT}`));
-if (TRUST_PROXY) http.createServer(handle).listen(PROXY_PORT, '0.0.0.0', () => console.log(`Werkbank: interner Eingang für Caddy auf Port ${PROXY_PORT}`));
+// Große Anhänge brauchen bei langsamer Leitung länger als die üblichen 5 Minuten. Alle anderen Anfragen behalten diese Frist.
+function serve(server) {
+  server.requestTimeout = 3 * 3600e3; // 1 GB braucht bei 1 Mbit/s gut zwei Stunden
+  server.prependListener('request', req => { if (req.method === 'GET' || /^\/api\/msg\/file\//.test(req.url)) return;
+    const t = setTimeout(() => { if (!req.complete) req.destroy(); }, 5 * 60e3); t.unref(); req.once('close', () => clearTimeout(t)); });
+  return server;
+}
+serve(http.createServer(handle)).listen(PORT, '0.0.0.0', () => console.log(`Werkbank: http://localhost:${PORT}`));
+if (TRUST_PROXY) serve(http.createServer(handle)).listen(PROXY_PORT, '0.0.0.0', () => console.log(`Werkbank: interner Eingang für Caddy auf Port ${PROXY_PORT}`));
 
 // HTTPS mit selbst signiertem Zertifikat (für Zugriff aus dem Heimnetz – Browser-Kryptografie braucht eine sichere Verbindung)
 try {
@@ -1425,5 +1513,5 @@ try {
     writeJSON(sanFile, san); console.log('TLS-Zertifikat erzeugt für', san);
   }
   const tlsOpts = { key: fs.readFileSync(kf), cert: fs.readFileSync(cf), minVersion: 'TLSv1.2' };
-  https.createServer(tlsOpts, handle).listen(HTTPS_PORT, '0.0.0.0', () => console.log(`Werkbank: https://localhost:${HTTPS_PORT}`));
+  serve(https.createServer(tlsOpts, handle)).listen(HTTPS_PORT, '0.0.0.0', () => console.log(`Werkbank: https://localhost:${HTTPS_PORT}`));
 } catch (e) { console.log('HTTPS nicht aktiv (openssl fehlt?):', e.message); }

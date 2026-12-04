@@ -1,0 +1,114 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Installierbare App (03.12.2026)
+Inhalt verschlüsselt¦Content encrypted¦Contenu chiffré¦Contenido cifrado¦内容は暗号化されています¦内容已加密
+Benachrichtigungen einschalten?¦Turn on notifications?¦Activer les notifications ?¦¿Activar notificaciones?¦通知をオンにしますか？¦开启通知？
+Du erfährst von neuen Nachrichten, auch wenn die App im Hintergrund oder geschlossen ist.¦You hear about new messages even when the app is in the background or closed.¦Vous êtes averti des nouveaux messages même si l’app est en arrière-plan ou fermée.¦Te avisa de mensajes nuevos aunque la app esté en segundo plano o cerrada.¦アプリがバックグラウンドや終了中でも新着を知らせます。¦即使应用在后台或已关闭，也会提醒新消息。
+Einschalten¦Turn on¦Activer¦Activar¦オンにする¦开启
+Benachrichtigungen sind an¦Notifications are on¦Notifications activées¦Notificaciones activadas¦通知はオンです¦通知已开启
+Die Werkbank lässt sich als App installieren. Die Website bleibt wie bisher.¦Werkbank can be installed as an app. The website stays as before.¦Werkbank peut être installé comme application. Le site reste inchangé.¦Werkbank se puede instalar como app. La web sigue igual.¦Werkbankはアプリとしてインストールできます。サイトはそのままです。¦Werkbank 可安装为应用，网站保持不变。
+App installieren¦Install app¦Installer l’application¦Instalar app¦アプリをインストール¦安装应用
+Als App installieren: in Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.¦Install as app: in Safari tap Share, then “Add to Home Screen”.¦Installer : dans Safari, Partager puis « Sur l’écran d’accueil ».¦Instalar: en Safari pulsa Compartir y «Añadir a pantalla de inicio».¦インストール：Safariで共有→「ホーム画面に追加」。¦安装：在 Safari 点分享，然后“添加到主屏幕”。
+Als App installieren: im Browsermenü „App installieren“ wählen (Chrome oder Edge, über die https-Adresse).¦Install as app: choose “Install app” in the browser menu (Chrome or Edge, via the https address).¦Installer : choisir « Installer l’application » dans le menu (Chrome ou Edge, via https).¦Instalar: elige «Instalar app» en el menú (Chrome o Edge, por https).¦インストール：ブラウザのメニューで「アプリをインストール」（ChromeかEdge、https）。¦安装：在浏览器菜单选择“安装应用”（Chrome 或 Edge，使用 https 地址）。
+Du nutzt die Werkbank als App.¦You are using Werkbank as an app.¦Vous utilisez Werkbank comme application.¦Usas Werkbank como app.¦Werkbankをアプリとして使っています。¦你正在以应用方式使用 Werkbank。
+Dieses Gerät unterstützt keine Benachrichtigungen für Apps.¦This device does not support app notifications.¦Cet appareil ne prend pas en charge les notifications.¦Este dispositivo no admite notificaciones.¦この端末は通知に対応していません。¦此设备不支持应用通知。
+Benachrichtigungen für neue Nachrichten sind an.¦Notifications for new messages are on.¦Notifications de nouveaux messages activées.¦Notificaciones de mensajes activadas.¦新着メッセージの通知はオンです。¦新消息通知已开启。
+Benachrichtigungen für neue Nachrichten sind aus.¦Notifications for new messages are off.¦Notifications de nouveaux messages désactivées.¦Notificaciones de mensajes desactivadas.¦新着メッセージの通知はオフです。¦新消息通知已关闭。
+Test senden¦Send test¦Envoyer un test¦Enviar prueba¦テスト送信¦发送测试
+Test gesendet¦Test sent¦Test envoyé¦Prueba enviada¦テストを送信しました¦测试已发送
+Der Test ließ sich nicht senden¦The test could not be sent¦Impossible d’envoyer le test¦No se pudo enviar la prueba¦テストを送信できませんでした¦无法发送测试
+Benachrichtigungen sind für die App blockiert. Erlaube sie in den Einstellungen des Geräts.¦Notifications are blocked for the app. Allow them in your device settings.¦Notifications bloquées. Autorisez-les dans les réglages.¦Notificaciones bloqueadas. Permítelas en los ajustes.¦通知がブロックされています。端末の設定で許可してください。¦应用通知被阻止，请在设备设置中允许。
+Dieses Gerät lässt sich nicht für Benachrichtigungen anmelden¦This device cannot be registered for notifications¦Impossible d’inscrire cet appareil aux notifications¦No se puede registrar este dispositivo¦この端末は通知に登録できません¦无法为此设备注册通知
+App herunterladen¦Download app¦Télécharger l’application¦Descargar la app¦アプリをダウンロード¦下载应用
+Windows-Programm herunterladen¦Download Windows program¦Télécharger le programme Windows¦Descargar programa para Windows¦Windows版をダウンロード¦下载 Windows 程序
+Android-App herunterladen¦Download Android app¦Télécharger l’application Android¦Descargar app Android¦Android版をダウンロード¦下载 Android 应用
+Windows: Vor dem Entpacken Rechtsklick auf die ZIP, „Eigenschaften“, „Zulassen“ anhaken. Dann entpacken und Werkbank.exe starten. Bei der Warnung auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken.¦Windows: before extracting, right-click the ZIP, “Properties”, tick “Unblock”. Then extract and start Werkbank.exe. At the warning click “More info” and “Run anyway”.¦Windows : avant d’extraire, clic droit sur le ZIP, « Propriétés », cochez « Débloquer ». Extrayez puis lancez Werkbank.exe. À l’avertissement, cliquez « Informations complémentaires » puis « Exécuter quand même ».¦Windows: antes de extraer, clic derecho en el ZIP, «Propiedades», marca «Desbloquear». Extrae e inicia Werkbank.exe. En el aviso pulsa «Más información» y «Ejecutar de todas formas».¦Windows：展開する前にZIPを右クリックし「プロパティ」で「許可する」にチェック。展開してWerkbank.exeを起動し、警告では「詳細情報」→「実行」。¦Windows：解压前右键点击 ZIP，选择“属性”，勾选“解除锁定”。然后解压并启动 Werkbank.exe。出现警告时点击“更多信息”和“仍要运行”。
+Du nutzt die Werkbank als Programm.¦You are using Werkbank as a program.¦Vous utilisez Werkbank comme programme.¦Usas Werkbank como programa.¦Werkbankをプログラムとして使っています。¦你正在以程序方式使用 Werkbank。
+Benachrichtigungen kommen nur, solange du angemeldet bist. Damit die Anmeldung nicht abläuft, wähle oben „Angemeldet bleiben“.¦Notifications only arrive while you are signed in. Choose “Stay signed in” above so the sign-in does not expire.¦Les notifications n’arrivent que si vous êtes connecté. Choisissez « Rester connecté » ci-dessus.¦Las notificaciones solo llegan mientras tengas la sesión iniciada. Elige «Mantener la sesión» arriba.¦通知はサインイン中のみ届きます。期限切れを防ぐには上で「ログイン状態を保持」を選んでください。¦仅在登录状态下才会收到通知。为避免登录过期，请在上方选择“保持登录”。
+Anmeldung abgelaufen. Bitte neu anmelden, sonst kommen keine Meldungen mehr.¦Sign-in expired. Sign in again to keep receiving notifications.¦Session expirée. Reconnectez-vous pour continuer à recevoir les notifications.¦La sesión ha caducado. Vuelve a iniciar sesión para seguir recibiendo avisos.¦ログインの期限が切れました。通知を受けるには再度ログインしてください。¦登录已过期。请重新登录以继续接收通知。
+Speichern nicht möglich¦Could not save¦Enregistrement impossible¦No se pudo guardar¦保存できません¦无法保存
+Neue Version installieren¦Install new version¦Installer la nouvelle version¦Instalar la nueva versión¦新しいバージョンをインストール¦安装新版本
+Aktualisieren hat nicht geklappt:¦Update failed:¦La mise à jour a échoué :¦La actualización ha fallado:¦更新に失敗しました：¦更新失败：
+Jetzt aktualisieren? Das Programm startet danach neu.¦Update now? The program will restart afterwards.¦Mettre à jour maintenant ? Le programme redémarrera ensuite.¦¿Actualizar ahora? El programa se reiniciará.¦今すぐ更新しますか？更新後に再起動します。¦现在更新吗？更新后程序会重启。
+Jetzt aktualisieren? Android fragt noch einmal nach.¦Update now? Android will ask you to confirm.¦Mettre à jour maintenant ? Android demandera une confirmation.¦¿Actualizar ahora? Android pedirá confirmación.¦今すぐ更新しますか？Androidが確認を求めます。¦现在更新吗？Android 会再次询问。
+Diese Version kann sich noch nicht selbst aktualisieren. Die neue ZIP wird jetzt geladen: Programm beenden, ZIP über den alten Ordner entpacken und neu starten.¦This version cannot update itself yet. The new ZIP is downloading now: quit the program, unzip over the old folder and start it again.¦Cette version ne peut pas encore se mettre à jour. Le nouveau ZIP se télécharge : quittez le programme, décompressez par-dessus l’ancien dossier et relancez.¦Esta versión aún no puede actualizarse sola. Se descarga el ZIP nuevo: cierra el programa, descomprímelo sobre la carpeta anterior y vuelve a abrirlo.¦このバージョンはまだ自動更新できません。新しいZIPを取得します：終了して古いフォルダーに上書き展開し、再起動してください。¦此版本还不能自行更新。正在下载新的 ZIP：退出程序，解压覆盖旧文件夹后重新启动。
+Diese Version kann sich noch nicht selbst aktualisieren. Die neue App wird jetzt geladen: danach öffnen und „Aktualisieren“ wählen.¦This version cannot update itself yet. The new app is downloading now: open it afterwards and choose “Update”.¦Cette version ne peut pas encore se mettre à jour. La nouvelle app se télécharge : ouvrez-la ensuite et choisissez « Mettre à jour ».¦Esta versión aún no puede actualizarse sola. Se descarga la app nueva: ábrela después y elige «Actualizar».¦このバージョンはまだ自動更新できません。新しいアプリを取得します：その後開いて「更新」を選んでください。¦此版本还不能自行更新。正在下载新应用：之后打开并选择“更新”。
+Mini-Fenster¦Mini window¦Mini-fenêtre¦Mini ventana¦ミニウィンドウ¦迷你窗口
+Groß¦Full size¦Agrandir¦Ampliar¦元のサイズ¦恢复大窗口
+Klein machen und immer im Vordergrund halten¦Make small and keep on top¦Réduire et garder au premier plan¦Reducir y mantener encima¦小さくして常に手前に表示¦缩小并保持置顶
+Fingerabdruck-Sperre ist an.¦Fingerprint lock is on.¦Le verrouillage par empreinte est activé.¦El bloqueo con huella está activado.¦指紋ロックはオンです。¦指纹锁已开启。
+Fingerabdruck-Sperre ist aus.¦Fingerprint lock is off.¦Le verrouillage par empreinte est désactivé.¦El bloqueo con huella está desactivado.¦指紋ロックはオフです。¦指纹锁已关闭。
+Sperre einschalten¦Turn lock on¦Activer le verrouillage¦Activar bloqueo¦ロックをオンにする¦开启锁定
+Sperre ausschalten¦Turn lock off¦Désactiver le verrouillage¦Desactivar bloqueo¦ロックをオフにする¦关闭锁定
+Widget zum Startbildschirm hinzufügen¦Add widget to home screen¦Ajouter le widget à l’écran d’accueil¦Añadir widget a la pantalla de inicio¦ホーム画面にウィジェットを追加¦添加小组件到主屏幕
+Füge das Widget über den Startbildschirm hinzu: lange auf eine freie Stelle drücken, „Widgets“, Werkbank.¦Add the widget from the home screen: long-press an empty spot, “Widgets”, Werkbank.¦Ajoutez le widget depuis l’écran d’accueil : appui long, « Widgets », Werkbank.¦Añade el widget desde la pantalla de inicio: mantén pulsado un hueco, «Widgets», Werkbank.¦ホーム画面の空きを長押しし「ウィジェット」→Werkbankで追加してください。¦请在主屏幕空白处长按，选择“小组件”→Werkbank。
+Dauerhinweis ausblenden¦Hide permanent notice¦Masquer la notification permanente¦Ocultar aviso permanente¦常駐通知を隠す¦隐藏常驻通知
+Der Dauerhinweis ist ausgeblendet. Gemeldet werden nur Nachrichten und neue Versionen.¦The permanent notice is hidden. Only messages and new versions are notified.¦La notification permanente est masquée. Seuls les messages et nouvelles versions sont signalés.¦El aviso permanente está oculto. Solo se avisan mensajes y versiones nuevas.¦常駐通知は非表示です。メッセージと新バージョンのみ通知します。¦常驻通知已隐藏。只通知新消息和新版本。
+Android zeigt dauerhaft „Wartet auf neue Nachrichten“. Du kannst diesen Hinweis ausschalten, Nachrichten kommen weiter.¦Android permanently shows “Waiting for new messages”. You can switch this notice off; messages still arrive.¦Android affiche en permanence « En attente de messages ». Vous pouvez désactiver cet avis ; les messages arrivent toujours.¦Android muestra siempre «Esperando mensajes». Puedes desactivarlo; los mensajes siguen llegando.¦Androidは「新着を待機中」を常に表示します。オフにしてもメッセージは届きます。¦Android 会一直显示“等待新消息”。可以关闭此提示，消息仍会送达。
+Künftig mit Fingerabdruck entsperren¦Unlock with fingerprint in future¦Déverrouiller par empreinte à l’avenir¦Desbloquear con huella en adelante¦次回から指紋でロック解除¦以后用指纹解锁
+Mit Fingerabdruck entsperren¦Unlock with fingerprint¦Déverrouiller par empreinte¦Desbloquear con huella¦指紋でロック解除¦用指纹解锁
+Fingerabdruck ausschalten¦Turn off fingerprint¦Désactiver l’empreinte¦Desactivar huella¦指紋をオフにする¦关闭指纹
+Fingerabdruck eingerichtet¦Fingerprint set up¦Empreinte configurée¦Huella configurada¦指紋を設定しました¦指纹已设置
+Fingerabdruck nicht eingerichtet¦Fingerprint not set up¦Empreinte non configurée¦Huella no configurada¦指紋は設定されていません¦未设置指纹
+Bitte einmal mit dem Passwort entsperren¦Please unlock once with your password¦Veuillez déverrouiller une fois avec le mot de passe¦Desbloquea una vez con la contraseña¦一度パスワードで解除してください¦请先用密码解锁一次
+So richtest du Zwei-Faktor ein:¦How to set up two-factor:¦Configurer la double authentification :¦Cómo activar la verificación en dos pasos:¦二要素認証の設定方法：¦如何设置双重验证：
+Ab jetzt gilt nur noch das neue Passwort. Unten steht schon dein Zwei-Faktor-Schlüssel.¦From now on only the new password is valid. Your two-factor key is shown below.¦Seul le nouveau mot de passe est désormais valable. Votre clé à deux facteurs est affichée ci-dessous.¦Desde ahora solo vale la nueva contraseña. Tu clave de dos factores aparece abajo.¦今後は新しいパスワードのみ有効です。二要素認証キーは下に表示されています。¦从现在起只有新密码有效。双重验证密钥显示在下方。
+Grundlagen¦Basics¦Bases¦Básicos¦基本¦基础
+Bedienung & Sicherheit¦Controls & security¦Commandes et sécurité¦Control y seguridad¦操作とセキュリティ¦操作与安全
+Form & Symbole¦Shape & icons¦Forme et icônes¦Forma e iconos¦形とアイコン¦形状与图标
+Aufbau¦Layout¦Disposition¦Estructura¦構成¦布局
+Begrüßung & Uhr¦Greeting & clock¦Accueil et horloge¦Saludo y reloj¦あいさつと時計¦问候与时钟
+Heute & Wetter¦Today & weather¦Aujourd’hui et météo¦Hoy y tiempo¦今日と天気¦今天与天气
+Daten & Konto¦Data & account¦Données et compte¦Datos y cuenta¦データとアカウント¦数据与账户
+Größe & Abstände¦Size & spacing¦Taille et espacement¦Tamaño y separación¦サイズと間隔¦大小与间距
+Anordnung & Reihenfolge¦Arrangement & order¦Disposition et ordre¦Orden y disposición¦配置と順序¦排列与顺序
+Sprache, Hell oder Dunkel, Größe, Meldungen¦Language, light or dark, size, messages¦Langue, clair ou sombre, taille, messages¦Idioma, claro u oscuro, tamaño, avisos¦言語、明暗、サイズ、通知¦语言、明暗、大小、提示
+Tasten, Tabs, Abmelden¦Keys, tabs, signing out¦Touches, onglets, déconnexion¦Teclas, pestañas, cerrar sesión¦キー、タブ、ログアウト¦按键、标签页、退出
+Fertige Looks mit einem Klick¦Ready-made looks in one click¦Styles prêts en un clic¦Estilos listos con un clic¦ワンクリックの完成デザイン¦一键套用外观
+Design, Akzentfarbe, eigene Ansichten¦Theme, accent colour, saved views¦Thème, couleur d’accent, vues¦Tema, color de acento, vistas¦テーマ、アクセント色、ビュー¦主题、强调色、视图
+Jede Farbe einzeln, Helligkeit, Kontrast¦Every colour, brightness, contrast¦Chaque couleur, luminosité, contraste¦Cada color, brillo, contraste¦各色、明るさ、コントラスト¦各项颜色、亮度、对比度
+Muster, Verlauf, eigenes Bild¦Pattern, gradient, own image¦Motif, dégradé, image¦Patrón, degradado, imagen¦パターン、グラデーション、画像¦图案、渐变、图片
+Schriftarten und Satz¦Fonts and typesetting¦Polices et composition¦Tipografías y texto¦フォントと文字組み¦字体与排版
+Ecken, Rahmen, Symbole, Abstände¦Corners, borders, icons, spacing¦Coins, bordures, icônes, espacement¦Esquinas, bordes, iconos¦角、枠、アイコン、間隔¦圆角、边框、图标、间距
+Was angezeigt wird und in welcher Reihenfolge¦What is shown and in which order¦Ce qui s’affiche et dans quel ordre¦Qué se muestra y en qué orden¦表示内容と順序¦显示内容与顺序
+Gruß, Uhrzeit, Datum¦Greeting, time, date¦Salutation, heure, date¦Saludo, hora, fecha¦あいさつ、時刻、日付¦问候、时间、日期
+Hinweise, Einheiten, Vorhersage¦Alerts, units, forecast¦Alertes, unités, prévisions¦Avisos, unidades, pronóstico¦お知らせ、単位、予報¦提醒、单位、预报
+Untermenü: Aussehen, Größe, Anordnung, Links¦Submenu: look, size, arrangement, links¦Sous-menu : aspect, taille, disposition, liens¦Submenú: aspecto, tamaño, orden, enlaces¦サブメニュー：外観、サイズ、配置、リンク¦子菜单：外观、大小、排列、链接
+Name, Suche und Knöpfe oben¦Name, search and top buttons¦Nom, recherche et boutons¦Nombre, búsqueda y botones¦名前、検索、上部ボタン¦名称、搜索与顶部按钮
+Anzeigen neben den Kacheln¦Gauges beside the tiles¦Indicateurs à côté des tuiles¦Indicadores junto a los mosaicos¦タイル横の表示¦卡片旁的仪表
+Sichern, laden, zurücksetzen¦Back up, load, reset¦Sauvegarder, charger, réinitialiser¦Guardar, cargar, restablecer¦保存、読込、リセット¦备份、载入、重置
+Art, Inhalt, Beschriftungen¦Type, content, labels¦Type, contenu, libellés¦Tipo, contenido, textos¦種類、内容、ラベル¦类型、内容、文字
+Klein, normal oder groß, Spalten¦Small, normal or large, columns¦Petit, normal ou grand, colonnes¦Pequeño, normal o grande, columnas¦小・標準・大、列¦小、标准或大、列数
+Gliederung, Sortierung, Verschieben¦Grouping, sorting, moving¦Groupes, tri, déplacement¦Grupos, orden, mover¦分類、並べ替え、移動¦分组、排序、移动
+Namen, Farben, eigene Bereiche¦Names, colours, own categories¦Noms, couleurs, catégories¦Nombres, colores, categorías¦名前、色、独自カテゴリ¦名称、颜色、自定义分类
+Ausblenden, umbenennen, Größe¦Hide, rename, size¦Masquer, renommer, taille¦Ocultar, renombrar, tamaño¦非表示、名前変更、サイズ¦隐藏、重命名、大小
+Kacheln zu anderen Webseiten¦Tiles to other websites¦Tuiles vers d’autres sites¦Mosaicos a otras webs¦他サイトへのタイル¦指向其他网站的卡片
+Anzeige¦Display¦Affichage¦Pantalla¦表示¦显示
+Hell oder dunkel¦Light or dark¦Clair ou sombre¦Claro u oscuro¦明るい・暗い¦明亮或深色
+Mehr Designs unter „Aussehen“¦More themes under “Appearance”¦Plus de thèmes sous « Apparence »¦Más temas en «Aspecto»¦その他のテーマは「外観」¦更多主题见“外观”
+Größe von allem¦Size of everything¦Taille de l’ensemble¦Tamaño de todo¦全体のサイズ¦整体大小
+Erscheinungsbild¦Appearance style¦Style d’affichage¦Estilo visual¦外観スタイル¦界面风格
+Meldungen bleiben stehen¦Messages stay¦Durée des messages¦Duración de los avisos¦通知の表示時間¦提示停留时间
+Länger¦Longer¦Plus long¦Más largo¦長め¦较长
+Sehr lang¦Very long¦Très long¦Muy largo¦とても長い¦很长
+Meldungen erscheinen¦Messages appear¦Position des messages¦Los avisos aparecen¦通知の位置¦提示位置
+Bedienhilfen¦Accessibility¦Accessibilité¦Accesibilidad¦操作の補助¦辅助功能
+Größere Knöpfe und Felder¦Larger buttons and fields¦Boutons et champs agrandis¦Botones y campos grandes¦ボタンと入力欄を大きく¦更大的按钮和输入框
+Leichter zu treffen, vor allem am Handy¦Easier to hit, especially on phones¦Plus faciles à toucher, surtout au téléphone¦Más fáciles de tocar, sobre todo en el móvil¦特にスマホで押しやすい¦更易点中，尤其在手机上
+Deutlicher Auswahlrahmen¦Clear focus outline¦Contour de sélection visible¦Marco de selección claro¦はっきりした選択枠¦醒目的选中框
+Zeigt klar, welches Feld gerade ausgewählt ist¦Shows clearly which field is selected¦Indique le champ sélectionné¦Muestra qué campo está seleccionado¦選択中の項目を明示¦清楚显示当前选中项
+Knopf „Nach oben“¦“Back to top” button¦Bouton « Haut de page »¦Botón «Subir»¦「上へ」ボタン¦“回到顶部”按钮
+Erscheint auf langen Seiten unten rechts¦Appears bottom right on long pages¦Apparaît en bas à droite sur les longues pages¦Aparece abajo a la derecha en páginas largas¦長いページの右下に表示¦长页面右下角出现
+Vibration beim Antippen¦Vibrate on tap¦Vibration au toucher¦Vibrar al tocar¦タップ時に振動¦点击时振动
+Nur auf Geräten, die vibrieren können¦Only on devices that can vibrate¦Uniquement sur les appareils qui vibrent¦Solo en dispositivos que vibran¦振動できる機器のみ¦仅限支持振动的设备
+Nach oben¦Back to top¦Haut de page¦Subir¦上へ¦回到顶部
+Schnell einstellen¦Quick settings¦Réglages rapides¦Ajustes rápidos¦クイック設定¦快速设置
+Art der Kacheln¦Tile type¦Type de tuiles¦Tipo de mosaico¦タイルの種類¦卡片类型
+Größe der Kacheln¦Tile size¦Taille des tuiles¦Tamaño de los mosaicos¦タイルのサイズ¦卡片大小
+Untermenü¦Submenu¦Sous-menu¦Submenú¦サブメニュー¦子菜单
+Beschriftungen¦Labels¦Libellés¦Textos¦ラベル¦文字标注
+Vorgabe¦Preset¦Préréglage¦Preajuste¦プリセット¦预设
+Fein einstellen¦Fine tuning¦Réglage fin¦Ajuste fino¦微調整¦细调
+Hinweise und Ort¦Alerts and location¦Alertes et lieu¦Avisos y lugar¦お知らせと場所¦提醒与地点
+Die Größe von allem steht unter „Allgemein“.¦The overall size is under “General”.¦La taille globale se trouve sous « Général ».¦El tamaño general está en «General».¦全体のサイズは「一般」にあります。¦整体大小在“常规”中。
+Danach unter „Einzelne Kacheln“ bei einer Kachel auswählen¦Then pick it for a tile under “Individual tiles”¦Choisissez-la ensuite sous « Tuiles individuelles »¦Luego elígela en «Mosaicos individuales»¦次に「個別タイル」で選択¦然后在“单个卡片”中选择
+Bereiche der Einstellungen¦Settings sections¦Sections des réglages¦Secciones de ajustes¦設定の項目¦设置分区

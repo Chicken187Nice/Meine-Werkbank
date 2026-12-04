@@ -1,0 +1,21 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Messenger: Ordner (03.12.2026)
+Datei oder Bild¦File or image¦Fichier ou image¦Archivo o imagen¦ファイルまたは画像¦文件或图片
+Ordner¦Folder¦Dossier¦Carpeta¦フォルダー¦文件夹
+📁 Ordner¦📁 Folder¦📁 Dossier¦📁 Carpeta¦📁 フォルダー¦📁 文件夹
+Ordner, {0} Dateien¦Folder, {0} files¦Dossier, {0} fichiers¦Carpeta, {0} archivos¦フォルダー、{0}ファイル¦文件夹，{0} 个文件
+Packe Ordner …¦Packing folder …¦Compression du dossier …¦Empaquetando carpeta …¦フォルダーをまとめています…¦正在打包文件夹…
+Der Ordner ist leer¦The folder is empty¦Le dossier est vide¦La carpeta está vacía¦フォルダーが空です¦文件夹为空
+Der Ordner ließ sich nicht lesen¦The folder could not be read¦Impossible de lire le dossier¦No se pudo leer la carpeta¦フォルダーを読み込めませんでした¦无法读取文件夹
+Zu viele Dateien im Ordner: höchstens {0}¦Too many files in the folder: {0} at most¦Trop de fichiers dans le dossier : {0} maximum¦Demasiados archivos en la carpeta: máximo {0}¦フォルダー内のファイルが多すぎます：{0}まで¦文件夹内文件过多：最多 {0} 个
+Zu groß: höchstens {0} pro Datei¦Too large: {0} per file at most¦Trop grand : {0} par fichier maximum¦Demasiado grande: máximo {0} por archivo¦大きすぎます：1ファイル{0}まで¦文件过大：每个最多 {0}
+Datei zu groß (höchstens {0})¦File too large ({0} at most)¦Fichier trop volumineux ({0} max.)¦Archivo demasiado grande (máx. {0})¦ファイルが大きすぎます（{0}まで）¦文件过大（最多 {0}）
+Ordner zu groß: höchstens {0}¦Folder too large: {0} at most¦Dossier trop volumineux : {0} maximum¦Carpeta demasiado grande: máximo {0}¦フォルダーが大きすぎます：{0}まで¦文件夹过大：最多 {0}
+Verschlüssle¦Encrypting¦Chiffrement¦Cifrando¦暗号化中¦加密中
+Lade hoch¦Uploading¦Envoi¦Subiendo¦アップロード中¦上传中
+Lade herunter¦Downloading¦Téléchargement¦Descargando¦ダウンロード中¦下载中
+Es wird schon eine Datei hochgeladen¦A file is already being uploaded¦Un fichier est déjà en cours d’envoi¦Ya se está subiendo un archivo¦すでにファイルをアップロード中です¦已有文件正在上传
+Datei unvollständig¦File incomplete¦Fichier incomplet¦Archivo incompleto¦ファイルが不完全です¦文件不完整
+Wird gesendet …¦Sending …¦Envoi en cours …¦Enviando …¦送信中…¦发送中…
+Geräuschfilter für Sprachnachrichten¦Noise filter for voice messages¦Filtre antibruit pour les messages vocaux¦Filtro de ruido para mensajes de voz¦ボイスメッセージのノイズフィルター¦语音消息降噪
+Das Speicherlaufwerk fehlt: Dateien und Sprachnachrichten sind gerade nicht verfügbar¦The storage drive is missing: files and voice messages are currently unavailable¦Le disque de stockage est absent : fichiers et messages vocaux indisponibles¦Falta la unidad de almacenamiento: archivos y mensajes de voz no disponibles¦保存ドライブがありません：ファイルとボイスメッセージは現在利用できません¦存储盘缺失：文件和语音消息暂时不可用

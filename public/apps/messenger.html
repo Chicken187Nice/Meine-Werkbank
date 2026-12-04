@@ -43,11 +43,23 @@
   .heard i { display: block; height: 100%; width: 0; background: var(--acc); border-radius: 3px; transition: width .4s linear; }
   .att audio { display:block; width: 260px; max-width: 100%; margin-bottom: 4px; }
   .storage { display:flex; flex-wrap:wrap; gap: 8px; align-items:center; padding: 4px 12px; font-size: 12px; } .storage.hide { display:none; }
+  .pend .m { min-width: min(260px, 70vw); }
+  .ghostfile { position: relative; display:flex; gap: 10px; align-items:center; min-height: 58px; padding: 10px 12px; border: 1.5px dashed currentColor; border-radius: 8px; margin-bottom: 6px; }
+  .ghostfile .gi, .ghostfile .gn { opacity: .55; } .ghostfile .gn { display:flex; flex-direction: column; min-width: 0; padding-right: 36px; } .ghostfile .gn b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+  .ghostfile.pic { padding: 0; border: 0; justify-content: center; } .ghostfile.pic img { display:block; max-width: min(320px, 100%); max-height: 280px; min-width: 120px; min-height: 80px; object-fit: contain; border-radius: 8px; opacity: .4; }
+  .spin { position:absolute; right: 12px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; border: 3px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; animation: drehen .9s linear infinite; }
+  .ghostfile.pic .spin { right: auto; left: 50%; margin-left: -13px; }
+  @keyframes drehen { to { transform: rotate(360deg); } }
+  .pend .bar { height: 6px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, currentColor 22%, transparent); } .pend .bar i { display:block; height: 100%; background: currentColor; transition: width .25s linear; }
+  .storage.missing { color: var(--warn); border-block: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); } .storage.missing .mute { color: inherit; }
+  #xfers { position: fixed; left: 12px; bottom: 12px; z-index: 50; display:flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .xfer { background: var(--bg2); border: 1px solid var(--acc); border-radius: 8px; padding: 6px 12px; font: 12px var(--f-mono); }
   .att .file { display:inline-flex; gap: 8px; align-items:center; border: 1px solid currentColor; background: transparent; color: inherit; margin-bottom: 4px; max-width: 100%; } .att .file span { overflow:hidden; text-overflow: ellipsis; }
   .reacts { display:flex; gap: 4px; margin-top: -4px; padding: 0 6px; flex-wrap: wrap; position: relative; } .reacts button { padding: 1px 7px; border-radius: 99px; font-size: 13px; background: var(--bg2); } .reacts button.mine { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, var(--bg2)); }
   .tools { position:absolute; top: -16px; right: 4px; display:none; gap: 2px; padding: 3px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 10px; z-index: 3; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6); white-space: nowrap; }
   .mw.me .tools { right: auto; left: -4px; transform: translateX(-30%); }
   .tools button { padding: 3px 7px; font-size: 13px; border: 0; background: transparent; }
+  .tools button[data-act="del"] { color: var(--bad); font-weight: 700; }
   .mw:hover .tools, .mw.act .tools, .mw:focus-within .tools { display:flex; }
   .day { align-self:center; font: 11px var(--f-mono); color: var(--faint); margin: 10px 0 4px; }
   .banner { display:flex; gap: 10px; align-items:center; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 13px; } .banner span.grow { white-space: nowrap; overflow:hidden; text-overflow: ellipsis; }
@@ -80,11 +92,14 @@
   <label class="row" style="gap:10px"><input type="checkbox" data-pref="receipts"> Lesebestätigungen senden</label>
   <label class="row" style="gap:10px"><input type="checkbox" data-pref="typing"> Zeigen, wenn ich tippe</label>
   <label class="row" style="gap:10px"><input type="checkbox" data-pref="showOnline"> Zeigen, wenn ich online bin</label>
+  <label class="row" style="gap:10px"><input type="checkbox" data-pref="noise"> Geräuschfilter für Sprachnachrichten</label>
   <label class="field"><span>Tresor automatisch sperren, wenn ich nichts tue</span><select id="autoLock"><option value="0">Nie</option><option value="5">nach 5 Minuten</option><option value="15">nach 15 Minuten</option><option value="60">nach 1 Stunde</option></select></label>
   <div class="row"><button type="button" id="notify">Benachrichtigungen erlauben</button><span class="mute" style="font-size:12px" id="notifyState"></span></div>
   <div class="row end"><button class="primary">Fertig</button></div></form></dialog>
 <dialog id="zoomDlg"><img id="zoomImg" alt="Anhang"><div class="row end" style="margin-top:8px"><button onclick="this.closest('dialog').close()">Schließen</button></div></dialog>
+<div id="xfers"></div>
 <input type="file" id="fileIn" hidden>
+<input type="file" id="dirIn" webkitdirectory hidden>
 <script>
 WB.header('messenger');
 const { $, $$, esc, api, Store, toast } = WB;
@@ -93,7 +108,9 @@ const S = crypto.subtle, te = new TextEncoder(), td = new TextDecoder();
 const b64 = buf => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s); };
 const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const rand = n => crypto.getRandomValues(new Uint8Array(n));
-const ITER = 600000, INFO = te.encode('werkbank-msg-v1'), FILE_MAX = 8 * 1024 * 1024;
+const ITER = 600000, INFO = te.encode('werkbank-msg-v1'), INLINE_MAX = 15 * 1024 * 1024, FOLDER_FILES = 2000;
+const CHUNK = 8 * 1024 * 1024; // Dateien werden blockweise ver- und entschlüsselt, damit auch 1 GB nicht am Stück in den Arbeitsspeicher muss
+let fileMb = 1024, uploadBusy = false, drive = true; // drive: ist das Speicherlaufwerk für Anhänge da? // Grenze je Anhang, der Server nennt den gültigen Wert
 const QUICK = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
 const EMOJI = '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😍 🥰 😘 😎 🤓 🤔 🤨 😐 🙄 😏 😬 😴 🥱 😋 😛 😜 🤪 🤯 🥳 😢 😭 😤 😠 😡 🤬 😱 😳 🥺 😇 🤗 🤫 🫡 💀 👀 👍 👎 👌 ✌️ 🤞 👊 👏 🙌 🙏 💪 🫶 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 🔥 ✨ ⭐ 🎉 🎂 🎁 ✅ ❌ ❓ ❗ 💯 ⚡ ☕ 🍕 🍔 🍻 ⚽ 🎮 💻 📱 🚗 🏠 📅 ⏰'.split(' ');
 let me = null, keys = null, contacts = [], sel = null, conv = [], prefs = { lastRead: {}, verified: {} }, es = null, myFp = '';
@@ -101,6 +118,7 @@ let heardMap = {}, peerRead = 0, peerGot = 0, reply = null, editing = null, pend
 const blobs = new Map(); // Anhang-ID -> Promise der lokalen Adresse (entschlüsselt, nur in diesem Tab)
 const svg = d => `<svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`; // eigene Symbole, unabhängig von Emoji-Schriften
 const IC = {
+  folder: svg('<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>'),
   find: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'), clip: svg('<path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.500 8.500a2 2 0 0 1-3-3L14 7"/>'),
   smile: svg('<circle cx="12" cy="12" r="9"/><path d="M8 14s1.500 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>'), mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
   file: svg('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'), lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
@@ -126,8 +144,22 @@ async function unlockBlob(blob, pass) {
   let fail; for (const v of WBPass.variants(pass)) try { return await S.decrypt({ name: 'AES-GCM', iv: ub64(blob.iv) }, await kek(v, ub64(blob.salt), blob.iter), ub64(blob.ct)); } catch (e) { fail = e; }
   throw fail;
 }
-async function openVault(rec, pass) {
-  const priv = JSON.parse(td.decode(await unlockBlob(rec.blob, pass)));
+// Android-App: Statt des Passworts darf das Handy den daraus abgeleiteten Schlüssel für diesen Tresor verwahren (nur per Fingerabdruck lesbar)
+const rawKey = bits => S.importKey('raw', bits, 'AES-GCM', false, ['decrypt']);
+async function vaultBits(blob, pass) {
+  let fail; for (const v of WBPass.variants(pass)) try {
+    const base = await S.importKey('raw', te.encode(v), 'PBKDF2', false, ['deriveBits']);
+    const bits = await S.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: ub64(blob.salt), iterations: blob.iter }, base, 256);
+    await S.decrypt({ name: 'AES-GCM', iv: ub64(blob.iv) }, await rawKey(bits), ub64(blob.ct)); return bits;
+  } catch (e) { fail = e; }
+  throw fail;
+}
+const phone = () => typeof window.WerkbankAndroid?.vaultState === 'function' ? window.WerkbankAndroid : null;
+let vaultWait = null, fingerAsked = false;
+window.wbVault = r => { const done = vaultWait; vaultWait = null; done?.(r); };
+const vaultCall = start => new Promise(done => { vaultWait = done; start(); });
+async function openVault(rec, pass, bits) {
+  const priv = JSON.parse(td.decode(bits ? await S.decrypt({ name: 'AES-GCM', iv: ub64(rec.blob.iv) }, await rawKey(bits), ub64(rec.blob.ct)) : await unlockBlob(rec.blob, pass)));
   return { pub: rec.pub,
     dh: await S.importKey('pkcs8', ub64(priv.ecdh), { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']),
     sg: await S.importKey('pkcs8', ub64(priv.ecdsa), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) };
@@ -157,7 +189,7 @@ function tame(p) {
   const s = v => typeof v === 'string' ? v : '', out = {};
   for (const k of ['t', 're', 'edit', 'react', 'e']) if (s(p[k])) out[k] = p[k];
   const f = p.file;
-  if (f && typeof f === 'object' && /^[a-f0-9]{32}$/.test(s(f.id))) out.file = { id: f.id, k: s(f.k), iv: s(f.iv), name: s(f.name), mime: s(f.mime), size: Number(f.size) || 0, ...(Number(f.voice) > 0 ? { voice: Number(f.voice) } : {}) };
+  if (f && typeof f === 'object' && /^[a-f0-9]{32}$/.test(s(f.id))) out.file = { id: f.id, k: s(f.k), iv: s(f.iv), name: s(f.name), mime: s(f.mime), size: Number(f.size) || 0, ...(f.c === CHUNK ? { c: CHUNK } : {}), ...(Number(f.folder) > 0 ? { folder: Math.floor(Number(f.folder)) } : {}), ...(Number(f.voice) > 0 ? { voice: Number(f.voice) } : {}) };
   return out;
 }
 async function decryptMsg(m, partner) {
@@ -186,28 +218,123 @@ const RISKY = new Set(('exe msi msix msp appx bat cmd com scr pif cpl ps1 psm1 v
   'docm dotm xlsm xltm xlam xlsb xll pptm potm ppam ppsm one html htm xhtml shtml mht mhtml svg chm zip rar 7z tar gz tgz bz2 xz cab').split(' '));
 const risky = name => { const parts = safeName(name).toLowerCase().split('.'); return parts.length < 2 || RISKY.has(parts.pop().trim()); };
 const sizeText = n => n >= 1073741824 ? (n / 1073741824).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' GB' : n >= 1048576 ? (n / 1048576).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB';
+const limitText = () => sizeText(fileMb * 1048576).replace(',0', '');
+// Fortschritt für große Dateien (kleine laufen ohne Anzeige durch)
+function progress(key, label, part) {
+  let el = document.getElementById(key); if (part === null) return el?.remove();
+  if (!el) { el = document.createElement('div'); el.id = key; el.className = 'xfer'; el.setAttribute('role', 'status'); ($('#xfers') || document.body).append(el); }
+  el.textContent = `${tr(label)} ${Math.min(100, Math.floor(part * 100))} %`;
+}
+// Zähler im Startwert je Block; der letzte Block ist gekennzeichnet, damit nichts unbemerkt abgeschnitten werden kann
+const chunkParams = (iv, i, last) => { const n = iv.slice(); const v = new DataView(n.buffer); v.setUint32(8, (v.getUint32(8) ^ i) >>> 0); return { name: 'AES-GCM', iv: n, additionalData: Uint8Array.of(last ? 1 : 0) }; };
 const mimeOf = f => String(f.mime || '').split(';')[0].toLowerCase();
+// Platzhalter im Chat, solange eine Datei unterwegs ist: Umriss (bei Bildern die Vorschau), Ladekreis und Balken
+let job = null;
+const jobText = () => `${tr(job.phase)}${job.part === null ? '' : ' ' + Math.floor(job.part * 100) + ' %'}`;
+function setJob(phase, part = null) {
+  if (!job) return; job.phase = phase; job.part = part === null ? null : Math.min(1, part);
+  const el = document.getElementById('job'); if (!el) return;
+  el.querySelector('.bar i').style.width = Math.floor((job.part ?? 1) * 100) + '%'; el.querySelector('.jt').textContent = jobText();
+  el.querySelector('.bar').setAttribute('aria-valuenow', Math.floor((job.part ?? 1) * 100));
+}
+function startJob(file, to) {
+  const image = IMG.includes(mimeOf({ mime: file.blob.type })) && file.blob.size <= INLINE_MAX;
+  job = { to: to.id, name: file.name, size: file.blob.size, folder: file.folder, voice: file.voice, url: image ? URL.createObjectURL(file.blob) : '', phase: 'Verschlüssle', part: 0, id: null };
+}
+function endJob() { if (!job) return; if (job.url) URL.revokeObjectURL(job.url); job = null; document.getElementById('job')?.remove(); }
+function jobHtml() {
+  const pct = Math.floor((job.part ?? 1) * 100);
+  return `<div class="mw me pend" id="job"><div class="m"><div class="ghostfile ${job.url ? 'pic' : ''}">${job.url ? `<img src="${job.url}" alt="">` : `<span class="gi">${job.folder ? IC.folder : job.voice ? IC.mic : IC.file}</span><span class="gn"><b translate="no">${esc(job.voice ? '🎤' : job.name)}</b><small>${sizeText(job.size)}</small></span>`}<span class="spin" aria-hidden="true"></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div><div class="meta"><span class="jt">${esc(jobText())}</span></div></div></div>`;
+}
 async function upload(file, to) {
-  const bytes = await file.blob.arrayBuffer(), key = await S.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']), iv = rand(12);
-  const ct = await S.encrypt({ name: 'AES-GCM', iv }, key, bytes);
-  const r = await fetch('/api/msg/file/' + to.id, { method: 'POST', headers: { 'X-WB': '1', 'Content-Type': 'application/octet-stream' }, body: ct });
-  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Upload fehlgeschlagen');
-  return { id: j.id, k: b64(await S.exportKey('raw', key)), iv: b64(iv), name: file.name, mime: file.blob.type, size: file.blob.size, ...(file.voice ? { voice: file.voice } : {}) };
+  const key = await S.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']), iv = rand(12), size = file.blob.size, count = Math.max(1, Math.ceil(size / CHUNK)), parts = [];
+  for (let i = 0; i < count; i++) {
+    setJob('Verschlüssle', i / count);
+    const ct = await S.encrypt(chunkParams(iv, i, i === count - 1), key, await file.blob.slice(i * CHUNK, (i + 1) * CHUNK).arrayBuffer());
+    parts.push(new Blob([ct])); // als Blob darf der Browser den Block auslagern
+  }
+  const j = await new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open('POST', '/api/msg/file/' + to.id);
+    x.setRequestHeader('X-WB', '1'); x.setRequestHeader('Content-Type', 'application/octet-stream');
+    setJob('Lade hoch', 0); x.upload.onprogress = e => setJob('Lade hoch', e.loaded / e.total);
+    x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : no(new Error(r.error || 'Upload fehlgeschlagen')); };
+    x.onerror = x.onabort = () => no(new Error('Upload fehlgeschlagen')); x.send(new Blob(parts)); });
+  if (job) job.id = j.id; setJob('Wird gesendet …');
+  return { id: j.id, k: b64(await S.exportKey('raw', key)), iv: b64(iv), c: CHUNK, name: file.name, mime: file.blob.type, size, ...(file.voice ? { voice: file.voice } : {}), ...(file.folder ? { folder: file.folder } : {}) };
+}
+// Antwort blockweise lesen und entschlüsseln
+async function decryptChunks(res, f, key) {
+  const iv = ub64(f.iv), size = +f.size, count = Math.max(1, Math.ceil(size / f.c)), reader = res.body.getReader(), parts = [], big = size > f.c;
+  let queue = [], have = 0;
+  const take = n => { const out = new Uint8Array(n); let o = 0; while (o < n) { const q = queue[0], m = Math.min(q.length, n - o); out.set(q.subarray(0, m), o); o += m; if (m === q.length) queue.shift(); else queue[0] = q.subarray(m); } have -= n; return out; };
+  try {
+    for (let i = 0; i < count; i++) {
+      const need = (i === count - 1 ? size - i * f.c : f.c) + 16;
+      while (have < need) { const { done, value } = await reader.read(); if (done) throw new Error('Datei unvollständig'); queue.push(value); have += value.length; }
+      parts.push(new Blob([await S.decrypt(chunkParams(iv, i, i === count - 1), key, take(need))]));
+      if (big) progress('down-' + f.id, 'Lade herunter', (i + 1) / count);
+    }
+    if (have || !(await reader.read()).done) throw new Error('Datei passt nicht zur Nachricht');
+  } catch (e) { reader.cancel().catch(() => {}); throw e; } finally { progress('down-' + f.id, '', null); }
+  return parts;
 }
 function fileUrl(f) {
   if (!blobs.has(f.id)) blobs.set(f.id, (async () => {
     if (!/^[a-f0-9]{32}$/.test(f.id)) throw new Error('ungültig');
-    const r = await fetch('/api/msg/file/' + f.id, { headers: { 'X-WB': '1' } }); if (!r.ok) throw new Error('Datei nicht mehr vorhanden');
-    const key = await S.importKey('raw', ub64(f.k), 'AES-GCM', false, ['decrypt']);
-    const pt = await S.decrypt({ name: 'AES-GCM', iv: ub64(f.iv) }, key, await r.arrayBuffer()), mime = mimeOf(f);
-    return URL.createObjectURL(new Blob([pt], { type: IMG.includes(mime) || AUD.includes(mime) ? mime : 'application/octet-stream' }));
+    const r = await fetch('/api/msg/file/' + f.id, { headers: { 'X-WB': '1' } }); if (!r.ok) { if (r.status === 503) { loadStorage(); throw new Error(NO_DRIVE); } throw new Error('Datei nicht mehr vorhanden'); }
+    const key = await S.importKey('raw', ub64(f.k), 'AES-GCM', false, ['decrypt']), mime = mimeOf(f);
+    // Ältere Anhänge (ohne Blockgröße) wurden am Stück verschlüsselt
+    const parts = f.c ? await decryptChunks(r, f, key) : [await S.decrypt({ name: 'AES-GCM', iv: ub64(f.iv) }, key, await r.arrayBuffer())];
+    return URL.createObjectURL(new Blob(parts, { type: IMG.includes(mime) || AUD.includes(mime) ? mime : 'application/octet-stream' }));
   })().catch(e => { blobs.delete(f.id); throw e; }));
   return blobs.get(f.id);
 }
 function setPending(blob, name, extra = {}) {
   if (!sel?.pub) return;
-  if (!blob.size) return toast('Die Datei ist leer'); if (blob.size > FILE_MAX) return toast('Zu groß: höchstens 8 MB pro Datei');
+  if (!drive) return toast(NO_DRIVE);
+  if (!blob.size) return toast('Die Datei ist leer'); if (blob.size > fileMb * 1048576) return toast(`Zu groß: höchstens ${limitText()} pro Datei`);
   pending = { blob, name: safeName(name), ...extra }; editing = null; banners(); $('#txt')?.focus();
+}
+
+// ---------- Ordner: werden im Browser zu einer ZIP-Datei gepackt (ohne Kompression) und wie jede Datei verschlüsselt ----------
+const CRC = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+async function crc32(file) { let c = 0xffffffff; for (let o = 0; o < file.size; o += CHUNK) { const b = new Uint8Array(await file.slice(o, o + CHUNK).arrayBuffer()); for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); } return (c ^ 0xffffffff) >>> 0; }
+const zipPart = p => p.replace(/[\x00-\x1f\x7f\\:*?"<>|\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, '_').replace(/^\.\.?$/, '_') || '_';
+const le = (...f) => { const out = new Uint8Array(f.reduce((n, [s]) => n + s, 0)), v = new DataView(out.buffer); let o = 0; for (const [s, x] of f) { s === 2 ? v.setUint16(o, x, true) : v.setUint32(o, x, true); o += s; } return out; };
+async function zip(list) { // list: [{ path, file }]
+  const parts = [], dir = []; let off = 0;
+  for (const { path, file } of list) {
+    const name = te.encode(path.split('/').filter(Boolean).map(zipPart).join('/'));
+    const d = new Date(file.lastModified || Date.now()), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = (Math.max(0, d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    const meta = [[2, 20], [2, 0x0800], [2, 0], [2, time], [2, date], [4, await crc32(file)], [4, file.size], [4, file.size], [2, name.length], [2, 0]];
+    parts.push(le([4, 0x04034b50], ...meta), name, file);
+    dir.push(le([4, 0x02014b50], [2, 20], ...meta, [2, 0], [2, 0], [2, 0], [4, 0], [4, off]), name);
+    off += 30 + name.length + file.size;
+  }
+  const size = dir.reduce((n, x) => n + x.length, 0);
+  return new Blob([...parts, ...dir, le([4, 0x06054b50], [2, 0], [2, 0], [2, list.length], [2, list.length], [4, size], [4, off], [2, 0])], { type: 'application/zip' });
+}
+async function setFolder(list) {
+  if (!sel?.pub) return; if (!drive) return toast(NO_DRIVE); const id = sel.id;
+  if (!list.length) return toast('Der Ordner ist leer');
+  if (list.length > FOLDER_FILES) return toast(`Zu viele Dateien im Ordner: höchstens ${FOLDER_FILES}`);
+  const total = list.reduce((n, x) => n + x.file.size + 76 + 2 * te.encode(x.path).length, 22);
+  if (total > fileMb * 1048576) return toast(`Ordner zu groß: höchstens ${limitText()}`);
+  toast('Packe Ordner …');
+  try { const blob = await zip(list); if (sel?.id !== id) return; setPending(blob, (list[0].path.split('/')[0] || 'Ordner') + '.zip', { folder: list.length }); }
+  catch { toast('Der Ordner ließ sich nicht lesen'); }
+}
+// Abgelegter Ordner: alle Unterordner durchgehen; bei zu vielen Dateien früh aufhören
+async function walk(entry, path, out) {
+  if (out.length > FOLDER_FILES) return out;
+  if (entry.isFile) out.push({ path: path + entry.name, file: await new Promise((ok, no) => entry.file(ok, no)) });
+  else { const reader = entry.createReader(); for (;;) { const batch = await new Promise((ok, no) => reader.readEntries(ok, no)); if (!batch.length || out.length > FOLDER_FILES) break; for (const e of batch) await walk(e, path + entry.name + '/', out); } }
+  return out;
+}
+const canFolder = 'webkitdirectory' in HTMLInputElement.prototype && !window.WerkbankAndroid; // die Android-Auswahl kann keine Ordner
+function chooseAttach() {
+  if (!drive) return toast(NO_DRIVE);
+  if (!canFolder) { $('#fileIn').value = ''; return $('#fileIn').click(); }
+  $('#banners').innerHTML = `<div class="banner"><button type="button" class="sm" data-act="pickFile">Datei oder Bild</button><button type="button" class="sm" data-act="pickFolder">Ordner</button><span class="grow"></span><button type="button" class="ghost sm" data-act="closePick" aria-label="Abbrechen">✕</button></div>`;
 }
 
 // ---------- Oberfläche ----------
@@ -219,14 +346,38 @@ function lockView(rec) {
     <p class="mute" style="font-size:14px">${rec ? 'Gib dein Login-Passwort ein. Damit wird dein privater Schlüssel nur in diesem Browser-Tab entschlüsselt.' : 'Einmalig: Dein Browser erzeugt dein Schlüsselpaar. Der private Teil wird mit deinem Login-Passwort verschlüsselt (PBKDF2, 600.000 Runden) und gespeichert.'}</p>
     <input type="password" id="pw" placeholder="Login-Passwort" autocomplete="current-password" required>
     <button class="primary" id="lb">${rec ? 'Entsperren' : 'Schlüssel erzeugen'}</button>
+    <div class="stack hide" id="finger"></div>
     <p class="faint" style="font-size:12px">Setzt ein Admin dein Passwort zurück, wird der Tresor neu erzeugt. Alte Nachrichten sind dann nicht mehr lesbar. So soll es sein.</p></form>`;
-  $('#pw').focus();
+  $('#pw').focus(); fingerView(rec);
   $('#lf').onsubmit = async e => { e.preventDefault(); const p = $('#pw').value; $('#lb').disabled = true; $('#lb').textContent = 'Rechne …';
     try { if (!rec) { await api('/api/auth/verify', { method: 'POST', body: { pass: p } }); await createVault(WBPass.canon(p)); rec = await api('/api/msg/keys'); }
-      keys = await openVault(rec, p); myFp = await fingerprint(keys.pub); start(); }
+      const opened = await openVault(rec, p);
+      if ($('#fingerOn')?.checked) { const key = b64(await vaultBits(rec.blob, p)); const r = await vaultCall(() => phone().vaultSave(String(me.id), rec.blob.salt, key));
+        toast(r.error ? 'Fingerabdruck nicht eingerichtet' : 'Fingerabdruck eingerichtet'); }
+      keys = opened; myFp = await fingerprint(keys.pub); start(); }
     catch (err) { toast(err.message && err.message !== 'OperationError' && !/decrypt/i.test(err.message) ? [err.message, err.hint].filter(Boolean).join('. ') : 'Passwort falsch. Gemeint ist dein Login-Passwort.'); $('#lb').disabled = false; $('#lb').textContent = rec ? 'Entsperren' : 'Schlüssel erzeugen'; } };
 }
+function fingerView(rec) {
+  const app = phone(), box = $('#finger'); if (!app || !box) return;
+  let state = app.vaultState(String(me.id)); if (!state) return;
+  if (state.startsWith('an:') && (!rec || state.slice(3) !== rec.blob.salt)) { app.vaultClear(); state = 'bereit'; } // Passwort bzw. Tresor wurde neu gesetzt
+  box.classList.remove('hide');
+  if (state === 'bereit') { box.innerHTML = '<label class="row" style="justify-content:center;gap:8px;font-size:14px"><input type="checkbox" id="fingerOn" style="width:auto"><span>Künftig mit Fingerabdruck entsperren</span></label>'; return; }
+  box.innerHTML = '<button type="button" class="primary" id="fingerGo">Mit Fingerabdruck entsperren</button><button type="button" class="ghost sm" id="fingerOff">Fingerabdruck ausschalten</button>';
+  $('#lb').classList.remove('primary'); $('#pw').required = true; $('#pw').blur();
+  const go = async () => {
+    const r = await vaultCall(() => app.vaultOpen(String(me.id))); if (keys || !$('#finger')) return;
+    if (r.error === 'abbruch') return;
+    try { if (r.error) throw new Error(); keys = await openVault(rec, '', ub64(r.key)); }
+    catch { if (r.error !== 'fehler') app.vaultClear(); toast('Bitte einmal mit dem Passwort entsperren'); return lockView(rec); }
+    myFp = await fingerprint(keys.pub); start();
+  };
+  $('#fingerGo').onclick = go;
+  $('#fingerOff').onclick = () => { app.vaultClear(); lockView(rec); };
+  if (!fingerAsked) { fingerAsked = true; go(); } // einmal von selbst fragen, nach „Sperren“ nur per Knopf
+}
 async function start() {
+  fingerAsked = true;
   $('#state').textContent = 'entsperrt · E2E'; $('#state').classList.add('on'); $('#lockBtn').hidden = $('#setBtn').hidden = false;
   $('#app').innerHTML = `<div class="chat" id="chat"><div class="contacts"><div class="find"><input id="cq" type="search" placeholder="Person suchen" autocomplete="off"></div><div id="cts"></div></div><div class="pane" id="pane"><div class="empty" style="margin:auto;border:0">Wähl links eine Person.</div></div></div>`;
   $('#cq').oninput = drawContacts; idle(); await loadContacts(); connect();
@@ -253,10 +404,15 @@ function headline() {
   el.textContent = typing ? 'tippt …' : !sel.pub ? 'kann noch keine Nachrichten empfangen' : sel.online ? 'online' : 'Ende-zu-Ende-verschlüsselt'; el.className = typing || sel.online ? 'acc' : 'mute';
   $('#pane .pane-h .av')?.classList.toggle('on', !!sel.online);
 }
+function closeConv() { $('#chat').classList.remove('open'); if (sel && $('#txt') && !editing) drafts[sel.id] = $('#txt').value; stopRec(false); convSeq++; sel = null; drawContacts(); }
+addEventListener('popstate', () => { if ($('#chat')?.classList.contains('open') && !history.state?.wbChat) closeConv(); });
+if (history.state?.wbChat) history.replaceState(null, ''); // nach Neuladen ist kein Chat offen
 async function openConv(id) {
   if (sel && $('#txt') && !editing) drafts[sel.id] = $('#txt').value; // Entwürfe bleiben nur im Arbeitsspeicher
   stopRec(false); sel = contacts.find(c => c.id === id); if (!sel) return; const my = ++convSeq;
   reply = editing = pending = null; findTerm = ''; conv = []; heardMap = {}; peerRead = 0; peerGot = 0; $('#chat').classList.add('open'); drawContacts();
+  // Handy (eine Spalte): eigener Verlaufseintrag, damit die Zurück-Taste zur Chatliste führt und nicht aus dem Messenger
+  if (matchMedia('(max-width: 760px)').matches && !history.state?.wbChat) history.pushState({ wbChat: 1 }, '');
   const dis = sel.pub ? '' : 'disabled';
   $('#pane').innerHTML = `<div class="pane-h"><button class="ghost icon back" data-act="back" aria-label="Zurück">←</button><span class="av">${esc(sel.name[0].toUpperCase())}</span><div class="grow"><b>${esc(sel.name)}</b><div id="sub" class="mute" style="font-size:12px"></div></div>
     <button class="sm ghost" data-act="find" title="Im Chat suchen" aria-label="Im Chat suchen">${IC.find}</button>${sel.pub ? `<button class="sm ${sel.changed ? 'danger' : ''}" id="fp" title="Sicherheitsnummer prüfen">${IC.shield}<span class="${sel.changed ? '' : 'long'}">${sel.changed ? '⚠ Schlüssel prüfen' : 'Sicherheitsnummer'}</span></button>` : ''}
@@ -285,11 +441,21 @@ async function openConv(id) {
 function grow() { const t = $('#txt'); if (!t) return; t.style.height = '42px'; t.style.height = Math.min(160, t.scrollHeight + 2) + 'px'; }
 
 // Aus allen Nachrichten die sichtbare Ansicht bauen: Bearbeitungen und Reaktionen gehören zu ihrer Zielnachricht
+// Ohne Speicherlaufwerk gibt es keine Dateien, Ordner und Sprachnachrichten; Texte gehen weiter
+const NO_DRIVE = 'Das Speicherlaufwerk fehlt: Dateien und Sprachnachrichten sind gerade nicht verfügbar';
+function setDrive(ok) {
+  const changed = ok !== drive; drive = ok;
+  for (const b of $$('#cf [data-act="attach"], #cf [data-act="mic"]')) b.disabled = !ok || !sel?.pub;
+  if (!ok) { stopRec(false); if (pending) { pending = null; banners(); } }
+  if (changed) drawMsgs(false); // wieder da: Bilder und Sprachnachrichten neu laden
+}
 // Eigener Speicher für Anhänge: Anzeige und Freigeben (nur die selbst gesendeten Dateien dieses Chats)
 let storage = null;
 async function loadStorage() {
   const id = sel?.id; if (!id) return; const s = await api('/api/msg/storage/' + id).catch(() => null); if (!s || sel?.id !== id || !$('#storage')) return;
-  storage = s; $('#storage').classList.remove('hide');
+  storage = s; fileMb = s.max || fileMb; $('#storage').classList.remove('hide'); setDrive(s.ready !== false);
+  $('#storage').classList.toggle('missing', !drive); $('#freeBtn').hidden = !drive;
+  if (!drive) return void ($('#storageText').textContent = tr(NO_DRIVE));
   $('#storageText').textContent = `${tr('Dein Speicher')}: ${s.used ? sizeText(s.used) : '0 kB'} / ${sizeText(s.quota)} · ${tr('in diesem Chat')}: ${s.bytes ? sizeText(s.bytes) : '0 kB'}`;
   $('#freeBtn').disabled = !s.n;
 }
@@ -308,7 +474,7 @@ function build() {
   return map;
 }
 const linkify = text => text.split(/(https?:\/\/[^\s<>"']+)/g).map((part, i) => i % 2 ? `<a href="${esc(part)}" target="_blank" rel="noopener noreferrer">${esc(part)}</a>` : esc(part)).join('');
-const preview = v => v ? v.p.file ? (v.p.file.voice ? '🎤 Sprachnachricht' : '📎 ' + safeName(v.p.file.name)) + (v.text ? ' · ' + v.text : '') : v.text : 'Nachricht nicht mehr vorhanden';
+const preview = v => v ? v.p.file ? (v.p.file.voice ? '🎤 Sprachnachricht' : (v.p.file.folder ? '📁 ' : '📎 ') + safeName(v.p.file.name)) + (v.text ? ' · ' + v.text : '') : v.text : 'Nachricht nicht mehr vorhanden';
 const who = id => id === me.id ? 'Du' : sel.name;
 // Balken unter Sprachnachrichten in der Akzentfarbe: so weit wurde zugehört (wie die „gelesen“-Haken)
 const heardBar = id => `<div class="heard" data-heard="${esc(id)}" role="img" aria-label="${esc(tr('Angehört'))}: ${Math.round((heardMap[id] || 0) * 100)} %" title="${esc(tr('Angehört'))}: ${Math.round((heardMap[id] || 0) * 100)} %"><i style="width:${Math.round((heardMap[id] || 0) * 100)}%"></i></div>`;
@@ -320,8 +486,8 @@ function trackHeard(node, v) { // Empfänger: Fortschritt merken und an den Abse
   node.addEventListener('timeupdate', () => report(false)); node.addEventListener('pause', () => report(true)); node.addEventListener('ended', () => report(true));
 }
 function attachment(f) {
-  const mime = mimeOf(f), kind = IMG.includes(mime) ? 'img' : AUD.includes(mime) ? 'audio' : 'file';
-  if (kind === 'file') return `<div class="att"><button type="button" class="file" data-file="${esc(f.id)}">${IC.file} <span translate="no">${esc(safeName(f.name))}</span> · ${sizeText(+f.size || 0)}</button></div>`;
+  const mime = mimeOf(f), kind = +f.size > INLINE_MAX ? 'file' : IMG.includes(mime) ? 'img' : AUD.includes(mime) ? 'audio' : 'file'; // Großes nie ungefragt laden
+  if (kind === 'file') return `<div class="att"><button type="button" class="file" data-file="${esc(f.id)}">${f.folder ? IC.folder : IC.file} <span translate="no">${esc(safeName(f.name))}</span>${f.folder ? ` · <span>Ordner, ${+f.folder} Dateien</span>` : ''} · ${sizeText(+f.size || 0)}</button></div>`;
   return `<div class="att" data-media="${esc(f.id)}" data-kind="${kind}"><span style="font-size:12px;opacity:.7">${kind === 'img' ? 'Bild' : 'Sprachnachricht'} wird entschlüsselt …</span></div>`;
 }
 // Ein Haken: beim Server angekommen. Zwei: zugestellt. Zwei in der Akzentfarbe: gelesen.
@@ -343,7 +509,8 @@ function drawMsgs(stick = true) {
     return sep + `<div class="mw ${mine ? 'me' : 'them'} ${hit ? 'hit' : ''} ${open === key ? 'act' : ''}" data-ref="${esc(key)}">
       <div class="tools">${m.dec.ok ? QUICK.slice(0, 4).map(e => `<button type="button" data-react="${e}" title="Reagieren">${e}</button>`).join('') + `<button type="button" data-act="more" title="Weitere Reaktionen">＋</button><button type="button" data-act="reply" title="Antworten">↩</button>${v.text ? '<button type="button" data-act="copy" title="Kopieren">⧉</button>' : ''}${mine && !v.p.file ? '<button type="button" data-act="edit" title="Bearbeiten">✎</button>' : ''}` : ''}${mine ? '<button type="button" data-act="del" title="Für beide löschen">✕</button>' : ''}</div>
       <div class="m ${m.dec.ok ? '' : 'bad'}">${quote}${v.p.file ? m.gone ? `<div class="att" style="font-size:12px;opacity:.7">${IC.file} <span>Datei gelöscht</span></div>` : attachment(v.p.file) + (v.p.file.voice ? heardBar(m.id) : '') : ''}<span translate="no">${linkify(v.text)}</span><div class="meta">${m.ttl ? `<span>${IC.clock} ${Math.max(1, Math.round((m.ts + m.ttl - now) / 60000))} min</span>` : ''}${v.edited ? '<span>bearbeitet</span>' : ''}<span>${new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</span>${mine ? ticks(m.ts) : m.dec.ok ? `<span title="Signatur geprüft">${IC.lock}</span>` : ''}</div></div>
-      ${Object.keys(counts).length ? `<div class="reacts">${Object.entries(counts).map(([e, c]) => `<button type="button" data-react="${esc(e)}" class="${c.mine ? 'mine' : ''}">${esc(e)}${c.n > 1 ? ' ' + c.n : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('') || '<div class="empty" style="margin:auto;border:0">Noch keine Nachrichten. Sag Hallo.</div>';
+      ${Object.keys(counts).length ? `<div class="reacts">${Object.entries(counts).map(([e, c]) => `<button type="button" data-react="${esc(e)}" class="${c.mine ? 'mine' : ''}">${esc(e)}${c.n > 1 ? ' ' + c.n : ''}</button>`).join('')}</div>` : ''}</div>`; }).join('') || (job?.to === sel?.id ? '' : '<div class="empty" style="margin:auto;border:0">Noch keine Nachrichten. Sag Hallo.</div>');
+  if (job && job.to === sel?.id) box.insertAdjacentHTML('beforeend', jobHtml());
   for (const el of $$('[data-media]', box)) { const old = media.get(el.dataset.media); if (old) { el.replaceWith(old); continue; } loadMedia(el); }
   if ($('#findN')) $('#findN').textContent = findTerm ? hits + ' Treffer' : '';
   if (findTerm && !stick) box.querySelector('.mw.hit:last-of-type')?.scrollIntoView({ block: 'nearest' }); else if (stick || atEnd) box.scrollTop = box.scrollHeight;
@@ -359,7 +526,7 @@ async function loadMedia(el) {
 function banners() {
   const b = $('#banners'); if (!b) return;
   const row = (label, text) => `<div class="banner"><b>${label}</b><span class="grow mute" translate="no">${esc(text)}</span><button type="button" class="ghost sm" data-act="cancel" aria-label="Abbrechen">✕</button></div>`;
-  b.innerHTML = (reply ? row('↩ Antwort', preview(view.get(reply)).slice(0, 140)) : '') + (editing ? row('✎ Bearbeiten', preview(view.get(editing)).slice(0, 140)) : '') + (pending ? row(pending.voice ? '🎤 Aufnahme' : '📎 Anhang', `${pending.name} · ${sizeText(pending.blob.size)}`) : '');
+  b.innerHTML = (reply ? row('↩ Antwort', preview(view.get(reply)).slice(0, 140)) : '') + (editing ? row('✎ Bearbeiten', preview(view.get(editing)).slice(0, 140)) : '') + (pending ? row(pending.voice ? '🎤 Aufnahme' : pending.folder ? '📁 Ordner' : '📎 Anhang', `${pending.name} · ${sizeText(pending.blob.size)}`) : '');
 }
 function cancelBanner() { if (editing) { $('#txt').value = ''; grow(); } reply = editing = pending = null; banners(); }
 
@@ -368,16 +535,18 @@ async function post(payload, to, ttl, extra = {}) { await api('/api/msg/send', {
 const mayWrite = () => !sel.changed || confirm('Der Schlüssel dieser Person hat sich geändert. Trotzdem senden?');
 let sending = false;
 async function submit(e) {
-  e?.preventDefault(); if (sending || !sel?.pub) return; const to = sel, input = $('#txt'), t = input.value.trim(), file = pending, re = reply, ed = editing;
+  e?.preventDefault(); if (!sel?.pub) return; const to = sel, input = $('#txt'), t = input.value.trim(), file = pending, re = reply, ed = editing, ttl = +$('#ttl').value;
+  if (file ? uploadBusy : sending) return file ? toast('Es wird schon eine Datei hochgeladen') : undefined;
   if (!t && !file) return; if (ed && !t) return toast('Leer geht nicht. Zum Entfernen die Nachricht löschen.');
   if (!mayWrite()) return;
-  sending = true; input.value = ''; drafts[to.id] = ''; reply = editing = pending = null; banners(); grow(); $('#emoji').classList.add('hide');
+  if (file) uploadBusy = true; else sending = true;
+  input.value = ''; drafts[to.id] = ''; reply = editing = pending = null; banners(); grow(); $('#emoji').classList.add('hide');
   try {
     if (ed) await post({ edit: ed, t }, to, view.get(ed)?.m.ttl || 0, { quiet: true });
-    else { if (file) toast('Verschlüssle und lade hoch …'); const f = file ? await upload(file, to) : null;
-      await post({ t, ...(re ? { re } : {}), ...(f ? { file: f } : {}) }, to, +$('#ttl').value, f ? { file: f.id } : {}); }
-  } catch (err) { toast('Senden fehlgeschlagen: ' + err.message); if (sel?.id === to.id) { $('#txt').value = t; reply = re; editing = ed; pending = file; banners(); grow(); } }
-  finally { sending = false; }
+    else { if (file) { startJob(file, to); drawMsgs(); } const f = file ? await upload(file, to) : null;
+      await post({ t, ...(re ? { re } : {}), ...(f ? { file: f } : {}) }, to, ttl, f ? { file: f.id } : {}); }
+  } catch (err) { toast('Senden fehlgeschlagen: ' + err.message); if (sel?.id === to.id && !$('#txt').value && !pending) { $('#txt').value = t; reply = re; editing = ed; pending = file; banners(); grow(); } }
+  finally { if (file) { uploadBusy = false; endJob(); idle(); } else sending = false; }
 }
 async function react(key, emoji) {
   const v = view.get(key); if (!v || !sel?.pub || !mayWrite()) return; const mine = v.reacts.get(me.id);
@@ -389,21 +558,41 @@ function markRead() {
   if (!sel || !keys || document.hidden) return;
   const theirs = conv.filter(m => m.from === sel.id && !m.dec.p.react && !m.dec.p.edit).reduce((n, m) => Math.max(n, m.ts), 0); if (!theirs) return;
   const c = contacts.find(x => x.id === sel.id); if (c?.unread) { c.unread = 0; drawContacts(); }
+  window.WBApp?.seen(sel.id).catch(() => {});
   if ((prefs.lastRead[sel.id] || 0) >= theirs) return; prefs.lastRead[sel.id] = theirs; Store.set('messenger', prefs);
   if (prefs.receipts !== false) api('/api/msg/read/' + sel.id, { method: 'POST', body: { ts: theirs } }).catch(() => {});
 }
 
 // ---------- Sprachnachricht ----------
 let recorder = null, recTimer = null;
+// Geräuschfilter für Sprachnachrichten, läuft komplett auf dem eigenen Gerät und vor dem Verschlüsseln:
+// Der Browser dämpft Rauschen und Echo und regelt die Lautstärke; danach fliegt tiefes Brummen raus und der Pegel wird ausgeglichen.
+function voiceChain(ctx, source) {
+  const cut = () => { const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 100; f.Q.value = 0.707; return f; };
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -24; comp.knee.value = 24; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.25;
+  return source.connect(cut()).connect(cut()).connect(comp);
+}
+async function filtered(stream) { // klappt etwas nicht, wird das ungefilterte Mikrofon aufgenommen (nie Stille)
+  let ctx;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 700))]); if (ctx.state !== 'running') throw new Error('Ton gesperrt');
+    const out = ctx.createMediaStreamDestination(); voiceChain(ctx, ctx.createMediaStreamSource(stream)).connect(out);
+    return { stream: out.stream, close: () => ctx.close().catch(() => {}) };
+  } catch { ctx?.close().catch(() => {}); return { stream, close: () => {} }; }
+}
 async function startRec() {
   if (recorder || !sel?.pub) return;
+  if (!drive) return toast(NO_DRIVE);
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('Dieser Browser kann nicht aufnehmen');
-  const my = convSeq; let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return toast('Kein Zugriff auf das Mikrofon'); }
-  if (my !== convSeq || recorder) return stream.getTracks().forEach(t => t.stop());
+  const my = convSeq, clean = prefs.noise !== false; let mic; try { mic = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: clean, echoCancellation: clean, autoGainControl: clean } }); } catch { return toast('Kein Zugriff auf das Mikrofon'); }
+  const fx = clean ? await filtered(mic) : { stream: mic, close: () => {} }, release = () => { mic.getTracks().forEach(t => t.stop()); fx.close(); };
+  if (my !== convSeq || recorder) return release();
+  const stream = fx.stream;
   const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t)) || '';
   const rec = recorder = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 32000 }), chunks = [], t0 = Date.now();
   rec.ondataavailable = e => chunks.push(e.data);
-  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); clearInterval(recTimer); const keep = rec.keep; if (recorder === rec) recorder = null; banners(); if (!keep || my !== convSeq) return;
+  rec.onstop = () => { release(); clearInterval(recTimer); const keep = rec.keep; if (recorder === rec) recorder = null; banners(); if (!keep || my !== convSeq) return;
     const mime = (rec.mimeType || 'audio/webm').split(';')[0], secs = Math.max(1, Math.round((Date.now() - t0) / 1000));
     setPending(new Blob(chunks, { type: mime }), `Sprachnachricht-${secs}s.${mime === 'audio/mp4' ? 'm4a' : mime.split('/')[1]}`, { voice: secs }); if (pending) submit(); };
   rec.start(1000);
@@ -421,11 +610,11 @@ function connect() {
     if (ev.type === 'msg') { const m = ev.msg, other = m.from === me.id ? m.to : m.from; delete typingFrom[m.from];
       if (m.from !== me.id && !m.quiet) api('/api/msg/delivered/' + m.from, { method: 'POST', body: { ts: m.ts } }).catch(() => {});
       const c = contacts.find(x => x.id === other);
-      if (sel && other === sel.id) { const my = convSeq, dec = await decryptMsg(m, sel); if (my !== convSeq || !keys || conv.some(x => x.id === m.id)) return; conv.push({ ...m, dec }); drawMsgs(m.from === me.id); headline(); }
+      if (sel && other === sel.id) { const my = convSeq, dec = await decryptMsg(m, sel); if (my !== convSeq || !keys || conv.some(x => x.id === m.id)) return; conv.push({ ...m, dec }); if (job?.id && m.file === job.id) endJob(); drawMsgs(m.from === me.id); headline(); }
       if (c && !m.quiet) { c.last = m.ts; c.lastFrom = m.from; if (m.from === other && !(sel?.id === other && !document.hidden && document.hasFocus())) c.unread++; }
       if (sel?.id === other && m.file) loadStorage();
       if (sel?.id === other && document.hasFocus()) markRead(); drawContacts(); if (!c) loadContacts();
-      if (m.from !== me.id && !m.quiet && document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(tr('Neue Nachricht'), { body: tr('Von ' + (c?.name || '…') + ' (Inhalt verschlüsselt)') }); }
+      if (m.from !== me.id && !m.quiet && document.hidden && !window.WBApp?.push && 'Notification' in window && Notification.permission === 'granted') new Notification(tr('Neue Nachricht'), { body: tr('Von ' + (c?.name || '…') + ' (Inhalt verschlüsselt)') }); }
     if (ev.type === 'del') { const gone = conv.find(m => m.id === ev.id); if (gone) { conv = conv.filter(m => m !== gone); if (reply === ref(gone) || editing === ref(gone)) cancelBanner(); drawMsgs(false); } loadContacts(); loadStorage(); }
     if (ev.type === 'gone' && sel?.id === ev.with) { for (const m of conv) if (ev.ids.includes(m.id)) { m.gone = true; const f = m.dec.p.file, u = f && blobs.get(f.id); if (u) { u.then(x => URL.revokeObjectURL(x)).catch(() => {}); blobs.delete(f.id); } } $('#zoomImg').removeAttribute('src'); $('#zoomDlg').close(); drawMsgs(false); loadStorage(); }
     if (ev.type === 'typing') { typingFrom[ev.from] = Date.now() + 5000; drawContacts(); headline(); setTimeout(() => { drawContacts(); headline(); }, 5100); }
@@ -453,9 +642,12 @@ document.addEventListener('click', async e => {
   const act = e.target.closest('[data-act]')?.dataset.act;
   if (!act) { if (mw && !e.target.closest('a, audio')) mw.classList.toggle('act'); return; } // Handy: Antippen zeigt die Aktionen
   const key = mw?.dataset.ref, v = key && view.get(key);
-  if (act === 'back') { $('#chat').classList.remove('open'); if (sel && !editing) drafts[sel.id] = $('#txt').value; stopRec(false); convSeq++; sel = null; drawContacts(); }
+  if (act === 'back') { if (history.state?.wbChat) history.back(); else closeConv(); }
   else if (act === 'find') { $('#findbar').classList.toggle('hide'); if ($('#findbar').classList.contains('hide')) { findTerm = $('#findIn').value = ''; drawMsgs(); } else $('#findIn').focus(); }
-  else if (act === 'attach') { $('#fileIn').value = ''; $('#fileIn').click(); }
+  else if (act === 'attach') chooseAttach();
+  else if (act === 'pickFile') { banners(); $('#fileIn').value = ''; $('#fileIn').click(); }
+  else if (act === 'pickFolder') { banners(); $('#dirIn').value = ''; $('#dirIn').click(); }
+  else if (act === 'closePick') banners();
   else if (act === 'emoji') { const box = $('#emoji'); delete box.dataset.for; box.classList.toggle('hide'); }
   else if (act === 'more') { const box = $('#emoji'); box.dataset.for = key; box.classList.remove('hide'); }
   else if (act === 'mic') startRec(); else if (act === 'recStop') stopRec(false); else if (act === 'recSend') stopRec(true);
@@ -469,25 +661,32 @@ document.addEventListener('click', async e => {
     const mine = conv.filter(m => m.from === me.id && m.dec.p.edit === key);
     try { for (const m of [...mine, v.m]) await api(`/api/msg/conv/${sel.id}/${m.id}`, { method: 'DELETE' }); } catch (err) { toast(err.message); } }
 });
+$('#dirIn').onchange = e => setFolder([...e.target.files].map(f => ({ path: f.webkitRelativePath || f.name, file: f })));
 $('#fileIn').onchange = e => { const f = e.target.files[0]; if (f) setPending(f, f.name); };
 document.addEventListener('paste', e => { if (!keys || e.target.id !== 'txt') return; const f = [...e.clipboardData.files][0]; if (f) { e.preventDefault(); setPending(f, f.name || 'bild.png'); } });
 document.addEventListener('dragover', e => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); if (sel?.pub && keys) $('#pane').classList.add('drop'); });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) $('#pane')?.classList.remove('drop'); });
-document.addEventListener('drop', e => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); $('#pane')?.classList.remove('drop'); const f = e.dataTransfer.files[0]; if (f && keys && sel) setPending(f, f.name); });
+document.addEventListener('drop', e => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); $('#pane')?.classList.remove('drop'); if (!keys || !sel) return;
+  const dir = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry?.()).find(x => x?.isDirectory); // muss sofort gelesen werden
+  if (dir) return void walk(dir, '', []).then(setFolder, () => toast('Der Ordner ließ sich nicht lesen'));
+  const f = e.dataTransfer.files[0]; if (f) setPending(f, f.name); });
+window.addEventListener('beforeunload', e => { if (uploadBusy) e.preventDefault(); }); // ein laufender Upload ginge verloren
 window.addEventListener('focus', markRead); document.addEventListener('visibilitychange', markRead);
+setInterval(() => { if (keys && sel && !document.hidden) loadStorage(); }, 15000); // Laufwerk abgezogen oder wieder da?
 setInterval(() => { if (keys && sel) drawMsgs(false); }, 60000); // Restlaufzeiten aktualisieren, abgelaufene ausblenden
 
 // ---------- Sperren & Einstellungen ----------
 function lock() {
   stopRec(false); keys = null; es?.close(); sel = null; conv = []; view = new Map(); contacts = []; drafts = {}; reply = editing = pending = null; convSeq++; clearTimeout(idleT);
+  $('#chat')?.classList.remove('open'); if (history.state?.wbChat) history.back();
   for (const p of blobs.values()) p.then(u => URL.revokeObjectURL(u)).catch(() => {}); blobs.clear(); $('#zoomImg').removeAttribute('src'); $$('dialog[open]').forEach(d => d.close()); document.title = 'Messenger · Werkbank'; init();
 }
 let idleT = null;
-function idle() { clearTimeout(idleT); const min = +prefs.autoLock || 0; if (keys && min) idleT = setTimeout(() => { lock(); toast('Tresor automatisch gesperrt'); }, min * 60000); }
+function idle() { clearTimeout(idleT); const min = +prefs.autoLock || 0; if (keys && min) idleT = setTimeout(() => { if (uploadBusy) return idle(); lock(); toast('Tresor automatisch gesperrt'); }, min * 60000); }
 for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, idle, { passive: true });
 $('#lockBtn').onclick = lock;
 $('#setBtn').onclick = () => { $$('#setDlg [data-pref]').forEach(i => i.checked = prefs[i.dataset.pref] !== false); $('#autoLock').value = String(prefs.autoLock || 0); notifyState(); $('#setDlg').showModal(); };
-function notifyState() { const p = 'Notification' in window ? Notification.permission : 'denied'; $('#notify').disabled = p !== 'default'; $('#notifyState').textContent = p === 'granted' ? 'erlaubt' : p === 'denied' ? 'im Browser blockiert oder nicht möglich' : ''; }
+function notifyState() { if (window.WerkbankAndroid) return $('#notify').parentElement.classList.add('hide'); const p = 'Notification' in window ? Notification.permission : 'denied'; $('#notify').disabled = p !== 'default'; $('#notifyState').textContent = p === 'granted' ? 'erlaubt' : p === 'denied' ? 'im Browser blockiert oder nicht möglich' : ''; }
 $('#notify').onclick = () => Notification.requestPermission().then(notifyState);
 $('#setDlg').addEventListener('change', async e => { const k = e.target.dataset.pref; if (k) prefs[k] = e.target.checked; else if (e.target.id === 'autoLock') { prefs.autoLock = +e.target.value; idle(); } else return;
   Store.set('messenger', prefs); if (k === 'showOnline') { await Store.flush(); api('/api/msg/presence', { method: 'POST' }).catch(() => {}); } });

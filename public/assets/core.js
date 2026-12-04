@@ -1,4 +1,19 @@
 // Werkbank – gemeinsame Helfer für alle Seiten
+// Windows-Programm und Android-App laufen im Hintergrund weiter. Ohne Eingabe in den letzten 5 Minuten (oder verdeckt)
+// werden Anfragen markiert, damit der Server die Anmeldung dadurch nicht verlängert.
+if (/ Werkbank(Desktop|Android)\//.test(navigator.userAgent)) (() => {
+  const KEY = 'wb-eingabe', real = window.fetch.bind(window); // sessionStorage: gilt auch nach dem Seitenwechsel
+  let last = 0; try { last = +sessionStorage.getItem(KEY) || 0; } catch {}
+  const seen = e => { if (!e.isTrusted || Date.now() - last < 5000) return; last = Date.now(); try { sessionStorage.setItem(KEY, last); } catch {} };
+  for (const t of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart']) addEventListener(t, seen, { capture: true, passive: true });
+  window.fetch = (input, init = {}) => {
+    if (!document.hidden && Date.now() - last < 3e5) return real(input, init);
+    const req = input instanceof Request;
+    if (new URL(req ? input.url : input, location.href).origin !== location.origin) return real(input, init);
+    const headers = new Headers(init.headers || (req ? input.headers : undefined)); headers.set('X-WB-Ruhe', '1');
+    return real(input, { ...init, headers });
+  };
+})();
 (function () {
   'use strict';
 
@@ -222,7 +237,7 @@
     if (toastEl.parentNode !== host) { host.appendChild(toastEl); if (host !== document.body) host.addEventListener('close', () => document.body.appendChild(toastEl), { once: true }); }
     toastEl.textContent = msg; toastEl.classList.add('show');
     // Längere Meldungen bleiben länger stehen
-    clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove('show'), Math.min(9000, Math.max(2600, String(msg).length * 70)));
+    clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.classList.remove('show'), Math.min(9000, Math.max(2600, String(msg).length * 70)) * ({ kurz: .6, lang: 1.8, sehrlang: 3 }[getPrefs().toastTime] || 1));
   }
   function download(name, content, type = 'text/plain') {
     const a = document.createElement('a');
@@ -311,6 +326,16 @@
 
   async function logout(forced) { if (forced !== true && getPrefs().confirmLogout && !window.confirm('Wirklich überall abmelden?')) return; await Store.flush(); D.forget(); try { await api('/api/auth/logout', { method: 'POST' }); } catch {} location.href = '/login?bye=1'; }
 
+  // ---------- Bedienhilfen aus „Allgemein“ ----------
+  document.addEventListener('click', e => { if (getPrefs().haptik && e.isTrusted && e.target.closest?.('a, button, label, summary')) navigator.vibrate?.(12); }, true);
+  let upBtn = null;
+  function toTop() {
+    const show = getPrefs().toTop && scrollY > 500;
+    if (show && !upBtn) { upBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'wb-top', textContent: '↑' }); upBtn.setAttribute('aria-label', 'Nach oben'); upBtn.onclick = () => scrollTo({ top: 0, behavior: getPrefs().motion ? 'smooth' : 'auto' }); document.body.appendChild(upBtn); }
+    if (upBtn) upBtn.hidden = !show;
+  }
+  addEventListener('scroll', toTop, { passive: true }); document.addEventListener('wb-prefs', toTop);
+
   // ---------- Sprache ----------
   const LANGS = { de: 'Deutsch', en: 'English', fr: 'Français', es: 'Español', ja: '日本語', zh: '中文（简体）' };
   const LANG = document.documentElement.lang.slice(0, 2) || 'de';
@@ -322,3 +347,5 @@
 
   window.WB = { LANGS, LANG, setLang, rememberLang, editForm, api, me, logout, APPS, GROUPS, groupColor, isLight, icon, themeIcon, THEMES, normalizePrefs, setPrefs, openSettings, loadScript, getPrefs, appColor, groupLabel, design: D, Store, $, $$, esc, uid, eur, num, today, ymd, parseYmd, fmtDate, daysBetween, pf, debounce, toast, download, header, kiButton, applyTheme, cycleTheme, themeMode, phaseFor, PHASE_NAME };
 })();
+// Zusatz für die installierte App (eigene Datei, die Website selbst ändert sich dadurch nicht)
+document.head.appendChild(Object.assign(document.createElement('script'), { src: '/assets/app.js' }));

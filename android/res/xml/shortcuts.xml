@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="messenger" android:icon="@drawable/kurz_messenger" android:shortcutShortLabel="@string/kurz_messenger">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="de.werkbank.app" android:targetClass="de.werkbank.app.MainActivity">
+      <extra android:name="path" android:value="apps/messenger" />
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="aufgaben" android:icon="@drawable/kurz_aufgaben" android:shortcutShortLabel="@string/kurz_aufgaben">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="de.werkbank.app" android:targetClass="de.werkbank.app.MainActivity">
+      <extra android:name="path" android:value="apps/aufgaben" />
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="notizen" android:icon="@drawable/kurz_notizen" android:shortcutShortLabel="@string/kurz_notizen">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="de.werkbank.app" android:targetClass="de.werkbank.app.MainActivity">
+      <extra android:name="path" android:value="apps/notizen" />
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="arbeitszeit" android:icon="@drawable/kurz_arbeitszeit" android:shortcutShortLabel="@string/kurz_arbeitszeit">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="de.werkbank.app" android:targetClass="de.werkbank.app.MainActivity">
+      <extra android:name="path" android:value="apps/arbeitszeit" />
+    </intent>
+  </shortcut>
+</shortcuts>

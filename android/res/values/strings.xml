@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="kurz_messenger">Messenger</string>
+  <string name="kurz_aufgaben">Aufgaben</string>
+  <string name="kurz_notizen">Notizen</string>
+  <string name="kurz_arbeitszeit">Arbeitszeit</string>
+</resources>

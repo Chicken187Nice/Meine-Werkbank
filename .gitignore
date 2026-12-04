@@ -20,6 +20,18 @@
 !/amp.js
 !/tickets.js
 !/geoip.js
+!/push.js
+!/desktop/*.js
+!/desktop/*.py
+!/desktop/*.html
+!/desktop/package.json
+!/android/AndroidManifest.xml
+!/android/Dockerfile
+!/android/bauen.sh
+!/android/assets/offline.html
+!/android/res/**/*.xml
+!/android/res/**/*.png
+!/android/java/**/*.java
 !/weltkarte.js
 !/bericht.js
 !/ki.js
@@ -45,6 +57,8 @@
 !/public/**/*.js
 !/public/**/*.svg
 !/public/favicon.ico
+!/public/manifest.webmanifest
+!/public/assets/app/*.png
 !/host/*.py
 !/host/*.sh
 
@@ -54,6 +68,8 @@ data/
 status/
 Kontext.md
 Claude outputs/
+downloads/
+desktop/config.json
 *.tgz
 *.zip
 *.pem

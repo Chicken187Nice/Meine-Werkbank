@@ -56,7 +56,6 @@ Upload fehlgeschlagen¦Upload failed¦Échec de l'envoi¦Error al subir¦アッ�
 ungültig¦invalid¦non valide¦no válido¦無効¦无效
 Datei nicht mehr vorhanden¦File no longer exists¦Le fichier n'existe plus¦El archivo ya no existe¦ファイルはもうありません¦文件已不存在
 Die Datei ist leer¦The file is empty¦Le fichier est vide¦El archivo está vacío¦ファイルが空です¦文件为空
-Zu groß: höchstens 8 MB pro Datei¦Too large: 8 MB per file at most¦Trop grand : 8 Mo par fichier maximum¦Demasiado grande: máximo 8 MB por archivo¦大きすぎます：1ファイル最大8MB¦过大：单个文件最多 8 MB
 Nur über HTTPS¦HTTPS only¦HTTPS uniquement¦Solo por HTTPS¦HTTPSのみ¦仅限 HTTPS
 Login-Passwort¦Sign-in password¦Mot de passe de connexion¦Contraseña de acceso¦ログインパスワード¦登录密码
 Setzt ein Admin dein Passwort zurück, wird der Tresor neu erzeugt. Alte Nachrichten sind dann nicht mehr lesbar. So soll es sein.¦If an admin resets your password, the vault is created anew. Old messages can then no longer be read. That's intentional.¦Si un admin réinitialise ton mot de passe, le coffre est recréé. Les anciens messages deviennent illisibles. C'est voulu.¦Si un administrador restablece tu contraseña, la bóveda se crea de nuevo y los mensajes antiguos ya no se pueden leer. Es intencionado.¦管理者がパスワードを再設定すると保管庫は作り直され、過去のメッセージは読めなくなります。これは仕様です。¦如果管理员重置你的密码，保险库会重新生成，旧消息将无法读取。这是有意设计的。

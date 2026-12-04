@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp" android:background="@drawable/widget_bg">
+  <TextView android:id="@+id/wetter" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="20sp" android:textColor="#ffffff" android:textStyle="bold" />
+  <TextView android:id="@+id/wetter2" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="12sp" android:textColor="#a9b4c4" />
+  <TextView android:id="@+id/heute" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="13sp" android:textColor="#ffbd4a" android:textStyle="bold" android:layout_marginTop="8dp" />
+  <TextView android:id="@+id/z1" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="13sp" android:textColor="#e8edf5" />
+  <TextView android:id="@+id/z2" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="13sp" android:textColor="#e8edf5" />
+  <TextView android:id="@+id/z3" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="13sp" android:textColor="#e8edf5" />
+  <TextView android:id="@+id/z4" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="13sp" android:textColor="#e8edf5" />
+  <TextView android:id="@+id/stand" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="10sp" android:textColor="#7d8899" android:layout_marginTop="4dp" />
+</LinearLayout>
