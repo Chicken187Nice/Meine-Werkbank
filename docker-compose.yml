@@ -15,6 +15,8 @@ services:
       - ./downloads:/downloads:ro   # Programme zum Herunterladen (Windows: python3 desktop/bauen.py …)
       - ./geo:/geo:ro             # Weltkarte: lokale IP-Ortsdatenbank (optional, siehe README)
       - ./status:/hoststatus:ro # Serverdaten vom Sammler (host/sammeln.py), nur lesend. Kein Docker-Socket im Container.
+      # Tägliches Backup der Flatpack-Codes (30 Tage). start.sh trägt dafür ~/backups/flatpack-codes in .env ein.
+      - ${WB_FPE_BACKUP_HOST_DIR:-werkbank-flatpack-backups}:/flatpack-backups
     environment:
       - TZ=Europe/Berlin
       # Name des ersten Kontos bei der Ersteinrichtung (eigener Wert gehört in .env, nicht ins Git)
@@ -47,6 +49,11 @@ services:
       - WB_MSG_TOTAL_MB=${WB_MSG_TOTAL_MB:-200000}
       - WB_MSG_DIR=/anhaenge
       - WB_DOWNLOAD_DIR=/downloads
+      # Flatpack Codes: Schlüssel des Spiels und Unity-Service-Konto (Werte nur in .env, bleiben auf dem Server)
+      - FPE_CODE_KEY=${FPE_CODE_KEY:-}
+      - UNITY_SERVICE_KEY_ID=${UNITY_SERVICE_KEY_ID:-}
+      - UNITY_SERVICE_SECRET=${UNITY_SERVICE_SECRET:-}
+      - WB_FPE_BACKUP_DIR=/flatpack-backups
       # Größte einzelne Datei bzw. gepackter Ordner (MB)
       - WB_MSG_FILE_MB=${WB_MSG_FILE_MB:-1024}
       # 1 = nur schreiben, wenn im Ordner die Datei .werkbank-anhaenge liegt (Schutz, falls das Laufwerk fehlt)
@@ -135,6 +142,7 @@ networks:
 volumes:
   werkbank-daten:
   werkbank-anhaenge:
+  werkbank-flatpack-backups:
   caddy-daten:
   ollama-modelle:
   whisper-modelle:

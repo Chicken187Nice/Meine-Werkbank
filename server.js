@@ -21,8 +21,8 @@ for (const d of ['u', 'msg/keys', 'msg/conv', 'tls', 'outfits']) fs.mkdirSync(pa
 
 const APPS = ['finanzen', 'abos', 'kueche', 'gewohnheiten', 'aufgaben', 'notizen', 'countdown', 'fokus', 'lesezeichen', 'wochenbericht',
   'berichtsheft', 'schule', 'lernen', 'tippen', 'erklaert', 'bewerbung', 'outfits', 'messenger', 'spiele', 'entscheiden', 'rechner', 'reisen', 'passwort', 'pihole', 'monitor', 'system', 'protokoll', 'docker', 'wartung', 'geraete', 'pakete', 'jellyfin',
-  'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki', 'haushalt', 'fahrzeug', 'wetter', 'amp', 'tickets', 'ticketadmin', 'probleme', 'karte', 'serverdb', 'aktivdb'];
-const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete', 'ticketadmin', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb']; // Server- und Netzdaten, fremde IPs: nie für normale Nutzer
+  'kalender', 'arbeitszeit', 'merkliste', 'ablage', 'devtools', 'ki', 'haushalt', 'fahrzeug', 'wetter', 'amp', 'tickets', 'ticketadmin', 'probleme', 'karte', 'serverdb', 'aktivdb', 'flatpack'];
+const ADMIN_APPS = ['protokoll', 'docker', 'wartung', 'geraete', 'ticketadmin', 'system', 'pihole', 'monitor', 'karte', 'serverdb', 'aktivdb', 'flatpack']; // Server- und Netzdaten, fremde IPs, Spiel-Codes: nie für normale Nutzer
 // Ohne Freigabe in der Verwaltung: „Bug melden“ hat jedes Konto, die Ticket-Übersicht jeder Admin
 const AUTO_APPS = { tickets: () => true, probleme: () => true, ticketadmin: u => !!(u.admin || u.owner) };
 
@@ -1386,6 +1386,9 @@ require('./weltkarte.js')({ on, send, readLog, loginFile: LOGIN_FILE, loginOk: L
 
 // ---------- Tickets ----------
 tickets = require('./tickets.js')({ on, send, err, json, DATA, log, ipOf, readJSON, writeJSON, findUser, shownName });
+
+// ---------- Flatpack Codes (Zugangs-Codes fürs Spiel, nur Admins mit Freigabe) ----------
+require('./flatpack.js')({ on, send, err, json, DATA, log, ipOf });
 
 // ---------- KI-Assistent ----------
 // Was die KI über den Server erfahren darf. Wer davon etwas sieht, entscheidet ki.js nach den Freigaben des Kontos.

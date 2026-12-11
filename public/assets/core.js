@@ -44,6 +44,7 @@ if (/ Werkbank(Desktop|Android)\//.test(navigator.userAgent)) (() => {
     stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>',
     ki: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM5.5 15.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/>',
     devtools: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+    flatpack: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16.5 6.5l3 3M13.5 9.5l2 2"/>',
     countdown: '<path d="M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10"/>',
     outfits: '<path d="M8 3l4 3 4-3 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/>',
     messenger: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/>',
@@ -148,6 +149,7 @@ if (/ Werkbank(Desktop|Android)\//.test(navigator.userAgent)) (() => {
     { id: 'passwort', s: 'Alltag', t: 'Passwort-Schmiede', g: 'Werkzeuge', d: 'Starke Passwörter, lokal', k: 'generator kennwort' },
     { id: 'rechner', s: 'Alltag', t: 'Rechner', g: 'Werkzeuge', d: 'Kredit, Strom, Sparplan, Miete', k: 'taschenrechner zinsen' },
     { id: 'devtools', s: 'Entwickeln', t: 'Dev-Werkzeuge', g: 'Werkzeuge', d: 'JSON, Regex, Base64, Hashes', k: 'entwickler programmieren' },
+    { id: 'flatpack', s: 'Entwickeln', t: 'Flatpack Codes', g: 'Werkzeuge', d: 'Zugangs-Codes für mein Spiel', k: 'flatpack empire code zugang sperren freigeben creator spiel server unity discord' },
     { id: 'probleme', s: 'Hilfe', t: 'Häufige Probleme', g: 'Hilfe', d: 'Fehler selbst beheben, Einstellungen', k: 'faq hilfe lösung problem einstellungen anleitung passwort' },
     { id: 'tickets', s: 'Hilfe', t: 'Bug melden', g: 'Hilfe', d: 'Fehler melden und Antworten lesen', k: 'ticket problem hilfe support fehler' },
     { id: 'ticketadmin', s: 'Hilfe', t: 'Ticket-Verwaltung', g: 'Hilfe', d: 'Alle Meldungen bearbeiten', k: 'bug support fehler admin' }
@@ -164,7 +166,7 @@ if (/ Werkbank(Desktop|Android)\//.test(navigator.userAgent)) (() => {
 
   // ---------- Server-API (Login-Session per Cookie, CSRF-Header) ----------
   // Antworten mit selbst Eingetragenem oder Namen (für die Übersetzung wichtig, siehe i18n.js)
-  const OWN_DATA = /^\/api\/(?:data\/(?!ki\b)|auth\/me|msg\/(?:users|conv)|admin\/users|jf\/(?!status)|amp\/(?!status)|tickets|ticketadmin|docker|geraete|monitor|news\/(?:reports\/|build)|outfits|rezepte)/;
+  const OWN_DATA = /^\/api\/(?:data\/(?!ki\b)|auth\/me|msg\/(?:users|conv)|admin\/users|jf\/(?!status)|amp\/(?!status)|flatpack|tickets|ticketadmin|docker|geraete|monitor|news\/(?:reports\/|build)|outfits|rezepte)/;
   async function api(url, opt = {}) {
     const o = { method: opt.method || 'GET', headers: { 'X-WB': '1' }, cache: 'no-store' };
     if (opt.body !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opt.body); }

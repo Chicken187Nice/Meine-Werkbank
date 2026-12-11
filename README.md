@@ -70,10 +70,10 @@ Website changes reach both programs automatically. When a newer build of a progr
 | **Home & money** | Finances · Subscriptions · Kitchen · Household chores · Vehicle · Parcels |
 | **Leisure** | Jellyfin · AMP · Mini games · Watch & reading list · Travel planner · Weekly outfits · Decision helper |
 | **Planning** | Habits · Focus timer · Countdowns |
-| **Tools** | Clipboard · Password generator · Calculators · Developer tools |
+| **Tools** | Clipboard · Password generator · Calculators · Developer tools · [Flatpack Codes](#flatpack-codes) (admins only) |
 | **Help** | Common problems (FAQ) · Report a bug · Ticket management (admins) |
 
-New apps are visible only to the owner at first. Admins allow them per user under **Admin**; All server tiles (*System*, *Docker*, *Updates & backups*, *Uptime monitor*, *Pi-hole*, *Home network devices*, *Log*) are for admins only, as is the server cockpit. *Common problems* and *Report a bug* are available to every account and *Ticket management* to every admin without any grant.
+New apps are visible only to the owner at first. Admins allow them per user under **Admin**; All server tiles (*System*, *Docker*, *Updates & backups*, *Uptime monitor*, *Pi-hole*, *Home network devices*, *Log*) are for admins only, as are *Flatpack Codes* and the server cockpit. *Common problems* and *Report a bug* are available to every account and *Ticket management* to every admin without any grant.
 
 #### Highlights
 - **Kitchen:**
@@ -97,6 +97,7 @@ New apps are visible only to the owner at first. Admins allow them per user unde
 - **Job application kit:** CV, cover letter and interview preparation, with document texts in your language.
 - **Parcels:** keep track of shipments. Automatic status for DHL with a free API key, other carriers by hand with a tracking link.
 - **Developer tools:** JSON, Base64/URL/hex, Unix time, regex tester, hashes and UUIDs, JWT, colours and contrast, number bases, text diff. Everything runs in the browser.
+- **Flatpack Codes** (admins only): create, lock and unlock the access codes of the game *Flatpack Empire* and keep the list of locked codes in Unity Remote Config. See [Flatpack Codes](#flatpack-codes).
 - **C# trainer:** learn C# coming from Java, with side-by-side comparisons, quizzes and your own flashcards.
 
 #### Server and network
@@ -222,6 +223,7 @@ Everything here can be added later. After changing `.env` or `docker-compose.yml
 | **Parcels** (DHL status) | An admin enters a free DHL API key on the Parcels page. |
 | **Weather** | Search for your town on the Weather page. |
 | **Additional drives** | Linux: drives mounted under `/mnt` or `/media` appear automatically. |
+| **Flatpack Codes** | Code key and Unity service account in `.env`, see [Flatpack Codes](#flatpack-codes). |
 
 #### Internet access
 
@@ -263,6 +265,32 @@ The **System** page can show the current power draw. The measuring service is **
 - **Address:** `http://host.docker.internal:5005` (port 5005 on the same machine). Change it with `WB_STROM_URL` in `.env`. Check it with `curl http://<server-ip>:5005/api/power`.
 - **Button "open power dashboard":** appears only when you open Werkbank through a home network or Tailscale address. It leads to the same host name on the service's port, so the service should run on the same machine.
 - **No such service:** the field says that the dashboard is not responding. To hide it, change the line in `docker-compose.yml` to `- WB_STROM_URL=` (an empty value in `.env` is not enough).
+
+#### Flatpack Codes
+
+Manages the access codes (`FPE-XXXXX-XXXXX-XXXXX`) for the reserved online servers of the game *Flatpack Empire*. The game checks the signature of a code itself and reads the list of locked codes from **Unity Remote Config** (key `revoked_access_codes`), so codes and locks keep working while your server is off. Only the owner sees the tile at first; other admins can be allowed under **Admin**, normal accounts cannot.
+
+**Set up** (on Linux, in the `.env` file next to `docker-compose.yml`):
+
+1. **Code key:** in the Unity project open `Assets/_Game/Scripts/Net/ServerAccess.cs`, copy the block `Secret = { 0x59, … }` and paste it **between the quotes** of `FPE_CODE_KEY=""`. Several lines, `0x`, commas and spaces are fine; it must give 32 bytes.
+2. **Service account:** in the [Unity Dashboard](https://cloud.unity.com) open *Manage organization → Service accounts*, create an account, give it the project roles **Remote Config API Reader** and **Remote Config API Editor** for the game's project and create a key:
+   ```bash
+   UNITY_SERVICE_KEY_ID=your-key-id
+   UNITY_SERVICE_SECRET=your-secret-key
+   ```
+3. Run `bash start.sh`, open the tile and press **Jetzt abgleichen** (sync now).
+
+Missing or wrong values are shown on the page. The key is checked against a known code of the game; if it does not match, no new codes can be created. Key and service account stay on the server: they are never sent to the browser, logged or committed.
+
+**How it behaves:**
+
+- Locking and unlocking is saved first, then uploaded and read back. If that fails, the change stays marked as *not uploaded* with a retry button. Creating codes needs no call to Unity.
+- All other Remote Config entries are sent back unchanged.
+- Numbers that are locked online but unknown here are taken over. Other differences show a warning with two buttons (use the online state, or upload yours); nothing is unlocked without asking.
+- Codes are never deleted. Only their numbers are stored, the code follows from number and key.
+- Import from the old files `ServerCodes.txt` and `RevokedCodes.txt`, export as CSV or JSON, and a history.
+- A daily backup (`flatpack-codes-YYYY-MM-DD.json`, kept for 30 days) goes to `~/backups/flatpack-codes` (`start.sh` sets `WB_FPE_BACKUP_HOST_DIR`; without it, for example on Windows, an own Docker volume is used).
+- On the first start a test code (number 2017677737) is added as locked.
 
 ### 5. Day to day
 
@@ -332,6 +360,9 @@ Settings live in a `.env` file next to `docker-compose.yml`. `start.sh` creates 
 | `WB_STROM_URL` | `http://host.docker.internal:5005` | Power consumption service, see [Power consumption](#power-consumption) |
 | `WB_AUTO_DIR` | *(Werkbank folder)* | Where the nightly backup goes, ideally a second drive, e.g. `/mnt/disk2/werkbank-backups` |
 | `WB_AUTO_KEEP` | `14` | How many nightly backups are kept |
+| `FPE_CODE_KEY` | – | Code key of the game (32 bytes), see [Flatpack Codes](#flatpack-codes) |
+| `UNITY_SERVICE_KEY_ID` / `UNITY_SERVICE_SECRET` | – | Unity service account for Remote Config |
+| `WB_FPE_BACKUP_HOST_DIR` | own Docker volume (`start.sh` sets `~/backups/flatpack-codes`) | Folder for the daily backup of the codes, writable for user 1000 |
 
 ---
 
@@ -343,6 +374,7 @@ All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, setting
 - **Keep backups private:** they contain password hashes, 2FA secrets and Jellyfin tokens. Files on drives such as exFAT or NTFS get their permissions from the mount options. Mount them with `umask=077` so that only your user can read them.
 - **Full backup by hand and restore:** see [Day to day](#5-day-to-day).
 - **Per user:** everyone can export and import their own data as JSON under *My account*.
+- **Flatpack Codes:** `flatpack.json` is part of the data volume and therefore of the nightly backup. In addition a daily copy goes to `WB_FPE_BACKUP_HOST_DIR` and is kept for 30 days.
 - **AI models** are stored in separate volumes and are not part of the backup.
 
 ---
@@ -354,6 +386,7 @@ All data lives in the Docker volume `werkbank_werkbank-daten`: accounts, setting
 ├── jellyfin.js          # Jellyfin proxy
 ├── amp.js               # AMP (game servers) proxy
 ├── tickets.js           # bug tickets
+├── flatpack.js          # access codes for Flatpack Empire, lock list in Unity Remote Config
 ├── ki.js                # AI assistant: permissions, data selection, Ollama
 ├── ki-eintragen.js      # AI assistant: proposes entries, validates and saves them after a click
 ├── ki-sprachen.js       # AI assistant: question keywords for the other languages

@@ -153,6 +153,27 @@ Die Kachel **AMP** (Bereich Server) steuert die Spielserver von CubeCoders AMP a
 - Fünf Fehlversuche beim Verbinden sperren kurz, wie bei Jellyfin (Aufheben im Protokoll).
 - Adresse ändern: `WB_AMP_URL` in `.env` (Standard `http://host.docker.internal:8080`).
 
+## Flatpack Codes
+
+Die Kachel **Flatpack Codes** (Bereich Werkzeuge) verwaltet die Zugangs-Codes für das Spiel *Flatpack Empire*. Das Spiel prüft die Signatur eines Codes selbst und lädt die Sperrliste aus **Unity Remote Config** (Schlüssel `revoked_access_codes`). Codes und Sperren funktionieren deshalb auch, wenn der Server aus ist. Die Kachel sieht nur der Besitzer; andere Admins können sie unter **Admin** bekommen, normale Konten nicht.
+
+**Einrichten** (in der Datei `.env` im Werkbank-Ordner):
+
+1. **Code-Schlüssel:** im Unity-Projekt `Assets/_Game/Scripts/Net/ServerAccess.cs` öffnen, den Block `Secret = { 0x59, … }` kopieren und **zwischen die Anführungszeichen** von `FPE_CODE_KEY=""` einfügen. Mehrere Zeilen, `0x`, Kommas und Leerzeichen sind erlaubt; es müssen 32 Bytes ergeben.
+2. **Service-Konto:** im [Unity Dashboard](https://cloud.unity.com) unter *Manage organization → Service accounts* ein Konto anlegen, ihm für das Projekt des Spiels die Projektrollen **Remote Config API Reader** und **Remote Config API Editor** geben, einen Key erstellen und bei `UNITY_SERVICE_KEY_ID=` und `UNITY_SERVICE_SECRET=` eintragen. Den Secret Key zeigt Unity nur einmal an.
+3. `bash start.sh` ausführen, Kachel öffnen, **Jetzt abgleichen**.
+
+Fehlen Werte oder passt der Schlüssel nicht, zeigt die Seite das an. Ohne richtigen Schlüssel lassen sich keine neuen Codes erstellen. Schlüssel und Service-Konto bleiben auf dem Server.
+
+**So arbeitet die Seite:**
+
+- Sperren und Freigeben wird erst gespeichert, dann hochgeladen und zurückgelesen. Klappt das nicht, steht „nicht hochgeladen“ da, mit „Erneut versuchen“.
+- Andere Einträge in Remote Config bleiben unverändert.
+- Online gesperrte Nummern, die hier fehlen, werden übernommen. Bei anderen Abweichungen entscheidest du: „Online-Stand übernehmen“ oder „Meinen Stand hochladen“.
+- Codes werden nie gelöscht. Gespeichert wird nur die Nummer, der Code ergibt sich aus Nummer und Schlüssel.
+- **Alte Dateien:** unter „Import“ den Inhalt von `ServerCodes.txt` und `RevokedCodes.txt` einfügen, „Prüfen“, dann importieren.
+- **Backup:** täglich eine Datei in `~/backups/flatpack-codes/`, 30 Tage lang (zusätzlich zur nächtlichen Sicherung der Werkbank).
+
 ## Server-Kacheln und Cockpit nur für Admins
 
 System, Docker, Updates & Backups, Dienste-Monitor, Pi-hole, Heimnetz-Geräte und Protokoll sehen nur Admins (der Besitzer automatisch, andere Admins nach Freigabe). Das Cockpit (Server-Anzeigen links und rechts) gibt es ebenfalls nur für Admins; bei normalen Konten ist es aus, auch wenn es früher angehakt war. Wer vorher eine dieser Kacheln als normales Konto hatte, sieht sie nicht mehr.

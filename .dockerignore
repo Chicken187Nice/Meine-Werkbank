@@ -8,4 +8,5 @@ host
 *.sh
 *.tgz
 .env
+backups
 README.md

@@ -21,6 +21,7 @@
 !/tickets.js
 !/geoip.js
 !/push.js
+!/flatpack.js
 !/desktop/*.js
 !/desktop/*.py
 !/desktop/*.html
@@ -74,3 +75,7 @@ desktop/config.json
 *.zip
 *.pem
 *.key
+# Flatpack Codes: Datenbank und Backups
+flatpack.json
+flatpack-codes*
+backups/

@@ -1,0 +1,119 @@
+# Deutsch¦English¦Français¦Español¦日本語¦中文
+# Flatpack Codes: Zugangs-Codes fürs Spiel (11.12.2026)
+Zugangs-Codes für mein Spiel¦Access codes for my game¦Codes d’accès pour mon jeu¦Códigos de acceso para mi juego¦自作ゲームのアクセスコード¦我游戏的访问码
+Zugangs-Codes für Flatpack Empire erstellen, sperren und wieder freigeben.¦Create, lock and unlock access codes for Flatpack Empire.¦Créer, verrouiller et déverrouiller les codes d’accès de Flatpack Empire.¦Crea, bloquea y desbloquea códigos de acceso de Flatpack Empire.¦Flatpack Empire のアクセスコードを作成・ロック・解除します。¦创建、锁定和解锁 Flatpack Empire 的访问码。
+Jetzt abgleichen¦Sync now¦Synchroniser¦Sincronizar ahora¦今すぐ同期¦立即同步
+Gleiche ab …¦Syncing …¦Synchronisation …¦Sincronizando …¦同期中 …¦正在同步 …
+Sperrliste bei Unity¦Lock list at Unity¦Liste de verrouillage chez Unity¦Lista de bloqueo en Unity¦Unity上のロックリスト¦Unity 上的锁定列表
+Letzter Abgleich¦Last sync¦Dernière synchro¦Última sincronización¦最終同期¦上次同步
+Online-Liste: {0} von {1} Zeichen¦Online list: {0} of {1} characters¦Liste en ligne : {0} sur {1} caractères¦Lista en línea: {0} de {1} caracteres¦オンラインのリスト：{1}文字中{0}文字¦在线列表：{1} 个字符中的 {0} 个
+weicht ab¦differs¦différente¦difiere¦不一致¦不一致
+nicht eingerichtet¦not set up¦non configuré¦sin configurar¦未設定¦未设置
+noch nicht abgeglichen¦not synced yet¦pas encore synchronisée¦aún sin sincronizar¦未同期¦尚未同步
+Alles aktuell¦All up to date¦Tout est à jour¦Todo al día¦すべて最新です¦全部已是最新
+Abgleich fehlgeschlagen¦Sync failed¦La synchronisation a échoué¦La sincronización ha fallado¦同期に失敗しました¦同步失败
+Abgeglichen. Bitte die Hinweise oben ansehen.¦Synced. Please check the notices above.¦Synchronisé. Consultez les avis ci-dessus.¦Sincronizado. Revisa los avisos de arriba.¦同期しました。上のお知らせを確認してください。¦已同步，请查看上方提示。
+Bitte die Hinweise oben ansehen¦Please check the notices above¦Consultez les avis ci-dessus¦Revisa los avisos de arriba¦上のお知らせを確認してください¦请查看上方提示
+Das Unity-Service-Konto fehlt¦The Unity service account is missing¦Le compte de service Unity manque¦Falta la cuenta de servicio de Unity¦Unityのサービスアカウントがありません¦缺少 Unity 服务账号
+In der .env-Datei nicht eingetragen: {0}¦Not set in the .env file: {0}¦Absent du fichier .env : {0}¦No está en el archivo .env: {0}¦.envファイルに未入力：{0}¦.env 文件中未填写：{0}
+Sperren werden gespeichert, aber noch nicht zu Unity hochgeladen.¦Locks are saved but not yet uploaded to Unity.¦Les verrouillages sont enregistrés mais pas encore envoyés à Unity.¦Los bloqueos se guardan, pero aún no se suben a Unity.¦ロックは保存されますが、まだUnityに送信されません。¦锁定已保存，但尚未上传到 Unity。
+{0} nicht hochgeladen¦{0} not uploaded¦{0} non envoyé¦{0} sin subir¦{0}件未送信¦{0} 项未上传
+{0} Änderung(en) noch nicht hochgeladen¦{0} change(s) not yet uploaded¦{0} modification(s) pas encore envoyée(s)¦{0} cambio(s) aún sin subir¦{0}件の変更が未送信です¦{0} 项更改尚未上传
+Sie sind gespeichert, gelten im Spiel aber erst nach dem Hochladen.¦They are saved but only take effect in the game after uploading.¦Elles sont enregistrées mais ne s’appliquent au jeu qu’après l’envoi.¦Están guardados, pero solo se aplican en el juego tras subirlos.¦保存済みですが、ゲームに反映されるのは送信後です。¦已保存，但上传后才会在游戏中生效。
+Die Online-Liste weicht ab¦The online list differs¦La liste en ligne diffère¦La lista en línea difiere¦オンラインのリストが一致しません¦在线列表不一致
+Nur online gesperrt¦Locked online only¦Verrouillés seulement en ligne¦Bloqueados solo en línea¦オンラインでのみロック¦仅在线上锁定
+Nur hier gesperrt¦Locked here only¦Verrouillés seulement ici¦Bloqueados solo aquí¦ここでのみロック¦仅在此处锁定
+Online-Stand übernehmen¦Use the online state¦Reprendre l’état en ligne¦Usar el estado en línea¦オンラインの状態を取り込む¦采用在线状态
+Meinen Stand hochladen¦Upload my state¦Envoyer mon état¦Subir mi estado¦自分の状態を送信¦上传我的状态
+Online-Stand übernehmen?¦Use the online state?¦Reprendre l’état en ligne ?¦¿Usar el estado en línea?¦オンラインの状態を取り込みますか？¦采用在线状态？
+Meinen Stand hochladen?¦Upload my state?¦Envoyer mon état ?¦¿Subir mi estado?¦自分の状態を送信しますか？¦上传我的状态？
+Hier werden {0} Code(s) freigegeben und {1} gesperrt, so wie es online steht. Noch nicht hochgeladene Änderungen werden verworfen.¦Here {0} code(s) will be unlocked and {1} locked, as it is online. Changes not yet uploaded are discarded.¦Ici, {0} code(s) seront déverrouillés et {1} verrouillés, comme en ligne. Les modifications non envoyées sont abandonnées.¦Aquí se desbloquearán {0} código(s) y se bloquearán {1}, como está en línea. Se descartan los cambios sin subir.¦オンラインに合わせて、ここで{0}件を解除し{1}件をロックします。未送信の変更は破棄されます。¦将按在线状态在此解锁 {0} 个、锁定 {1} 个访问码。尚未上传的更改会被丢弃。
+Online werden {0} Nummer(n) wieder freigegeben und {1} gesperrt, so wie es hier steht.¦Online {0} number(s) will be unlocked and {1} locked, as it is here.¦En ligne, {0} numéro(s) seront déverrouillés et {1} verrouillés, comme ici.¦En línea se desbloquearán {0} número(s) y se bloquearán {1}, como está aquí.¦ここの内容に合わせて、オンラインで{0}件を解除し{1}件をロックします。¦将按此处内容在线解锁 {0} 个、锁定 {1} 个编号。
+Im Online-Wert stehen Einträge, die keine Nummern sind ({0}). Beim nächsten Hochladen werden sie entfernt.¦The online value contains entries that are not numbers ({0}). They are removed on the next upload.¦La valeur en ligne contient des entrées qui ne sont pas des numéros ({0}). Elles seront supprimées au prochain envoi.¦El valor en línea contiene entradas que no son números ({0}). Se eliminarán en la próxima subida.¦オンラインの値に番号でない項目があります（{0}件）。次の送信で削除されます。¦在线值中有不是编号的条目（{0}），下次上传时会删除。
+Die Sperrliste wird voll¦The lock list is getting full¦La liste de verrouillage est presque pleine¦La lista de bloqueo se está llenando¦ロックリストがいっぱいに近づいています¦锁定列表快满了
+{0} von höchstens {1} Zeichen sind belegt.¦{0} of at most {1} characters are used.¦{0} caractères utilisés sur {1} au maximum.¦Se usan {0} de un máximo de {1} caracteres.¦上限{1}文字のうち{0}文字を使用中。¦已用 {0} 个字符，上限 {1} 个。
+Backup fehlgeschlagen ({0}). Ist der Backup-Ordner für die Werkbank beschreibbar?¦Backup failed ({0}). Can Werkbank write to the backup folder?¦La sauvegarde a échoué ({0}). Werkbank peut-il écrire dans le dossier ?¦La copia de seguridad ha fallado ({0}). ¿Puede Werkbank escribir en la carpeta?¦バックアップに失敗しました（{0}）。フォルダーに書き込めますか？¦备份失败（{0}）。Werkbank 能否写入备份文件夹？
+Letztes Backup: {0}¦Last backup: {0}¦Dernière sauvegarde : {0}¦Última copia: {0}¦最後のバックアップ：{0}¦上次备份：{0}
+Code-Schlüssel falsch – Codes würden im Spiel nicht funktionieren¦Wrong code key – codes would not work in the game¦Clé de code erronée – les codes ne fonctionneraient pas dans le jeu¦Clave de códigos incorrecta: los códigos no funcionarían en el juego¦コードキーが違います。ゲームでコードが使えません¦访问码密钥错误——访问码在游戏中无法使用
+Neue Codes erstellen ist gesperrt. Prüf FPE_CODE_KEY in der .env-Datei und starte die Werkbank neu.¦Creating new codes is disabled. Check FPE_CODE_KEY in the .env file and restart Werkbank.¦La création de codes est désactivée. Vérifiez FPE_CODE_KEY dans .env et redémarrez.¦Crear códigos está desactivado. Revisa FPE_CODE_KEY en el archivo .env y reinicia.¦新しいコードは作成できません。.envのFPE_CODE_KEYを確認して再起動してください。¦已禁止创建新访问码。请检查 .env 中的 FPE_CODE_KEY 并重启。
+Der Code-Schlüssel fehlt¦The code key is missing¦La clé de code manque¦Falta la clave de códigos¦コードキーがありません¦缺少访问码密钥
+Trag FPE_CODE_KEY in die .env-Datei ein und starte die Werkbank neu. Bis dahin sind neue Codes gesperrt.¦Add FPE_CODE_KEY to the .env file and restart Werkbank. Until then no new codes.¦Ajoutez FPE_CODE_KEY au fichier .env et redémarrez. D’ici là, pas de nouveaux codes.¦Añade FPE_CODE_KEY al archivo .env y reinicia. Hasta entonces no hay códigos nuevos.¦.envにFPE_CODE_KEYを追加して再起動してください。それまで作成できません。¦请在 .env 中填写 FPE_CODE_KEY 并重启，在此之前不能创建访问码。
+Der Code-Schlüssel ist unbrauchbar¦The code key cannot be used¦La clé de code est inutilisable¦La clave de códigos no sirve¦コードキーが使えません¦访问码密钥无法使用
+Neuer Code¦New code¦Nouveau code¦Código nuevo¦新しいコード¦新访问码
+Notiz (z. B. Creator, Plattform, Kanal-Link)¦Note (e.g. creator, platform, channel link)¦Note (p. ex. créateur, plateforme, lien de la chaîne)¦Nota (p. ej. creador, plataforma, enlace del canal)¦メモ（例：クリエイター、媒体、チャンネルのリンク）¦备注（如创作者、平台、频道链接）
+Code erstellen¦Create code¦Créer le code¦Crear código¦コードを作成¦创建访问码
+Code erstellt¦Code created¦Code créé¦Código creado¦コードを作成しました¦已创建访问码
+Code kopieren¦Copy code¦Copier le code¦Copiar código¦コードをコピー¦复制访问码
+Kopieren ging nicht. Bitte markieren und von Hand kopieren.¦Copying failed. Please select and copy by hand.¦La copie a échoué. Sélectionnez et copiez à la main.¦No se pudo copiar. Selecciónalo y cópialo a mano.¦コピーできません。選択して手動でコピーしてください。¦复制失败，请手动选中并复制。
+Code oder Nummer sperren¦Lock a code or number¦Verrouiller un code ou un numéro¦Bloquear un código o número¦コードか番号をロック¦锁定访问码或编号
+Für Codes, die nicht in der Liste stehen¦For codes that are not in the list¦Pour les codes absents de la liste¦Para códigos que no están en la lista¦一覧にないコード用¦用于列表中没有的访问码
+FPE-XXXXX-XXXXX-XXXXX oder Nummer¦FPE-XXXXX-XXXXX-XXXXX or number¦FPE-XXXXX-XXXXX-XXXXX ou numéro¦FPE-XXXXX-XXXXX-XXXXX o número¦FPE-XXXXX-XXXXX-XXXXX または番号¦FPE-XXXXX-XXXXX-XXXXX 或编号
+Code sperren¦Lock code¦Verrouiller le code¦Bloquear código¦コードをロック¦锁定访问码
+Freigeben¦Unlock¦Déverrouiller¦Desbloquear¦ロック解除¦解锁
+Code sperren?¦Lock code?¦Verrouiller le code ?¦¿Bloquear el código?¦コードをロックしますか？¦锁定访问码？
+Code freigeben?¦Unlock code?¦Déverrouiller le code ?¦¿Desbloquear el código?¦コードのロックを解除しますか？¦解锁访问码？
+{0} funktioniert dann im Spiel nicht mehr.¦{0} will then no longer work in the game.¦{0} ne fonctionnera plus dans le jeu.¦{0} dejará de funcionar en el juego.¦{0}はゲームで使えなくなります。¦{0} 将无法再在游戏中使用。
+{0} funktioniert dann im Spiel wieder.¦{0} will then work in the game again.¦{0} fonctionnera de nouveau dans le jeu.¦{0} volverá a funcionar en el juego.¦{0}はゲームで再び使えるようになります。¦{0} 将可以再次在游戏中使用。
+„{0}“ wird gesperrt und funktioniert im Spiel nicht mehr.¦“{0}” will be locked and no longer work in the game.¦« {0} » sera verrouillé et ne fonctionnera plus dans le jeu.¦«{0}» se bloqueará y dejará de funcionar en el juego.¦「{0}」をロックします。ゲームで使えなくなります。¦“{0}”将被锁定，无法再在游戏中使用。
+War schon gesperrt¦Was already locked¦Déjà verrouillé¦Ya estaba bloqueado¦すでにロックされています¦已经锁定
+Gesperrt und bei Unity hochgeladen¦Locked and uploaded to Unity¦Verrouillé et envoyé à Unity¦Bloqueado y subido a Unity¦ロックしてUnityに送信しました¦已锁定并上传到 Unity
+Freigegeben und bei Unity hochgeladen¦Unlocked and uploaded to Unity¦Déverrouillé et envoyé à Unity¦Desbloqueado y subido a Unity¦解除してUnityに送信しました¦已解锁并上传到 Unity
+Gesperrt, aber noch nicht hochgeladen¦Locked but not yet uploaded¦Verrouillé mais pas encore envoyé¦Bloqueado, pero aún sin subir¦ロックしましたが、未送信です¦已锁定，但尚未上传
+Freigegeben, aber noch nicht hochgeladen¦Unlocked but not yet uploaded¦Déverrouillé mais pas encore envoyé¦Desbloqueado, pero aún sin subir¦解除しましたが、未送信です¦已解锁，但尚未上传
+nicht hochgeladen¦not uploaded¦non envoyé¦sin subir¦未送信¦未上传
+Gesperrt¦Locked¦Verrouillés¦Bloqueados¦ロック中¦已锁定
+gesperrt (nur Nummer bekannt)¦locked (only number known)¦verrouillé (seul le numéro est connu)¦bloqueado (solo se conoce el número)¦ロック中（番号のみ判明）¦已锁定（仅知编号）
+nur Nummer bekannt¦only number known¦seul le numéro est connu¦solo se conoce el número¦番号のみ判明¦仅知编号
+Erstelldatum unbekannt¦creation date unknown¦date de création inconnue¦fecha de creación desconocida¦作成日不明¦创建日期未知
+gesperrt am {0}¦locked on {0}¦verrouillé le {0}¦bloqueado el {0}¦ロック日時：{0}¦锁定于 {0}
+Code erst mit richtigem Schlüssel sichtbar¦code visible only with the correct key¦code visible seulement avec la bonne clé¦el código solo se ve con la clave correcta¦正しいキーがあればコードを表示します¦密钥正确后才显示访问码
+ohne Notiz¦no note¦sans note¦sin nota¦メモなし¦无备注
+Notiz bearbeiten¦Edit note¦Modifier la note¦Editar nota¦メモを編集¦编辑备注
+Codes¦Codes¦Codes¦Códigos¦コード¦访问码
+Code oder Notiz suchen …¦Search code or note …¦Chercher un code ou une note …¦Buscar código o nota …¦コードやメモを検索 …¦搜索访问码或备注 …
+Code oder Notiz suchen¦Search code or note¦Chercher un code ou une note¦Buscar código o nota¦コードやメモを検索¦搜索访问码或备注
+Noch keine Codes¦No codes yet¦Pas encore de codes¦Aún no hay códigos¦コードはまだありません¦还没有访问码
+Import aus alten Dateien¦Import from old files¦Importer d’anciens fichiers¦Importar de archivos antiguos¦古いファイルから取り込み¦从旧文件导入
+Zeilen aus <0>ServerCodes.txt</0> werden als Codes übernommen. Zeilen mit nur einem Code oder einer Nummer (<1>RevokedCodes.txt</1>) werden gesperrt, # leitet einen Kommentar ein.¦Lines from <0>ServerCodes.txt</0> are added as codes. Lines with only a code or a number (<1>RevokedCodes.txt</1>) are locked, # starts a comment.¦Les lignes de <0>ServerCodes.txt</0> sont ajoutées comme codes. Les lignes avec seulement un code ou un numéro (<1>RevokedCodes.txt</1>) sont verrouillées, # commence un commentaire.¦Las líneas de <0>ServerCodes.txt</0> se añaden como códigos. Las líneas con solo un código o número (<1>RevokedCodes.txt</1>) se bloquean, # inicia un comentario.¦<0>ServerCodes.txt</0>の行はコードとして追加します。コードか番号だけの行（<1>RevokedCodes.txt</1>）はロックします。#以降はコメントです。¦<0>ServerCodes.txt</0> 的行作为访问码添加。只有访问码或编号的行（<1>RevokedCodes.txt</1>）会被锁定，# 开始注释。
+Text hier einfügen¦Paste text here¦Coller le texte ici¦Pega el texto aquí¦ここにテキストを貼り付け¦在此粘贴文本
+Text zum Importieren¦Text to import¦Texte à importer¦Texto para importar¦取り込むテキスト¦要导入的文本
+Jetzt importieren¦Import now¦Importer¦Importar ahora¦取り込む¦立即导入
+Importiert¦Imported¦Importé¦Importado¦取り込みました¦已导入
+Geprüft, noch nichts geändert¦Checked, nothing changed yet¦Vérifié, rien n’a encore changé¦Comprobado, aún no se ha cambiado nada¦確認しました。まだ変更していません¦已检查，尚未更改
+{0} neu · {1} ergänzt · {2} gesperrt · {3} doppelt · {4} fehlerhaft¦{0} new · {1} completed · {2} locked · {3} duplicate · {4} invalid¦{0} nouveaux · {1} complétés · {2} verrouillés · {3} en double · {4} erronés¦{0} nuevos · {1} completados · {2} bloqueados · {3} repetidos · {4} erróneos¦新規{0}・補完{1}・ロック{2}・重複{3}・エラー{4}¦新增 {0} · 补充 {1} · 锁定 {2} · 重复 {3} · 错误 {4}
+{0} neu · {1} ergänzt · {2} zu sperren · {3} doppelt · {4} fehlerhaft¦{0} new · {1} completed · {2} to lock · {3} duplicate · {4} invalid¦{0} nouveaux · {1} complétés · {2} à verrouiller · {3} en double · {4} erronés¦{0} nuevos · {1} completados · {2} para bloquear · {3} repetidos · {4} erróneos¦新規{0}・補完{1}・ロック対象{2}・重複{3}・エラー{4}¦新增 {0} · 补充 {1} · 待锁定 {2} · 重复 {3} · 错误 {4}
+Zeile {0}: {1}¦Line {0}: {1}¦Ligne {0} : {1}¦Línea {0}: {1}¦{0}行目：{1}¦第 {0} 行：{1}
+Signatur stimmt nicht¦signature does not match¦signature incorrecte¦la firma no coincide¦署名が一致しません¦签名不匹配
+Nummer in Klammern passt nicht zum Code¦number in brackets does not match the code¦le numéro entre parenthèses ne correspond pas au code¦el número entre paréntesis no coincide con el código¦括弧内の番号がコードと一致しません¦括号中的编号与访问码不符
+Datum stimmt nicht¦date is invalid¦date incorrecte¦la fecha no es válida¦日付が不正です¦日期无效
+Keine gültige Nummer (1 bis 2147483646)¦Not a valid number (1 to 2147483646)¦Numéro non valide (1 à 2147483646)¦Número no válido (1 a 2147483646)¦無効な番号です（1〜2147483646）¦编号无效（1 到 2147483646）
+Kein gültiger Code (die Signatur stimmt nicht)¦Not a valid code (the signature does not match)¦Code non valide (signature incorrecte)¦Código no válido (la firma no coincide)¦無効なコードです（署名が不一致）¦访问码无效（签名不匹配）
+Ohne richtigen Schlüssel lassen sich Codes nicht prüfen. Sperr stattdessen die Nummer.¦Without the correct key codes cannot be checked. Lock the number instead.¦Sans la bonne clé, les codes ne peuvent pas être vérifiés. Verrouillez plutôt le numéro.¦Sin la clave correcta no se pueden comprobar códigos. Bloquea el número.¦正しいキーがないとコードを確認できません。番号でロックしてください。¦没有正确密钥无法检查访问码，请改为锁定编号。
+Export und Verlauf¦Export and history¦Export et historique¦Exportación e historial¦書き出しと履歴¦导出与历史
+CSV herunterladen¦Download CSV¦Télécharger le CSV¦Descargar CSV¦CSVをダウンロード¦下载 CSV
+JSON herunterladen¦Download JSON¦Télécharger le JSON¦Descargar JSON¦JSONをダウンロード¦下载 JSON
+Verlauf anzeigen¦Show history¦Afficher l’historique¦Mostrar historial¦履歴を表示¦显示历史
+erstellt¦created¦créé¦creado¦作成¦已创建
+freigegeben¦unlocked¦déverrouillé¦desbloqueado¦解除¦已解锁
+importiert¦imported¦importé¦importado¦取り込み¦已导入
+von Unity übernommen¦taken from Unity¦repris d’Unity¦tomado de Unity¦Unityから取り込み¦从 Unity 采用
+Online-Stand¦online state¦état en ligne¦estado en línea¦オンラインの状態¦在线状态
+Neue Codes sind gesperrt: Der Code-Schlüssel fehlt oder ist falsch¦New codes are disabled: the code key is missing or wrong¦Nouveaux codes désactivés : clé absente ou erronée¦Códigos nuevos desactivados: la clave falta o es incorrecta¦コードキーがないか誤っているため作成できません¦无法创建访问码：密钥缺失或错误
+Code oder Nummer eingeben¦Enter a code or number¦Saisissez un code ou un numéro¦Introduce un código o número¦コードか番号を入力してください¦请输入访问码或编号
+Diesen Code gibt es nicht¦This code does not exist¦Ce code n’existe pas¦Ese código no existe¦このコードはありません¦没有这个访问码
+Notiz: höchstens {0} Zeichen¦Note: at most {0} characters¦Note : {0} caractères au maximum¦Nota: como máximo {0} caracteres¦メモは{0}文字までです¦备注最多 {0} 个字符
+Zu viele Codes¦Too many codes¦Trop de codes¦Demasiados códigos¦コードが多すぎます¦访问码过多
+Nichts zum Importieren¦Nothing to import¦Rien à importer¦Nada que importar¦取り込むものがありません¦没有可导入的内容
+Zu viel Text auf einmal¦Too much text at once¦Trop de texte d’un coup¦Demasiado texto de una vez¦一度に多すぎるテキストです¦一次文本过多
+Import geht nur mit richtigem Code-Schlüssel, weil jeder Code geprüft wird¦Import needs the correct code key because every code is checked¦L’import nécessite la bonne clé, car chaque code est vérifié¦Importar requiere la clave correcta, porque se comprueba cada código¦各コードを確認するため、取り込みには正しいキーが必要です¦导入需要正确的密钥，因为每个访问码都会检查
+Die Datenbank flatpack.json ist beschädigt oder nicht lesbar. Spiel ein Backup ein und starte die Werkbank neu.¦The database flatpack.json is damaged or unreadable. Restore a backup and restart Werkbank.¦La base flatpack.json est endommagée ou illisible. Restaurez une sauvegarde et redémarrez.¦La base de datos flatpack.json está dañada. Restaura una copia y reinicia.¦flatpack.jsonが壊れているか読めません。バックアップを戻して再起動してください。¦数据库 flatpack.json 损坏或无法读取。请恢复备份并重启。
+Flatpack-Code erstellt¦Flatpack code created¦Code Flatpack créé¦Código Flatpack creado¦Flatpackコード作成¦已创建 Flatpack 访问码
+Flatpack-Code gesperrt¦Flatpack code locked¦Code Flatpack verrouillé¦Código Flatpack bloqueado¦Flatpackコードをロック¦已锁定 Flatpack 访问码
+Flatpack-Code freigegeben¦Flatpack code unlocked¦Code Flatpack déverrouillé¦Código Flatpack desbloqueado¦Flatpackコードを解除¦已解锁 Flatpack 访问码
+Flatpack-Codes importiert¦Flatpack codes imported¦Codes Flatpack importés¦Códigos Flatpack importados¦Flatpackコード取り込み¦已导入 Flatpack 访问码
+Flatpack-Codes exportiert¦Flatpack codes exported¦Codes Flatpack exportés¦Códigos Flatpack exportados¦Flatpackコード書き出し¦已导出 Flatpack 访问码
+Flatpack-Sperrliste: Online-Stand übernommen¦Flatpack lock list: online state taken over¦Liste Flatpack : état en ligne repris¦Lista Flatpack: se usó el estado en línea¦Flatpackロックリスト：オンラインを取り込み¦Flatpack 锁定列表：已采用在线状态
+Flatpack-Sperrliste: eigenen Stand hochgeladen¦Flatpack lock list: own state uploaded¦Liste Flatpack : mon état envoyé¦Lista Flatpack: se subió mi estado¦Flatpackロックリスト：自分の状態を送信¦Flatpack 锁定列表：已上传我的状态
+Prüfen¦Check¦Vérifier¦Comprobar¦確認¦检查
+Abgleich¦Sync¦Synchronisation¦Sincronización¦同期¦同步
+Nr. {0}¦No. {0}¦N° {0}¦N.º {0}¦番号{0}¦编号 {0}

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/base.css"><script src="/assets/design.js"></script><script src="/assets/core.js"></script>
+<title>Flatpack Codes</title>
+<style>
+  main.wrap { max-width: var(--wb-wa, 980px); }
+  main .panel + .panel, main .two, main .two + .panel { margin-top: 14px; }
+  #alerts { margin-bottom: 14px; } #alerts:empty { display: none; }
+  #alerts > * + * { margin-top: 10px; }
+  .notice .row { margin-top: 10px; }
+  .stats { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1.3fr) repeat(2, minmax(0,.7fr)); gap: 14px; align-items: start; }
+  .stats .v { font-size: 24px; } .stats .v.state { font-size: 21px; } .stats .v.when { font-size: 15px; }
+  .stats .s { overflow-wrap: anywhere; }
+  @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .stats > :nth-child(-n+2) { grid-column: 1 / -1; } }
+  .syncline { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .syncline small { color: var(--faint); font-size: 12px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+  .two > * { min-width: 0; } .two .panel + .panel { margin-top: 0; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0,1fr); } }
+  .made { text-align: center; border: 1px dashed var(--acc); border-radius: var(--r-sm); padding: 14px 10px; }
+  .made b { display: block; font: 700 clamp(17px, 5.6vw, 27px) var(--f-mono); letter-spacing: .02em; margin: 6px 0 12px; overflow-wrap: anywhere; user-select: all; }
+  .finder { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  .finder input { flex: 1 1 220px; width: auto; }
+  .codes > .it { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 14px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .codes > .it:last-child { border-bottom: 0; }
+  .codes .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .codes .code { font: 600 15.5px var(--f-mono); letter-spacing: .02em; overflow-wrap: anywhere; }
+  .codes button.code { background: none; border: 0; padding: 0; color: var(--text); white-space: normal; text-align: left; }
+  .codes button.code:hover { color: var(--acc); }
+  .codes .note { font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+  .codes .meta { font-size: 12px; color: var(--faint); margin-top: 3px; }
+  .codes .acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  @media (max-width: 640px) { .codes > .it { grid-template-columns: minmax(0,1fr); } .codes .acts { justify-content: flex-start; gap: 4px; margin-left: -7px; } .codes .acts .ghost { padding-left: 6px; padding-right: 6px; } }
+  .chip.good { color: var(--good); border-color: var(--good); } .chip.warn { color: var(--warn); border-color: var(--warn); }
+  details > summary { cursor: pointer; }
+  details.panel > summary { margin: 0; } details.panel[open] > summary { margin-bottom: 14px; }
+  #imp textarea { font-family: var(--f-mono); font-size: 13px; min-height: 130px; }
+  .hist .it { flex-wrap: wrap; gap: 4px 12px; font-size: 13px; overflow-wrap: anywhere; }
+</style>
+</head><body>
+<main class="wrap">
+  <div class="page-head"><div><div class="label">Werkzeuge</div><h1>Flatpack Codes</h1><p>Zugangs-Codes für Flatpack Empire erstellen, sperren und wieder freigeben.</p></div></div>
+
+  <div id="alerts" role="status"></div>
+
+  <section class="panel">
+    <div class="stats" id="stats"><div class="faint">Lädt …</div></div>
+    <div class="syncline"><small id="info"></small><button type="button" id="sync" disabled>Jetzt abgleichen</button></div>
+  </section>
+
+  <div class="two">
+    <form class="panel stack" id="neuForm">
+      <div class="label">Neuer Code</div>
+      <label class="field"><span>Notiz (z. B. Creator, Plattform, Kanal-Link)</span><input id="neuNote" maxlength="500" autocomplete="off"></label>
+      <button class="primary" id="neuGo" disabled>Code erstellen</button>
+      <div class="made hide" id="made"><span class="label">Neuer Code</span><b translate="no" id="madeCode"></b><button type="button" id="madeCopy">Code kopieren</button></div>
+    </form>
+    <form class="panel stack" id="lockForm">
+      <div class="label">Code oder Nummer sperren</div>
+      <label class="field"><span>Für Codes, die nicht in der Liste stehen</span><input id="lockIn" maxlength="100" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FPE-XXXXX-XXXXX-XXXXX oder Nummer"></label>
+      <button class="danger" id="lockGo">Code sperren</button>
+    </form>
+  </div>
+
+  <section class="panel">
+    <div class="label">Codes</div>
+    <div class="finder"><input type="search" id="q" placeholder="Code oder Notiz suchen …" aria-label="Code oder Notiz suchen"><div class="tabs" id="filter"></div></div>
+    <div class="codes" id="list"></div>
+  </section>
+
+  <details class="panel" id="imp">
+    <summary class="label">Import aus alten Dateien</summary>
+    <div class="stack">
+      <p class="mute" style="font-size:13px">Zeilen aus <b translate="no">ServerCodes.txt</b> werden als Codes übernommen. Zeilen mit nur einem Code oder einer Nummer (<b translate="no">RevokedCodes.txt</b>) werden gesperrt, # leitet einen Kommentar ein.</p>
+      <textarea id="impText" placeholder="Text hier einfügen" aria-label="Text zum Importieren" spellcheck="false"></textarea>
+      <div class="row"><button type="button" id="impCheck">Prüfen</button><button type="button" class="primary hide" id="impGo">Jetzt importieren</button></div>
+      <div id="impOut"></div>
+    </div>
+  </details>
+
+  <section class="panel">
+    <div class="label">Export und Verlauf</div>
+    <div class="row"><a class="btn" href="/api/flatpack/export?format=csv" download>CSV herunterladen</a><a class="btn" href="/api/flatpack/export?format=json" download>JSON herunterladen</a><small class="faint" id="bak"></small></div>
+    <details style="margin-top:14px"><summary>Verlauf anzeigen</summary><div class="hist" id="hist"></div></details>
+  </section>
+</main>
+<script>
+WB.header('flatpack');
+const { $, esc, api, toast } = WB;
+let S = null, filter = 'alle';
+const post = (url, body = {}) => api(url, { method: 'POST', body });
+const when = t => t ? new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+const count = n => n.toLocaleString(document.documentElement.lang || 'de-DE');
+const label = c => c.code || 'Nr. ' + c.n;
+const own = x => `<span translate="no">${esc(x)}</span>`; // eigene Einträge: nie übersetzen
+const tag = c => c.code ? own(c.code) : esc('Nr. ' + c.n); // Codes nie übersetzen, „Nr.“ schon
+const who = u => ['Abgleich', 'Ersteinrichtung'].includes(u) ? esc(u) : own(u || ''); // keine Nutzernamen (die sind klein geschrieben)
+const byN = n => S.codes.find(c => c.n === n);
+
+// ---------- Helfer ----------
+function ask(title, text, ok, danger) {
+  return new Promise(done => {
+    const d = document.createElement('dialog');
+    d.innerHTML = `<form method="dialog" class="stack"><h3>${esc(title)}</h3><p class="mute">${esc(text)}</p><div class="row end"><button value="cancel" class="ghost">Abbrechen</button><button value="ok" class="${danger ? 'danger' : 'primary'}">${esc(ok)}</button></div></form>`;
+    document.body.appendChild(d); d.showModal();
+    d.addEventListener('close', () => { done(d.returnValue === 'ok'); d.remove(); });
+  });
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Kopiert'); }
+  catch { toast('Kopieren ging nicht. Bitte markieren und von Hand kopieren.'); }
+}
+// Knopf während der Anfrage sperren, Fehler anzeigen
+async function busy(button, run) {
+  button.disabled = true;
+  try { await run(); } catch (e) { toast(e.message); }
+  finally { button.disabled = false; }
+}
+const show = state => { S = state; render(); };
+
+// ---------- Anzeige ----------
+const SYNC = { ok: ['✓ aktuell', 'good'], diff: ['⚠ weicht ab', 'warn'], error: ['✗ Fehler', 'bad'], off: ['✗ nicht eingerichtet', 'bad'], never: ['noch nicht abgeglichen', 'mute'] };
+function stats() {
+  const [text, kind] = SYNC[S.sync.state];
+  const sub = S.sync.state === 'error' ? own(S.sync.error) : S.sync.state === 'off' ? 'Das Unity-Service-Konto fehlt' : S.pending ? `${S.pending} nicht hochgeladen` : '';
+  $('#stats').innerHTML = `<div class="stat"><div class="label">Sperrliste bei Unity</div><div class="v state ${kind}">${text}</div><div class="s">${sub}</div></div>
+    <div class="stat"><div class="label">Letzter Abgleich</div><div class="v when">${when(S.sync.at) || '–'}</div></div>
+    <div class="stat"><div class="label">Aktiv</div><div class="v">${count(S.counts.active)}</div></div>
+    <div class="stat"><div class="label">Gesperrt</div><div class="v">${count(S.counts.revoked)}</div></div>`;
+  $('#info').textContent = `Online-Liste: ${count(S.length)} von ${count(S.max)} Zeichen`;
+}
+const names = list => list.slice(0, 20).map(n => { const c = byN(n) || { n }; return tag(c) + (c.note ? ' ' + own(`(${c.note})`) : ''); }).join(', ') + (list.length > 20 ? ` … (+${list.length - 20})` : '');
+function alerts() {
+  const out = [], box = (kind, html) => out.push(`<div class="notice ${kind}">${html}</div>`), d = S.diff;
+  if (S.broken) box('', `<b>${esc(S.broken)}</b>`);
+  if (S.key === 'wrong') box('', '<b>Code-Schlüssel falsch – Codes würden im Spiel nicht funktionieren</b><div>Neue Codes erstellen ist gesperrt. Prüf FPE_CODE_KEY in der .env-Datei und starte die Werkbank neu.</div>');
+  if (S.key === 'missing') box('', '<b>Der Code-Schlüssel fehlt</b><div>Trag FPE_CODE_KEY in die .env-Datei ein und starte die Werkbank neu. Bis dahin sind neue Codes gesperrt.</div>');
+  if (S.key === 'invalid') box('', `<b>Der Code-Schlüssel ist unbrauchbar</b><div>${esc(S.keyDetail)}</div><div>Neue Codes erstellen ist gesperrt. Prüf FPE_CODE_KEY in der .env-Datei und starte die Werkbank neu.</div>`);
+  if (S.unityMissing.length) box('warn', `<b>Das Unity-Service-Konto fehlt</b><div>In der .env-Datei nicht eingetragen: ${own(S.unityMissing.join(', '))}</div><div>Sperren werden gespeichert, aber noch nicht zu Unity hochgeladen.</div>`);
+  else if (S.pending) box('warn', `<b>${S.pending} Änderung(en) noch nicht hochgeladen</b><div>Sie sind gespeichert, gelten im Spiel aber erst nach dem Hochladen.</div><div class="row"><button type="button" data-act="sync">Erneut versuchen</button></div>`);
+  if (!S.unityMissing.length && (d.onlyOnline.length || d.onlyLocal.length)) box('warn', `<b>Die Online-Liste weicht ab</b>${d.onlyOnline.length ? `<div>Nur online gesperrt: ${names(d.onlyOnline)}</div>` : ''}${d.onlyLocal.length ? `<div>Nur hier gesperrt: ${names(d.onlyLocal)}</div>` : ''}<div class="row"><button type="button" data-act="take">Online-Stand übernehmen</button><button type="button" data-act="push">Meinen Stand hochladen</button></div>`);
+  if (S.junk) box('warn', `Im Online-Wert stehen Einträge, die keine Nummern sind (${S.junk}). Beim nächsten Hochladen werden sie entfernt.${d.onlyOnline.length || d.onlyLocal.length || S.unityMissing.length ? '' : '<div class="row"><button type="button" data-act="push">Meinen Stand hochladen</button></div>'}`);
+  if (S.length >= S.warnAt) box('warn', `<b>Die Sperrliste wird voll</b><div>${count(S.length)} von höchstens ${count(S.max)} Zeichen sind belegt.</div>`);
+  if (S.backup.error) box('warn', esc(S.backup.error));
+  $('#alerts').innerHTML = out.join('');
+}
+const row = c => {
+  const meta = [c.created ? 'erstellt ' + when(c.created) : 'Erstelldatum unbekannt', c.revoked && c.revokedAt ? 'gesperrt am ' + when(c.revokedAt) : '', !c.known ? (c.revoked ? '' : 'nur Nummer bekannt') : !c.code ? 'Code erst mit richtigem Schlüssel sichtbar' : ''];
+  return `<div class="it" data-n="${c.n}"><div style="min-width:0">
+    <div class="line">${c.code ? `<button type="button" class="code" data-act="copy" data-v="${c.code}" title="Code kopieren" translate="no">${c.code}</button>` : `<span class="code">Nr. ${c.n}</span>`}
+      <span class="chip ${c.revoked ? 'bad' : 'good'}">${c.revoked ? (c.known ? 'gesperrt' : 'gesperrt (nur Nummer bekannt)') : 'aktiv'}</span>${c.pending ? '<span class="chip warn">nicht hochgeladen</span>' : ''}</div>
+    <div class="note">${c.note ? own(c.note) : '<span class="faint">ohne Notiz</span>'}</div>
+    <div class="meta">${meta.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(' · ')}</div></div>
+    <div class="acts">${c.code ? `<button type="button" class="ghost sm" data-act="copy" data-v="${c.code}">Kopieren</button>` : ''}<button type="button" class="ghost sm" data-act="note">Notiz bearbeiten</button>${c.pending && !S.unityMissing.length ? '<button type="button" class="sm" data-act="sync">Erneut versuchen</button>' : ''}<button type="button" class="sm${c.revoked ? '' : ' danger'}" data-act="toggle">${c.revoked ? 'Freigeben' : 'Code sperren'}</button></div></div>`;
+};
+function list() {
+  const q = $('#q').value.trim().toLowerCase(), bare = q.replace(/[\s-]/g, '');
+  const rows = S.codes.filter(c => (filter === 'alle' || (filter === 'gesperrt') === c.revoked)
+    && (!q || c.note.toLowerCase().includes(q) || (bare && ((c.code || '').toLowerCase().replace(/-/g, '').includes(bare) || String(c.n).includes(bare)))));
+  $('#filter').innerHTML = [['alle', 'Alle', S.codes.length], ['aktiv', 'Aktiv', S.counts.active], ['gesperrt', 'Gesperrt', S.counts.revoked]]
+    .map(([f, t, n]) => `<button type="button" data-f="${f}" class="${filter === f ? 'on' : ''}"><span>${t}</span> <span class="faint">${n}</span></button>`).join('');
+  $('#list').innerHTML = rows.length ? rows.map(row).join('') : `<div class="empty">${S.codes.length ? 'Nichts gefunden' : 'Noch keine Codes'}</div>`;
+}
+const EVENTS = { erstellt: 'erstellt', gesperrt: 'gesperrt', freigegeben: 'freigegeben', importiert: 'importiert', 'übernommen': 'von Unity übernommen' };
+function renderHistory() {
+  $('#hist').innerHTML = S.history.length ? `<div class="list">${S.history.map(h => { const c = byN(h.n);
+    return `<div class="it"><span class="faint mono">${when(h.t)}</span><span>${EVENTS[h.ev] || esc(h.ev)}</span>${h.from ? '<span class="faint">Online-Stand</span>' : ''}<span class="grow">${tag(c || { n: h.n })}${c && c.note ? ' · ' + own(c.note) : ''}</span><span class="faint">${who(h.user)}</span></div>`; }).join('')}</div>` : '<div class="empty">Noch nichts</div>';
+}
+function render() {
+  stats(); alerts(); list(); renderHistory();
+  $('#neuGo').disabled = S.key !== 'ok' || !!S.broken;
+  $('#lockGo').disabled = $('#sync').disabled = !!S.broken;
+  $('#bak').textContent = S.backup.at ? 'Letztes Backup: ' + when(S.backup.at) : '';
+}
+
+// ---------- Aktionen ----------
+async function sync(quiet) {
+  const b = $('#sync'); b.disabled = true; b.textContent = 'Gleiche ab …';
+  try {
+    show((await post('/api/flatpack/abgleich')).state);
+    if (!quiet) toast({ ok: 'Alles aktuell', error: 'Abgleich fehlgeschlagen', off: 'Das Unity-Service-Konto fehlt' }[S.sync.state] || 'Abgeglichen. Bitte die Hinweise oben ansehen.');
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = !!S?.broken; b.textContent = 'Jetzt abgleichen'; }
+}
+const done = (n, text) => toast(byN(n)?.pending ? `${text}, aber noch nicht hochgeladen` : `${text} und bei Unity hochgeladen`);
+$('#sync').onclick = () => sync();
+$('#q').oninput = () => S && list();
+$('#madeCopy').onclick = () => copy($('#madeCode').textContent);
+
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; return list(); }
+  const b = e.target.closest('[data-act]'); if (!b || !S) return;
+  const act = b.dataset.act, c = byN(Number(b.closest('[data-n]')?.dataset.n));
+  if (act === 'copy') return copy(b.dataset.v);
+  if (act === 'sync') { b.disabled = true; return sync(); }
+  if (act === 'note' && c) {
+    const v = await WB.editForm('Notiz bearbeiten', [{ k: 'note', l: 'Notiz', v: c.note }]); if (!v) return;
+    try { show((await post('/api/flatpack/notiz', { n: c.n, note: v.note })).state); toast('Gespeichert'); } catch (x) { toast(x.message); }
+    return;
+  }
+  if (act === 'toggle' && c) {
+    const lock = !c.revoked;
+    if (!await ask(lock ? 'Code sperren?' : 'Code freigeben?', lock ? `${label(c)} funktioniert dann im Spiel nicht mehr.` : `${label(c)} funktioniert dann im Spiel wieder.`, lock ? 'Code sperren' : 'Freigeben', lock)) return;
+    return busy(b, async () => { show((await post('/api/flatpack/status', { n: c.n, revoked: lock })).state); done(c.n, lock ? 'Gesperrt' : 'Freigegeben'); });
+  }
+  if (act === 'take' || act === 'push') {
+    const d = S.diff, take = act === 'take';
+    const text = take ? `Hier werden ${d.onlyLocal.length} Code(s) freigegeben und ${d.onlyOnline.length} gesperrt, so wie es online steht. Noch nicht hochgeladene Änderungen werden verworfen.`
+      : `Online werden ${d.onlyOnline.length} Nummer(n) wieder freigegeben und ${d.onlyLocal.length} gesperrt, so wie es hier steht.`;
+    if (!await ask(take ? 'Online-Stand übernehmen?' : 'Meinen Stand hochladen?', text, take ? 'Online-Stand übernehmen' : 'Meinen Stand hochladen', true)) return;
+    return busy(b, async () => { show((await post('/api/flatpack/' + (take ? 'uebernehmen' : 'ueberschreiben'))).state); toast(S.sync.state === 'ok' ? 'Erledigt' : 'Bitte die Hinweise oben ansehen'); });
+  }
+});
+
+$('#neuForm').onsubmit = e => {
+  e.preventDefault(); if (S?.key !== 'ok') return;
+  busy($('#neuGo'), async () => {
+    const r = await post('/api/flatpack/neu', { note: $('#neuNote').value });
+    $('#neuNote').value = ''; $('#madeCode').textContent = r.code; $('#made').classList.remove('hide');
+    show(r.state); toast('Code erstellt');
+  });
+};
+$('#lockForm').onsubmit = async e => {
+  e.preventDefault(); const input = $('#lockIn').value.trim(); if (!input || !S) return;
+  if (!await ask('Code sperren?', `„${input}“ wird gesperrt und funktioniert im Spiel nicht mehr.`, 'Code sperren', true)) return;
+  busy($('#lockGo'), async () => {
+    const r = await post('/api/flatpack/sperren', { input });
+    $('#lockIn').value = ''; show(r.state);
+    if (r.already) toast('War schon gesperrt'); else done(r.n, 'Gesperrt');
+  });
+};
+
+// ---------- Import ----------
+function summary(x, finished) {
+  $('#impOut').innerHTML = `<div class="notice ${x.invalidCount ? 'warn' : 'ok'}"><b>${finished ? 'Importiert' : 'Geprüft, noch nichts geändert'}</b><div>${x.added} neu · ${x.completed} ergänzt · ${x.revoked} ${finished ? 'gesperrt' : 'zu sperren'} · ${x.duplicates} doppelt · ${x.invalidCount} fehlerhaft</div>${x.invalid.map(i => `<div>Zeile ${i.line}: ${esc(i.why)}</div>`).join('')}</div>`;
+  $('#impGo').classList.toggle('hide', finished || !(x.added + x.completed + x.revoked));
+}
+$('#impText').oninput = () => { $('#impGo').classList.add('hide'); $('#impOut').innerHTML = ''; };
+$('#impCheck').onclick = () => busy($('#impCheck'), async () => summary((await post('/api/flatpack/import', { text: $('#impText').value, dryRun: true })).result, false));
+$('#impGo').onclick = () => busy($('#impGo'), async () => {
+  const r = await post('/api/flatpack/import', { text: $('#impText').value });
+  $('#impText').value = ''; show(r.state); summary(r.result, true);
+});
+
+(async () => {
+  try { S = await api('/api/flatpack'); } catch (e) { $('#stats').innerHTML = `<div class="notice">${esc(e.message)}</div>`; return; }
+  render();
+  // Beim Öffnen auffrischen, damit „aktuell“ nicht von gestern stammt
+  if (!S.unityMissing.length && !S.broken && (!S.sync.at || Date.now() - Date.parse(S.sync.at) > 5 * 60e3)) sync(true);
+})();
+</script>
+</body></html>

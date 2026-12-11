@@ -41,6 +41,13 @@ WB_TLS_SAN=$SAN
 ENV
 [ -n "$EXTRA" ] && printf '%s\n' "$EXTRA" >> .env
 
+# --- Backup-Ordner der Flatpack-Codes (außerhalb des Projekts; der Container schreibt als Nutzer 1000) ----------
+if [ "$(id -u)" = 1000 ] && ! grep -q '^WB_FPE_BACKUP_HOST_DIR=.' .env; then
+  echo "WB_FPE_BACKUP_HOST_DIR=$HOME/backups/flatpack-codes" >> .env
+fi
+FPE_DIR=$(sed -n 's/^WB_FPE_BACKUP_HOST_DIR=//p' .env | tail -n 1 | tr -d '"'"'")
+[ -n "$FPE_DIR" ] && mkdir -p "$FPE_DIR"
+
 # --- Daten vom Laptop übernehmen (falls werkbank-daten.tgz daneben liegt) -----
 if [ -f werkbank-daten.tgz ]; then
   if $DOCKER volume inspect werkbank_werkbank-daten >/dev/null 2>&1; then
